@@ -158,11 +158,15 @@ def test_logged_in_page_has_the_shell_and_the_app_header(client, two_companies):
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         in content
     )
-    assert '<link rel="stylesheet" href="/static/web/app.css">' in content
+    assert re.search(
+        r'<link rel="stylesheet" href="/static/web/app\.css\?v=\d+">', content
+    )
     assert content.count("<h1") == 1
     # The one optional script of AD-11, local and deferred, and nothing else.
     assert content.count("<script") == 1
-    assert '<script src="/static/web/app.js" defer></script>' in content
+    assert re.search(
+        r'<script src="/static/web/app\.js\?v=\d+" defer></script>', content
+    )
     assert not re.search(r'(?:src|href)="(?:[a-z]+:)?//', content)
     header = content[content.index("<header") : content.index("</header>")]
     assert (

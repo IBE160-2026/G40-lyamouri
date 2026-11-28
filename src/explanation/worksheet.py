@@ -128,20 +128,20 @@ class Worksheet(NamedTuple):
     order: OrderCalculation | None
 
 
-def _iso_week(result, position, iso_year, iso_week):
+def iso_week_at(result, position, iso_year, iso_week):
     return week_at_position(position, result.history_length, iso_year, iso_week)
 
 
-def _weeks(result, positions, iso_year, iso_week, with_year=False):
+def week_phrase(result, positions, iso_year, iso_week, with_year=False):
     """«uke 43, 44 og 45» for positions. The year follows every week of the list when
     `with_year` is true, and the first week of a new year always."""
     return display.week_list(
-        [_iso_week(result, position, iso_year, iso_week) for position in positions],
+        [iso_week_at(result, position, iso_year, iso_week) for position in positions],
         with_year,
     )
 
 
-def _reaches_before_recent(result, positions):
+def reaches_before_recent(result, positions):
     """True when a list holds a week before the recent period, so that it carries years
     (UX-DR42). The decision is the list's, not each week's."""
     return any(position <= result.history_length - SALES_ROWS for position in positions)
@@ -167,7 +167,7 @@ def _excluded_unusual(result):
     return () if result.settings.unusual_weeks_included else result.unusual_weeks
 
 
-def _tags(result, position, used):
+def status_tags(result, position, used):
     kinds = []
     if position in result.stockout_weeks:
         kinds.append(OUT)
@@ -197,7 +197,7 @@ def _tag_sentence(result, shown, used, iso_year, iso_week):
             parts.append("«Brukt» viser alle beregningsukene i eksponentiell glatting.")
 
     def weeks_of(positions):
-        return _capital(_weeks(result, positions, iso_year, iso_week))
+        return _capital(week_phrase(result, positions, iso_year, iso_week))
 
     stockouts = [p for p in shown if p in result.stockout_weeks]
     if stockouts:
@@ -241,11 +241,11 @@ def _left_out(result, iso_year, iso_week):
     groups = [(positions, reason) for positions, reason in groups if positions]
     if not groups:
         return None
-    with_year = _reaches_before_recent(
+    with_year = reaches_before_recent(
         result, [p for positions, _ in groups for p in positions]
     )
     phrases = ", ".join(
-        f"{_weeks(result, positions, iso_year, iso_week, with_year)} ({reason})"
+        f"{week_phrase(result, positions, iso_year, iso_week, with_year)} ({reason})"
         for positions, reason in groups
     )
     return f"Holdt utenfor: {phrases}."
@@ -262,8 +262,8 @@ def _formula(result, used, iso_year, iso_week):
         formula = (
             f"Glidende gjennomsnitt, {window} uker: ({terms}) / {window} = {forecast}"
         )
-        with_year = _reaches_before_recent(result, used)
-        weeks = _weeks(result, used, iso_year, iso_week, with_year)
+        with_year = reaches_before_recent(result, used)
+        weeks = week_phrase(result, used, iso_year, iso_week, with_year)
         return formula, f"Uker brukt: {weeks}.", None, ()
 
     alpha = float(result.settings.smoothing_factor)
@@ -276,11 +276,11 @@ def _formula(result, used, iso_year, iso_week):
         f"{display.factor(1 - alpha)} × {display.one_decimal(result.levels[-2])} "
         f"= {forecast}"
     )
-    with_year = _reaches_before_recent(result, used)
+    with_year = reaches_before_recent(result, used)
     levels = tuple(
         LevelRow(
             display.week_item(
-                *_iso_week(result, position, iso_year, iso_week), with_year
+                *iso_week_at(result, position, iso_year, iso_week), with_year
             ),
             display.whole_number(sales[position - 1]),
             display.one_decimal(level),
@@ -372,9 +372,9 @@ def worksheet_texts(result, iso_year, iso_week):
     used = used_weeks(result)
     sales = tuple(
         SalesColumn(
-            display.week_item(*_iso_week(result, position, iso_year, iso_week)),
+            display.week_item(*iso_week_at(result, position, iso_year, iso_week)),
             display.whole_number(result.sales[position - 1]),
-            _tags(result, position, used),
+            status_tags(result, position, used),
         )
         for position in shown
     )

@@ -1,0 +1,86 @@
+{# The chart «Hva skjer med salget?» (FR-15 to FR-17, FR-25, NFR-7, NFR-11; UX-DR5, UX-DR26, UX-DR27). Every text that depends on a result comes ready from explanation/chart.py and every position from web/chart.py (AD-4, AD-11); the template only places them, with the few fixed labels of the catalogue. A position is written with |coord, which gives a decimal point, so no number is formatted here. Needs chart_text and chart. #}
+{% load prognose %}
+<section class="panel chart" aria-labelledby="t-chart">
+  <h2 id="t-chart">Hva skjer med salget?</h2>
+  {% if chart_text.no_sales %}
+  <p>{{ chart_text.no_sales }}</p>
+  {% else %}
+  <p class="sub">{{ chart_text.subtitle }}</p>
+  <div class="chartwrap" role="region" aria-label="Diagram over salg og prognose" tabindex="0" data-chart-frame>
+    <svg class="chart-plot" viewBox="0 0 {{ chart.width|coord }} {{ chart.height|coord }}" style="min-width: {{ chart.width|coord }}px" role="img" aria-labelledby="chart-title chart-desc">
+      <title id="chart-title">{{ chart_text.title }}</title>
+      <desc id="chart-desc">{{ chart_text.summary }}</desc>
+      {% with region=chart.forecast %}
+      {% if region %}
+      <polygon class="c-area" points="{{ region.area_left|coord }},{{ chart.top|coord }} {{ region.area_right|coord }},{{ chart.top|coord }} {{ region.area_right|coord }},{{ chart.baseline|coord }} {{ region.area_left|coord }},{{ chart.baseline|coord }}"/>
+      <text class="c-region" x="{{ region.caption_x|coord }}" y="{{ chart.frame.region_label_y|coord }}">De neste tre ukene</text>
+      {% endif %}
+      {% for tick in chart.ticks %}
+      <line class="c-grid" x1="{{ chart.frame.left|coord }}" y1="{{ tick.y|coord }}" x2="{{ chart.width|coord }}" y2="{{ tick.y|coord }}"/>
+      <text class="c-label" x="{{ chart.frame.tick_x|coord }}" y="{{ tick.y|coord }}" dy="4" text-anchor="end">{{ tick.text }}</text>
+      {% endfor %}
+      <line class="c-base" x1="{{ chart.frame.left|coord }}" y1="{{ chart.baseline|coord }}" x2="{{ chart.width|coord }}" y2="{{ chart.baseline|coord }}"/>
+      <text class="c-label" x="{{ chart.frame.title_x|coord }}" y="{{ chart.frame.title_y|coord }}">Enheter per uke</text>
+      <text class="c-label" x="{{ chart.frame.title_x|coord }}" y="{{ chart.frame.week_label_y|coord }}">Uke</text>
+      {% for label in chart.axis_labels %}<text class="c-label" x="{{ label.x|coord }}" y="{{ chart.frame.week_label_y|coord }}" text-anchor="middle">{{ label.text }}</text>
+      {% endfor %}
+      {% if chart.recent_x is not None %}
+      <line class="c-recent" x1="{{ chart.recent_x|coord }}" y1="{{ chart.top|coord }}" x2="{{ chart.recent_x|coord }}" y2="{{ chart.baseline|coord }}"/>
+      <text class="c-label" x="{{ chart.recent_x|coord }}" dx="6" y="{{ chart.frame.recent_label_y|coord }}">Siste 12 uker</text>
+      {% endif %}
+      {% for line in chart.lines %}{% if line|length > 1 %}<polyline class="c-line" points="{% for point in line %}{{ point.x|coord }},{{ point.y|coord }} {% endfor %}"/>
+      {% endif %}{% endfor %}
+      {% for bridge in chart.connectors %}<line class="c-bridge" x1="{{ bridge.0.x|coord }}" y1="{{ bridge.0.y|coord }}" x2="{{ bridge.1.x|coord }}" y2="{{ bridge.1.y|coord }}"/>
+      {% endfor %}
+      {% for dot in chart.dots %}<circle class="c-dot" cx="{{ dot.x|coord }}" cy="{{ dot.y|coord }}" r="4.5"/>
+      {% endfor %}
+      {% for marker in chart.markers %}
+      <g transform="translate({{ marker.point.x|coord }} {{ marker.point.y|coord }})">
+        {% if marker.kind == "out" %}<rect class="m-out" x="-6" y="-6" width="12" height="12"/>
+        {% elif marker.kind == "shift" %}<path class="m-shift" d="M0 -7 7 0 0 7-7 0z"/>
+        {% else %}<path class="m-{{ marker.kind }}" d="M0 -12 10 5H-10z"/>{% if marker.label %}<text class="c-value" x="{{ marker.place.dx|coord }}" y="{{ marker.place.dy|coord }}" text-anchor="{{ marker.place.anchor }}">{{ marker.label }}</text>{% endif %}
+        {% endif %}
+      </g>
+      {% endfor %}
+      {% if region %}
+      <line class="c-fconn" x1="{{ region.connector.0.x|coord }}" y1="{{ region.connector.0.y|coord }}" x2="{{ region.connector.1.x|coord }}" y2="{{ region.connector.1.y|coord }}"/>
+      <polygon class="c-band" points="{% for point in region.band %}{{ point.x|coord }},{{ point.y|coord }} {% endfor %}"/>
+      <polyline class="c-edge" points="{% for point in region.upper_edge %}{{ point.x|coord }},{{ point.y|coord }} {% endfor %}"/>
+      <polyline class="c-edge" points="{% for point in region.lower_edge %}{{ point.x|coord }},{{ point.y|coord }} {% endfor %}"/>
+      <polyline class="c-fline" points="{% for point in region.line %}{{ point.x|coord }},{{ point.y|coord }} {% endfor %}"/>
+      {% for point in region.line %}<circle class="c-fdot" cx="{{ point.x|coord }}" cy="{{ point.y|coord }}" r="4.5"/>
+      {% endfor %}
+      {% for label in region.axis_labels %}<text class="c-flabel" x="{{ label.x|coord }}" y="{{ chart.frame.week_label_y|coord }}" text-anchor="middle">{{ label.text }}</text>
+      {% endfor %}
+      {% for caption in chart_captions %}<text class="c-cap{% if caption.normal %} c-cap-normal{% endif %}" x="{{ region.caption_x|coord }}" y="{{ caption.y|coord }}">{{ caption.text }}</text>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+    </svg>
+  </div>
+  <ul class="legend">
+    {% for item in chart_text.legend %}
+    <li>{% if item.kind == "sold" %}<svg class="legend-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle class="c-dot" cx="7" cy="7" r="4.5"/></svg>
+      {% elif item.kind == "out" %}<svg class="legend-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="m-out" x="2" y="2" width="10" height="10"/></svg>
+      {% elif item.kind == "unusual" or item.kind == "unusual-out" %}<svg class="legend-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="m-{{ item.kind }}" d="M7 1.5 13 12.5H1z"/></svg>
+      {% elif item.kind == "shift" %}<svg class="legend-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="m-shift" d="M7 1 13 7 7 13 1 7z"/></svg>
+      {% elif item.kind == "forecast" %}<svg class="legend-icon" width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><line class="c-fline" x1="1" y1="7" x2="23" y2="7"/></svg>
+      {% else %}<svg class="legend-icon" width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect class="c-band" x="1" y="3" width="22" height="8"/><line class="c-edge" x1="1" y1="3" x2="23" y2="3"/><line class="c-edge" x1="1" y1="11" x2="23" y2="11"/></svg>
+      {% endif %}{{ item.text }}</li>
+    {% endfor %}
+  </ul>
+  <p class="fine">{{ chart_text.note }}</p>
+  <details class="chart-table">
+    <summary>{{ chart_text.table_heading }}</summary>
+    <div class="tablewrap tablewrap-levels" role="region" aria-label="Alle ukene i diagrammet med salg og status" tabindex="0">
+      <table class="allweeks">
+        <thead><tr><th scope="col">Uke</th><th scope="col">Solgt</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {% for row in chart_text.rows %}<tr><th scope="row">{{ row.week }}</th><td>{{ row.units }}</td><td>{{ row.status }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endif %}
+</section>

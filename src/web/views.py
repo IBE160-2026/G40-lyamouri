@@ -15,10 +15,11 @@ from django.views.decorators.http import (
     require_safe,
 )
 
+from explanation import chart as chart_text
 from explanation import decision, product_list, settings_bar, worksheet
 from explanation import trust as trust_texts
 from forecasting import display, trust
-from web import company_data
+from web import chart, company_data
 from web.forms import LoginForm
 
 logger = logging.getLogger("django.security.csrf")
@@ -120,6 +121,19 @@ def list_context(data, selected=None):
     }
 
 
+def chart_captions(texts, geometry):
+    """The three scenario captions of the chart with their places; the normal one is bold.
+    Without a forecast there are none."""
+    if geometry is None or geometry.forecast is None:
+        return []
+    return [
+        {"text": text, "y": y, "normal": index == 1}
+        for index, (text, y) in enumerate(
+            zip(texts.captions, geometry.forecast.caption_y, strict=True)
+        )
+    ]
+
+
 @login_not_required
 @require_http_methods(["GET", "HEAD", "POST"])
 def login(request):
@@ -186,6 +200,8 @@ def product_screen(request, product_number):
     product = next(p for p in data.product_list if p.product_number == product_number)
     # Without a sales week there is no forecast, and no text then needs the week.
     iso_year, iso_week = data.latest_week or (None, None)
+    texts = chart_text.chart_texts(result, product.name, iso_year, iso_week)
+    geometry = chart.chart_geometry(result, texts.axis_history, texts.axis_forecast)
     context = header_context(company, "products", data)
     context.update(list_context(data, product_number))
     context.update(
@@ -195,6 +211,9 @@ def product_screen(request, product_number):
             "label": label_context(result),
             "reason": trust_texts.confidence_reason(result),
             "decision": decision.decision_texts(result, iso_year, iso_week),
+            "chart_text": texts,
+            "chart": geometry,
+            "chart_captions": chart_captions(texts, geometry),
             "sheet": worksheet.worksheet_texts(result, iso_year, iso_week),
             "warnings": [
                 {

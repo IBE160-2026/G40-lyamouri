@@ -826,13 +826,181 @@ input[type="password"] {
   stroke-width: 2;
 }
 
+/* The chart «Hva skjer med salget?» (FR-15 to FR-17, NFR-6, NFR-7; UX-DR5, UX-DR7, UX-DR26).
+   The chart is drawn at least 1:1 in CSS pixels (a panel wider than the chart scales it up)
+   and keeps the width it needs, so its labels never shrink; its frame scrolls sideways when
+   the panel is narrower, and nothing else does. Only `.chart-plot` sets a width on an SVG
+   here, and no rule reaches the legend icons by their element name: they keep the sizes of
+   their own attributes (14 and 24 px). Markers differ by shape, not by colour alone: a
+   hollow red square, a solid or a hollow amber triangle and an ink diamond. */
+
+.decide + .chart {
+  margin-top: var(--space-4);
+}
+
+.chart .sub {
+  margin: 0 0 var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--font-body-sm-size);
+}
+
+.chartwrap {
+  overflow-x: auto;
+}
+
+.chart-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.c-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.c-base {
+  stroke: var(--color-axis);
+  stroke-width: 1;
+}
+
+.c-label,
+.c-flabel,
+.c-value {
+  font-size: var(--font-chart-label-size);
+}
+
+.c-label {
+  fill: var(--color-muted);
+}
+
+.c-flabel {
+  fill: var(--color-turquoise);
+  font-weight: var(--font-subsection-title-weight);
+}
+
+.c-value {
+  fill: var(--color-ink);
+}
+
+.c-region,
+.c-cap {
+  fill: var(--color-ink);
+  font-size: var(--font-chart-caption-size);
+}
+
+.c-cap-normal {
+  font-weight: var(--font-subsection-title-weight);
+}
+
+.c-recent {
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.c-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.c-bridge {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.c-dot,
+.m-shift {
+  fill: var(--color-ink);
+}
+
+.m-out {
+  fill: var(--color-surface);
+  stroke: var(--color-red);
+  stroke-width: 2;
+}
+
+.m-unusual {
+  fill: var(--color-amber);
+}
+
+.m-unusual-out {
+  fill: var(--color-surface);
+  stroke: var(--color-amber);
+  stroke-width: 2;
+}
+
+.c-area {
+  fill: var(--color-turquoise-tint);
+}
+
+.c-band {
+  fill: var(--color-band);
+}
+
+.c-edge {
+  fill: none;
+  stroke: var(--color-turquoise);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.c-fline {
+  fill: none;
+  stroke: var(--color-turquoise);
+  stroke-width: 3;
+}
+
+.c-fconn {
+  stroke: var(--color-turquoise);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.c-fdot {
+  fill: var(--color-turquoise);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-3) 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-chart-caption-size);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend-icon {
+  flex: none;
+}
+
+.chart-table {
+  margin-top: var(--space-3);
+  font-size: var(--font-body-sm-size);
+}
+
+.chart-table summary {
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+
+.chart-table .tablewrap {
+  margin-top: var(--space-2);
+}
+
 /* The worksheet «Slik er tallene regnet ut» (UX-DR28 to UX-DR30). A table wider than the
    panel scrolls inside its own frame, and a calculation line wraps between its terms, never
    inside a number (UX-DR7, NFR-6). */
-
-.decide + .sheet {
-  margin-top: var(--space-4);
-}
 
 .sheet h3 {
   margin: var(--space-7) 0 var(--space-2);
@@ -842,41 +1010,50 @@ input[type="password"] {
   margin-top: var(--space-4);
 }
 
-.sheet .tablewrap {
+.sheet .tablewrap,
+.chart .tablewrap {
   overflow-x: auto;
 }
 
-.sheet .tablewrap-levels {
+.sheet .tablewrap-levels,
+.chart .tablewrap-levels {
   max-height: 18rem;
   overflow-y: auto;
 }
 
-.sheet table {
+.sheet table,
+.chart table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-body-sm-size);
 }
 
 .sheet th,
-.sheet td {
+.sheet td,
+.chart th,
+.chart td {
   padding: 6px var(--space-2);
   border-bottom: 1px solid var(--color-border);
   text-align: right;
   white-space: nowrap;
 }
 
-.sheet th {
+.sheet th,
+.chart th {
   font-weight: var(--font-label-weight);
 }
 
-.sheet thead th {
+.sheet thead th,
+.chart thead th {
   border-bottom: 1px solid var(--color-ink);
   color: var(--color-muted);
   font-size: var(--font-meta-size);
 }
 
 .sheet thead th:first-child,
-.sheet th[scope="row"] {
+.sheet th[scope="row"],
+.chart thead th:first-child,
+.chart th[scope="row"] {
   text-align: left;
 }
 

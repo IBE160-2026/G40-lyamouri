@@ -36,7 +36,7 @@ def _number(value):
     return display.whole_number(value)
 
 
-def _list(items):
+def and_list(items):
     """«38», «38 og 39» or «38, 39 og 40»."""
     items = list(items)
     if len(items) < 2:
@@ -55,7 +55,7 @@ def _sentence(phrase):
 
 def _week_numbers(result, positions, iso_year, iso_week):
     """The week numbers of positions, the year only at New Year: «38 og 39», «52 og 1/2027»."""
-    return _list(
+    return and_list(
         display.axis_week_label(
             *week_at_position(position, result.history_length, iso_year, iso_week)
         )
@@ -70,7 +70,7 @@ def _stockout_text(result, iso_year, iso_week):
 
 def _unusual_text(result, iso_year, iso_week):
     weeks = _week_numbers(result, result.recent_unusual_weeks, iso_year, iso_week)
-    units = _list(_number(units) for units in result.recent_unusual_units)
+    units = and_list(_number(units) for units in result.recent_unusual_units)
     used = (
         "tatt med i beregningen"
         if result.settings.unusual_weeks_included
@@ -152,7 +152,7 @@ def _recent_phrase(result):
         parts.append("nytt nivå")
     if not parts:
         return None
-    return f"{_list(parts)} de siste {_number(trust.RECENT_WEEKS)} ukene"
+    return f"{and_list(parts)} de siste {_number(trust.RECENT_WEEKS)} ukene"
 
 
 def _old_data_phrase(result):
