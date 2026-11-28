@@ -1767,3 +1767,35 @@ PR-en er `MERGEABLE` og `CLEAN`, og 28 filer er endret uten uvedkommende filer. 
 **Fortsatt ikke verifisert.** Hva en skjermleser faktisk sier (VoiceOver i Safari), Tab-tasten i en ekte nettleser (første fokuserbare element og piltastene er målt, ikke Tab selv), at rulleposisjonen holdes og gjenopprettes i en nettleser (`sessionStorage` i en `file://`-side ble ikke prøvd), Safari på Mac og iPhone 13.
 
 **Det som ikke er verifisert.** Safari, iPhone 13 og VoiceOver er ikke testet; spesielt skal annonseringen av søkeresultatet høres i VoiceOver. Den originale sensorveiledningen ligger ikke i repoet, så bare sammendraget av kriteriene er kontrollert. Rettelsene etter review ligger ikke i noen commit ennå, og det er ikke gjort en tredje review-runde av dem.
+
+
+## 2026-11-28 – Manuelle kontroller av story 2.11 i Safari og VoiceOver (FR-24, NFR-6, NFR-11; UX-DR9, UX-DR19, UX-DR34 til UX-DR36, UX-DR44; DR-9)
+
+**Oppsett.** Prognose ble startet lokalt på grenen `story/2-11-go-through-the-weeks-products-and-find-a-product-quickly` (HEAD `986ffe0`, ren arbeidskopi) med `runserver --insecure` mot den eksisterende Docker-databasen med testdataene (ingen ny innlasting, ingen kodeendring, ingen nye tester). Brukeren testet i Safari på Mac og med VoiceOver, innlogget som Testbedrift A (kundenummer 1001), åpnet med `open -a Safari`. Ingen fanger, faner eller vinduer ble styrt av skript, og Claude leste ingen fanetitler. Serveren ble stoppet etterpå (porten 8000 er fri); databasen i Docker ble stående.
+
+**Versjon.** Brukeren meldte ikke Safari-, macOS- eller VoiceOver-versjonen. Den installerte Safari 18.6 på macOS 15.6.1 ble lest fra systemet (`CFBundleShortVersionString` i Safari-appen og `sw_vers`), og det er ikke bekreftet at det var den som kjørte. VoiceOver er den som følger macOS.
+
+**Resultater, slik brukeren meldte dem (28. november 2026).**
+
+| Kontroll | Kilde | Resultat |
+|---|---|---|
+| «Denne uken» viser 4 produkter, 31 enheter, 1 uten prognose og 4 med varsel | FR-24, UX-DR9, UX-DR33 | Bestått |
+| Søk med `iss`, `zzz` og `10012` virker uten Enter | UX-DR19, UX-DR36 | Bestått |
+| Pil ned gir synlig fokus, og Enter åpner riktig produkt | UX-DR36, UX-DR43 | Bestått |
+| Fremdriftslinjen viser riktig produktnummer, og forrige/neste virker | UX-DR34, UX-DR35 | Bestått |
+| Safari husker rulleposisjonen ved tilbakeknappen | UX-DR36 | Bestått, men det er ikke avgjort om det er skriptets lagring eller Safaris egen gjenoppretting som gjør det (se under) |
+| VoiceOver gjenkjenner skip-lenken og søkefeltet | NFR-11, UX-DR44 | Bestått |
+| VoiceOver leste automatisk opp «Ingen produkter passer søket» ved `zzz`, uten Enter | NFR-11, WCAG 2.2 SC 4.1.3 | Bestått: `role="status"`-området fra rettelsen etter BMAD Code Review blir annonsert |
+
+Det siste punktet er det byggets egen review hadde utsatt som «ikke verifisert» og den uavhengige reviewen omgjorde til en patch. Brukerens test viser at patchen virker i VoiceOver i Safari for dette tilfellet.
+
+**Ikke meldt eller ikke prøvd (føres som åpent, ikke som testet).**
+- iPhone 13, og alle smale bredder i Safari (320 px, 390 × 844 og 820 × 1180 er bare målt i headless Chrome).
+- Skriptet slått av: søkeskjemaet, Tab og Enter alene.
+- Knappen «Start med Isskrape» og trinn 2 i ukestien; at skip-lenken ble aktivert (VoiceOver gjenkjente den, men det er ikke meldt at den ble fulgt).
+- Tab-tasten gjennom hele siden, og pil opp (også fra første produkt til søkefeltet).
+- Rulleposisjonen etter at et produkt velges med klikk i listen. Tilbakeknappen kan gjenopprettes av Safari uten skriptet, så testen skiller ikke skriptets `sessionStorage` fra nettleserens egen gjenoppretting; en kontroll uten tilbakeknappen, for eksempel via forrige/neste, gjenstår.
+- VoiceOvers leserekkefølge og hva som leses på oversikten og produktsiden utover skip-lenken, søkefeltet og søkeresultatet.
+- Testbedrift B og produktene uten prognose (`/produkter/10040/`).
+
+**Avvik.** Ingen avvik ble meldt. Spesifikasjonens manuelle kontroller (Safari og iPhone 13) er dermed delvis utført: Safari og VoiceOver for det som står i tabellen, iPhone 13 ikke.
