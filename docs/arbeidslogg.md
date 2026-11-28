@@ -1028,7 +1028,7 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 
 * Rettelsene og loggene ble committet lokalt (`84968a0`, `7396fec`, og sesjonsloggen i `986ffe0`). Claude startet Prognose lokalt mot den eksisterende databasen (Testbedrift A, 1001) for den manuelle testen. Brukeren testet i Safari på Mac og VoiceOver og meldte at «Denne uken»-tallene, søket uten Enter, piltast og Enter, fremdriftslinjen, forrige/neste, rulleposisjonen ved tilbakeknappen, VoiceOver på skip-lenken og søkefeltet, og den automatiske opplesningen av «Ingen produkter passer søket» ved `zzz` besto. Serveren ble stoppet etterpå. Resultatene og det som ikke er prøvd, står i QA-loggen.
 
-**Status:** Story 2.11 er `in-review` (sprintstatus `review`) til pull requesten er flettet og CI er grønn. Safari på Mac og VoiceOver er testet av brukeren for det som er meldt (se QA-loggen); iPhone 13, skriptet slått av, Tab-tasten og VoiceOvers leserekkefølge er ikke testet. Loggene etter den manuelle testen er ikke committet ennå.
+**Status:** Story 2.11 er `in-review` (sprintstatus `review`) til pull requesten er flettet og CI er grønn. Safari på Mac og VoiceOver er testet av brukeren for det som er meldt (se QA-loggen); iPhone 13, skriptet slått av, Tab-tasten og VoiceOvers leserekkefølge er ikke testet. Etter den manuelle testen ble resultatene committet (`decbf93`, sesjonsloggen i `5a9bfb2`), grenen pushet over SSH og **PR #54** åpnet mot `main`. CI på `5a9bfb2` er grønn for begge påkrevde jobber (Tests and Ruff: 1380 bestått og ingen hoppet over; Setup on Windows without Docker: alle trinn bestått). PR #54 er ikke flettet, og storyen er ikke satt til `done`.
 
 ## 4. Videre dokumentasjon
 

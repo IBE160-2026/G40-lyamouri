@@ -1766,7 +1766,7 @@ PR-en er `MERGEABLE` og `CLEAN`, og 28 filer er endret uten uvedkommende filer. 
 
 **Fortsatt ikke verifisert.** Hva en skjermleser faktisk sier (VoiceOver i Safari), Tab-tasten i en ekte nettleser (første fokuserbare element og piltastene er målt, ikke Tab selv), at rulleposisjonen holdes og gjenopprettes i en nettleser (`sessionStorage` i en `file://`-side ble ikke prøvd), Safari på Mac og iPhone 13.
 
-**Det som ikke er verifisert.** Safari, iPhone 13 og VoiceOver er ikke testet; spesielt skal annonseringen av søkeresultatet høres i VoiceOver. Den originale sensorveiledningen ligger ikke i repoet, så bare sammendraget av kriteriene er kontrollert. Rettelsene etter review ligger ikke i noen commit ennå, og det er ikke gjort en tredje review-runde av dem.
+**Det som ikke var verifisert da (se den manuelle testen under).** Safari, iPhone 13 og VoiceOver var ikke testet; spesielt skal annonseringen av søkeresultatet høres i VoiceOver. Den originale sensorveiledningen ligger ikke i repoet, så bare sammendraget av kriteriene er kontrollert. Det er ikke gjort en tredje review-runde av rettelsene etter review. (Tilstanden etter denne seksjonen: rettelsene ligger i `84968a0`, Safari og VoiceOver er testet av brukeren for det som er meldt, og PR #54 er åpnet; se seksjonene under.)
 
 
 ## 2026-11-28 – Manuelle kontroller av story 2.11 i Safari og VoiceOver (FR-24, NFR-6, NFR-11; UX-DR9, UX-DR19, UX-DR34 til UX-DR36, UX-DR44; DR-9)
@@ -1799,3 +1799,12 @@ Det siste punktet er det byggets egen review hadde utsatt som «ikke verifisert�
 - Testbedrift B og produktene uten prognose (`/produkter/10040/`).
 
 **Avvik.** Ingen avvik ble meldt. Spesifikasjonens manuelle kontroller (Safari og iPhone 13) er dermed delvis utført: Safari og VoiceOver for det som står i tabellen, iPhone 13 ikke.
+
+
+## 2026-11-28 – Pull request #54 og CI for story 2.11 (DR-9)
+
+**Push og PR.** Grenen `story/2-11-go-through-the-weeks-products-and-find-a-product-quickly` ble pushet over SSH (`git@github.com`) etter at `main` på GitHub var kontrollert uendret (`15399f4`). PR #54 ble åpnet mot `main` og er `MERGEABLE` og `CLEAN`. CI på `5a9bfb2` (hodet til PR-en) er grønn for begge påkrevde jobber. **Tests and Ruff** (kjøring 46171522266, 1 min 5 s): `uv run pytest` ga 1380 bestått og ingen hoppet over (lokalt 1379 bestått og 1 hoppet over; Docker-testen kjørte i CI, og `makemigrations --check` dekkes av `tests/test_company.py`), `uv run ruff check` og `uv run ruff format --check` er rene. **Setup on Windows without Docker** (kjøring 46171522497, 43 s): alle trinn bestått (PostgreSQL på runneren, `uv sync --locked`, `migrate`, `load_seed`, tilgangen til `.secret_key` og `runserver --insecure`); jobben kjører ingen pytest og har ingen testtellere i loggen.
+
+**Hva CI viser og ikke viser.** CI bekrefter testpakken, Ruff og Windows-oppsettet på `5a9bfb2`. Den bekrefter ikke noe som bare en nettleser eller en skjermleser kan avgjøre: Safari, VoiceOver og iPhone 13 er dokumentert i seksjonen over (manuell test) og i `issues.md`. Skriptets `node`-test kjørte i CI (testen feiler i stedet for å hoppes over når `CI` er satt).
+
+**Ikke gjort.** PR #54 er ikke flettet, spesifikasjonen og sprintstatus er ikke satt til `done`, og sesjonseksporten er ikke laget. CI på denne dokumentasjonscommiten er kontrollert etterpå og står i PR-en, ikke her (en commit kan ikke inneholde sin egen CI-status).
