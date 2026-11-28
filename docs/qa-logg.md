@@ -1603,3 +1603,70 @@ Deretter åpner iPhonen `http://172.20.10.x:8000/`. Variabelen gjelder bare for 
 - Kontrasten er regnet ut og ikke målt med verktøy, og grunnlinjen og rutenettet ligger under 3:1 etter DESIGN.md.
 - Eksponentiell glatting og «uvanlige uker holdt utenfor» (den hule trekanten) er bare testet automatisk, til Epic 3 lar innstillingene endres.
 - Sesjonseksporten gjenstår.
+
+## 2026-11-28 – BMAD Code Review som skille, andre gjennomgang av story 2.10, og samsvar med lærerkravene (DR-9)
+
+**Hvorfor.** Før SSH-push ba brukeren om at BMAD-arbeidsflyten og lærerkravene skal være sikret. Den første gjennomgangen ble gjort for hånd (se «Faktisk BMAD-bruk» over), og rettingene etter den (plasseringen av salget, `asset`-taggen og scriptet) ble aldri gjennomgått av noen uavhengig. Claude kjørte derfor `bmad-code-review` som skille på grenen slik den er committet. Ingen eksisterende commit er endret, og ingen historikk er skrevet om.
+
+**Hva som opprinnelig ble gjort manuelt, og hva som nå er gjort som skille.**
+
+| Steg | Første gjennomgang (manuelt, tidligere i økta) | Andre gjennomgang (skillen, nå) |
+|---|---|---|
+| Aktivering (løs workflow-blokken, last konfigurasjon, hils) | Ikke gjort; lagene ble hentet med `resolve_customization.py` | Gjort: blokken løst (ingen prepend- eller append-steg, ingen persistente fakta), `_bmad/bmm/config.yaml` lastet (norsk, dokumentspråk engelsk), brukeren hilst |
+| Trinn 1: mål, diff, claims, spesifikasjon, størrelse, sjekkpunkt | Diffen av arbeidskopien mot `bd4de17` (104 kB, ikke committet, ingen claims-fil), spesifikasjonen gitt til Acceptance Auditor | Gjort: `git diff main...HEAD` for `src`, `tests` og planleggingsdokumentene (19 filer, 2677 linjer, 124,6 kB), claims-filen er de tre commit-meldingene, spesifikasjonen med `epic-2-context.md`, kontrollsum av 279 filer. **Avvik:** diffen er avgrenset til kode, tester og de tre planleggingsdokumentene (ikke hele grenen), og sjekkpunktet ble ikke stoppet for en egen bekreftelse, fordi brukerens melding ble regnet som svaret |
+| Trinn 2: fire lag, samme modellnivå, synkront | Fire `general-purpose`-agenter med `model: "sonnet"` (et alias, ikke bekreftet som 5.5), i bakgrunnen | Fire agenter uten modellovertyring (arver økta). Feilmeldingen fra rate limit viser `claude-sonnet-5-5` som modellen som ble sendt til API-et, og alle fire rapporterte `claude-sonnet-5-5` selv. **Ikke synkront:** Agent-verktøyet starter underagenter i bakgrunnen og har ingen blokkerende modus. Alle fire stoppet på en rate limit (429) og ble gjenopptatt fra lagrede transkripsjoner med `SendMessage`; innholdet var uendret (kontrollsummen identisk) |
+| Trinn 3: triage (verdikt, gruppering, ruting) | Gjort for hånd for 38 funn | Gjort for 31 funn i 22 grupper, med verifikasjon av de avgjørende påstandene (skalaen gir to rutelinjer ved maks 9 og 10, prognoseflaten er 169 px, testoppgaven er `[ ]`, fem testdocstringer mangler beskrivelse, CI har ingen `setup-node`) |
+| Trinn 4: skriv funn til spesifikasjonen, utsatte til `deferred-work.md`, la brukeren avgjøre | Funnene i «Review Triage Log» (prosjektets format) | Gjort: «Review Triage Log, second pass», fem utsatte funn i `deferred-work.md`. **Ikke ferdig:** to valg og seks rettinger venter på brukerens beslutning (trinn 4.4 og 4.5) |
+| Trinn 6: statussynk | `review` | Ikke endret. Skillen ville satt storyen til `in-progress` mens valg og rettinger er åpne; sprintstatusen står på `review` til brukeren har valgt, som for story 2.8 og 2.9 til flettingen |
+
+**Resultat av andre gjennomgang.** 31 funn (Blind Hunter 12, Edge Case Hunter 9 med to krav, Verification Gap 3, Acceptance Auditor 7) i 22 grupper: 2 valg for brukeren, 6 rettinger, 5 utsatt og 9 avvist. Ingen funn er høyt. Det viktigste: (1) verdiaksen og enhetsangivelsen ligger inne i den rullede SVG-en og er ute av syne når rammen åpner ved de nyeste ukene (valg: gjenta aksen ved høyre kant, en fast akse utenfor rammen, eller beholde det); (2) den frosne teksten sier «tre eller fire rutelinjer» og «174 bred» der koden gir to til fire og 169 (som mockupen), og skal rettes til koden eller omvendt; (3) `node`-testen av scriptet hoppes over uten `node`, og CI har ingen `setup-node` (utsatt, og en endring i en workflow krever SSH-push); (4) en retting av `pageTouched` (bare berøring inne i diagramrammen skal stoppe den sene rullingen). Ingenting er rettet i koden ennå.
+
+**Avvik som ikke kan rettes i ettertid (uten å skrive om historikken, som ikke er tillatt).**
+1. Den første gjennomgangen ble gjort for hånd og på en ikke-committet arbeidskopi, og kan ikke gjøres om til en skillekjøring. Rettingene etter den er først gjennomgått nå.
+2. Modellnivået til underagentene i den første gjennomgangen (`sonnet`-alias) er ikke bekreftet og kan ikke bekreftes nå. Den andre gjennomgangen er bekreftet som `claude-sonnet-5-5` ut fra feilmeldingen og agentenes egen rapport.
+3. Alle rettingene fra den første gjennomgangen og fra den manuelle testen ligger i én kodecommit, `4be47a7`, ikke én commit per funn (rutinen i `epics.md`, steg 3). Pull request-kommentaren navngir `4be47a7` for hvert funn. Historikken for story 2.10 er tre commits på én dag (DR-7), ikke små commits underveis.
+4. `bmad-build` er ikke kjørt for denne storyen; spesifikasjonen følger malen, men ruteporten og trinnfilene er ikke utført.
+5. Commit-meldingen til `4be47a7` sier at salget står «på første side der det ikke dekker en annen markør». Det stemmer, bortsett fra når alle fem plasseringer er blokkert (reserven «over» sjekkes ikke). Meldingen kan ikke endres.
+6. Skillens krav om synkron kjøring kan ikke oppfylles med Agent-verktøyet i denne økta (begge gjennomgangene).
+7. Sesjonseksporten av story 2.10 (`/export`) er ikke gjort.
+
+**Lærerens tilbakemeldinger.** Lest i sin helhet: tilbakemeldingen på PRD-en (`tilbakemelding-prd.md`), tilbakemeldingen på briefen (`tilbakemelding-product-brief.md`) og avklaringen om publisering (`avklaring-publisering-2026-11-19.md`, som er gjengitt med gruppens egne ord og ikke et sitat). Lest, men med linjer avkortet til 300 til 420 tegn og for `reconcile-tilbakemelding-prd.md` bare de første 140 linjene: de avledede dokumentene `extract-teacher-feedback.md`, `reconcile-teacher-feedback.md` og `reconcile-tilbakemelding-prd.md`. Ikke lest: sesjonsloggen om PRD-tilbakemeldingen (`990-…`). Tilbakemeldingene gjelder briefen og PRD-en, ikke koden, så de kan bare sjekkes mot forventningene de ga:
+- **#12 (hva planleggeren ser: et diagram med historikk og tre scenarioer):** bygget (diagrammet), og FR-25 sin overskrift og øvre kant ligger over bretten ved 1366 × 640 (kontrollert nå i hodeløs Chrome).
+- **#7 og #8 (fasit mot håndregning):** posisjonene og verdiene for E1, E3, E8, E15, E16 og E19 leses fra regnearket i testene.
+- **#1 (tall fra kode, ikke fra en språkmodell):** sammendraget og bildetekstene bygger bare på `ProductResult` gjennom `display.py`; ingen språkmodell er med.
+- **#28 (sporbarhet):** hver test navngir FR, E, NFR eller AD; statustabellen, spesifikasjonen og loggene sporer FR til story og test.
+- **PRD-tilbakemeldingens 4.4 (konsekvenser, ikke adjektiver):** målt ved fire bredder; skjermleser er ikke prøvd.
+- **7.2 (hvem har rett når appen og regnearket er uenige):** regnearket er fasit; ingen avvik oppstod.
+Resten av forventningene (metoder, regler, KI-rolle, stack, README, depot) gjelder planleggingsfasen eller andre stories.
+
+**Sensorgrunnlaget.** Den originale sensorveiledningen ligger ikke i repoet, og denne kontrollen **påstår ikke** at den er sjekket. Bare kriteriene og vektene slik `review-sensorveiledning.md` og lærerens brief-tilbakemelding gjengir dem er brukt. For story 2.10: prosess og KI-styring (30 %) har spesifikasjon, to review-runder, KI-styringslogg og QA-logg, men svak commit-rytme (DR-7, advarselen «mesteparten av koden i få commits»); kvalitetssikring (15 %) har tester, mutasjoner, to reviewer og manuelle kontroller med dato og skjermstørrelser, men Safari-versjonen er ikke oppgitt og skjermleser og iPhone 13 er ikke testet; design (10 %) har form som ikke bare er farge, tekstalternativ, fokusring bekreftet i Safari og FR-25 over bretten, men kontrast er regnet ut og ikke målt med verktøy; kodekvalitet (10 %) har en ren funksjon for geometrien, tester som navngir kravet og Ruff, men utsatte punkter (malen dupliserer geometri); README (10 %) og ryddighet (5 %) er upåvirket eller uten funn.
+
+## 2026-11-28 – Rettelser etter andre BMAD Code Review, kontroll av Node i CI og resten av lærermaterialet (Story 2.10; DR-9)
+
+**Brukerens valg.** Alternativ A for verdiaksen (skalaen og «Enheter per uke» gjentas ved høyre kant), og at den frosne spesifikasjonsteksten rettes til koden (to til fire rutelinjer, prognoseflate 169 px). Brukeren ba om alle seks rettingene samlet.
+
+**Feilene fra den andre gjennomgangen som er rettet.**
+
+| Feil | Funnet av | Retting | Commit |
+|---|---|---|---|
+| Verdiaksen og enhetsangivelsen lå inne i den rullede SVG-en og var ute av syne når rammen åpnet ved de nyeste ukene. Claude hadde sett at aksetittelen ble kuttet, men ikke vurdert at hele skalaen forsvinner ved prognosen | Blind Hunter (andre gjennomgang) | Aksen gjentas ved høyre kant (`right_tick_x`, 4 enheter fra kanten); geometritest, sidetest og to mutasjoner, begge fanget; siden tegnet og sett på | `6562cd2` |
+| `pageTouched` ble satt av enhver hjul-, tast- eller pekerhendelse på vinduet, så en vertikal rulling av siden avbrøt den sene rullingen | Edge Case Hunter | Bare hendelser på en diagramramme teller (`touchedFrames`); `node`-testen har fire tilfeller (uten berøring, ramme som vokser, berørt ramme, bare sidescroll) og to mutasjoner, begge fanget | `6562cd2` |
+| Kommentaren sa at markørene ved 12 px «holdes fra hverandre», men trekanten (20 px) og rombene (14 px) kan overlappe en nabo med opptil 8 px | Blind Hunter | Kommentaren og DESIGN.md rettet | `6562cd2` |
+| Modul-docstringen sa at geometrien «ikke leser noen innstilling», men den leser `unusual_weeks_included` fra `result.settings` | Blind Hunter og Edge Case Hunter | «Ingen Django-innstilling» | `6562cd2` |
+| Fem testdocstringer hadde et krav og ingen beskrivelse (Claudes egen retting av DR-5 hadde bare satt inn kravet), og en hadde samme setning to ganger | Blind Hunter | Beskrivelser | `6562cd2` |
+| Spesifikasjonen hadde testoppgaven som `[ ]`, `review_loop_iteration` 0 og en Code Map som nevnte tre testfiler som ikke er utvidet | Acceptance Auditor | Rettet i spesifikasjonen (ikke i koden) | neste commit |
+| Den frosne teksten sa «tre eller fire rutelinjer» og «174 bred» | Acceptance Auditor | Rettet til koden og mockupen (brukerens godkjenning) | neste commit |
+
+**Node i CI (kontrollert).** CI-jobben kjører på `ubuntu-24.04` (`.github/workflows/ci.yml`), og `windows-setup.yml` kjører ikke `pytest`. Runner-imagets dokumentasjon (`actions/runner-images`, `Ubuntu2404-Readme.md`) oppgir Node.js 22.23.5 (image 20261122.23.1; hentet med WebFetch, som oppsummerer siden). Det er dokumentasjon og **ikke en faktisk CI-kjøring**, og den første CI-kjøringen for story 2.10 gjenstår. Testen av scriptet feiler nå i stedet for å hoppes over når `CI` er satt og `node` mangler (kontrollert lokalt: `CI=true` uten `node` på stien gir `FileNotFoundError`, uten `CI` gir hopp). Ingen workflow er endret, så `setup-node` er ikke lagt til.
+
+**Resten av lærermaterialet.** Lærerens egne tekster er lest i sin helhet: `tilbakemelding-prd.md` (12. november), `tilbakemelding-product-brief.md` (6. oktober) og `avklaring-publisering-2026-11-19.md` (gruppens gjengivelse av beskjeden på Canvas, ikke et sitat). De tre analysene gruppen har laget av dem er lest, men med avkortede linjer i `extract-teacher-feedback.md` og `reconcile-teacher-feedback.md` (300 til 420 tegn per linje); `reconcile-tilbakemelding-prd.md` er nå lest til slutten (linje 140 til 209 med 900 tegn per linje), og sesjonsloggen om PRD-tilbakemeldingen (`990-…`) er lest (linjer avkortet til 700 tegn). Det ga ingen nye krav for story 2.10. Det som gjelder er uendret: NFR-6 (ved 800 px ingen overlapping eller avkuttet tekst, og brede tabeller kan rulle i egen ramme, som diagramrammen gjør), tall i tekst fra resultatet, og fasit fra regnearket. FR-25 sin «alle aktive varsler» og SM-10 (to personer utenfor gruppen skal kunne forklare «lav») hører til andre stories (2.5, 2.7 og 4.2).
+
+**Sensorgrunnlaget.** Uendret: den originale sensorveiledningen ligger ikke i repoet og er ikke påstått kontrollert; bare kriteriene slik repoets gjengivelser viser dem er brukt.
+
+**Kontroller etter rettingene.** Hele testpakken kjørt én gang på den endelige koden: 1278 bestod og 1 ble hoppet over (Docker), Ruff og `makemigrations --check` er rene. 4 nye mutasjoner, alle fanget (45 til sammen). Personvernskanning av de stagede linjene: null treff.
+
+**Prosessavvik, ærlig.**
+- De seks rettingene og den gjentatte aksen er ikke gjennomgått av en tredje review-runde. De er dekket av tester, mutasjoner, en tegnet side og dokumentasjonen over.
+- Sprintstatusen og spesifikasjonen er satt til `done` etter regelen i trinn 6 av skillen (alle valg og rettinger er løst, ingen uløste høye eller middels funn). Det avviker fra praksisen i story 2.8 og 2.9, der `done` kom etter flettingen. Pull request, CI og fletting har ikke skjedd, og hvis CI feiler går statusen tilbake til `in-progress`.
+- De tidligere avvikene gjelder fortsatt og kan ikke rettes uten å skrive om historikken: den første gjennomgangen ble gjort for hånd, rettingene fra den første gjennomgangen og fra den manuelle testen ligger i én commit (`4be47a7`), commit-meldingen til `4be47a7` er upresis i ett tilfelle, og kravet om synkron kjøring av underagenter kan ikke oppfylles med Agent-verktøyet. Rettingene etter den andre gjennomgangen ligger i en egen commit (`6562cd2`), slik at de kan spores.
+- Sesjonseksporten av story 2.10 er ikke gjort.
