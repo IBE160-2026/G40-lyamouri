@@ -31,3 +31,53 @@ Starte BMAD story 2.10 («Show the sales history and the forecast in a chart, al
 - Kontrast i diagrammet: grunnlinjen (2,35:1) og rutenettet og linjen «Siste 12 uker» (1,36:1) er under 3:1 etter DESIGN.md; kontrasten er regnet ut og ikke målt med verktøy, og om sensor godtar dekoren er ikke verifisert (vurder i story 4.2 og 4.4).
 - To nabotrekanter for uvanlige uker overlapper hverandre med 8 px ved 12 px mellom ukene (designets 20 px brede trekant); bare tallene og de andre markørene holdes fra hverandre.
 - Neste story: starte `bmad-build` og kjøre `bmad-code-review` som skiller (eller dokumentere at de følges for hånd), og la hver retting fra reviewen bli en egen commit, siden rutinen i `epics.md` krever det og story 2.10 brøt det.
+
+## 2026-11-28 kl. 15:47 — Mounia-03
+
+### Oppgave
+Før SSH-push sikre etterlevelse av BMAD og lærerkravene: kjøre den faktiske BMAD Code Review-workflowen (modellnivå, synkron kjøring, dokumentasjon), kontrollere eksisterende kode og de 38 tidligere funnene uten unødvendig omarbeid, lese lærerens tilbakemeldinger og kontrollere mot sensorkriteriene uten å påstå at originalen er sjekket, og dokumentere hva som ble gjort manuelt, hva som nå er gjort som skille og hvilke avvik som ikke kan rettes i ettertid. Ikke endre commits eller historikk, og ikke pushe, lage PR eller starte story 2.11.
+
+### Plan
+- Kjøre `bmad-code-review` som skille (aktivering, trinn 1 til 4) på `git diff main...HEAD` for `src`, `tests` og planleggingsdokumentene, med fire underagenter som arver øktas modell.
+- Verifisere de avgjørende påstandene mot koden, triagere mot de 38 tidligere funnene, og skrive resultatet i spesifikasjonens «Review Triage Log, second pass» og i `deferred-work.md`.
+- Lese lærermaterialet og sensorkriteriene, kontrollere FR-25 over bretten, og føre alt i QA-loggen, KI-styringsloggen og arbeidsloggen. Stoppe for brukerens valg før noe rettes eller committes.
+
+### Resultat
+- **Review som skille:** 31 funn (BH 12, EC 9 med to krav, VG 3, AA 7) i 22 grupper: 2 valg for brukeren, 6 rettinger, 5 utsatt og 9 avvist. Ingen høye funn. Modellen er bekreftet som `claude-sonnet-5-5` (feilmeldingen fra en rate limit og agentenes egen rapport). Agent-verktøyet har ingen blokkerende modus, så synkron kjøring var ikke mulig; alle fire stoppet på en rate limit og ble gjenopptatt fra lagrede transkripsjoner, og kontrollsummen av 279 filer var identisk før og etter.
+- **Viktigste funn:** verdiaksen ligger inne i den rullede SVG-en og er ute av syne når rammen åpner ved de nyeste ukene (valg); den frosne teksten sier «tre eller fire rutelinjer» og «174 bred» der koden gir to til fire og 169 (valg); `node`-testen av scriptet hoppes over uten `node`, og CI har ingen `setup-node` (utsatt, krever SSH-push av en workflow); `pageTouched` bør bare telle berøring i diagramrammen (retting).
+- **Dokumentert:** spesifikasjonen (Review Triage Log, second pass), `deferred-work.md` (fem utsatte), QA-loggen (hva som ble gjort manuelt, hvilke trinn som nå er gjort, avvik som ikke kan rettes i ettertid, lærertilbakemeldinger og sensorgrunnlag), KI-styringsloggen og arbeidsloggen. Dokumentasjonen er ikke committet.
+- **Lærermaterialet:** tilbakemeldingen på PRD-en og briefen og avklaringen om publisering er lest i sin helhet; de avledede dokumentene er lest delvis (avkortede linjer). Den originale sensorveiledningen ligger ikke i repoet og er ikke påstått kontrollert. FR-25: diagrammets overskrift og øvre kant ligger over bretten ved 1366 × 640.
+- **Ikke gjort:** ingen kode er endret, ingen commit gjort for denne dokumentasjonen, og ingen push, pull request eller ny story. Eksisterende commits (`4be47a7`, `55e18de`, `0d9d57e`) er urørt.
+
+### Åpne punkter
+- Valg: skal verdiaksen gjentas ved høyre kant av prognoseflaten, være en fast akse utenfor rammen, eller beholdes som den er (verdiene står i bildetekstene, sammendraget og tabellen).
+- Valg: skal den frosne teksten endres til koden og mockupen (rutelinjer to til fire, prognoseflate 169 px), eller skal koden endres.
+- Seks rettinger venter på brukerens valg: ordlyden om at ukene «holdes fra hverandre» ved 12 px, `pageTouched` bare for berøring i diagramrammen, fem testdocstringer uten beskrivelse, docstringen om at geometrien «ikke leser noen innstilling», og to rettelser i spesifikasjonen (testoppgaven og Code Map).
+- `node`-testen av scriptet hoppes over uten `node`, og CI har ingen `setup-node`: legg til `actions/setup-node` (en workflow-endring, så SSH-push) eller la hoppet bli en feil når `CI` er satt; ikke sjekket om kjøremiljøet allerede har node.
+- Utsatt fra andre gjennomgang: tester for `asset`-taggens reserve når filen ikke finnes, for `ABOVE_RIGHT` og reserven `ABOVE`, og en test som knytter markørstiene i malen til konstantene (`deferred-work.md`).
+
+## 2026-11-28 kl. 16:00 — Mounia-03
+
+### Oppgave
+Fullføre story 2.10 helt etter den andre BMAD Code Review: alternativ A for verdiaksen, den frosne spesifikasjonsteksten rettet til koden, alle seks rettinger samlet (inkludert `pageTouched`, testbeskrivelser og dokumentasjon), kontroll av Node i CI, resten av lærermaterialet lest, faktiske resultater og tidligere prosessavvik dokumentert ærlig, nødvendige tester og personvernkontroll, og lokale commits for rettingene og dokumentasjonen uten å endre tidligere commits. Ingen SSH-push, PR, fletting eller neste story.
+
+### Plan
+- Gjenta verdiaksen ved høyre kant (geometri, mal, tester), la bare berøring inne i diagramrammen stoppe den sene rullingen, rette kommentarer og docstringer, og gjøre `node`-testen til en feil når `CI` er satt.
+- Kontrollere Node i CI mot workflowen og runner-imagets dokumentasjon, og lese resten av lærermaterialet.
+- Oppdatere spesifikasjonen (frossen tekst, beslutning 7, triage med utfall), QA-loggen, KI-styringsloggen, arbeidsloggen og denne loggen; kjøre hele testpakken én gang på den endelige koden, Ruff, migreringssjekken, mutasjoner og personvernskanning; committe i tre nye commits.
+
+### Resultat
+- **Commits (lokale, ikke pushet, tidligere commits urørt):** `6562cd2` (kode, tester, DESIGN.md og `EXPERIENCE.md`) og `fa20511` (spesifikasjon og dokumenter). Denne loggen er den tredje. Fra før: `4be47a7`, `55e18de` og `0d9d57e`.
+- **Rettet:** verdiaksen og «Enheter per uke» gjentas ved høyre kant (`right_tick_x`), `touchedFrames` i stedet for en berøringsvakt på hele siden, ordlyden om 12 px og om innstillinger, fem testdocstringer, og spesifikasjonen (frossen tekst rettet til to til fire rutelinjer og en prognoseflate på 169 px, Code Map, oppgaver, `review_loop_iteration` 2).
+- **Tester:** hele pakken én gang på den endelige koden: 1278 bestod og 1 ble hoppet over (Docker); Ruff og `makemigrations --check` er rene; 4 nye mutasjoner, alle fanget (45 til sammen); siden ble tegnet og sett på; personvernskanning av stagede linjer ga null treff før begge commitene.
+- **Node i CI:** jobben kjører på `ubuntu-24.04`, og runner-imagets dokumentasjon oppgir Node.js 22.23.5 (image 20261122.23.1). Det er dokumentasjon og ikke en CI-kjøring. Testen feiler nå i stedet for å hoppes over når `CI` er satt og `node` mangler (kontrollert lokalt). Ingen workflow er endret.
+- **Lærermaterialet:** lærerens egne tekster er lest i sin helhet; gruppens analyser av dem er lest, men med avkortede linjer i to av dem. Ingen nye krav for story 2.10. Den originale sensorveiledningen ligger ikke i repoet og er ikke påstått kontrollert.
+- **Status:** spesifikasjonen og sprintstatusen er satt til `done` etter regelen i trinn 6 av BMAD Code Review (alle valg og rettinger løst, ingen uløste høye eller middels funn). Det avviker fra story 2.8 og 2.9, der `done` kom etter flettingen, og ingen tredje review-runde er gjort av rettingene. Hvis CI feiler går statusen tilbake til `in-progress`.
+- **Lukket i `issues.md`:** valget om verdiaksen, valget om den frosne teksten, de seks rettingene og punktet om at `node`-testen hoppes over.
+
+### Åpne punkter
+- Den første CI-kjøringen for story 2.10 gjenstår: bekrefte at `node`-testen kjører (ikke hoppes over) og at hele pakken er grønn; `actions/setup-node` bare hvis runner-imaget en gang mister node.
+- iPhone 13 og VoiceOver for diagrammet er ikke testet (NFR-6, NFR-11); Safari-retesten gjaldt bare 10012.
+- Sesjonseksporten av story 2.10 (`/export`, kjøres av brukeren; Claude maskerer og fører den inn i en siste dokumentasjons-PR).
+- En tresifret verdimerking ved høyre kant kan berøre den siste prognoseprikken når prognosen ligger nøyaktig på den rutelinjen; ikke rettet.
+- Utsatt fra andre review (uendret): tester for `asset`-taggens reserve, for `ABOVE_RIGHT` og `ABOVE`, og en test som knytter markørstiene i malen til konstantene; sammendraget og bildetekstene leser bare uke 1 (story 5.1).
