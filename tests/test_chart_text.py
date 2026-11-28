@@ -126,7 +126,8 @@ def test_a_history_inside_the_recent_period_names_no_year_but_at_new_year():
 
 
 def test_the_title_names_the_product_and_the_forecast_when_there_is_one():
-    """NFR-11, UX-DR27 (E1):"""
+    """NFR-11, UX-DR27 (E1): the title names the product, and says «og prognose» only when
+    the product has a forecast."""
     assert texts_of(result_of_case("E1")).title == (
         "Salg per uke og prognose for Strøsand 25 kg"
     )
@@ -198,7 +199,8 @@ def test_the_table_says_held_out_for_an_unusual_week_the_setting_leaves_out():
 
 
 def test_the_table_writes_the_year_only_when_the_history_reaches_before_the_recent_period():
-    """UX-DR42, NFR-11:"""
+    """UX-DR42, NFR-11: a history that stays within the recent period writes the week alone,
+    and a longer one writes the year on every week."""
     short = texts_of(result_of_case("E1")).rows
     long = texts_of(result_of_units([10 + n % 3 for n in range(104)])).rows
 

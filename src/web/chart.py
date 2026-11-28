@@ -2,8 +2,9 @@
 
 A pure function that turns a `ProductResult` and the week labels of `explanation/chart.py`
 into positions in the SVG's own units, which the browser draws at least 1:1 in CSS pixels
-(a panel wider than the chart scales it up), so the 12 and 13 px labels never shrink. It reads no setting, clock, file or database, imports
-nothing from Django and computes no forecast: every value comes from the result.
+(a panel wider than the chart scales it up), so the 12 and 13 px labels never shrink. It reads no Django setting, clock, file or database
+(the company's setting for unusual weeks reaches it through `result.settings`), imports nothing
+from Django and computes no forecast: every value comes from the result.
 `coordinate` is the one place that writes a position as an attribute value, with a decimal
 point, because Django would write a float with the decimal comma of the Norwegian locale.
 """
@@ -30,10 +31,15 @@ MARKER_RISE = 12
 LABEL_HEIGHT = 14
 VALUE_TOP = HEADER_BOTTOM + MARKER_RISE + LABEL_HEIGHT + 4
 PLOT_LEFT = 56
+# The value axis is repeated at the right edge, so the scale stays in view when the frame opens at
+# the newest weeks; its labels end this far from the edge.
+RIGHT_TICK_GAP = 4
 FIRST_X = 64
 MIN_WIDTH = 840
-# FR-25, UX-DR26: the weeks are never closer than this, so the dots and the markers of
-# neighbouring weeks stay apart. A short history is not spread further than MAX_STEP.
+# FR-25, UX-DR26: the weeks are never closer than this, so the dots of neighbouring weeks stay
+# apart. The markers are wider (the triangle is 20 px, the diamond 14 px), so neighbouring
+# markers can overlap by up to 8 px at this step. A short history is not spread further than
+# MAX_STEP.
 MIN_STEP = 12
 MAX_STEP = 120
 FORECAST_STEP = 58
@@ -142,6 +148,7 @@ class ChartGeometry:
     top: float
     baseline: float
     frame: Frame
+    right_tick_x: float
     ticks: tuple[Tick, ...]
     axis_labels: tuple[AxisLabel, ...]
     lines: tuple[tuple[Point, ...], ...]
@@ -368,6 +375,7 @@ def chart_geometry(result, axis_history, axis_forecast):
         top=AREA_TOP,
         baseline=BASELINE,
         frame=Frame(),
+        right_tick_x=width - RIGHT_TICK_GAP,
         ticks=ticks,
         axis_labels=_axis_labels(axis_history, xs, step),
         lines=tuple(lines),

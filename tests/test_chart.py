@@ -72,8 +72,8 @@ def y_of(geometry, units):
 
 
 def test_the_marker_series_has_every_kind_of_marked_week():
-    """FR-15 to FR-17 (the series of the tests): A guard for the series of the tests: a stockout run, an unusual week and a level
-    shift, so that every marker type is drawn."""
+    """FR-15 to FR-17 (the series of the tests): a stockout run, an unusual week and a level shift,
+    so that every marker type is drawn."""
     result = every_marker_result()
 
     assert result.stockout_weeks == EVERY_MARKER_STOCKOUTS
@@ -121,6 +121,21 @@ def test_the_chart_has_the_width_it_needs():
     assert long.width == last + 3 * chart.FORECAST_STEP + chart.AREA_RIGHT
 
 
+def test_the_value_axis_has_its_right_edge_place_inside_the_picture():
+    """FR-25, NFR-11 (the user's choice A, Story 2.10): the ticks are repeated at the right
+    edge, where `right_tick_x` ends 4 units from the width, for a chart with and without a
+    forecast and for a short and a long history."""
+    for units, stockouts in (
+        ([10, 12, 11, 13, 12, 14, 13, 12], ()),
+        ([10 + n % 3 for n in range(104)], ()),
+        ([10] * 104, tuple(range(1, 103))),
+    ):
+        geometry = geometry_of(result_of_units(units, stockouts))
+
+        assert geometry.right_tick_x == geometry.width - chart.RIGHT_TICK_GAP
+        assert geometry.right_tick_x > max(p.x for line in geometry.lines for p in line)
+
+
 def test_the_values_are_drawn_on_the_scale_of_the_ticks():
     """FR-25: a week's height is its units on the axis that the chart labels."""
     result = result_of_case("E1")
@@ -143,7 +158,8 @@ def test_the_values_are_drawn_on_the_scale_of_the_ticks():
     ],
 )
 def test_the_axis_has_round_gridlines_and_reaches_the_largest_value(maximum, expected):
-    """FR-25, UX-DR26:"""
+    """FR-25, UX-DR26: the gridlines are 1, 2 or 5 times a power of ten, and the top of the axis
+    is at or above the largest value."""
     interval, intervals = chart._scale(maximum)
 
     assert [str(interval * step) for step in range(intervals + 1)] == expected
@@ -151,7 +167,8 @@ def test_the_axis_has_round_gridlines_and_reaches_the_largest_value(maximum, exp
 
 
 def test_a_scale_has_at_most_four_intervals_and_covers_any_maximum():
-    """FR-25, UX-DR26:"""
+    """FR-25, UX-DR26: whatever the largest value, the axis has at most four intervals and
+    reaches that value."""
     for maximum in [n / 7 for n in range(0, 20000, 37)]:
         interval, intervals = chart._scale(maximum)
         assert intervals <= 4
@@ -277,7 +294,8 @@ def test_the_units_stand_to_the_right_when_the_weeks_are_spread():
 
 
 def test_a_week_with_a_marker_has_no_dot_and_the_others_have():
-    """FR-15 to FR-17, NFR-7:"""
+    """FR-15 to FR-17, NFR-7: a week with a marker has no dot, every other week has one, and
+    all three marker types are drawn."""
     result = every_marker_result()
     geometry = geometry_of(result)
 

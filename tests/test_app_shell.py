@@ -430,16 +430,22 @@ def test_the_pages_ask_for_the_current_script_and_stylesheet_of_the_files(client
 
 
 # Runs the real app.js against a minimal document: one chart frame whose width grows between
-# the run of the script and the load of the page, and a reader who touches the page.
+# the run of the script and the load of the page, and a reader who touches the chart or only
+# scrolls the page.
 DRIVER = """
 const vm = require("vm");
 const fs = require("fs");
 const source = fs.readFileSync(process.argv[1], "utf8");
 function run(steps) {
-  const listeners = {};
-  const frame = { scrollLeft: 0, scrollWidth: 1000 };
+  const windowListeners = {};
+  const frameListeners = {};
+  const frame = {
+    scrollLeft: 0,
+    scrollWidth: 1000,
+    addEventListener: (name, fn) => { frameListeners[name] = fn; },
+  };
   const window = {
-    addEventListener: (name, fn) => { listeners[name] = fn; },
+    addEventListener: (name, fn) => { windowListeners[name] = fn; },
     location: { reload() {} },
   };
   const document = { querySelectorAll: (selector) => (selector === "[data-chart-frame]" ? [frame] : []) };
@@ -447,7 +453,8 @@ function run(steps) {
   const seen = [frame.scrollLeft];
   for (const step of steps) {
     if (step === "grow") frame.scrollWidth = 1500;
-    else listeners[step] && listeners[step]();
+    else if (step.startsWith("frame:")) frameListeners[step.slice(6)] && frameListeners[step.slice(6)]();
+    else windowListeners[step] && windowListeners[step]();
     seen.push(frame.scrollLeft);
   }
   return seen;
@@ -455,17 +462,23 @@ function run(steps) {
 console.log(JSON.stringify({
   plain: run(["load"]),
   grown: run(["grow", "load"]),
-  touched: run(["pointerdown", "grow", "load"]),
+  chartTouched: run(["frame:pointerdown", "grow", "load"]),
+  pageScrolled: run(["wheel", "grow", "load"]),
 }));
 """
 
 
-@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
-def test_the_script_scrolls_a_chart_frame_to_its_right_edge_unless_the_reader_has_touched_the_page():
+# Where the CI runner has no node, the test must fail and not be skipped: the runner image
+# of ubuntu-24.04 documents Node.js, so a missing node there is a fault in the run.
+@pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"),
+    reason="node is not installed (a CI run fails instead of skipping)",
+)
+def test_the_script_scrolls_a_chart_frame_to_its_right_edge_unless_the_reader_has_touched_it():
     """AD-11, NFR-6 (the Safari test of Story 2.10): the frame is scrolled to its right edge
     when the script runs and again when the page has loaded, so a frame laid out later is
-    still opened at the newest weeks; a reader who touched the page before the load is left
-    where they are."""
+    still opened at the newest weeks; a reader who touched the chart before the load is left
+    where they are, and a reader who only scrolled the page is not."""
     result = subprocess.run(
         ["node", "-e", DRIVER, finders.find("web/app.js")],
         capture_output=True,
@@ -476,6 +489,8 @@ def test_the_script_scrolls_a_chart_frame_to_its_right_edge_unless_the_reader_ha
 
     assert seen["plain"] == [1000, 1000]
     assert seen["grown"] == [1000, 1000, 1500]
-    # The scroll at the start is made before the reader can touch the page; after the
+    # The scroll at the start is made before the reader can touch the chart; after the
     # touch and the growth, the load leaves the frame where it was.
-    assert seen["touched"] == [1000, 1000, 1000, 1000]
+    assert seen["chartTouched"] == [1000, 1000, 1000, 1000]
+    # A scroll of the page is not a touch of the chart, so the late scroll still happens.
+    assert seen["pageScrolled"] == [1000, 1000, 1000, 1500]

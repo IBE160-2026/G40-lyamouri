@@ -13,26 +13,27 @@ window.addEventListener("pageshow", (event) => {
 // A long chart is wider than its panel and scrolls inside its own frame. It opens at the
 // right edge, so the newest weeks and the forecast show first (AD-11). The scroll is made
 // when the script runs and again when the page has loaded, because a browser may lay the
-// frame out later; a reader who has already touched the page is left where they are.
-// Without the script the frame opens at the oldest weeks, and the summary and the table
-// give the forecast.
+// frame out later. A reader who has touched the chart itself is left where they are; a
+// scroll of the page does not count, because it says nothing about the chart. Without the
+// script the frame opens at the oldest weeks, and the summary and the table give the forecast.
 const chartFrames = document.querySelectorAll("[data-chart-frame]");
-let pageTouched = false;
-["pointerdown", "touchstart", "wheel", "keydown"].forEach((name) => {
-  window.addEventListener(
-    name,
-    () => {
-      pageTouched = true;
-    },
-    { once: true, passive: true },
-  );
+const touchedFrames = new Set();
+chartFrames.forEach((frame) => {
+  ["pointerdown", "touchstart", "wheel", "keydown"].forEach((name) => {
+    frame.addEventListener(
+      name,
+      () => {
+        touchedFrames.add(frame);
+      },
+      { once: true, passive: true },
+    );
+  });
 });
 const showNewestWeeks = () => {
-  if (pageTouched) {
-    return;
-  }
   chartFrames.forEach((frame) => {
-    frame.scrollLeft = frame.scrollWidth;
+    if (!touchedFrames.has(frame)) {
+      frame.scrollLeft = frame.scrollWidth;
+    }
   });
 };
 showNewestWeeks();

@@ -915,6 +915,28 @@ def test_the_chart_needs_no_script_library_address_or_image(seed_pages):
     assert not re.search(r"https?://|//cdn|url\(", page)
 
 
+def test_the_value_axis_is_repeated_at_the_right_edge_of_the_picture(seed_pages):
+    """FR-25, NFR-11 (the user's choice A, Story 2.10): the ticks and the unit label stand at
+    the left edge and again at the right edge, so the scale is in view when the frame opens at
+    the newest weeks; the right ones end 4 units from the picture's right edge."""
+    page = chart_html(seed_pages("A", "10012"))
+    plot = page.split("</svg>")[0]
+    width = float(re.search(r'viewBox="0 0 ([\d.]+) ', plot)[1])
+
+    ticks = re.findall(
+        r'<text class="c-label" x="([\d.]+)" y="[\d.]+" dy="4" text-anchor="end">(\d+)</text>',
+        plot,
+    )
+    left = [text for x, text in ticks if float(x) == 46.0]
+    right = [text for x, text in ticks if float(x) == width - chart.RIGHT_TICK_GAP]
+    assert left == right == ["0", "10", "20", "30", "40"]
+    units = re.findall(
+        r'<text class="c-label" x="([\d.]+)" y="18\.0"[^>]*>Enheter per uke</text>',
+        plot,
+    )
+    assert [float(x) for x in units] == [8.0, width - chart.RIGHT_TICK_GAP]
+
+
 def test_every_marker_of_the_product_is_in_the_picture_by_its_shape(seed_pages):
     """FR-15, FR-16, NFR-7: two stockout squares and one solid triangle with its units,
     drawn as shapes of their own, and no hollow triangle or diamond."""
@@ -1059,9 +1081,9 @@ def test_the_script_opens_a_long_chart_at_its_newest_weeks():
     assert "[data-chart-frame]" in script
     assert "scrollLeft = frame.scrollWidth" in script
     # It scrolls when it runs and again when the page has loaded, and leaves a reader who
-    # has touched the page where they are (the Safari test of Story 2.10).
+    # has touched the chart where they are (the Safari test of Story 2.10).
     assert 'addEventListener("load", showNewestWeeks)' in script
-    assert "pageTouched" in script
+    assert "touchedFrames" in script
 
 
 def test_the_table_of_weeks_lists_every_week_of_the_chart(seed_pages):
