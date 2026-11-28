@@ -16,10 +16,11 @@ from django.views.decorators.http import (
 )
 
 from explanation import chart as chart_text
-from explanation import decision, product_list, settings_bar, worksheet
+from explanation import decision, product_list, settings_bar, week, worksheet
 from explanation import trust as trust_texts
 from forecasting import display, trust
 from web import chart, company_data
+from web import search as product_search
 from web.forms import LoginForm
 
 logger = logging.getLogger("django.security.csrf")
@@ -77,11 +78,13 @@ def label_context(result):
     }
 
 
-def list_context(data, selected=None):
-    """The product list of a page (FR-24, UX-DR16 to UX-DR18): the groups of R-12 in
+def list_context(data, selected=None, search=""):
+    """The product list of a page (FR-24, UX-DR16 to UX-DR19): the groups of R-12 in
     their order, each product joined with its result. The order and the groups come from
     `build_overview` (AD-2); an empty group is not shown. `selected` is the product number
-    of the open product screen."""
+    of the open product screen. `search` keeps only the products whose number or name
+    contains it, in their groups and their order; the group summaries and the count still
+    describe the whole company, like the week figures (Story 2.11)."""
     overview = data.overview
     products = {product.product_number: product for product in data.product_list}
     groups = []
@@ -90,7 +93,12 @@ def list_context(data, selected=None):
         (product_list.WITHOUT_FORECAST, overview.without_forecast),
         (product_list.OTHERS, overview.others),
     ):
-        if not numbers:
+        shown = [
+            number
+            for number in numbers
+            if product_search.matches(search, number, products[number].name)
+        ]
+        if not shown:
             continue
         groups.append(
             {
@@ -109,7 +117,7 @@ def list_context(data, selected=None):
                         "reason": trust_texts.card_reason(data.results[number]),
                         "no_forecast_text": trust_texts.list_text(data.results[number]),
                     }
-                    for number in numbers
+                    for number in shown
                 ],
             }
         )
@@ -118,6 +126,83 @@ def list_context(data, selected=None):
         "product_count": product_list.product_count(len(products)),
         "no_data": product_list.NO_DATA,
         "has_products": bool(products),
+        "search": search,
+        "no_match": bool(search) and bool(products) and not groups,
+        "search_texts": {
+            "label": week.SEARCH_LABEL,
+            "placeholder": week.SEARCH_PLACEHOLDER,
+            "no_match": week.NO_MATCH,
+            "show_all": week.SHOW_ALL,
+            "hint_arrows": week.HINT_ARROWS,
+            "hint_enter": week.HINT_ENTER,
+        },
+    }
+
+
+def week_context(data):
+    """«Denne uken» for the right side of the overview (FR-24, UX-DR9, UX-DR32, UX-DR33),
+    or None for a company without products, where it is not shown. The button opens the
+    first product of the review sequence, and with nothing to review the first product in
+    R-12 order (decision 1 of Story 2.11). All counts come from `build_overview` (AD-2)
+    and all wording from `explanation/week.py` (AD-4)."""
+    if not data.product_list:
+        return None
+    overview = data.overview
+    names = {product.product_number: product.name for product in data.product_list}
+    first = (
+        overview.review_sequence[0] if overview.review_sequence else overview.order[0]
+    )
+    iso_year, iso_week = data.latest_week or (None, None)
+    return {
+        "title": week.TITLE,
+        "lead": week.lead(iso_year, iso_week),
+        "steps": [
+            {"title": title, "meta": meta, "current": index == 0}
+            for index, (title, meta) in enumerate(week.PATH)
+        ],
+        "figures": week.figures(overview.figures),
+        "first": {"number": first, "label": week.start_label(names[first])},
+        "legend_title": week.LEGEND_TITLE,
+        "legend": [
+            {
+                "label": {
+                    "word": trust_texts.LABEL_WORDS[code],
+                    "kind": LABELS[code][0],
+                    "shape": LABELS[code][1],
+                },
+                "condition": condition,
+            }
+            for code, condition in week.LEGEND
+        ],
+    }
+
+
+def review_context(data, product_number):
+    """The progress bar and the previous and next links of a product screen (UX-DR34,
+    UX-DR35). The progress is the place within «Bestill snart» or «Uten prognose», and
+    none for «Øvrige produkter». The links go to the neighbours in R-12 order across all
+    groups and never depend on a search."""
+    overview = data.overview
+    names = {product.product_number: product.name for product in data.product_list}
+    progress = None
+    for group, numbers in (
+        (product_list.ORDER_SOON, overview.order_soon),
+        (product_list.WITHOUT_FORECAST, overview.without_forecast),
+    ):
+        if product_number in numbers:
+            progress = week.progress(
+                group, numbers.index(product_number) + 1, len(numbers)
+            )
+    neighbours = overview.neighbours[product_number]
+    return {
+        "progress": progress,
+        "neighbours": {
+            "label": week.NEIGHBOUR_LABEL,
+            "previous": neighbours.previous
+            and {"number": neighbours.previous, "name": names[neighbours.previous]},
+            "next": neighbours.next
+            and {"number": neighbours.next, "name": names[neighbours.next]},
+        },
     }
 
 
@@ -175,12 +260,16 @@ def logout(request):
 @never_cache
 @require_safe
 def product_overview(request):
-    """The product overview at /produkter/ (FR-2, FR-24): the company's own products in
-    the groups of R-12. Story 2.11 adds «Denne uken» to the right of the list."""
+    """The product overview at /produkter/ (FR-2, FR-24, UX-DR9, UX-DR19): «Denne uken»
+    with the company's own products in the groups of R-12 beside it. `?sok=` keeps only
+    the products that match, and nothing else on the page changes."""
     company = request.user
     data = company_data.load_company_data(company)
     context = header_context(company, "products", data)
-    context.update(list_context(data))
+    context.update(
+        list_context(data, search=product_search.search_text(request.GET.get("sok")))
+    )
+    context["week"] = week_context(data)
     return render(request, "web/products.html", context)
 
 
@@ -204,6 +293,7 @@ def product_screen(request, product_number):
     geometry = chart.chart_geometry(result, texts.axis_history, texts.axis_forecast)
     context = header_context(company, "products", data)
     context.update(list_context(data, product_number))
+    context.update(review_context(data, product_number))
     context.update(
         {
             "product": product,

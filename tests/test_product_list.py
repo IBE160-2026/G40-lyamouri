@@ -130,14 +130,35 @@ def test_the_mockups_products_show_the_mockups_quantity_and_stock(page_a):
 
 
 def test_the_list_has_the_headings_of_its_page(page_a):
-    """UX-DR16, UX-DR44: the overview has the page title with the count, the list is the
-    labeled region «Produkter», and the groups are h2, below the h1 that names the page."""
+    """UX-DR16, UX-DR44: the overview has the page title «Denne uken» as its one h1, the list
+    is the labeled region «Produkter» with «Produktoversikt» and the count as an h2, and
+    the groups are h3, below that heading (Story 2.11 replaced the one-column page of
+    Story 2.8)."""
     _, html = page_a
 
-    assert re.search(r"<h1 [^>]*>Produktoversikt <span>30 produkter</span></h1>", html)
-    assert '<nav class="list-column" aria-label="Produkter">' in html
-    assert [level for _, level, _, _ in groups_of(html)] == [2, 2, 2]
+    assert re.search(r'<h1 id="t-week">Denne uken</h1>', html)
+    assert re.search(
+        r'<h2 class="list-title">Produktoversikt <span>30 produkter</span></h2>', html
+    )
+    assert '<nav class="list" aria-label="Produkter" data-product-list>' in html
+    assert [level for _, level, _, _ in groups_of(html)] == [3, 3, 3]
     assert html.count("<h1") == 1
+
+
+def test_a_company_without_products_keeps_the_one_column_page_without_denne_uken(db):
+    """UX-DR9, UX-DR45, FR-24: with no products the overview is the one-column page with
+    «Produktoversikt» as its h1 and the «No products» message, and «Denne uken» and the
+    search field are not shown."""
+    company = Company.objects.create(customer_number="9002", name="Uten varer")
+
+    html = page(company)
+
+    assert re.search(r"<h1 [^>]*>Produktoversikt <span>0 produkter</span></h1>", html)
+    assert '<nav class="list-column" aria-label="Produkter">' in html
+    assert html.count("<h1") == 1
+    assert "Denne uken" not in html
+    assert 'name="sok"' not in html
+    assert "Ingen data er lastet inn." in html
 
 
 def test_an_empty_group_is_not_shown_and_the_summaries_use_the_singular(db):

@@ -243,6 +243,39 @@ def test_touch_screens_get_44_pixel_targets_and_16_pixel_fields():
     assert rule("input, select, textarea", TOUCH) == {"font-size": "16px"}
 
 
+def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_targets():
+    """NFR-6, UX-DR7, UX-DR36 (Story 2.11): a touch screen has no keyboard to use the hint
+    with, so it is hidden; the previous and next links, the link of no match, the link of
+    step 2 and the button of the review are at least 44 × 44 px."""
+    targets = ".neighbours a, .no-match a, .path a, .start-link"
+
+    assert rule(".keys", TOUCH) == {"display": "none"}
+    assert rule(targets, TOUCH) == {
+        "display": "inline-flex",
+        "align-items": "center",
+        "min-width": "44px",
+        "min-height": "44px",
+    }
+    assert "display" not in rule(".keys")
+
+
+def test_the_week_path_and_the_figures_stack_on_narrow_screens():
+    """NFR-6, UX-DR7: the four figures are two and two up to 900 px, and the two steps of
+    the path stand one above the other up to 600 px, so nothing is cut off at 320 px."""
+    assert rule(".stats", "@media (max-width: 900px)") == {
+        "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+    }
+    assert rule(".path", "@media (max-width: 600px)") == {
+        "grid-template-columns": "minmax(0, 1fr)"
+    }
+
+
+def test_a_hidden_element_stays_hidden_whatever_its_display_rule_says():
+    """AD-11, UX-DR19: the script hides a card, a group or the message with the `hidden`
+    attribute, and a card is a grid, so the attribute must win over `display`."""
+    assert rule("[hidden]") == {"display": "none !important"}
+
+
 @pytest.mark.parametrize("template", PAGES)
 def test_every_page_has_the_shell(template):
     """NFR-11, NFR-6, NFR-1, AD-11, UX-DR7, UX-DR14, UX-DR44: Norwegian as the language,
@@ -287,8 +320,9 @@ def test_focus_ring_in_the_app_header_is_white():
 def test_script_reloads_a_page_that_the_browser_restores_from_its_cache():
     """NFR-10, AD-6, AD-10, AD-11: app.js reloads a page that Safari restores
     from its back/forward cache (`pageshow` with `persisted`), so Back after
-    «Logg ut» asks the server. It keeps no state, makes no request of its own and
-    names no address with a host (NFR-1)."""
+    «Logg ut» asks the server. It makes no request of its own and names no address
+    with a host (NFR-1). The one value it keeps, the scroll position of the product list,
+    is checked in `test_the_script_keeps_only_the_scroll_position_of_the_list`."""
     script = finders.find("web/app.js")
     source = Path(script).read_text(encoding="utf-8")
     code = "\n".join(
@@ -302,11 +336,30 @@ def test_script_reloads_a_page_that_the_browser_restores_from_its_cache():
         "fetch(",
         "XMLHttpRequest",
         "localStorage",
-        "sessionStorage",
         "cookie",
     ):
         assert forbidden not in code
     assert not re.search(r"https?://|//[a-z]", code)
+
+
+def test_the_script_keeps_only_the_scroll_position_of_the_list():
+    """AD-11, UX-DR36, NFR-1: app.js keeps one value, the scroll position of the product
+    list, in `sessionStorage` under one key, so it goes with the tab and is gone when the
+    tab closes. Every access to storage is in a `try`, so a browser without storage or
+    with a refusal leaves the list at the top. It sets no cookie, uses no `localStorage`
+    and makes no request."""
+    source = Path(finders.find("web/app.js")).read_text(encoding="utf-8")
+    code = "\n".join(
+        line for line in source.splitlines() if not line.lstrip().startswith("//")
+    )
+
+    assert code.count("sessionStorage.") == 2
+    assert 'SCROLL_KEY = "prognose.list-scroll"' in code
+    assert code.count("sessionStorage.setItem(SCROLL_KEY") == 1
+    assert code.count("sessionStorage.getItem(SCROLL_KEY") == 1
+    assert code.count("try {") == code.count("} catch {") == 2
+    for forbidden in ("localStorage", "document.cookie", "fetch(", "XMLHttpRequest"):
+        assert forbidden not in code
 
 
 def test_pages_without_a_login_have_no_script(client):
@@ -448,7 +501,10 @@ function run(steps) {
     addEventListener: (name, fn) => { windowListeners[name] = fn; },
     location: { reload() {} },
   };
-  const document = { querySelectorAll: (selector) => (selector === "[data-chart-frame]" ? [frame] : []) };
+  const document = {
+    querySelectorAll: (selector) => (selector === "[data-chart-frame]" ? [frame] : []),
+    querySelector: () => null,
+  };
   vm.runInNewContext(source, { window, document });
   const seen = [frame.scrollLeft];
   for (const step of steps) {
@@ -494,3 +550,172 @@ def test_the_script_scrolls_a_chart_frame_to_its_right_edge_unless_the_reader_ha
     assert seen["chartTouched"] == [1000, 1000, 1000, 1000]
     # A scroll of the page is not a touch of the chart, so the late scroll still happens.
     assert seen["pageScrolled"] == [1000, 1000, 1000, 1500]
+
+
+# Runs the real app.js against a small fake list: three products in two groups, a search
+# field, the message for no match and a storage that can refuse.
+LIST_DRIVER = """
+const vm = require("vm");
+const fs = require("fs");
+const source = fs.readFileSync(process.argv[1], "utf8");
+
+function build(options) {
+  const document = { activeElement: null };
+  const stored = options.stored === undefined ? {} : { "prognose.list-scroll": options.stored };
+  const link = (href, name) => {
+    const element = {
+      hidden: false,
+      getAttribute: (attribute) => (attribute === "href" ? href : null),
+      querySelector: (selector) => (selector === ".nm" ? { textContent: name } : null),
+      focus() { document.activeElement = element; },
+    };
+    return element;
+  };
+  const links = [
+    link("/produkter/10007/", "Isskrape"),
+    link("/produkter/10012/", "Strøsand 25 kg"),
+    link("/produkter/H10001/", "Hammer"),
+  ];
+  const group = (members) => ({
+    hidden: false,
+    querySelectorAll: (selector) =>
+      members.filter((member) => !(selector.includes(":not([hidden])") && member.hidden)),
+  });
+  const groups = [group(links.slice(0, 2)), group(links.slice(2))];
+  const noMatch = { hidden: true };
+  const listeners = {};
+  const field = {
+    value: "",
+    addEventListener: (name, fn) => { listeners["field:" + name] = fn; },
+    focus() { document.activeElement = field; },
+  };
+  const list = {
+    scrollTop: 0,
+    querySelectorAll: (selector) => (selector === ".group" ? groups : links),
+    querySelector: (selector) => (selector === ".no-match" ? noMatch : null),
+    addEventListener: (name, fn) => { listeners["list:" + name] = fn; },
+  };
+  document.querySelector = (selector) =>
+    ({ "[data-product-list]": list, "[data-product-search]": field })[selector] || null;
+  document.querySelectorAll = () => [];
+  const storage = {
+    getItem: (key) => { if (options.refuse) throw new Error("no"); return key in stored ? stored[key] : null; },
+    setItem: (key, value) => { if (options.refuse) throw new Error("no"); stored[key] = value; },
+  };
+  vm.runInNewContext(source, {
+    window: { addEventListener() {}, location: { reload() {} } },
+    document,
+    sessionStorage: storage,
+  });
+  const type = (text) => { field.value = text; listeners["field:input"](); };
+  const press = (key, extra) => {
+    let prevented = false;
+    listeners["list:keydown"](Object.assign({ key, preventDefault() { prevented = true; } }, extra));
+    return prevented;
+  };
+  const focused = () =>
+    document.activeElement === field ? "field" : document.activeElement ? document.activeElement.getAttribute("href") : null;
+  const click = () =>
+    listeners["list:click"]({ target: { closest: () => links[0] } });
+  return { links, groups, noMatch, field, list, stored, type, press, focused, click, document };
+}
+
+const state = (page) => ({
+  links: page.links.map((l) => l.hidden),
+  groups: page.groups.map((g) => g.hidden),
+  noMatch: page.noMatch.hidden,
+});
+
+const out = {};
+let page = build({});
+out.start = state(page);
+page.type("isskr"); out.name = state(page);
+page.type("STRØSAND"); out.upperCase = state(page);
+page.type("10012"); out.number = state(page);
+page.type("  hammer "); out.trimmed = state(page);
+page.type("h100"); out.numberCase = state(page);
+page.type("zzz"); out.none = state(page);
+page.type(""); out.cleared = state(page);
+
+page = build({});
+page.document.activeElement = page.field;
+const steps = [];
+steps.push(page.press("ArrowUp") + ":" + page.focused());
+steps.push(page.press("ArrowDown") + ":" + page.focused());
+steps.push(page.press("ArrowDown") + ":" + page.focused());
+steps.push(page.press("ArrowUp") + ":" + page.focused());
+steps.push(page.press("ArrowUp") + ":" + page.focused());
+steps.push(page.press("ArrowDown", { shiftKey: true }) + ":" + page.focused());
+steps.push(page.press("Enter") + ":" + page.focused());
+out.keys = steps;
+
+page = build({});
+page.type("strø");
+page.document.activeElement = page.field;
+out.skipsHidden = [page.press("ArrowDown"), page.focused()];
+
+page = build({});
+page.list.scrollTop = 120;
+page.click();
+out.saved = page.stored["prognose.list-scroll"];
+out.restored = build({ stored: "120" }).list.scrollTop;
+out.refused = build({ refuse: true }).list.scrollTop;
+page = build({ refuse: true });
+page.list.scrollTop = 5;
+page.click();
+out.refusedClick = page.list.scrollTop;
+console.log(JSON.stringify(out));
+"""
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"),
+    reason="node is not installed (a CI run fails instead of skipping)",
+)
+def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll_position():
+    """AD-11, UX-DR19, UX-DR36: while typing, the list keeps the products whose number or
+    name contains the text without regard to case (as the server does), hides a group with
+    no product left and shows the message for no match; ↑ and ↓ move between the visible
+    products and from the search field; a key with a modifier and Enter are left to the
+    browser; the scroll position is saved when a product is selected and restored on the
+    next page, and a storage that refuses breaks nothing."""
+    result = subprocess.run(
+        ["node", "-e", LIST_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    everything = {"links": [False] * 3, "groups": [False] * 2, "noMatch": True}
+    assert seen["start"] == everything
+    assert seen["name"] == {
+        "links": [False, True, True],
+        "groups": [False, True],
+        "noMatch": True,
+    }
+    assert seen["upperCase"]["links"] == [True, False, True]
+    assert seen["number"]["links"] == [True, False, True]
+    assert seen["trimmed"]["links"] == [True, True, False]
+    # A number may hold letters, and the search is without regard to case there too.
+    assert seen["numberCase"]["links"] == [True, True, False]
+    assert seen["none"] == {
+        "links": [True] * 3,
+        "groups": [True, True],
+        "noMatch": False,
+    }
+    assert seen["cleared"] == everything
+    assert seen["keys"] == [
+        "false:field",
+        "true:/produkter/10007/",
+        "true:/produkter/10012/",
+        "true:/produkter/10007/",
+        "true:field",
+        "false:field",
+        "false:field",
+    ]
+    assert seen["skipsHidden"] == [True, "/produkter/10012/"]
+    assert seen["saved"] == "120"
+    assert seen["restored"] == 120
+    assert seen["refused"] == 0
+    assert seen["refusedClick"] == 5

@@ -1,7 +1,13 @@
-{# The product list (FR-24; UX-DR16 to UX-DR18): the groups of R-12 in the order of build_overview, each product a card (Bestill snart, Uten prognose) or a row (Øvrige produkter) that is one link to its product screen. Every number goes through the filters of forecasting/display.py (AD-3) and every text of a result or a count comes from explanation/ (AD-4). level is the heading level of the groups; the selected product has aria-current. #}
+{# The product list (FR-24; UX-DR16 to UX-DR19, UX-DR36): the search field, the groups of R-12 in the order of build_overview, the state without a match and the keyboard hint. Each product is a card (Bestill snart, Uten prognose) or a row (Øvrige produkter) that is one link to its product screen. Every number goes through the filters of forecasting/display.py (AD-3) and every text of a result or a count comes from explanation/ (AD-4). level is the heading level of the groups; the selected product has aria-current. #}
 {% load prognose %}
 {% if not has_products %}
 <p class="empty">{{ no_data }}</p>
+{% else %}
+<form class="search" method="get" action="{% url 'products' %}" role="search">
+  <label for="sok">{{ search_texts.label }}</label>
+  <input id="sok" type="search" name="sok" value="{{ search }}" placeholder="{{ search_texts.placeholder }}" autocomplete="off" data-product-search>
+</form>
+<p class="no-match" id="ingen-treff"{% if not no_match %} hidden{% endif %}>{{ search_texts.no_match }} <a href="{% url 'products' %}">{{ search_texts.show_all }}</a></p>
 {% endif %}
 {% for group in groups %}
 <section class="group" aria-labelledby="g-{{ group.key }}">
@@ -34,3 +40,6 @@
   {% endif %}
 </section>
 {% endfor %}
+{% if has_products %}
+<p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> {{ search_texts.hint_arrows }} · <kbd>Enter</kbd> {{ search_texts.hint_enter }}</p>
+{% endif %}
