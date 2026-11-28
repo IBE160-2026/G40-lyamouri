@@ -1,7 +1,8 @@
 {% extends "web/base.html" %}
-{# The product overview (FR-2, FR-24; UX-DR7, UX-DR9): the list on the left and «Denne uken» on the right, in the order of the HTML and of Tab. A company without products keeps one column with the «No products» message, and «Denne uken» is not shown (UX-DR45). #}
+{# The product overview (FR-2, FR-24; UX-DR7, UX-DR9): the list on the left and «Denne uken» on the right, in the order of the HTML and of Tab, after the skip link «Gå til Denne uken». A company without products keeps one column with the «No products» message, and «Denne uken» is not shown (UX-DR45). #}
 {% block title %}Produktoversikt – Prognose{% endblock %}
 {% block body_attrs %}{% if week %} class="has-shell"{% endif %}{% endblock %}
+{% block skip_link %}{% if week %}<a class="skip-link" href="#denne-uken">{{ week.skip_link }}</a>{% endif %}{% endblock %}
 {% block main %}
   {% if week %}
   <div class="shell">
@@ -9,7 +10,7 @@
       <h2 class="list-title">Produktoversikt <span>{{ product_count }}</span></h2>
       {% include "web/_product_list.html" with level=3 %}
     </nav>
-    <main class="detail" aria-labelledby="t-week" tabindex="0">
+    <main class="detail" id="denne-uken" aria-labelledby="t-week" tabindex="0">
       {% include "web/_week.html" %}
     </main>
   </div>

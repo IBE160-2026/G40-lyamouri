@@ -82,24 +82,27 @@ def list_context(data, selected=None, search=""):
     """The product list of a page (FR-24, UX-DR16 to UX-DR19): the groups of R-12 in
     their order, each product joined with its result. The order and the groups come from
     `build_overview` (AD-2); an empty group is not shown. `selected` is the product number
-    of the open product screen. `search` keeps only the products whose number or name
-    contains it, in their groups and their order; the group summaries and the count still
-    describe the whole company, like the week figures (Story 2.11)."""
+    of the open product screen. `search` marks the products whose number or name does not
+    contain it as hidden, in their groups and their order, so that `app.js` always filters
+    the company's whole list; a group with no match is hidden too. The group summaries and
+    the count still describe the whole company, like the week figures (Story 2.11)."""
     overview = data.overview
     products = {product.product_number: product for product in data.product_list}
     groups = []
+    any_found = False
     for key, numbers in (
         (product_list.ORDER_SOON, overview.order_soon),
         (product_list.WITHOUT_FORECAST, overview.without_forecast),
         (product_list.OTHERS, overview.others),
     ):
-        shown = [
+        if not numbers:
+            continue
+        found = {
             number
             for number in numbers
             if product_search.matches(search, number, products[number].name)
-        ]
-        if not shown:
-            continue
+        }
+        any_found = any_found or bool(found)
         groups.append(
             {
                 "key": key,
@@ -108,16 +111,18 @@ def list_context(data, selected=None, search=""):
                     key, len(numbers), overview.figures.units_suggested
                 ),
                 "cards": key != product_list.OTHERS,
+                "hidden": not found,
                 "items": [
                     {
                         "product": products[number],
                         "result": data.results[number],
                         "selected": number == selected,
+                        "hidden": number not in found,
                         "label": label_context(data.results[number]),
                         "reason": trust_texts.card_reason(data.results[number]),
                         "no_forecast_text": trust_texts.list_text(data.results[number]),
                     }
-                    for number in shown
+                    for number in numbers
                 ],
             }
         )
@@ -127,7 +132,8 @@ def list_context(data, selected=None, search=""):
         "no_data": product_list.NO_DATA,
         "has_products": bool(products),
         "search": search,
-        "no_match": bool(search) and bool(products) and not groups,
+        "no_match": bool(search) and bool(products) and not any_found,
+        "search_max": product_search.MAX_LENGTH,
         "search_texts": {
             "label": week.SEARCH_LABEL,
             "placeholder": week.SEARCH_PLACEHOLDER,
@@ -155,6 +161,7 @@ def week_context(data):
     iso_year, iso_week = data.latest_week or (None, None)
     return {
         "title": week.TITLE,
+        "skip_link": week.SKIP_LINK,
         "lead": week.lead(iso_year, iso_week),
         "steps": [
             {"title": title, "meta": meta, "current": index == 0}

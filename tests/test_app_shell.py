@@ -259,6 +259,16 @@ def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_ta
     assert "display" not in rule(".keys")
 
 
+def test_the_first_group_of_the_list_has_no_top_margin_and_the_status_region_none():
+    """UX-DR16, NFR-11 (code review): the first group heading sits right below the search
+    field and the message; the old rule `.group:first-child` matched nothing once the
+    heading and the form came first. The status region has no rule of its own, so it takes
+    no space while it is empty."""
+    assert rule(".list > .group:first-of-type .grp") == {"margin-top": "0"}
+    assert all(selector != ".search-status" for _, selector, _ in css_rules())
+    assert all(".group:first-child" not in selector for _, selector, _ in css_rules())
+
+
 def test_the_week_path_and_the_figures_stack_on_narrow_screens():
     """NFR-6, UX-DR7: the four figures are two and two up to 900 px, and the two steps of
     the path stand one above the other up to 600 px, so nothing is cut off at 320 px."""
@@ -576,23 +586,31 @@ function build(options) {
     link("/produkter/10012/", "Strøsand 25 kg"),
     link("/produkter/H10001/", "Hammer"),
   ];
+  (options.hiddenLinks || []).forEach((hidden, index) => { links[index].hidden = hidden; });
   const group = (members) => ({
     hidden: false,
     querySelectorAll: (selector) =>
       members.filter((member) => !(selector.includes(":not([hidden])") && member.hidden)),
   });
   const groups = [group(links.slice(0, 2)), group(links.slice(2))];
-  const noMatch = { hidden: true };
+  const status = {
+    firstElementChild: null,
+    writes: 0,
+    replaceChildren(node) { this.firstElementChild = node || null; this.writes += 1; },
+  };
+  const template = { content: { cloneNode: () => ({ sentence: "Ingen produkter passer søket." }) } };
   const listeners = {};
+  const windowListeners = {};
   const field = {
-    value: "",
+    value: options.field || "",
     addEventListener: (name, fn) => { listeners["field:" + name] = fn; },
     focus() { document.activeElement = field; },
   };
   const list = {
     scrollTop: 0,
     querySelectorAll: (selector) => (selector === ".group" ? groups : links),
-    querySelector: (selector) => (selector === ".no-match" ? noMatch : null),
+    querySelector: (selector) =>
+      ({ "[data-search-status]": status, "template[data-no-match]": template })[selector] || null,
     addEventListener: (name, fn) => { listeners["list:" + name] = fn; },
   };
   document.querySelector = (selector) =>
@@ -603,7 +621,10 @@ function build(options) {
     setItem: (key, value) => { if (options.refuse) throw new Error("no"); stored[key] = value; },
   };
   vm.runInNewContext(source, {
-    window: { addEventListener() {}, location: { reload() {} } },
+    window: {
+      addEventListener: (name, fn) => { windowListeners[name] = fn; },
+      location: { reload() {} },
+    },
     document,
     sessionStorage: storage,
   });
@@ -617,13 +638,15 @@ function build(options) {
     document.activeElement === field ? "field" : document.activeElement ? document.activeElement.getAttribute("href") : null;
   const click = () =>
     listeners["list:click"]({ target: { closest: () => links[0] } });
-  return { links, groups, noMatch, field, list, stored, type, press, focused, click, document };
+  const leave = () => windowListeners.pagehide();
+  return { links, groups, status, field, list, stored, type, press, focused, click, leave, document };
 }
 
 const state = (page) => ({
   links: page.links.map((l) => l.hidden),
   groups: page.groups.map((g) => g.hidden),
-  noMatch: page.noMatch.hidden,
+  noMatch: page.status.firstElementChild !== null,
+  statusNeverHidden: page.status.hidden === undefined,
 });
 
 const out = {};
@@ -636,6 +659,17 @@ page.type("  hammer "); out.trimmed = state(page);
 page.type("h100"); out.numberCase = state(page);
 page.type("zzz"); out.none = state(page);
 page.type(""); out.cleared = state(page);
+
+// A page that the server filtered (the other products are in the page, hidden): the text can
+// be changed to bring back products the search had hidden.
+page = build({ field: "isskr", hiddenLinks: [false, true, true] });
+out.onLoad = state(page);
+page.type("str"); out.broadened = state(page);
+page.type(""); out.broadenedAll = state(page);
+page = build({ field: "zzz", hiddenLinks: [true, true, true] });
+out.serverNoMatch = state(page);
+page.type("isskr"); out.serverNoMatchThenMatch = state(page);
+page.type("zzzz"); page.type("zzzzz"); out.writes = page.status.writes;
 
 page = build({});
 page.document.activeElement = page.field;
@@ -664,6 +698,13 @@ page = build({ refuse: true });
 page.list.scrollTop = 5;
 page.click();
 out.refusedClick = page.list.scrollTop;
+page = build({});
+page.list.scrollTop = 33;
+page.leave();
+out.leftBy = page.stored["prognose.list-scroll"];
+page = build({ refuse: true });
+page.leave();
+out.leftRefused = true;
 console.log(JSON.stringify(out));
 """
 
@@ -687,24 +728,45 @@ def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll
     )
     seen = json.loads(result.stdout)
 
-    everything = {"links": [False] * 3, "groups": [False] * 2, "noMatch": True}
+    everything = {
+        "links": [False] * 3,
+        "groups": [False] * 2,
+        "noMatch": False,
+        "statusNeverHidden": True,
+    }
     assert seen["start"] == everything
     assert seen["name"] == {
         "links": [False, True, True],
         "groups": [False, True],
-        "noMatch": True,
+        "noMatch": False,
+        "statusNeverHidden": True,
     }
     assert seen["upperCase"]["links"] == [True, False, True]
     assert seen["number"]["links"] == [True, False, True]
     assert seen["trimmed"]["links"] == [True, True, False]
     # A number may hold letters, and the search is without regard to case there too.
     assert seen["numberCase"]["links"] == [True, True, False]
+    # With no match the message goes into the status region, which is never hidden itself,
+    # and it is emptied again when the text matches or is cleared.
     assert seen["none"] == {
         "links": [True] * 3,
         "groups": [True, True],
-        "noMatch": False,
+        "noMatch": True,
+        "statusNeverHidden": True,
     }
     assert seen["cleared"] == everything
+    # A page that the server filtered holds every product, so the script can bring back what
+    # the search had hidden, and the status follows the text and not the page it started on.
+    assert seen["onLoad"]["links"] == [False, True, True]
+    assert seen["broadened"]["links"] == [True, False, True]
+    assert seen["broadened"]["noMatch"] is False
+    assert seen["broadenedAll"] == everything
+    assert seen["serverNoMatch"]["noMatch"] is True
+    assert seen["serverNoMatchThenMatch"]["noMatch"] is False
+    # The status is written when the state changes, not on every key, so that a reader is
+    # not told the same thing twice: shown at load, emptied, shown, and then left alone.
+    assert seen["writes"] == 3
+    assert seen["leftBy"] == "33"
     assert seen["keys"] == [
         "false:field",
         "true:/produkter/10007/",

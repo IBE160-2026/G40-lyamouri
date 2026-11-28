@@ -561,7 +561,7 @@ input[type="search"] {
   line-height: var(--font-subsection-title-line-height);
 }
 
-.group:first-child .grp {
+.list > .group:first-of-type .grp {
   margin-top: 0;
 }
 

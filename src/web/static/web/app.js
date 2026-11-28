@@ -43,14 +43,30 @@ window.addEventListener("load", showNewestWeeks);
 // script the search form, Tab and Enter do all of it.
 const productList = document.querySelector("[data-product-list]");
 const searchField = document.querySelector("[data-product-search]");
+const searchStatus = productList && productList.querySelector("[data-search-status]");
+const noMatchTemplate = productList && productList.querySelector("template[data-no-match]");
 const productLinks = () => Array.from(productList.querySelectorAll("a.pcard, a.prow"));
 // A product's number is the last part of its address and its name is the title of its card or row.
 const numberOf = (link) => link.getAttribute("href").split("/").filter(Boolean).pop();
 const nameOf = (link) => link.querySelector(".nm").textContent;
 
-// Filtering while typing follows the rule of the server (web/search.py): the number or the
-// name contains the text, without regard to case. A group with no product left is hidden,
-// and so is the list when nothing matches, where the message and its link show instead.
+// The message for no match goes into a status region that is always in the page, never
+// hidden, so that a screen reader announces it (WCAG 2.2 SC 4.1.3). The wording is the
+// server's: the template holds the sentence and the link, and this copies it in or empties it.
+const showNoMatch = (show) => {
+  const showing = searchStatus.firstElementChild !== null;
+  if (show && !showing) {
+    searchStatus.replaceChildren(noMatchTemplate.content.cloneNode(true));
+  } else if (!show && showing) {
+    searchStatus.replaceChildren();
+  }
+};
+
+// Filtering while typing follows the idea of the server (web/search.py): the number or the
+// name contains the text, without regard to case. The page holds every product of the
+// company, and the server hides the ones that do not match a search, so this can both narrow
+// and broaden the list. A group with no product left is hidden, and so is nothing else: the
+// message for no match goes in the status region.
 const filterProducts = () => {
   const needle = searchField.value.trim().toLowerCase();
   productLinks().forEach((link) => {
@@ -66,10 +82,7 @@ const filterProducts = () => {
     group.hidden = visible === 0;
     shown += visible;
   });
-  const noMatch = productList.querySelector(".no-match");
-  if (noMatch) {
-    noMatch.hidden = needle === "" || shown > 0;
-  }
+  showNoMatch(needle !== "" && shown === 0);
 };
 
 // ↑ and ↓ move between the visible products, from the search field and from a product,
@@ -98,7 +111,9 @@ const moveBetweenProducts = (event) => {
 };
 
 // The list keeps its scroll position when a product is selected, so the next product is
-// found where the last one was. Storage can be missing or refuse, and then nothing is kept.
+// found where the last one was. The position is saved when a product is clicked and when the
+// page is left by any other way (the previous and next links, «Start med …», a middle click).
+// Storage can be missing or refuse, and then nothing is kept.
 const SCROLL_KEY = "prognose.list-scroll";
 const rememberScroll = () => {
   try {
@@ -118,7 +133,7 @@ const restoreScroll = () => {
   }
 };
 
-if (productList && searchField) {
+if (productList && searchField && searchStatus && noMatchTemplate) {
   searchField.addEventListener("input", filterProducts);
   productList.addEventListener("keydown", moveBetweenProducts);
   productList.addEventListener("click", (event) => {
@@ -126,6 +141,7 @@ if (productList && searchField) {
       rememberScroll();
     }
   });
+  window.addEventListener("pagehide", rememberScroll);
   filterProducts();
   restoreScroll();
 }

@@ -2,7 +2,12 @@
 
 The search only chooses which of the company's own products the list shows, after the
 products are grouped and ordered. It never reads the database, and it never changes a
-calculated value. `app.js` filters the same way while typing.
+calculated value. `app.js` filters while typing by the same idea, not by the same code: it
+lowercases with `toLowerCase` where this module uses `casefold`, so a letter such as ß is
+compared differently, it does no Unicode normalisation, it reads a product number from its
+address, and it does not cut the text (the field's `maxlength` does). Product numbers are
+at most 5 characters of digits and no product name holds such a letter, so the lists agree
+on the data of this application; the server decides on Enter.
 """
 
 # A longer text cannot be a product number or a name, and the field is not a place to store it.

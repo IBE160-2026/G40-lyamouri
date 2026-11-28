@@ -7,9 +7,11 @@ them.
 """
 
 import re
+from pathlib import Path
 
 import answer_key
 import pytest
+from django.contrib.staticfiles import finders
 from django.db import connection
 from django.test import Client
 from django.test.utils import CaptureQueriesContext
@@ -181,20 +183,51 @@ def test_the_list_is_on_the_left_and_the_week_on_the_right_in_the_order_of_tab(
     seeded_a,
 ):
     """UX-DR7, UX-DR43, NFR-11: the HTML order is the header, the settings bar, the list and
-    the week, which is also the order of Tab in one column; no tab stop is set by hand
-    except the scroll region of the week."""
+    the week, which is also the order of Tab in one column, with the skip link first; no
+    tab stop is set by hand except the scroll region of the week."""
     _, html = seeded_a
 
     positions = [
         html.index('<header class="app-header">'),
         html.index('class="settings-bar"'),
         html.index('<nav class="list" aria-label="Produkter" data-product-list>'),
-        html.index('<main class="detail" aria-labelledby="t-week" tabindex="0">'),
+        html.index(
+            '<main class="detail" id="denne-uken" aria-labelledby="t-week" tabindex="0">'
+        ),
     ]
     assert positions == sorted(positions)
     assert not TOUCH_FREE.search(html)
     assert '<body class="has-shell">' in html
-    assert "skip-link" not in html
+
+
+def test_the_overview_has_a_skip_link_to_denne_uken_that_comes_first(seeded_a):
+    """UX-DR44, UX-DR43, NFR-11 (code review): «Gå til Denne uken» is the first focusable
+    element, before the header, and leads to the `main` that holds «Denne uken», so a
+    keyboard user does not pass the list of products to reach «Start med …»."""
+    _, html = seeded_a
+
+    assert '<a class="skip-link" href="#denne-uken">Gå til Denne uken</a>' in html
+    assert html.index('class="skip-link"') < html.index('<header class="app-header">')
+    assert re.search(
+        r'<main class="detail" id="denne-uken" aria-labelledby="t-week"', html
+    )
+    assert html.count("skip-link") == 1
+
+
+def test_a_company_without_products_has_no_skip_link(db):
+    """UX-DR44, UX-DR45: with no «Denne uken» there is nothing to skip to."""
+    company = Company.objects.create(customer_number="9104", name="Tom")
+
+    assert "skip-link" not in page(company)
+
+
+def test_denne_uken_is_named_by_its_main_and_the_panel_adds_no_second_region(seeded_a):
+    """NFR-11, UX-DR44 (code review): the `main` is named by the h1, and the panel inside
+    it has no name of its own, so no two regions carry the same name."""
+    _, html = seeded_a
+
+    assert html.count('aria-labelledby="t-week"') == 1
+    assert '<section class="panel start">' in html
 
 
 def test_the_page_loads_the_one_script_and_no_inline_script(seeded_a):
@@ -461,36 +494,71 @@ def test_the_search_keeps_the_typed_text_and_goes_to_the_overview(seeded_a):
     )
     assert '<label for="sok">Søk i produktene</label>' in html
     assert re.search(r'<input id="sok" type="search" name="sok" value="iss"', html)
+    assert 'maxlength="100"' in html
     assert "<b>" not in escaped.split('name="sok"')[1].split(">", 1)[1][:20]
     assert 'value="&quot;&gt;&lt;b&gt;"' in escaped
 
 
 @pytest.mark.parametrize("path", ["/produkter/?sok=zzzz", "/produkter/?sok=%20%20x%20"])
 def test_a_search_without_a_match_says_so_and_links_to_all_products(seeded_a, path):
-    """UX-DR19, UX-DR45: «Ingen produkter passer søket.» with the link «Vis alle
-    produkter», no group, and «Denne uken» as before."""
+    """UX-DR19, UX-DR45, WCAG 4.1.3: «Ingen produkter passer søket.» with the link «Vis alle
+    produkter» stands in the status region, no group is shown, and «Denne uken» is as
+    before."""
     company, _ = seeded_a
 
     html = page(company, path)
 
     assert groups_of(html) == []
     assert (
-        '<p class="no-match" id="ingen-treff">Ingen produkter passer søket. '
-        '<a href="/produkter/">Vis alle produkter</a></p>' in html
+        '<div class="search-status" role="status" data-search-status>'
+        '<p class="no-match">Ingen produkter passer søket. '
+        '<a href="/produkter/">Vis alle produkter</a></p></div>' in html
     )
     assert '<h1 id="t-week">Denne uken</h1>' in html
 
 
-def test_the_message_for_no_match_is_in_the_page_but_hidden_when_something_matches(
+def test_the_status_region_is_always_in_the_page_never_hidden_and_empty_when_something_matches(
     seeded_a,
 ):
-    """UX-DR19, AD-11: the script needs the message in the page, hidden until it is used."""
+    """UX-DR19, UX-DR44, WCAG 4.1.3 (code review): the region of the message stays in the
+    page and is never `hidden`, because a hidden live region may not be announced when it
+    returns; it is empty while something matches or nothing is searched, and a template
+    holds the sentence and the link for the script, which has no wording of its own."""
     company, everything = seeded_a
 
-    assert '<p class="no-match" id="ingen-treff" hidden>' in everything
-    assert '<p class="no-match" id="ingen-treff" hidden>' in page(
-        company, "/produkter/?sok=iss"
+    for html in (everything, page(company, "/produkter/?sok=iss")):
+        assert (
+            '<div class="search-status" role="status" data-search-status></div>' in html
+        )
+        assert "hidden" not in re.search(r"<div class=\"search-status\"[^>]*>", html)[0]
+        assert (
+            '<template data-no-match><p class="no-match">Ingen produkter passer søket. '
+            '<a href="/produkter/">Vis alle produkter</a></p></template>' in html
+        )
+
+
+def test_a_search_keeps_every_product_in_the_page_and_hides_the_ones_that_do_not_match(
+    seeded_a,
+):
+    """UX-DR19, FR-2 (code review, decision A): so that the script can broaden the list
+    again, the server keeps all of the company's products in the page and marks the
+    non-matching ones `hidden`, and a group with no match too; nothing is hidden without a
+    search, the matching products are as before, and the company's own products only."""
+    company, everything = seeded_a
+    names = [item[2] for _, _, _, items in groups_of(everything) for item in items]
+
+    html = page(company, "/produkter/?sok=iss")
+
+    assert len(re.findall(r'<a class="p(?:card|row)', html)) == len(names) == 30
+    hidden = re.findall(r'<a class="p(?:card|row)[^>]*\shidden>', html)
+    assert len(hidden) == 29
+    assert len(re.findall(r'<section class="group"[^>]* hidden>', html)) == 2
+    assert "hidden" not in "".join(
+        re.findall(r'<a class="p(?:card|row)[^>]*>', everything)
     )
+    assert [item[2] for _, _, _, items in groups_of(html) for item in items] == [
+        "10007"
+    ]
 
 
 @pytest.mark.parametrize(
@@ -632,11 +700,36 @@ def test_a_visitor_without_a_login_goes_to_the_login_page_from_the_search(client
     assert Client().post("/produkter/?sok=x").status_code in (302, 405)
 
 
+@pytest.mark.parametrize("path", ["/produkter/", "/produkter/10012/"])
+def test_every_hook_that_the_script_finds_is_on_the_rendered_page(seeded_a, path):
+    """AD-11, UX-DR19, UX-DR36 (code review): the `node` test gives the script a fake
+    document, so it cannot show that the real page has what the script looks for: the list,
+    the search field, the status region with its template, the groups, and a card and a row
+    with their titles. Without one of them the script does nothing and no other test fails."""
+    company, _ = seeded_a
+
+    html = page(company, path)
+
+    assert '<nav class="list" aria-label="Produkter" data-product-list>' in html
+    assert re.search(r'<input id="sok"[^>]* data-product-search>', html)
+    assert "data-search-status" in html
+    assert "<template data-no-match>" in html
+    assert '<section class="group"' in html
+    assert re.search(
+        r'<a class="pcard[^"]*" href="/produkter/\d+/"[^>]*>\s*<span class="nm">', html
+    )
+    assert re.search(
+        r'<a class="prow" href="/produkter/\d+/"[^>]*>\s*<span class="nm">', html
+    )
+    source = Path(finders.find("web/app.js")).read_text(encoding="utf-8")
+    for selector in re.findall(r'"(\[data-[a-z-]+\])"', source):
+        if selector != "[data-chart-frame]":
+            assert selector.strip("[]") in html, selector
+
+
 def test_the_week_texts_are_written_by_the_explanation_module_only():
     """AD-4: the templates hold no figure label, no progress text and no no-match text of
     their own, so a change of wording is one change in `explanation/week.py`."""
-    from pathlib import Path
-
     templates = (
         Path(__file__).resolve().parents[1] / "src" / "web" / "templates" / "web"
     )
@@ -662,4 +755,7 @@ def test_the_week_texts_are_written_by_the_explanation_module_only():
         "Start med",
     ):
         assert text not in placed, text
+    script = Path(finders.find("web/app.js")).read_text(encoding="utf-8")
+    for text in ("Ingen produkter passer", "Vis alle produkter", "Søk i produktene"):
+        assert text not in script, text
     assert week.TITLE == "Denne uken"

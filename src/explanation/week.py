@@ -15,6 +15,8 @@ from forecasting import display, trust
 from forecasting.horizon import horizon_weeks
 
 TITLE = "Denne uken"
+# UX-DR44: the skip link that opens the overview, as «Gå til produktet» does on a product screen.
+SKIP_LINK = "Gå til Denne uken"
 
 # UX-DR32: the two steps of the path while FR-30 is not built; step 1 is current on the
 # overview and step 2 opens the first product of the review.
