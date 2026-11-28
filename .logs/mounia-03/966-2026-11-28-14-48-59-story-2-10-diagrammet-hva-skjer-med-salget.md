@@ -125,3 +125,23 @@ Pushe story 2.10 og opprette PR med sporbarhet til rettelsene i `4be47a7`, `6562
 - Fletting av PR #52 venter på brukerens godkjenning; deretter settes story 2.10 til `done` når avslutningsloggen er ferdig.
 - iPhone 13 og VoiceOver for diagrammet er ikke testet; sesjonseksporten av story 2.10 gjenstår.
 - Utsatt fra andre review (uendret): tester for `asset`-taggens reserve, for `ABOVE_RIGHT` og `ABOVE`, og en test som knytter markørstiene i malen til konstantene; sammendraget og bildetekstene leser bare uke 1 (story 5.1).
+
+## 2026-11-28 kl. 16:27 — Mounia-03
+
+### Oppgave
+Flette PR #52 dersom alle påkrevde CI-kontroller var grønne på siste commit `0439928`, synkronisere lokal `main` med `origin/main` og bekrefte ren arbeidskopi, og deretter avslutte story 2.10 med korrekt BMAD-status, avslutningslogg og maskert sesjonseksport i en egen dokumentasjons-PR, med kjente begrensninger og prosessavvik bevart. Ikke starte story 2.11 eller kjøre `/clear` før story 2.10 er avsluttet.
+
+### Plan
+- Kontrollere CI og merge-tilstand, flette lokalt med `--no-ff` og noreply-adressen, pushe `main` over SSH, kontrollere CI på `main`.
+- Lage en dokumentasjonsgren fra `main` med `done`-status og oppdaterte logger, be brukeren kjøre `/export`, maskere eksporten og pushe en dokumentasjons-PR.
+
+### Resultat
+- **Fletting:** begge påkrevde jobbene var grønne på `0439928`; PR #52 er flettet i `097a317` (foreldre `bd4de17` og `0439928`, treet identisk med PR-hodet) og `main` er pushet over SSH. Lokal `main` er lik `origin/main`, og arbeidskopien var ren.
+- **CI på `main`:** kjøring 46159775051 på `097a317` er grønn med 1281 bestått og ingen hoppet over; `tests/test_app_shell.py` viste 25 bestått.
+- **Status:** sprintstatus og spesifikasjon er `done`. Kjente begrensninger og prosessavvik er bevart i QA-loggen og spesifikasjonen.
+- **Dokumentasjon:** `sprint-status.yaml`, spesifikasjonen, arbeidsloggen, KI-styringsloggen, QA-loggen, `issues.md` og denne loggen er oppdatert på grenen `docs/session-export-story-2-10`. Brukeren kjørte `/export`; eksporten ble flyttet til riktig sted, maskert og kontrollert mot dokumentasjonen, og ligger i dokumentasjons-PR-en sammen med oppdateringene.
+
+### Åpne punkter
+- Eksporten ble først lagret med et feil filnavn (skråstreker i navnet ga en dyp mappestruktur); det er rettet og beskrevet i QA-loggen.
+- iPhone 13 og VoiceOver for diagrammet er ikke testet.
+- Utsatt fra andre review (uendret): tester for `asset`-taggens reserve, for `ABOVE_RIGHT` og `ABOVE`, og en test som knytter markørstiene i malen til konstantene; sammendraget og bildetekstene leser bare uke 1 (story 5.1).
