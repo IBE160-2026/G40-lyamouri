@@ -103,3 +103,25 @@ Før SSH-push rette den mulige overlappingen mellom en tresifret akseverdi ved h
 - Sette story 2.10 til `done` når pull requesten er flettet, CI er grønn og avslutningsloggen er ferdig.
 - Den første CI-kjøringen for story 2.10: bekrefte at `node`-testen kjører og at hele pakken er grønn.
 - iPhone 13 og VoiceOver for diagrammet er ikke testet; sesjonseksporten av story 2.10 gjenstår.
+
+## 2026-11-28 kl. 16:21 — Mounia-03
+
+### Oppgave
+Pushe story 2.10 og opprette PR med sporbarhet til rettelsene i `4be47a7`, `6562cd2` og `72d60cd`, kontrollere CI (også at Node-testen kjørte), gjennomgå PR-resultatet, og deretter oppdatere dokumentasjonen (`issues.md`, `deferred-work.md`, QA-loggen) og PR-beskrivelsen med resultatet i én lokal commit som pushes til samme PR. Ikke flette, ikke sette storyen til `done`, ikke starte story 2.11.
+
+### Plan
+- Kontrollere at grenen var ren, pushe de sju commitene over SSH og opprette PR #52 med PR-tekst og en kommentar med alle funn og fix-commit.
+- Følge CI til den var ferdig og lese loggen for å bekrefte at Node-testen kjørte; gjennomgå filene i PR-en.
+- Oppdatere dokumentasjonen og PR-beskrivelsen, committe én gang, pushe, og kontrollere at CI fortsatt er grønn.
+
+### Resultat
+- **Pushet og PR:** de sju commitene (`4be47a7`, `55e18de`, `0d9d57e`, `6562cd2`, `fa20511`, `ad9c88b`, `72d60cd`) er pushet over SSH; PR #52 er åpen mot `main` (`MERGEABLE`, `CLEAN`).
+- **CI på `72d60cd`:** Tests and Ruff (kjøring 46158878170) er grønn med 1281 bestått og ingen hoppet over; Windows-jobben (46158878072) er grønn. `tests/test_app_shell.py` viste 25 bestått i loggen, og 25 tester samles lokalt, så Node-testen kjørte. Loggen viser prikker og ikke testnavn.
+- **PR-gjennomgang:** 28 filer, ingen uvedkommende filer, ingen stier eller hemmeligheter i diffen; ingen feil eller vesentlige mangler funnet.
+- **Dokumentasjon:** `issues.md` (punktet om første CI-kjøring er lukket), `deferred-work.md`, QA-loggen, spesifikasjonen, arbeidsloggen og denne loggen er oppdatert, og PR-beskrivelsen er oppdatert. Dokumentasjonen ligger i én lokal commit etter `72d60cd`, pushet til PR #52; hashen står i git-loggen og i PR-beskrivelsen.
+- **Ikke gjort:** ikke flettet, storyen står på `review`, story 2.11 er ikke startet.
+
+### Åpne punkter
+- Fletting av PR #52 venter på brukerens godkjenning; deretter settes story 2.10 til `done` når avslutningsloggen er ferdig.
+- iPhone 13 og VoiceOver for diagrammet er ikke testet; sesjonseksporten av story 2.10 gjenstår.
+- Utsatt fra andre review (uendret): tester for `asset`-taggens reserve, for `ABOVE_RIGHT` og `ABOVE`, og en test som knytter markørstiene i malen til konstantene; sammendraget og bildetekstene leser bare uke 1 (story 5.1).

@@ -1691,3 +1691,22 @@ Resten av forventningene (metoder, regler, KI-rolle, stack, README, depot) gjeld
 **Status tilbake til review.** Brukeren ba om at storyen settes tilbake til `review` til pull requesten er flettet, CI er grønn og avslutningsloggen er ferdig. Sprintstatusen står på `review` og spesifikasjonen på `in-review`. Den tidligere `done`-statusen var satt etter regelen i trinn 6 av BMAD Code Review og var et avvik fra praksisen i story 2.8 og 2.9; det er nå rettet tilbake.
 
 **Begrensninger.** Rettingen er ikke gjennomgått av en tredje review-runde (tester, mutasjoner og en tegnet side dekker den). Commit-hashen til rettingen kan ikke stå i dokumentene som er med i den samme commiten; den står i git-loggen og i sluttmeldingen. Den første CI-kjøringen, iPhone 13, VoiceOver og sesjonseksporten gjenstår som før.
+
+## 2026-11-28 – Push, pull request #52 og første CI-kjøring for story 2.10 (DR-9)
+
+**Hva som er gjort.** De sju lokale commitene (`4be47a7`, `55e18de`, `0d9d57e`, `6562cd2`, `fa20511`, `ad9c88b` og `72d60cd`) ble pushet over SSH til grenen `story/2-10-show-the-sales-history-and-the-forecast-in-a-chart-also-as-text` med brukerens godkjenning, og pull request #52 ble opprettet mot `main`. PR-teksten navngir `4be47a7`, `6562cd2` og `72d60cd` for de rettede funnene, og en kommentar viser alle funnene fra begge gjennomgangene med beslutning og commit.
+
+**CI-status (kontrollert mot GitHub, ikke antatt).**
+
+| Jobb | Kjøring | Resultat |
+|---|---|---|
+| Tests and Ruff (`ubuntu-24.04`) | 46158878170 på `72d60cd` | grønn på 1 minutt. `uv run pytest`: 1281 bestod og ingen ble hoppet over (1280 lokalt pluss Docker-testen, som kjører i CI). `ruff check` og `ruff format --check` er rene |
+| Setup on Windows without Docker | 46158878072 på `72d60cd` | grønn på 49 sekunder |
+
+PR-en er `MERGEABLE` og `CLEAN`, og 28 filer er endret uten uvedkommende filer. Det er første faktiske CI-kjøring for story 2.10.
+
+**Node-testen kjørte.** `tests/test_app_shell.py` viser 25 prikker uten hopp i loggen, og lokalt samles akkurat 25 tester i filen. Testen av scriptet er én av dem, og den kan ikke hoppes over når `CI` er satt (en manglende `node` ville gitt en rød jobb). Loggen viser prikker og ikke testnavn, så beviset er antallet, fraværet av hopp og at testen ikke kan hoppes over under CI; det er ikke et utskrevet testnavn. Det bekrefter dokumentasjonen om at runner-imaget har Node (Node.js 22 på `ubuntu-24.04`), som tidligere bare var dokumentasjon.
+
+**Rettelse av tidligere oppføringer.** Oppføringene over som sier at den første CI-kjøringen gjenstår (kontrollen mot Definition of Done, «Node i CI (kontrollert)» og begrensningene etter rettingene) var riktige da de ble skrevet og er ikke skrevet om; denne oppføringen erstatter dem. `issues.md`, `deferred-work.md` og spesifikasjonen er oppdatert.
+
+**Fortsatt gjenstår.** Flettingen (brukerens godkjenning), at storyen settes til `done` først etter flettingen, grønn CI og ferdig avslutningslogg, sesjonseksporten (`/export`), iPhone 13 og VoiceOver. Kontrasten er regnet ut og ikke målt med verktøy, og den originale sensorveiledningen ligger ikke i repoet. De tidligere prosessavvikene gjelder fortsatt.
