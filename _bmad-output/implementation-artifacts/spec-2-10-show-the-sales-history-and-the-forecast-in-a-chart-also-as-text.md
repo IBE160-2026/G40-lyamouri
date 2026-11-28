@@ -3,7 +3,7 @@ title: 'Story 2.10: Show the sales history and the forecast in a chart, also as 
 type: 'feature'
 created: '2026-11-28'
 baseline_commit: 'bd4de1774ede82dd8a480b4094c411e22c3efea9'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 2
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md']
@@ -104,6 +104,8 @@ The result already holds `sales`, `stockout_weeks`, `unusual_weeks`, `level_shif
 - Second-pass patches (2026-11-28): the six patches and choice A are done: the value axis repeated at the right edge (`right_tick_x`, a second `<text>` per tick and a second «Enheter per uke» in `_chart.html`), `pageTouched` replaced by `touchedFrames` (only events on a chart frame count), the `MIN_STEP` comment and the module docstring corrected, five test docstrings, and this spec. The `node` test fails instead of being skipped when `CI` is set. `uv run pytest` 1278 passed and 1 skipped (Docker), Ruff and `makemigrations --check` clean, run once on the final code; 45 mutations caught in all (4 on the new code); the pages were drawn and looked at (10012 with the repeated axis); the privacy scan of the added lines found no hits. Not done in a third review pass. Committed locally with the user's approval in `6562cd2` (code, tests, DESIGN.md and `EXPERIENCE.md`), then the spec and the documents in the next commit and the session log in the last; not pushed.
 
 - Right margin (2026-11-28, decision 8): the right margin of the chart is 24 as before and grows only when the labels at the right edge have three digits or more (`DOT_RADIUS` 4.5 + `TICK_CLEARANCE` 1.5 + 7 per digit + `RIGHT_TICK_GAP` 4, so 31 and 38.5 units for three and four digits), and the forecast area ends at the width. Nothing else moves: the weeks stand where they stood, and every chart with one- or two-digit labels is unchanged. Tests: `test_a_three_digit_value_at_the_right_edge_never_covers_the_last_point` (a forecast exactly on the gridline 100, and a last sales dot on it without a forecast) and `test_the_right_margin_grows_only_for_labels_of_three_digits_or_more`; 4 mutations, all caught (49 in all); the page was drawn and looked at. The full suite ran once afterwards: 1280 passed and 1 skipped (Docker), Ruff and `makemigrations --check` clean. The fix is in the local commit after `ad9c88b`, whose hash cannot stand in its own spec. Sprint status `review`, spec status `in-review`.
+
+- Merged (2026-11-28): PR #52 was merged locally with `git merge --no-ff` and the noreply address, as for Story 2.9, after both required CI jobs (Tests and Ruff, Setup on Windows without Docker) were green on the last commit `0439928`: merge commit `097a317` (parents `bd4de17` and `0439928`), pushed to `main` over SSH. CI on `main` (run 46159775051 on `097a317`) was green with 1281 passed and none skipped. The sprint status and this spec were set to `done` after the merge, with the green CI and the closing log, as the user's condition said (reversing the early `done` of the second review). The masked session export is `.logs/mounia-03/sessions/2-10-2026-11-28.txt` (in the last documentation PR). The known limitations and the process deviations are kept in the QA log and in the Review Triage Logs, unchanged: the first review was done by hand, the fixes are in three commits and not one per finding, `bmad-build` was not run as a skill, the original examiner guidelines are not in the repository, the iPhone 13 and VoiceOver were not tested, and the subagents could not be run synchronously.
 
 ## Spec Change Log
 
