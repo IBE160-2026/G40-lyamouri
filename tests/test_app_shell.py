@@ -5,7 +5,11 @@ The tests read the tokens from the DESIGN.md frontmatter, the design's single
 source, and use no database.
 """
 
+import json
+import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -253,7 +257,9 @@ def test_every_page_has_the_shell(template):
         '<meta name="viewport" content="width=device-width, initial-scale=1">', html
     )
     assertInHTML('<link rel="icon" href="data:,">', html)
-    assertInHTML('<link rel="stylesheet" href="/static/web/app.css">', html)
+    assert re.search(
+        r'<link rel="stylesheet" href="/static/web/app\.css\?v=\d+">', html
+    )
     assertInHTML(
         '<header class="app-header"><span class="wordmark">Prognose</span></header>',
         html,
@@ -387,3 +393,104 @@ def test_the_product_list_and_the_settings_bar_have_the_styles_of_the_design():
     assert rule(".settings-note")["margin-left"] == "auto"
     assert ".product-table" not in STYLESHEET.read_text(encoding="utf-8")
     assert "overflow" not in rule(".list-column")
+
+
+def test_a_static_file_has_its_modification_time_in_its_url(monkeypatch, tmp_path):
+    """AD-11, NFR-1 (the Safari test of Story 2.10): the `asset` tag gives the file's
+    modification time as its version, so a changed file has a new address and a browser
+    that cached the old one asks again."""
+    from web.templatetags import prognose
+
+    file = tmp_path / "app.js"
+    file.write_text("// one\n", encoding="utf-8")
+    monkeypatch.setattr(finders, "find", lambda path: str(file))
+
+    os.utime(file, (1_000_000_000, 1_000_000_000))
+    first = prognose.asset("web/app.js")
+    os.utime(file, (1_000_000_500, 1_000_000_500))
+    second = prognose.asset("web/app.js")
+
+    assert first == "/static/web/app.js?v=1000000000"
+    assert second == "/static/web/app.js?v=1000000500"
+    monkeypatch.undo()
+    real = prognose.asset("web/app.js")
+    assert (
+        real
+        == f"/static/web/app.js?v={int(os.stat(STYLESHEET.with_name('app.js')).st_mtime)}"
+    )
+
+
+def test_the_pages_ask_for_the_current_script_and_stylesheet_of_the_files(client):
+    """AD-11 (the Safari test of Story 2.10): the login page links the stylesheet with the
+    version of the file on disk."""
+    html = client.get("/").content.decode()
+
+    version = int(os.stat(STYLESHEET).st_mtime)
+    assert f'href="/static/web/app.css?v={version}"' in html
+
+
+# Runs the real app.js against a minimal document: one chart frame whose width grows between
+# the run of the script and the load of the page, and a reader who touches the chart or only
+# scrolls the page.
+DRIVER = """
+const vm = require("vm");
+const fs = require("fs");
+const source = fs.readFileSync(process.argv[1], "utf8");
+function run(steps) {
+  const windowListeners = {};
+  const frameListeners = {};
+  const frame = {
+    scrollLeft: 0,
+    scrollWidth: 1000,
+    addEventListener: (name, fn) => { frameListeners[name] = fn; },
+  };
+  const window = {
+    addEventListener: (name, fn) => { windowListeners[name] = fn; },
+    location: { reload() {} },
+  };
+  const document = { querySelectorAll: (selector) => (selector === "[data-chart-frame]" ? [frame] : []) };
+  vm.runInNewContext(source, { window, document });
+  const seen = [frame.scrollLeft];
+  for (const step of steps) {
+    if (step === "grow") frame.scrollWidth = 1500;
+    else if (step.startsWith("frame:")) frameListeners[step.slice(6)] && frameListeners[step.slice(6)]();
+    else windowListeners[step] && windowListeners[step]();
+    seen.push(frame.scrollLeft);
+  }
+  return seen;
+}
+console.log(JSON.stringify({
+  plain: run(["load"]),
+  grown: run(["grow", "load"]),
+  chartTouched: run(["frame:pointerdown", "grow", "load"]),
+  pageScrolled: run(["wheel", "grow", "load"]),
+}));
+"""
+
+
+# Where the CI runner has no node, the test must fail and not be skipped: the runner image
+# of ubuntu-24.04 documents Node.js, so a missing node there is a fault in the run.
+@pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"),
+    reason="node is not installed (a CI run fails instead of skipping)",
+)
+def test_the_script_scrolls_a_chart_frame_to_its_right_edge_unless_the_reader_has_touched_it():
+    """AD-11, NFR-6 (the Safari test of Story 2.10): the frame is scrolled to its right edge
+    when the script runs and again when the page has loaded, so a frame laid out later is
+    still opened at the newest weeks; a reader who touched the chart before the load is left
+    where they are, and a reader who only scrolled the page is not."""
+    result = subprocess.run(
+        ["node", "-e", DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["plain"] == [1000, 1000]
+    assert seen["grown"] == [1000, 1000, 1500]
+    # The scroll at the start is made before the reader can touch the chart; after the
+    # touch and the growth, the load leaves the frame where it was.
+    assert seen["chartTouched"] == [1000, 1000, 1000, 1000]
+    # A scroll of the page is not a touch of the chart, so the late scroll still happens.
+    assert seen["pageScrolled"] == [1000, 1000, 1000, 1500]

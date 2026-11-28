@@ -1429,3 +1429,284 @@ Deretter åpner iPhonen `http://172.20.10.x:8000/`. Variabelen gjelder bare for 
 
 **Eksporten er maskert.** Ti linjer er endret og alt annet er uendret (kontrollert mot en kopi av råeksporten): toppteksten (`~/G40-lyamouri` ble `<project-root>`), to stier til prosjektmappen (`<project-root>`), den midlertidige arbeidsmappen som eksporten har brutt over to linjer (`<scratchpad>`), og fem steder der nettverksadressen til Mac-en under iPhone-testen stod (`<lan-ip>`). Skanningen før maskering fant 2 linjer med stier til prosjektmappen, 1 med arbeidsmappen, 5 med nettverksadressen, `git@github.com` og `noreply@anthropic.com` (greit) og de to offentlige testpassordene fra README (`testbedrift-a` og `testbedrift-b`, som i eksportene fra story 2.7 og 2.8). Etter maskering er det null treff på stier, brukernavn, økt-ID-er, private IP-adresser, nøkler og e-postadresser (bortsett fra `noreply@anthropic.com` og `git@github.com`).
 
+
+## 2026-11-28 – Diagrammet «Hva skjer med salget?» i hodeløs Chrome (Story 2.10; FR-15 til FR-17, FR-25, NFR-1, NFR-6, NFR-7, NFR-11, UX-DR5, UX-DR7, UX-DR26, UX-DR27)
+
+**Hvorfor.** Hver side en story endrer, skal sjekkes ved 320 px, 390 × 844 og 820 × 1180 (NFR-6, UX-DR7). Diagrammet er bredere enn panelet for lange historier og skal ligge i en egen rulleramme, med etiketter og bildetekster som aldri blir mindre enn 12 og 13 px og tegnforklaringsikoner på 14 og 24 px.
+
+**Oppsett.** Claude tegnet sidene med Djangos testklient mot pytests egen testdatabase fylt med `load_seed` (dev-databasen ble ikke rørt): Strøsand 25 kg (10012, 104 uker med to utsolgte uker og en uvanlig uke), 10004 (nytt nivå), 10040 og 20018 uten prognose, og 20006 (tre utsolgte uker og nytt nivå). Sidene ble lagret som statisk HTML med appens eget stilark og det ekte `app.js` lagt inn, og målt i Chrome 120 i den gamle hodeløse modusen (`--headless=old`) med et lite måleskript som bare finnes i de lagrede kopiene. Den første målingen ble gjort før granskerne, den andre etter rettingene fra reviewen.
+
+**Resultat.** 5 sider × 4 størrelser (1366 × 640, 820 × 1180, 390 × 844 og 320 × 640) = 20 målinger, gjentatt etter reviewen med samme resultat:
+- Siden rullet aldri sidelengs, heller ikke med tabellen «Tabell med alle ukene i grafen» åpnet, og ingen element utenfor en rulleramme stakk ut.
+- Etikettene var 12 px og bildetekstene 13 px ved målestokk 1 (12,6 og 13,7 ved 1366 px, der et kort diagram fyller panelet), og tegnforklaringsikonene 14 × 14 og 24 × 14. Tegnforklaringen lå inne i panelet ved alle bredder.
+- Diagrammet er 1498 enheter bredt for 104 uker og 840 for korte historier, og rammen åpnet ved høyre kant med det ekte `app.js` i alle 20 tilfeller (for eksempel 1252 av 1498 ved 320 px).
+- Skjermbildene ved 1366 og 390 px ble sett på: markørene, broen over de utsolgte ukene, «Siste 12 uker», årstallet «1/2026», prognoseområdet med båndet og bildetekstene.
+
+**Funn.** Den første målingen ved 1366 px viste at panelet er 884 px bredt, mindre enn de 900 enhetene diagrammet var laget for. Rammen rullet 10 px da skriptet scrollet til høyre, og «Enheter per uke» ble kuttet i venstre kant. Minstebredden ble satt til 840 (se feillisten). Etter reviewen ble toppen av skalaen senket (`VALUE_TOP` 60) slik at en topp ikke møter etikettene «Siste 12 uker» og «De neste tre ukene», og siden ble sett på og målt på nytt.
+
+**Ikke gjort.** Safari på Mac er kontrollert av brukeren etterpå (se oppføringen om de manuelle kontrollene under). Den ekte iPhone 13 utgikk denne gangen og er ikke utført. Eksponentiell glatting og «uvanlige uker holdt utenfor» er bare sjekket med tester på en `CompanySettings`-rad og med `forecast_product`, fordi ingen skjerm kan endre innstillingene før Epic 3.
+
+## 2026-11-28 – Feil i KI-generert kode og tekst fra byggingen av story 2.10 (DR-9)
+
+**Hvordan det ble funnet.** Av testene, Ruff, mutasjonstestene og målingene i Chrome under byggingen av story 2.10 på grenen `story/2-10-show-the-sales-history-and-the-forecast-in-a-chart-also-as-text` (baseline `bd4de17`). Claude bygde inline, uten subagent.
+
+**Feilene som ble rettet.**
+
+| Feil | Funnet av | Retting | Commit |
+|---|---|---|---|
+| Diagrammet fikk minstebredden 900, men panelet er 884 px ved 1366 px. Skriptet rullet 10 px og kuttet y-aksens tittel | Skjermbildet i hodeløs Chrome | Minstebredde 840, og tallene rettet i `EXPERIENCE.md` og `DESIGN.md`; avviket fra den frosne delen er ført i spesifikasjonen og lagt fram for brukeren (AA-1) | `4be47a7` |
+| Claude brukte `sed -i` med `\b` på macOS. Den støtter ikke `\b`, så omdøpingen av de fem hjelpefunksjonene ble ikke gjort, og `-i` laget to bortkomne `-E`-filer i `src/explanation/` | `git diff --stat` (ingen endring) og `git status` | Omdøpingen ble gjort med `perl`, og de to filene ble slettet | `4be47a7` |
+| Claude endret tall i den frosne delen av spesifikasjonen (900 til 840) med en søk-og-erstatt, i strid med at den bare endres når brukeren reforhandler | Claude selv, da linjen ble lest | De to linjene ble satt tilbake til godkjent ordlyd, og avviket føres i Spec Change Log | `4be47a7` |
+| Testene regnet uker og posisjoner feil: utsolgte uker ga 0-baserte posisjoner, uke 47/2024 i stedet for 46/2024, og en prognose som ikke stemte med serien | Testene | Forventningene regnet ut på nytt fra serien og fra `week_at_position` | `4be47a7` |
+| En test leste `MIN_STEP` fra koden, så en mutasjon som satte steget til 6 ble bare fanget av en sidetest | Mutasjonstestene | Testene bruker tallet 12 | `4be47a7` |
+| Sidetesten for bildetekstene ble ikke satt inn, fordi Ruff hadde brutt signaturen til testen jeg søkte etter | Ruff (`web.chart` importert, ikke brukt) | Testen ble satt inn og kjørt | `4be47a7` |
+| Prompten til Edge Case Hunter hadde en skråstrek for mye i stien til diffen, som i story 2.8 og 2.9 | Claude selv, rett etter oppstart | En melding til den samme agenten rettet det før den rapporterte | (ikke i koden) |
+
+**Mutasjoner.** 25 mutasjoner under byggingen (en strokket linje, en manglende bro, en uvanlig uke tegnet fylt, «Siste 12 uker» på feil uke og ved 12 uker, årsmerket borte, etiketter som overlapper, båndet byttet om, prognosen koblet til feil uke, steget under 12, en prikk på en merket uke, salget borte fra merket, bildetekstregelen borte, for mange rutelinjer, en markør som mangler i tegnforklaringen, et tall formatert utenfor `display.py`, «brukt» i tabellen, samme tittel uten prognose, årstallet borte, en CSS-regel som treffer andre SVG-er, rammen uten tabulatorstopp, skriptet som ikke ruller, diagrammet foran tillitspanelet, og koordinater med komma), og 9 til på rettingene fra reviewen. Alle ble fanget av minst én test, og filene ble gjenopprettet og sammenlignet med kontrollsum.
+
+## 2026-11-28 – Feil i KI-generert kode og tekst fra BMAD Code Review av story 2.10 (DR-9)
+
+**Hvordan det ble funnet.** Av BMAD Code Review med fire uavhengige skrivebeskyttede granskere (Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor) på diffen mot `bd4de17` (104 kB). 38 funn i 28 grupper: 13 rettet, 2 utsatt, 1 valg for brukeren og 12 avvist (se «Review Triage Log» i spesifikasjonen).
+
+**Feilene som ble rettet.**
+
+| Feil | Funnet av | Retting | Commit |
+|---|---|---|---|
+| Bildetekstene til scenarioene ble plassert etter bare den nedre kanten av båndet, så et bredt scenario la dem oppå båndet | Blind Hunter og Edge Case Hunter | Begge kantene sjekkes med 6 px luft, og de nedre radene brukes når båndet når inn i begge | `4be47a7` |
+| Salget ved en uvanlig uke kunne dekke neste ukes markør når ukene ligger 12 px fra hverandre | Blind Hunter og Edge Case Hunter | Teksten utelates når neste uke har markør og steget er kortere enn teksten; tabellen og sammendraget har salget | `4be47a7` |
+| Toppen av skalaen lå på y 34, der en topp møtte «Siste 12 uker» og «De neste tre ukene» | Edge Case Hunter | `VALUE_TOP` 60, og en test | `4be47a7` |
+| Malen hadde posisjonene 276, 46, 56, 8, 18, 42, 40 og 16 som geometrien også definerer | Blind Hunter | `Frame` i `web/chart.py` | `4be47a7` |
+| Et diagram uten prognose ga plass til et prognoseområde som var tomt | Blind Hunter | Bredden følger siste uke og høyre marg uten prognose | `4be47a7` |
+| Ingen sidetest viste at diagrampanelet har setningen og ingen figur, tegnforklaring eller tabell for et produkt uten salgsuker, og ingen viste rekkefølgen og den fete «Normal» | Verification Gap, Acceptance Auditor og Blind Hunter | To sidetester | `4be47a7` |
+| `.legend svg` navnga en SVG med elementnavn, i strid med kravet, og testen av CSS leste kommentarer som velgere | Acceptance Auditor og Blind Hunter | `.legend-icon`, og testen fjerner kommentarer og forbyr velgere med `svg` under `.chart` og `.legend` | `4be47a7` |
+| `line-height` på SVG-tekst har ingen virkning; kommentarene sa «1:1» der SVG-en også kan skaleres opp; malens kommentar sa at all tekst kommer fra `explanation/`; markørtypene har ikke en kommentar om at de er adskilte | Blind Hunter | Linjene og kommentarene rettet | `4be47a7` |
+
+**Avgjort av brukeren (28. november 2026): alternativ A.** AA-1 og AA-4: den frosne delen av spesifikasjonen er endret til tallene fra byggingen (840 opp til 49 uker, rundt 1500 for 104, og stegformelen) og til to titler. Alternativ B (tilbake til 900 og én tittel) ble avvist, fordi 900 ga en ramme som rullet 10 px og kuttet aksetittelen ved 1366 px.
+
+**Utsatt.** To: at sammendraget og bildetekstene leser bare uke 1 mens bildet tegner hver ukes eget scenario (må endres sammen med båndet i story 5.1), og at skriptet som åpner rammen ved høyre kant bare er testet som kildetekst (det finnes ingen JavaScript-test; hodeløs Chrome kjørte det i 20 av 20 målinger, og Safari-kontrollen er i testplanen).
+
+**Avvist.** 12 grupper, blant dem: at `.chart + .sheet` mangler (begge er `.panel`, så `.panel + .panel` gir luften), at en tallmerking på seks sifre ville bli kuttet (tallene har ingen tusenskille), at et innebygd `style` ville bli blokkert av en policy (prosjektet har ingen), at rulleregionene mangler en fokusstil (den globale regelen dekker dem, som i story 2.9), at `coordinate` kan skrive «-0.0» (en posisjon er aldri negativ), at en historikk uten siste datauke gir en `TypeError` (den finnes alltid når det finnes uker), og at skalaen kan ha to rutelinjer i stedet for tre eller fire.
+
+**Merknad om prosessen.** Granskerne leste og rapporterte bare. Claude sammenlignet kontrollsummen av alle filer i `src`, `tests`, `_bmad-output` og `docs` før og etter reviewen, og den var identisk. Bare Acceptance Auditor fikk spesifikasjonen, slik skillen sier. Blind Hunter skrev «17 funn» men listet 18, som i story 2.9 sa den 12 og listet 13; tallene her er av det som ble listet.
+
+## 2026-11-28 – Kontroll av story 2.10 mot Definition of Done, lærerens tilbakemeldinger og sensorveiledningen
+
+**Hva som ble kontrollert mot hva.** Claude leste `Rules for every story` og rutinene for KI-økter og kodegjennomgang i `epics.md`, DR-5, DR-7, DR-8, DR-9, NFR-1, NFR-4, NFR-6, NFR-7 og NFR-11 i PRD-en, lærerens tilbakemelding på PRD-en (`tilbakemelding-prd.md`, lest i sin helhet) og kriteriene fra sensorveiledningen slik `review-sensorveiledning.md` gjengir dem. **Ikke verifisert mot originalen:** den originale sensorveiledningen og lærerens tilbakemelding på briefen ligger ikke i repoet som fulltekst (veiledningen er bare gjengitt i et sammendrag, og briefens tilbakemelding ble bare lest i begynnelsen). Kontrollen under bygger derfor på repoets egne gjengivelser og kan ikke vise at originalteksten er fulgt.
+
+**Definition of Done og reglene for hver story.**
+
+| Krav | Status | Bevis eller merknad |
+|---|---|---|
+| Egen gren | Oppfylt | `story/2-10-show-the-sales-history-and-the-forecast-in-a-chart-also-as-text` fra `bd4de17` |
+| Tester, Ruff og `makemigrations --check` lokalt | Oppfylt | 1276 tester bestod og 1 ble hoppet over (Docker), Ruff og `makemigrations --check` er rene. Hele suiten ble kjørt én gang etter de siste kodeendringene (rettingene etter den manuelle testen), etter at en tidligere kjøring med 1274 hadde gått før de små endringene i `VALUE_TOP` og docstringene |
+| Tester og Ruff i CI | **Ikke verifisert** | CI kjører først på pull requesten, som ikke finnes ennå |
+| Ingen utkommentert, ubrukt eller duplisert kode | Oppfylt, med forbehold | Ruff (F401, F841) er ren, en kontroll av alle navn på modulnivå i de to nye modulene fant ingen ubrukte, og en søk fant ingen utkommentert kode. Ingen verktøy for duplisert kode er kjørt |
+| Statustabell og berørte dokumenter oppdatert | Oppfylt | `statustabell.md`, `qa-logg.md`, `ki-styringslogg.md`, `arbeidslogg.md`, `sprint-status.yaml`, spesifikasjonen, `EXPERIENCE.md`, `DESIGN.md`, arkitekturspinen og `deferred-work.md`. `issues.md` følger med `sesjonslogg` ved avslutningen |
+| Pull request med story, FR-n, hva som er testet og BMAD Code Review | **Delvis** | Reviewen er gjort og ført (38 funn, avgjørelser i Review Triage Log), og alle rettingene ligger i kodecommiten. Pull requesten og kommentaren finnes ikke ennå (venter på brukerens godkjenning av push) |
+| Små commits som pushes underveis (DR-7) | **Delvis** | Tre lokale commits på én dag (kode og tester, spesifikasjon og dokumenter, sesjonslogg), godkjent av brukeren. Ikke pushet, og ikke små commits underveis |
+| Feil i KI-generert kode og tekst i QA-loggen (DR-9) | Oppfylt | To oppføringer for story 2.10; commit-hashen `4be47a7` er ført i alle rader (alle rettingene ligger i én kodecommit) |
+| Hver test navngir FR-n, E-n eller NFR, DR og AD (DR-5, D-10) | Oppfylt | Alle 47 testene i `test_chart.py` og `test_chart_text.py` og alle de nye sidetestene har det i docstringen (kontrollert med et skript; 16 hadde det bare i modulens docstring og ble rettet) |
+| Ingen forventet verdi hardkodet (AD-17) | **Delvis** | Posisjonene og verdiene for E1, E3, E8, E15, E16 og E19 leses fra regnearket. Sidetestene for Strøsand 25 kg har tallene fra den godkjente mockupen (15,8, 14,3 og 12,9) og et sammendrag skrevet ut; avviket er avvist som AA-7 med begrunnelse |
+| Ny rute eller liste utvider tokontotesten (FR-2) | Oppfylt | Ingen ny rute; `test_the_chart_is_built_from_each_companys_own_product` |
+| Sider sjekket ved 320 px, 390 × 844 og 820 × 1180 | Oppfylt i nettleserens responsive visning, ikke på enhet | Hodeløs Chrome: 20 målinger, gjentatt etter reviewen og en tredje gang (24 målinger) etter rettingene etter den manuelle testen. Safari på Mac er kontrollert av brukeren 28. november ved 320, 390, 820 og 1366 px for 10012. Den ekte iPhone 13 utgikk denne gangen og er **ikke utført** |
+| Tekst fra `explanation/` og tall fra `display.py` (AD-3, AD-4) | Oppfylt | Vaktene i `test_no_formatting_outside_the_core.py` og `test_core_imports.py` består. Faste etiketter i malen står i meldingskatalogen |
+| Prompter og KI-økter lagret (DR-5, NFR-4) | **Ikke gjort ennå** | Brukeren kjører `/export` etter økta, og Claude maskerer den og fører den inn. Økta ble startet ved å navngi storyen |
+| Personvern i det som skal committes (NFR-4) | Oppfylt for endringene | En skanning av de 2220 tilføyde linjene og de nye filene fant null treff på stier, e-postadresser, private IP-adresser, nøkler og brukernavn. Skanningen av hele historikken er story 4.4 |
+
+**Kravene til diagrammet.**
+
+| Krav | Status | Bevis eller merknad |
+|---|---|---|
+| NFR-1: ingen CDN, bibliotek, script eller bilde i diagrammet | Oppfylt | `test_the_chart_needs_no_script_library_address_or_image` |
+| NFR-7: markørene skilles på form, ikke bare farge, og en tegnforklaring | Oppfylt | Firkant, to trekanter og rombe i tester og tegnforklaringen; hul og fylt trekant er forskjellige tegninger |
+| NFR-11: tekstalternativ, tastatur og kontrast | Delvis verifisert | Tittel, sammendrag og tabell er testet. Rulleregionene har tabulatorstopp (testet). Fokusringen er bekreftet av brukeren i Safari på tabellkontrollen og på diagramrammen. **Ikke verifisert:** skjermleser er ikke prøvd eller meldt |
+| Kontrast, WCAG 2.2 AA | Regnet ut, ikke målt med verktøy | Tekst: blekk 16,1:1, dempet 6,97:1 og turkis 5,68:1 på hvitt, blekk 14,75:1 og turkis 5,19:1 på prognoseflaten. Grafikk (3:1): rød 6,57:1, rav 7,41:1, prognoselinjen på båndet 4,46:1. **Under 3:1 etter designet (DESIGN.md):** grunnlinjen (2,35:1) og rutenettet og linjen «Siste 12 uker» (1,36:1). De er dekor, og verdiene står i tekst, men om sensor godtar det er ikke verifisert |
+| NFR-6: ingen sidelengs rulling, tastatur | Oppfylt automatisk | Målingene; Safari og iPhone er ikke gjort |
+| NFR-8: antall spørringer | Oppfylt | Den eksisterende testen for 50 produkter × 104 uker består uendret |
+
+**Lærerens tilbakemelding på PRD-en (`tilbakemelding-prd.md`).**
+- **4.4 (konsekvenser, ikke adjektiver) og NFR-6:** diagrammets konsekvens er målt: siden ruller ikke sidelengs, etikettene er 12 og 13 px og alle kontroller nås med tastatur. At «ingen tekst overlapper» er verifisert for aksetikettene med en breddeanslag (7 enheter per tegn) og ved at tre sider ble sett på, ikke ved en måling av alle tekstene.
+- **4.2 (tallene i forklaringen er mekaniske):** sammendraget og bildetekstene bygger bare på tall fra `ProductResult` gjennom `display.py` (tester av hele sammendraget). Selve malforklaringen er story 2.12.
+- **7.2 (hvem har rett når appen og regnearket er uenige):** posisjonene og verdiene for E-eksemplene leses fra regnearket og sammenlignes med diagrammet (innen 0,05 px, fordi regnearket har tre desimaler). Ved avvik er regelen å regne for hånd og føre det her, og ingen avvik oppstod.
+- **7.1 (hva får dere til å forkaste KI-forslag):** KI-styringsloggen, oppføring 47, og Review Triage Log med 12 avviste funn med begrunnelse.
+- **Punktene 4.1 og 4.3 (omfang og prioriteter)** gjelder ikke denne storyen. Tilbakemeldingen på briefen ble ikke lest i sin helhet.
+
+**Sensorveiledningens kriterier (slik repoet gjengir dem), for story 2.10.**
+
+| Kriterium (vekt) | Hva story 2.10 bidrar med | Ikke gjort eller ikke verifisert |
+|---|---|---|
+| 1 Prosess og KI-styring (30 %) | Spesifikasjon, beslutninger, Review Triage Log, KI-styringslogg (oppføring 47), QA-logg og arbeidslogg | Commits, pull request og kommentar per funn, sesjonseksport og `issues.md` mangler til etter godkjenning |
+| 2 Funksjonalitet og omfang (20 %) | FR-15 til FR-17 og FR-25 har markørene og diagrammet; hele Must-delen av story 2.10 er bygd | Statusene står som «delvis bygd» til Safari- og iPhone-kontrollene er meldt og resten av Epic 2 og 3 er bygd |
+| 3 Kvalitetssikring og testing (15 %) | 82 nye tester, 34 mutasjoner (alle fanget), BMAD Code Review med fire granskere | CI på pull requesten, og de manuelle testene |
+| 4 Design og brukeropplevelse (10 %) | Form, tilgjengelighet og responsivitet er testet og målt | Safari, iPhone, synlig fokusring og skjermleser |
+| 5 Kodekvalitet og arkitektur (10 %) | Ren funksjon for geometrien, tekster i `explanation/`, delte hjelpefunksjoner, Ruff | Ingen verktøy for duplisert kode |
+| 6 README og kjørbarhet (10 %) | README er ikke endret; appen startes som før | README oppdateres i story 4.1, og skal da nevne diagrammet bare om den beskriver skjermene |
+| 7 Ryddighet i repoet (5 %) | Bare kildefiler og dokumenter er nye; de to bortkomne `-E`-filene er slettet; ingen byggeartefakter eller hemmeligheter i endringene | Hele historikken skannes i story 4.4 |
+
+## 2026-11-28 – Manuelle kontroller av diagrammet i Safari (Story 2.10; FR-15 til FR-17, FR-25, NFR-6, NFR-7, NFR-11; DR-9)
+
+**Oppsett.** Claude startet appen lokalt (`runserver --insecure` på 127.0.0.1:8000) mot den seedede databasen og oppga adressen, innloggingene og produktene. Brukeren utførte kontrollene i Safari på Macen og meldte resultatene i chat. Safari-versjonen og macOS-versjonen ble ikke oppgitt av brukeren. Claude leste de installerte versjonene fra systemet (Safari 18.6 på macOS 15.6.1); det er ikke bekreftet at det var disse som kjørte testene. **Den ekte iPhone 13 utgikk denne gangen og er ikke utført.**
+
+**Resultat, slik brukeren meldte det.**
+
+| Produkt | Kontrollert | Resultat |
+|---|---|---|
+| 10012 Strøsand 25 kg (A) | 320, 390, 820 og 1366 px | Markørene, scenarioene, tegnforklaringen og vannrett rulling fungerer. Tabellen kan åpnes. Fokusringen er bekreftet på både tabellkontrollen og diagramrammen. **Avvik:** ved innlasting viste diagrammet eldre uker i stedet for prognosen; manuell rulling fungerte |
+| 10004 (A) | markørene | Tre markører for nytt nivå |
+| 10025 (A) | uvanlige uker | Uke 43 og 44 med salgstallene 50 og 52 synlige |
+| 10040 (A) | uten prognose | Bare salgshistorikk, ingen prognoseflate |
+| 20006 (B) | utsolgte uker og nytt nivå | Fungerer |
+| 20018 (B) | utsolgt i siste uke | Fungerer, uten prognose |
+
+**Ikke meldt:** skjermleser (VoiceOver), og Tab-rekkefølgen utover fokusringen på de to kontrollene.
+
+**Retest etter rettingen (28. november 2026), meldt av brukeren: bestått.** Testbedrift A, produkt 10012, med vanlig Cmd + R (ikke hard reload): grafen åpnet automatisk ved uke 45 med prognosen for uke 46 til 48 synlig, uten manuell sidelengs rulling. Det bekrefter at de versjonerte adressene (og det mer robuste scriptet) virker i Safari, og gjør årsaken om en eldre `app.js` i hurtigbufferen sannsynlig, men viser ikke hvilken av de to rettingene som virket, og at årsaken var hurtigbufferen er fortsatt en slutning og ikke en måling. Retesten omfattet bare 10012 i Safari på Mac; ingen annen bredde, og ikke iPhone 13, som utgikk.
+
+## 2026-11-28 – Feil funnet av den manuelle testen og rettelsene av story 2.10 (DR-9)
+
+**Hvordan det ble funnet.** Av brukerens manuelle test i Safari (se over), og av å sammenligne en reviewretting med epicens krav etter brukerens spørsmål.
+
+| Feil | Funnet av | Retting | Commit |
+|---|---|---|---|
+| Den automatiske rullingen ved innlasting virket ikke i Safari: 10012 viste eldre uker. Mest sannsynlig årsak (ikke bevist i Safari): `app.js` og `app.css` leveres bare med `Last-Modified`, uten `Cache-Control` eller `ETag`, så nettleseren beholder en kopi i en tiendedel av filens alder uten å spørre. `app.js` var sist endret for dager siden (story 1.8) og stilarket for få minutter siden, så Safari hentet det nye stilarket og beholdt det gamle scriptet uten diagramrullingen. Claude hadde målt scriptet bare i hodeløs Chrome på lagrede sider (20 av 20 målinger), som ikke har noen hurtigbuffer av en eldre fil, og hadde derfor ikke sett feilen | Brukerens manuelle test | `asset`-taggen legger filens endringstid på adressen (`app.js?v=…`) for både stilarket og scriptet, scriptet ruller også når siden er lastet og lar en leser som har rørt siden være i fred, og tester kjører det ekte scriptet i `node` (tre atferder), sjekker taggen og at siden lenker til versjonen på disken. Verifisert over HTTP mot den kjørende serveren (versjonen er filens endringstid, og adressen leverer det nye scriptet), i hodeløs Chrome (24 målinger) og **i Safari av brukeren (retest bestått: 10012, Cmd + R, åpnet ved uke 45 med prognosen synlig)** | `4be47a7` |
+| Reviewrettingen som skjulte salget ved en uvanlig uke ved siden av en merket uke (ved 12 px) avvek fra epicens «hver uvanlig uke en rav trekant med salgsverdien» (FR-16) og DESIGN.md | Brukerens spørsmål, og en sammenligning med `epics.md` | Salget står alltid synlig, på første side der det ikke dekker en annen markør (høyre, venstre, over til venstre, over til høyre, over), funnet med en kollisjonskontroll på markørenes bokser. Tre tester (to naboer, en utsolgt-firkant på én og begge sider, E8) og mutasjoner. De to nabotrekantene overlapper hverandre fortsatt med 8 px ved 12 px steg, fordi trekanten er 20 px bred etter designet | `4be47a7` |
+| Etikettplasseringen «over» kolliderte med en høyere nabotrekant i den første versjonen | Testen av at etiketten ikke dekker noen markør | Kollisjonskontrollen i stedet for en fast regel | `4be47a7` |
+| To sjekker i kollisjonskoden (etikett mot etikett, og grensene til venstre og oppe) var ikke nåbare med realistiske data, og mutasjoner på dem overlevde | Mutasjonstestene | Koden ble fjernet i stedet for beholdt | `4be47a7` |
+| En test sjekket at den versjonerte adressen leverer filen, men testklienten serverer ikke statiske filer | Testkjøringen | Den delen ble tatt ut og verifisert mot den kjørende serveren | `4be47a7` |
+| Vakten som lar leseren være i fred etter en berøring ble bare testet som kildetekst, og en mutasjon overlevde | Mutasjonstestene | Atferdstesten i `node` | `4be47a7` |
+
+**Mutasjoner.** 7 nye på rettingene (etiketten alltid til høyre, uten kontroll mot markører, skjult, adressen uten versjon, med en fast versjon, scriptet uten rulling ved lasting og uten vakten etter en berøring), alle fanget til slutt. Til sammen 41 fanget, og 2 som overlevde ble fjernet sammen med koden de gjaldt.
+
+**Avgjort av brukeren (28. november 2026).** At salget ved en uvanlig uke skal bli stående synlig hvis epicen krever det, uten overlapping: epicen krever det, så det ble gjort. Se spesifikasjonen (beslutning 6).
+
+## 2026-11-28 – Faktisk BMAD-bruk, lærerens tilbakemelding og sensorgrunnlaget ved avslutningen av story 2.10
+
+**Retesten og de åpne reviewpunktene.** Brukerens retest i Safari bestod (10012, vanlig Cmd + R: grafen åpnet ved uke 45 med prognosen synlig). Alle funn fra BMAD Code Review har en lukket rute: 13 grupper rettet, 2 utsatt (sammendraget som leser bare uke 1, til story 5.1 i `deferred-work.md`, og scriptet som nå testes i `node`), AA-1 og AA-4 avgjort av brukeren (alternativ A), 12 avvist med begrunnelse, og MT-1 og MT-2 rettet og kontrollert av brukeren. FR-16 (salget ved hver uvanlig uke): epicen krever verdien, den første reviewrettingen som skjulte den er erstattet, og verdien står synlig (brukeren så 50 og 52 ved 10025 i Safari). Sprintstatusen står på `review` og spesifikasjonen på `in-review` til pull requesten er flettet og CI er grønn, som for story 2.8 og 2.9.
+
+**Hva som faktisk er brukt av BMAD.**
+
+| Del av arbeidsflyten | Faktisk bruk | Begrensning |
+|---|---|---|
+| `bmad-build` (spesifikasjon, godkjenning, bygging, sprintsynk) | Spesifikasjonen følger malen til `bmad-build` (frossen intensjon, grenser, matrise, Code Map, oppgaver, Implementation Notes, Spec Change Log, Review Triage Log), brukeren godkjente den og alle valg før bygging, og sprintstatusen ble satt etter `sync-sprint-status.md` (`in-progress` og `review`) | **Skillen ble ikke startet** (verken med Skill-verktøyet eller med ruteporten og trinnfilene). Arbeidsflyten ble fulgt for hånd i innhold og artefakter |
+| `bmad-code-review` (fire lag) | Diffen (104 kB, 2188 linjer) ble skrevet til fil, lagene ble hentet med `resolve_customization.py`, promptene er skillens, fire underagenter leste bare (kontrollsummen av treet var identisk før og etter), og triagen ga verdikt, gruppering og ruting som i trinn 3, med `deferred-work.md` for utsatte funn | **Skillen ble ikke startet.** Underagentene var `general-purpose` med `model: "sonnet"`, et alias som ikke er bekreftet som 5.5, mens trinn 2 krever samme modellnivå som økta. De ble kjørt som bakgrunnsagenter og ikke synkront. Trinn 1 og 4 stopper for brukerens valg; her gjaldt brukerens forhåndsgodkjenning («Apply every patch» i praksis). Funnene står i spesifikasjonens Review Triage Log (prosjektets format) og ikke i en egen `### Review Findings`-del. Ingen claims-fil, fordi det ikke fantes commits å lese |
+| Rutinen for kodegjennomgang i `epics.md` | Steg 1 (reviewen er kjørt før flettingen), steg 4 (QA-logg og KI-styringslogg) | Steg 2 (kommentar i pull requesten) gjenstår, fordi pull requesten ikke finnes. Steg 3 («hver retting er en ny commit») er **ikke fulgt**: alle rettingene ligger i én kodecommit, og kommentaren vil navngi den for hvert funn. Steg 5 (fletting når CI er grønn) gjenstår |
+| Rutinen for KI-økter | Økta ble startet ved å navngi storyen, KI-styringsloggen og QA-loggen er ført fortløpende | Eksporten med `/export`, maskeringen og innføringen av den gjenstår (brukerens `/export`) |
+
+**Lærerens tilbakemelding og sensorgrunnlaget.** Lærerens tilbakemelding på PRD-en (`tilbakemelding-prd.md`) er lest i sin helhet, og tilbakemeldingen på briefen bare i begynnelsen. Begge er formative og gjelder planleggingsdokumentene, ikke koden. Punktene som gjelder story 2.10 er kontrollert i oppføringen over (konsekvenser som kan testes for NFR-6, tall i teksten fra resultatet, regnearket som fasit og KI-styringsloggen). **Den originale sensorveiledningen ligger ikke i repoet**; bare kriteriene slik `review-sensorveiledning.md` gjengir dem er brukt. Kontrollen mot dem kan derfor ikke vise at originalen er fulgt.
+
+**Begrensninger som gjelder ved avslutningen.**
+- CI er ikke kjørt (den kjører på pull requesten), og pull requesten finnes ikke.
+- Ingenting er pushet. Historikken for story 2.10 er tre lokale commits på én dag, ikke små commits underveis (DR-7).
+- Den ekte iPhone 13 og VoiceOver er ikke testet. Retesten i Safari gjelder bare 10012, og Safari-versjonen er ikke oppgitt av brukeren.
+- At hurtigbufferen var årsaken til feilen i Safari er en slutning som retesten støtter, ikke en måling.
+- BMAD-skillene `bmad-build` og `bmad-code-review` ble ikke kjørt som skiller (se tabellen).
+- Kontrasten er regnet ut og ikke målt med verktøy, og grunnlinjen og rutenettet ligger under 3:1 etter DESIGN.md.
+- Eksponentiell glatting og «uvanlige uker holdt utenfor» (den hule trekanten) er bare testet automatisk, til Epic 3 lar innstillingene endres.
+- Sesjonseksporten gjenstår.
+
+## 2026-11-28 – BMAD Code Review som skille, andre gjennomgang av story 2.10, og samsvar med lærerkravene (DR-9)
+
+**Hvorfor.** Før SSH-push ba brukeren om at BMAD-arbeidsflyten og lærerkravene skal være sikret. Den første gjennomgangen ble gjort for hånd (se «Faktisk BMAD-bruk» over), og rettingene etter den (plasseringen av salget, `asset`-taggen og scriptet) ble aldri gjennomgått av noen uavhengig. Claude kjørte derfor `bmad-code-review` som skille på grenen slik den er committet. Ingen eksisterende commit er endret, og ingen historikk er skrevet om.
+
+**Hva som opprinnelig ble gjort manuelt, og hva som nå er gjort som skille.**
+
+| Steg | Første gjennomgang (manuelt, tidligere i økta) | Andre gjennomgang (skillen, nå) |
+|---|---|---|
+| Aktivering (løs workflow-blokken, last konfigurasjon, hils) | Ikke gjort; lagene ble hentet med `resolve_customization.py` | Gjort: blokken løst (ingen prepend- eller append-steg, ingen persistente fakta), `_bmad/bmm/config.yaml` lastet (norsk, dokumentspråk engelsk), brukeren hilst |
+| Trinn 1: mål, diff, claims, spesifikasjon, størrelse, sjekkpunkt | Diffen av arbeidskopien mot `bd4de17` (104 kB, ikke committet, ingen claims-fil), spesifikasjonen gitt til Acceptance Auditor | Gjort: `git diff main...HEAD` for `src`, `tests` og planleggingsdokumentene (19 filer, 2677 linjer, 124,6 kB), claims-filen er de tre commit-meldingene, spesifikasjonen med `epic-2-context.md`, kontrollsum av 279 filer. **Avvik:** diffen er avgrenset til kode, tester og de tre planleggingsdokumentene (ikke hele grenen), og sjekkpunktet ble ikke stoppet for en egen bekreftelse, fordi brukerens melding ble regnet som svaret |
+| Trinn 2: fire lag, samme modellnivå, synkront | Fire `general-purpose`-agenter med `model: "sonnet"` (et alias, ikke bekreftet som 5.5), i bakgrunnen | Fire agenter uten modellovertyring (arver økta). Feilmeldingen fra rate limit viser `claude-sonnet-5-5` som modellen som ble sendt til API-et, og alle fire rapporterte `claude-sonnet-5-5` selv. **Ikke synkront:** Agent-verktøyet starter underagenter i bakgrunnen og har ingen blokkerende modus. Alle fire stoppet på en rate limit (429) og ble gjenopptatt fra lagrede transkripsjoner med `SendMessage`; innholdet var uendret (kontrollsummen identisk) |
+| Trinn 3: triage (verdikt, gruppering, ruting) | Gjort for hånd for 38 funn | Gjort for 31 funn i 22 grupper, med verifikasjon av de avgjørende påstandene (skalaen gir to rutelinjer ved maks 9 og 10, prognoseflaten er 169 px, testoppgaven er `[ ]`, fem testdocstringer mangler beskrivelse, CI har ingen `setup-node`) |
+| Trinn 4: skriv funn til spesifikasjonen, utsatte til `deferred-work.md`, la brukeren avgjøre | Funnene i «Review Triage Log» (prosjektets format) | Gjort: «Review Triage Log, second pass», fem utsatte funn i `deferred-work.md`. **Ikke ferdig:** to valg og seks rettinger venter på brukerens beslutning (trinn 4.4 og 4.5) |
+| Trinn 6: statussynk | `review` | Ikke endret. Skillen ville satt storyen til `in-progress` mens valg og rettinger er åpne; sprintstatusen står på `review` til brukeren har valgt, som for story 2.8 og 2.9 til flettingen |
+
+**Resultat av andre gjennomgang.** 31 funn (Blind Hunter 12, Edge Case Hunter 9 med to krav, Verification Gap 3, Acceptance Auditor 7) i 22 grupper: 2 valg for brukeren, 6 rettinger, 5 utsatt og 9 avvist. Ingen funn er høyt. Det viktigste: (1) verdiaksen og enhetsangivelsen ligger inne i den rullede SVG-en og er ute av syne når rammen åpner ved de nyeste ukene (valg: gjenta aksen ved høyre kant, en fast akse utenfor rammen, eller beholde det); (2) den frosne teksten sier «tre eller fire rutelinjer» og «174 bred» der koden gir to til fire og 169 (som mockupen), og skal rettes til koden eller omvendt; (3) `node`-testen av scriptet hoppes over uten `node`, og CI har ingen `setup-node` (utsatt, og en endring i en workflow krever SSH-push); (4) en retting av `pageTouched` (bare berøring inne i diagramrammen skal stoppe den sene rullingen). Ingenting er rettet i koden ennå.
+
+**Avvik som ikke kan rettes i ettertid (uten å skrive om historikken, som ikke er tillatt).**
+1. Den første gjennomgangen ble gjort for hånd og på en ikke-committet arbeidskopi, og kan ikke gjøres om til en skillekjøring. Rettingene etter den er først gjennomgått nå.
+2. Modellnivået til underagentene i den første gjennomgangen (`sonnet`-alias) er ikke bekreftet og kan ikke bekreftes nå. Den andre gjennomgangen er bekreftet som `claude-sonnet-5-5` ut fra feilmeldingen og agentenes egen rapport.
+3. Alle rettingene fra den første gjennomgangen og fra den manuelle testen ligger i én kodecommit, `4be47a7`, ikke én commit per funn (rutinen i `epics.md`, steg 3). Pull request-kommentaren navngir `4be47a7` for hvert funn. Historikken for story 2.10 er tre commits på én dag (DR-7), ikke små commits underveis.
+4. `bmad-build` er ikke kjørt for denne storyen; spesifikasjonen følger malen, men ruteporten og trinnfilene er ikke utført.
+5. Commit-meldingen til `4be47a7` sier at salget står «på første side der det ikke dekker en annen markør». Det stemmer, bortsett fra når alle fem plasseringer er blokkert (reserven «over» sjekkes ikke). Meldingen kan ikke endres.
+6. Skillens krav om synkron kjøring kan ikke oppfylles med Agent-verktøyet i denne økta (begge gjennomgangene).
+7. Sesjonseksporten av story 2.10 (`/export`) er ikke gjort.
+
+**Lærerens tilbakemeldinger.** Lest i sin helhet: tilbakemeldingen på PRD-en (`tilbakemelding-prd.md`), tilbakemeldingen på briefen (`tilbakemelding-product-brief.md`) og avklaringen om publisering (`avklaring-publisering-2026-11-19.md`, som er gjengitt med gruppens egne ord og ikke et sitat). Lest, men med linjer avkortet til 300 til 420 tegn og for `reconcile-tilbakemelding-prd.md` bare de første 140 linjene: de avledede dokumentene `extract-teacher-feedback.md`, `reconcile-teacher-feedback.md` og `reconcile-tilbakemelding-prd.md`. Ikke lest: sesjonsloggen om PRD-tilbakemeldingen (`990-…`). Tilbakemeldingene gjelder briefen og PRD-en, ikke koden, så de kan bare sjekkes mot forventningene de ga:
+- **#12 (hva planleggeren ser: et diagram med historikk og tre scenarioer):** bygget (diagrammet), og FR-25 sin overskrift og øvre kant ligger over bretten ved 1366 × 640 (kontrollert nå i hodeløs Chrome).
+- **#7 og #8 (fasit mot håndregning):** posisjonene og verdiene for E1, E3, E8, E15, E16 og E19 leses fra regnearket i testene.
+- **#1 (tall fra kode, ikke fra en språkmodell):** sammendraget og bildetekstene bygger bare på `ProductResult` gjennom `display.py`; ingen språkmodell er med.
+- **#28 (sporbarhet):** hver test navngir FR, E, NFR eller AD; statustabellen, spesifikasjonen og loggene sporer FR til story og test.
+- **PRD-tilbakemeldingens 4.4 (konsekvenser, ikke adjektiver):** målt ved fire bredder; skjermleser er ikke prøvd.
+- **7.2 (hvem har rett når appen og regnearket er uenige):** regnearket er fasit; ingen avvik oppstod.
+Resten av forventningene (metoder, regler, KI-rolle, stack, README, depot) gjelder planleggingsfasen eller andre stories.
+
+**Sensorgrunnlaget.** Den originale sensorveiledningen ligger ikke i repoet, og denne kontrollen **påstår ikke** at den er sjekket. Bare kriteriene og vektene slik `review-sensorveiledning.md` og lærerens brief-tilbakemelding gjengir dem er brukt. For story 2.10: prosess og KI-styring (30 %) har spesifikasjon, to review-runder, KI-styringslogg og QA-logg, men svak commit-rytme (DR-7, advarselen «mesteparten av koden i få commits»); kvalitetssikring (15 %) har tester, mutasjoner, to reviewer og manuelle kontroller med dato og skjermstørrelser, men Safari-versjonen er ikke oppgitt og skjermleser og iPhone 13 er ikke testet; design (10 %) har form som ikke bare er farge, tekstalternativ, fokusring bekreftet i Safari og FR-25 over bretten, men kontrast er regnet ut og ikke målt med verktøy; kodekvalitet (10 %) har en ren funksjon for geometrien, tester som navngir kravet og Ruff, men utsatte punkter (malen dupliserer geometri); README (10 %) og ryddighet (5 %) er upåvirket eller uten funn.
+
+## 2026-11-28 – Rettelser etter andre BMAD Code Review, kontroll av Node i CI og resten av lærermaterialet (Story 2.10; DR-9)
+
+**Brukerens valg.** Alternativ A for verdiaksen (skalaen og «Enheter per uke» gjentas ved høyre kant), og at den frosne spesifikasjonsteksten rettes til koden (to til fire rutelinjer, prognoseflate 169 px). Brukeren ba om alle seks rettingene samlet.
+
+**Feilene fra den andre gjennomgangen som er rettet.**
+
+| Feil | Funnet av | Retting | Commit |
+|---|---|---|---|
+| Verdiaksen og enhetsangivelsen lå inne i den rullede SVG-en og var ute av syne når rammen åpnet ved de nyeste ukene. Claude hadde sett at aksetittelen ble kuttet, men ikke vurdert at hele skalaen forsvinner ved prognosen | Blind Hunter (andre gjennomgang) | Aksen gjentas ved høyre kant (`right_tick_x`, 4 enheter fra kanten); geometritest, sidetest og to mutasjoner, begge fanget; siden tegnet og sett på | `6562cd2` |
+| `pageTouched` ble satt av enhver hjul-, tast- eller pekerhendelse på vinduet, så en vertikal rulling av siden avbrøt den sene rullingen | Edge Case Hunter | Bare hendelser på en diagramramme teller (`touchedFrames`); `node`-testen har fire tilfeller (uten berøring, ramme som vokser, berørt ramme, bare sidescroll) og to mutasjoner, begge fanget | `6562cd2` |
+| Kommentaren sa at markørene ved 12 px «holdes fra hverandre», men trekanten (20 px) og rombene (14 px) kan overlappe en nabo med opptil 8 px | Blind Hunter | Kommentaren og DESIGN.md rettet | `6562cd2` |
+| Modul-docstringen sa at geometrien «ikke leser noen innstilling», men den leser `unusual_weeks_included` fra `result.settings` | Blind Hunter og Edge Case Hunter | «Ingen Django-innstilling» | `6562cd2` |
+| Fem testdocstringer hadde et krav og ingen beskrivelse (Claudes egen retting av DR-5 hadde bare satt inn kravet), og en hadde samme setning to ganger | Blind Hunter | Beskrivelser | `6562cd2` |
+| Spesifikasjonen hadde testoppgaven som `[ ]`, `review_loop_iteration` 0 og en Code Map som nevnte tre testfiler som ikke er utvidet | Acceptance Auditor | Rettet i spesifikasjonen (ikke i koden) | neste commit |
+| Den frosne teksten sa «tre eller fire rutelinjer» og «174 bred» | Acceptance Auditor | Rettet til koden og mockupen (brukerens godkjenning) | neste commit |
+
+**Node i CI (kontrollert).** CI-jobben kjører på `ubuntu-24.04` (`.github/workflows/ci.yml`), og `windows-setup.yml` kjører ikke `pytest`. Runner-imagets dokumentasjon (`actions/runner-images`, `Ubuntu2404-Readme.md`) oppgir Node.js 22.23.5 (image 20261122.23.1; hentet med WebFetch, som oppsummerer siden). Det er dokumentasjon og **ikke en faktisk CI-kjøring**, og den første CI-kjøringen for story 2.10 gjenstår. Testen av scriptet feiler nå i stedet for å hoppes over når `CI` er satt og `node` mangler (kontrollert lokalt: `CI=true` uten `node` på stien gir `FileNotFoundError`, uten `CI` gir hopp). Ingen workflow er endret, så `setup-node` er ikke lagt til.
+
+**Resten av lærermaterialet.** Lærerens egne tekster er lest i sin helhet: `tilbakemelding-prd.md` (12. november), `tilbakemelding-product-brief.md` (6. oktober) og `avklaring-publisering-2026-11-19.md` (gruppens gjengivelse av beskjeden på Canvas, ikke et sitat). De tre analysene gruppen har laget av dem er lest, men med avkortede linjer i `extract-teacher-feedback.md` og `reconcile-teacher-feedback.md` (300 til 420 tegn per linje); `reconcile-tilbakemelding-prd.md` er nå lest til slutten (linje 140 til 209 med 900 tegn per linje), og sesjonsloggen om PRD-tilbakemeldingen (`990-…`) er lest (linjer avkortet til 700 tegn). Det ga ingen nye krav for story 2.10. Det som gjelder er uendret: NFR-6 (ved 800 px ingen overlapping eller avkuttet tekst, og brede tabeller kan rulle i egen ramme, som diagramrammen gjør), tall i tekst fra resultatet, og fasit fra regnearket. FR-25 sin «alle aktive varsler» og SM-10 (to personer utenfor gruppen skal kunne forklare «lav») hører til andre stories (2.5, 2.7 og 4.2).
+
+**Sensorgrunnlaget.** Uendret: den originale sensorveiledningen ligger ikke i repoet og er ikke påstått kontrollert; bare kriteriene slik repoets gjengivelser viser dem er brukt.
+
+**Kontroller etter rettingene.** Hele testpakken kjørt én gang på den endelige koden: 1278 bestod og 1 ble hoppet over (Docker), Ruff og `makemigrations --check` er rene. 4 nye mutasjoner, alle fanget (45 til sammen). Personvernskanning av de stagede linjene: null treff.
+
+**Prosessavvik, ærlig.**
+- De seks rettingene og den gjentatte aksen er ikke gjennomgått av en tredje review-runde. De er dekket av tester, mutasjoner, en tegnet side og dokumentasjonen over.
+- (Omgjort samme dag, se oppføringen under: storyen står på `review` igjen.) Sprintstatusen og spesifikasjonen er satt til `done` etter regelen i trinn 6 av skillen (alle valg og rettinger er løst, ingen uløste høye eller middels funn). Det avviker fra praksisen i story 2.8 og 2.9, der `done` kom etter flettingen. Pull request, CI og fletting har ikke skjedd, og hvis CI feiler går statusen tilbake til `in-progress`.
+- De tidligere avvikene gjelder fortsatt og kan ikke rettes uten å skrive om historikken: den første gjennomgangen ble gjort for hånd, rettingene fra den første gjennomgangen og fra den manuelle testen ligger i én commit (`4be47a7`), commit-meldingen til `4be47a7` er upresis i ett tilfelle, og kravet om synkron kjøring av underagenter kan ikke oppfylles med Agent-verktøyet. Rettingene etter den andre gjennomgangen ligger i en egen commit (`6562cd2`), slik at de kan spores.
+- Sesjonseksporten av story 2.10 er ikke gjort.
+
+## 2026-11-28 – Overlapp mellom tresifret akseverdi og siste punkt, og storyen tilbake til review (Story 2.10; DR-9)
+
+**Hvorfor.** Før SSH-push ba brukeren om at den mulige overlappingen mellom en tresifret akseverdi ved høyre kant og det siste prognosepunktet rettes, uten å endre grafens øvrige utforming, med en målrettet regresjonstest. Feilen var kjent som en liten kosmetisk rest etter at aksen ble gjentatt ved høyre kant (andre review, alternativ A), men ikke rettet.
+
+**Feilen og rettingen.**
+
+| Feil | Funnet av | Retting | Commit |
+|---|---|---|---|
+| En merking på tre sifre (21 px) ved høyre kant rakk inn over det siste prognosepunktet (radius 4,5) når prognosen lå på en rutelinje, for eksempel prognose 100 mot rutelinjen 100. To sifre (14 px) passet akkurat i marginen på 24, tre eller fire gjorde det ikke. Det samme gjaldt det siste salgspunktet uten prognose | Claude selv, ved å se på det tegnede resultatet av alternativ A; omtalt som en kjent rest i den andre gjennomgangen | Høyre marg er 24 som før og vokser bare når merkingene trenger det (4,5 + 1,5 + 7 per siffer + 4, altså 31 for tre sifre), og prognoseflaten slutter ved bredden. Ukeposisjonene og alle diagrammer med ett eller to sifre er uendret | den lokale commiten etter `ad9c88b` |
+
+**Regresjonstest og kontroller.**
+- `test_a_three_digit_value_at_the_right_edge_never_covers_the_last_point`: en prognose på 100 som ligger nøyaktig på rutelinjen 100, og et siste salgspunkt på den uten prognose; boksene til merkingene ved høyre kant overlapper ikke prikken.
+- `test_the_right_margin_grows_only_for_labels_of_three_digits_or_more`: marginen er 24 for to sifre og 31 og 38,5 for tre og fire; flaten slutter ved bredden, og ukene står der de stod. Det er kontrollen av at ingenting annet endres.
+- Fire mutasjoner, alle fanget (49 til sammen): den gamle faste marginen (overlappen kommer tilbake), flaten som slutter før bredden, en alltid bred marg (endrer tosifrede diagrammer), og ingen klaring.
+- Siden ble tegnet og sett på for prognose 100 på rutelinjen 100: merkingen «100» står til høyre for prikken uten å dekke den. Klaringen er 1,5 px, den samme som tosifrede merkinger allerede har, så gapet er knapt.
+- Hele testpakken kjørt én gang etter rettingen: 1280 bestod og 1 ble hoppet over (Docker), mot 1278 før; Ruff og `makemigrations --check` er rene; personvernskanning av de stagede linjene: se under.
+
+**Status tilbake til review.** Brukeren ba om at storyen settes tilbake til `review` til pull requesten er flettet, CI er grønn og avslutningsloggen er ferdig. Sprintstatusen står på `review` og spesifikasjonen på `in-review`. Den tidligere `done`-statusen var satt etter regelen i trinn 6 av BMAD Code Review og var et avvik fra praksisen i story 2.8 og 2.9; det er nå rettet tilbake.
+
+**Begrensninger.** Rettingen er ikke gjennomgått av en tredje review-runde (tester, mutasjoner og en tegnet side dekker den). Commit-hashen til rettingen kan ikke stå i dokumentene som er med i den samme commiten; den står i git-loggen og i sluttmeldingen. Den første CI-kjøringen, iPhone 13, VoiceOver og sesjonseksporten gjenstår som før.
+
+## 2026-11-28 – Push, pull request #52 og første CI-kjøring for story 2.10 (DR-9)
+
+**Hva som er gjort.** De sju lokale commitene (`4be47a7`, `55e18de`, `0d9d57e`, `6562cd2`, `fa20511`, `ad9c88b` og `72d60cd`) ble pushet over SSH til grenen `story/2-10-show-the-sales-history-and-the-forecast-in-a-chart-also-as-text` med brukerens godkjenning, og pull request #52 ble opprettet mot `main`. PR-teksten navngir `4be47a7`, `6562cd2` og `72d60cd` for de rettede funnene, og en kommentar viser alle funnene fra begge gjennomgangene med beslutning og commit.
+
+**CI-status (kontrollert mot GitHub, ikke antatt).**
+
+| Jobb | Kjøring | Resultat |
+|---|---|---|
+| Tests and Ruff (`ubuntu-24.04`) | 46158878170 på `72d60cd` | grønn på 1 minutt. `uv run pytest`: 1281 bestod og ingen ble hoppet over (1280 lokalt pluss Docker-testen, som kjører i CI). `ruff check` og `ruff format --check` er rene |
+| Setup on Windows without Docker | 46158878072 på `72d60cd` | grønn på 49 sekunder |
+
+PR-en er `MERGEABLE` og `CLEAN`, og 28 filer er endret uten uvedkommende filer. Det er første faktiske CI-kjøring for story 2.10.
+
+**Node-testen kjørte.** `tests/test_app_shell.py` viser 25 prikker uten hopp i loggen, og lokalt samles akkurat 25 tester i filen. Testen av scriptet er én av dem, og den kan ikke hoppes over når `CI` er satt (en manglende `node` ville gitt en rød jobb). Loggen viser prikker og ikke testnavn, så beviset er antallet, fraværet av hopp og at testen ikke kan hoppes over under CI; det er ikke et utskrevet testnavn. Det bekrefter dokumentasjonen om at runner-imaget har Node (Node.js 22 på `ubuntu-24.04`), som tidligere bare var dokumentasjon.
+
+**Rettelse av tidligere oppføringer.** Oppføringene over som sier at den første CI-kjøringen gjenstår (kontrollen mot Definition of Done, «Node i CI (kontrollert)» og begrensningene etter rettingene) var riktige da de ble skrevet og er ikke skrevet om; denne oppføringen erstatter dem. `issues.md`, `deferred-work.md` og spesifikasjonen er oppdatert.
+
+**Fortsatt gjenstår.** Flettingen (brukerens godkjenning), at storyen settes til `done` først etter flettingen, grønn CI og ferdig avslutningslogg, sesjonseksporten (`/export`), iPhone 13 og VoiceOver. Kontrasten er regnet ut og ikke målt med verktøy, og den originale sensorveiledningen ligger ikke i repoet. De tidligere prosessavvikene gjelder fortsatt.
