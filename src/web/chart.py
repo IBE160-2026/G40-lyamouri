@@ -34,6 +34,10 @@ PLOT_LEFT = 56
 # The value axis is repeated at the right edge, so the scale stays in view when the frame opens at
 # the newest weeks; its labels end this far from the edge.
 RIGHT_TICK_GAP = 4
+# The labels at the right edge keep at least this far from the last point, a dot of this radius
+# (the template draws it with r="4.5"), so a label of three digits or more never covers it.
+DOT_RADIUS = 4.5
+TICK_CLEARANCE = 1.5
 FIRST_X = 64
 MIN_WIDTH = 840
 # FR-25, UX-DR26: the weeks are never closer than this, so the dots of neighbouring weeks stay
@@ -336,8 +340,12 @@ def chart_geometry(result, axis_history, axis_forecast):
         recent_x = (xs[-RECENT_WEEKS - 1] + xs[-RECENT_WEEKS]) / 2
 
     region = None
-    # Room for the forecast area only when there is a forecast.
-    right = AREA_RIGHT + (HORIZON_WEEKS * FORECAST_STEP if forecast else 0)
+    # The right margin is AREA_RIGHT, and wider only when the labels at the right edge need it: two
+    # digits fit in it, three or more would reach the last point. Room for the forecast area only
+    # when there is a forecast.
+    tick_width = CHAR_WIDTH * max(len(tick.text) for tick in ticks)
+    margin = max(AREA_RIGHT, DOT_RADIUS + TICK_CLEARANCE + tick_width + RIGHT_TICK_GAP)
+    right = margin + (HORIZON_WEEKS * FORECAST_STEP if forecast else 0)
     width = max(MIN_WIDTH, last_x + right)
     if forecast:
         fx = [last_x + FORECAST_STEP * number for number in range(1, HORIZON_WEEKS + 1)]
@@ -355,7 +363,7 @@ def chart_geometry(result, axis_history, axis_forecast):
         )
         region = ForecastGeometry(
             area_left=last_x + AREA_GAP,
-            area_right=fx[-1] + AREA_RIGHT,
+            area_right=fx[-1] + margin,
             line=line,
             connector=(points[-1], line[0]),
             band=upper + tuple(reversed(lower)),

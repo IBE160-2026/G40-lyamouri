@@ -136,6 +136,90 @@ def test_the_value_axis_has_its_right_edge_place_inside_the_picture():
         assert geometry.right_tick_x > max(p.x for line in geometry.lines for p in line)
 
 
+def tick_boxes_at_the_right_edge(geometry):
+    """The boxes of the labels at the right edge: CHAR_WIDTH per digit wide, ending at
+    `right_tick_x`, from 10 above to 2 below their baseline, which is 4 below the gridline."""
+    boxes = []
+    for tick in geometry.ticks:
+        width = chart.CHAR_WIDTH * len(tick.text)
+        top = tick.y + 4 - 10
+        boxes.append(
+            (geometry.right_tick_x - width, top, geometry.right_tick_x, top + 12)
+        )
+    return boxes
+
+
+def dot_box(point):
+    return (
+        point.x - chart.DOT_RADIUS,
+        point.y - chart.DOT_RADIUS,
+        point.x + chart.DOT_RADIUS,
+        point.y + chart.DOT_RADIUS,
+    )
+
+
+def test_a_three_digit_value_at_the_right_edge_never_covers_the_last_point():
+    """FR-25, NFR-11 (Story 2.10, after the second review): with a forecast exactly on a gridline
+    of three digits, or a last sales week on one, the labels at the right edge keep clear of
+    the last forecast dot and of the last sales dot."""
+    # Eight weeks of 100 units give a forecast of 100, which lies on the gridline 100.
+    with_forecast = geometry_of(result_of_units([100] * 8))
+    # The last two weeks are the only valid ones, so there is no forecast, and the last
+    # sales dot lies on the gridline 100 as well.
+    without_forecast = geometry_of(
+        result_of_units([100] * 104, stockouts=tuple(range(1, 103)))
+    )
+
+    last = with_forecast.forecast.line[-1]
+    assert last.y == pytest.approx(
+        next(t.y for t in with_forecast.ticks if t.text == "100")
+    )
+    assert [t.text for t in with_forecast.ticks][-1] == "150"
+    assert not [
+        box
+        for box in tick_boxes_at_the_right_edge(with_forecast)
+        if overlaps(box, dot_box(last))
+    ]
+    assert without_forecast.forecast is None
+    last = without_forecast.lines[-1][-1]
+    assert last.y == pytest.approx(
+        next(t.y for t in without_forecast.ticks if t.text == "100")
+    )
+    assert not [
+        box
+        for box in tick_boxes_at_the_right_edge(without_forecast)
+        if overlaps(box, dot_box(last))
+    ]
+
+
+def test_the_right_margin_grows_only_for_labels_of_three_digits_or_more():
+    """FR-25, UX-DR26: nothing else in the chart changes. A chart with two-digit labels keeps
+    the margin of 24, and a chart with three or four digits widens only the right margin, so
+    the weeks stand where they stood and the area ends at the width."""
+    two = geometry_of(result_of_units([10 + n % 3 for n in range(104)]))
+    three = geometry_of(result_of_units([100 + n % 3 for n in range(104)]))
+    four = geometry_of(result_of_units([1000 + n % 3 for n in range(104)]))
+
+    def margin(geometry):
+        return geometry.forecast.area_right - geometry.forecast.line[-1].x
+
+    assert [margin(two), margin(three), margin(four)] == [
+        chart.AREA_RIGHT,
+        chart.DOT_RADIUS
+        + chart.TICK_CLEARANCE
+        + 3 * chart.CHAR_WIDTH
+        + chart.RIGHT_TICK_GAP,
+        chart.DOT_RADIUS
+        + chart.TICK_CLEARANCE
+        + 4 * chart.CHAR_WIDTH
+        + chart.RIGHT_TICK_GAP,
+    ]
+    for geometry in (two, three, four):
+        assert geometry.forecast.area_right == geometry.width
+        assert geometry.lines[0][0].x == chart.FIRST_X
+        assert geometry.lines[0][-1].x == two.lines[0][-1].x
+
+
 def test_the_values_are_drawn_on_the_scale_of_the_ticks():
     """FR-25: a week's height is its units on the axis that the chart labels."""
     result = result_of_case("E1")

@@ -81,3 +81,25 @@ Fullføre story 2.10 helt etter den andre BMAD Code Review: alternativ A for ver
 - Sesjonseksporten av story 2.10 (`/export`, kjøres av brukeren; Claude maskerer og fører den inn i en siste dokumentasjons-PR).
 - En tresifret verdimerking ved høyre kant kan berøre den siste prognoseprikken når prognosen ligger nøyaktig på den rutelinjen; ikke rettet.
 - Utsatt fra andre review (uendret): tester for `asset`-taggens reserve, for `ABOVE_RIGHT` og `ABOVE`, og en test som knytter markørstiene i malen til konstantene; sammendraget og bildetekstene leser bare uke 1 (story 5.1).
+
+## 2026-11-28 kl. 16:08 — Mounia-03
+
+### Oppgave
+Før SSH-push rette den mulige overlappingen mellom en tresifret akseverdi ved høyre kant og det siste prognosepunktet, uten å endre grafens øvrige utforming, med en målrettet regresjonstest. Sette story 2.10 tilbake til `review` til pull requesten er flettet, CI er grønn og avslutningsloggen er ferdig. Dokumentere, kjøre nødvendige kontroller og lage én lokal commit uten å endre tidligere commits. Ingen push eller PR.
+
+### Plan
+- Gjøre høyre marg avhengig av bredden til merkingene (bare tre sifre eller mer gir en bredere marg), og la prognoseflaten slutte ved bredden.
+- Regresjonstester for prognose og siste salgspunkt på en rutelinje med tre sifre, og for at alt annet er uendret; mutasjoner; se på det tegnede resultatet.
+- Sprintstatus og spesifikasjon tilbake til `review`; dokumentere i spesifikasjonen (beslutning 8), QA-loggen, KI-styringsloggen, arbeidsloggen, DESIGN.md og `EXPERIENCE.md`; hele testpakken, Ruff, migreringssjekken og personvernskanning før commit.
+
+### Resultat
+- **Rettet:** høyre marg er 24 som før og vokser bare når merkingene trenger det (31 for tre sifre, 38,5 for fire). Ukeposisjonene og alle diagrammer med ett eller to sifre er uendret. Klaringen til prikken er 1,5 px, den samme som tosifrede merkinger har.
+- **Tester:** to nye regresjonstester, fire nye mutasjoner (alle fanget, 49 til sammen), siden tegnet og sett på. Hele pakken kjørt én gang etter rettingen: 1280 bestod og 1 ble hoppet over, Ruff og `makemigrations --check` er rene.
+- **Status:** sprintstatus `review`, spesifikasjon `in-review`. Den tidligere `done`-statusen var satt etter regelen i trinn 6 av BMAD Code Review og er omgjort.
+- **Commit:** én lokal commit etter `ad9c88b` med rettingen og dokumentasjonen, inkludert denne loggseksjonen og `issues.md` (brukeren ba om én commit); hashen står i git-loggen. Tidligere commits er urørt: `4be47a7`, `55e18de`, `0d9d57e`, `6562cd2`, `fa20511` og `ad9c88b`. Ikke pushet.
+- **Lukket i `issues.md`:** punktet om tresifret verdimerking mot det siste prognosepunktet.
+
+### Åpne punkter
+- Sette story 2.10 til `done` når pull requesten er flettet, CI er grønn og avslutningsloggen er ferdig.
+- Den første CI-kjøringen for story 2.10: bekrefte at `node`-testen kjører og at hele pakken er grønn.
+- iPhone 13 og VoiceOver for diagrammet er ikke testet; sesjonseksporten av story 2.10 gjenstår.

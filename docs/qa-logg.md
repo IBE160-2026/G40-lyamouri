@@ -1667,6 +1667,27 @@ Resten av forventningene (metoder, regler, KI-rolle, stack, README, depot) gjeld
 
 **Prosessavvik, ærlig.**
 - De seks rettingene og den gjentatte aksen er ikke gjennomgått av en tredje review-runde. De er dekket av tester, mutasjoner, en tegnet side og dokumentasjonen over.
-- Sprintstatusen og spesifikasjonen er satt til `done` etter regelen i trinn 6 av skillen (alle valg og rettinger er løst, ingen uløste høye eller middels funn). Det avviker fra praksisen i story 2.8 og 2.9, der `done` kom etter flettingen. Pull request, CI og fletting har ikke skjedd, og hvis CI feiler går statusen tilbake til `in-progress`.
+- (Omgjort samme dag, se oppføringen under: storyen står på `review` igjen.) Sprintstatusen og spesifikasjonen er satt til `done` etter regelen i trinn 6 av skillen (alle valg og rettinger er løst, ingen uløste høye eller middels funn). Det avviker fra praksisen i story 2.8 og 2.9, der `done` kom etter flettingen. Pull request, CI og fletting har ikke skjedd, og hvis CI feiler går statusen tilbake til `in-progress`.
 - De tidligere avvikene gjelder fortsatt og kan ikke rettes uten å skrive om historikken: den første gjennomgangen ble gjort for hånd, rettingene fra den første gjennomgangen og fra den manuelle testen ligger i én commit (`4be47a7`), commit-meldingen til `4be47a7` er upresis i ett tilfelle, og kravet om synkron kjøring av underagenter kan ikke oppfylles med Agent-verktøyet. Rettingene etter den andre gjennomgangen ligger i en egen commit (`6562cd2`), slik at de kan spores.
 - Sesjonseksporten av story 2.10 er ikke gjort.
+
+## 2026-11-28 – Overlapp mellom tresifret akseverdi og siste punkt, og storyen tilbake til review (Story 2.10; DR-9)
+
+**Hvorfor.** Før SSH-push ba brukeren om at den mulige overlappingen mellom en tresifret akseverdi ved høyre kant og det siste prognosepunktet rettes, uten å endre grafens øvrige utforming, med en målrettet regresjonstest. Feilen var kjent som en liten kosmetisk rest etter at aksen ble gjentatt ved høyre kant (andre review, alternativ A), men ikke rettet.
+
+**Feilen og rettingen.**
+
+| Feil | Funnet av | Retting | Commit |
+|---|---|---|---|
+| En merking på tre sifre (21 px) ved høyre kant rakk inn over det siste prognosepunktet (radius 4,5) når prognosen lå på en rutelinje, for eksempel prognose 100 mot rutelinjen 100. To sifre (14 px) passet akkurat i marginen på 24, tre eller fire gjorde det ikke. Det samme gjaldt det siste salgspunktet uten prognose | Claude selv, ved å se på det tegnede resultatet av alternativ A; omtalt som en kjent rest i den andre gjennomgangen | Høyre marg er 24 som før og vokser bare når merkingene trenger det (4,5 + 1,5 + 7 per siffer + 4, altså 31 for tre sifre), og prognoseflaten slutter ved bredden. Ukeposisjonene og alle diagrammer med ett eller to sifre er uendret | den lokale commiten etter `ad9c88b` |
+
+**Regresjonstest og kontroller.**
+- `test_a_three_digit_value_at_the_right_edge_never_covers_the_last_point`: en prognose på 100 som ligger nøyaktig på rutelinjen 100, og et siste salgspunkt på den uten prognose; boksene til merkingene ved høyre kant overlapper ikke prikken.
+- `test_the_right_margin_grows_only_for_labels_of_three_digits_or_more`: marginen er 24 for to sifre og 31 og 38,5 for tre og fire; flaten slutter ved bredden, og ukene står der de stod. Det er kontrollen av at ingenting annet endres.
+- Fire mutasjoner, alle fanget (49 til sammen): den gamle faste marginen (overlappen kommer tilbake), flaten som slutter før bredden, en alltid bred marg (endrer tosifrede diagrammer), og ingen klaring.
+- Siden ble tegnet og sett på for prognose 100 på rutelinjen 100: merkingen «100» står til høyre for prikken uten å dekke den. Klaringen er 1,5 px, den samme som tosifrede merkinger allerede har, så gapet er knapt.
+- Hele testpakken kjørt én gang etter rettingen: 1280 bestod og 1 ble hoppet over (Docker), mot 1278 før; Ruff og `makemigrations --check` er rene; personvernskanning av de stagede linjene: se under.
+
+**Status tilbake til review.** Brukeren ba om at storyen settes tilbake til `review` til pull requesten er flettet, CI er grønn og avslutningsloggen er ferdig. Sprintstatusen står på `review` og spesifikasjonen på `in-review`. Den tidligere `done`-statusen var satt etter regelen i trinn 6 av BMAD Code Review og var et avvik fra praksisen i story 2.8 og 2.9; det er nå rettet tilbake.
+
+**Begrensninger.** Rettingen er ikke gjennomgått av en tredje review-runde (tester, mutasjoner og en tegnet side dekker den). Commit-hashen til rettingen kan ikke stå i dokumentene som er med i den samme commiten; den står i git-loggen og i sluttmeldingen. Den første CI-kjøringen, iPhone 13, VoiceOver og sesjonseksporten gjenstår som før.
