@@ -65,4 +65,4 @@
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-11-go-through-the-weeks-products-and-find-a-product-quickly.md`
   summary: Announce the result of the search filter to screen readers (a live region that stays in the page and is filled by `app.js`), and check it in VoiceOver.
-  evidence: BH-1 of the build review: the script shows «Ingen produkter passer søket.» by removing `hidden`, which a screen reader may not announce (WCAG 4.1.3); marked unverified because no screen reader was run.
+  evidence: BH-1 of the build review: the script shows «Ingen produkter passer søket.» by removing `hidden`, which a screen reader may not announce (WCAG 4.1.3); marked unverified because no screen reader was run. Closed on 2026-11-28: the code review of Story 2.11 judged it a markup defect (no `role`), and it was patched in the story (a `role="status"` region that the script fills).
