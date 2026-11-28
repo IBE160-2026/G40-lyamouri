@@ -45,6 +45,8 @@ Build the pure forecasting core and the screens on top of it, so that the purcha
 - Screens show texts verbatim from the Message Catalogue in EXPERIENCE.md; all text is Norwegian bokmål; everything works without scripts, by keyboard, and never by color alone (WCAG 2.2 AA).
 - The overview groups products with «Denne uken» first and is the only place that sorts them; the product screen shows the decision panel, the trust panel, the calculation lines and the chart with its text alternative.
 - Stockout weeks, unusual weeks and level-shift weeks each get their own chart marker, explained in the legend.
+- `app.js` is the one optional script (AD-11): it reloads a page restored from the back/forward cache and scrolls the chart frame to its newest weeks; the stylesheet and script are linked through the `asset` tag with the file's modification time as a version. Every page must work without it, and each new duty is recorded in AD-11's change log.
+- The product list sits beside the product on the product screen; until Story 2.11 `/produkter/` is a one-column page that holds only the list. The overview, the review sequence, the week figures and the previous and next product already come from `build_overview`.
 
 ## Cross-Story Dependencies
 

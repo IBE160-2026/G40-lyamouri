@@ -1,0 +1,15 @@
+{# The place in the review and the way to the neighbours in the product header (UX-DR34, UX-DR35). The progress is only for «Bestill snart» and «Uten prognose», its text comes ready from explanation/week.py (AD-4), and the segments are decoration: the text gives the place. The links go to the previous and next product in R-12 order across all groups and never depend on a search. #}
+{% if progress or neighbours.previous or neighbours.next %}
+<div class="review">
+  {% if progress %}
+  <span class="seg" aria-hidden="true">{% for kind in progress.segments %}<i class="seg-{{ kind }}"></i>{% endfor %}</span>
+  <span class="progress-text">{{ progress.text }}</span>
+  {% endif %}
+  {% if neighbours.previous or neighbours.next %}
+  <nav class="neighbours" aria-label="{{ neighbours.label }}">
+    {% if neighbours.previous %}<a href="{% url 'product' neighbours.previous.number %}"><span aria-hidden="true">←</span> {{ neighbours.previous.name }}</a>{% endif %}
+    {% if neighbours.next %}<a href="{% url 'product' neighbours.next.number %}">{{ neighbours.next.name }} <span aria-hidden="true">→</span></a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endif %}

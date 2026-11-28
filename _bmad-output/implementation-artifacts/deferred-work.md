@@ -62,3 +62,7 @@
 - `ABOVE_RIGHT` and the `ABOVE` fallback of the units of an unusual week are pinned by no test (VG2-2). Add two cases that block the other places.
 - `_chart.html` holds the marker paths, `dy`, `dx`, `r` and «Siste 12 uker», on which `marker_box` also depends (BH2-4). A change of `MARKER_RISE` would move the drawing and not the collision box, and no test ties them.
 - The summary and the captions of the chart read `scenarios[0]` while the picture draws each week (BH2-9). Already deferred above for Story 5.1.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-11-go-through-the-weeks-products-and-find-a-product-quickly.md`
+  summary: Announce the result of the search filter to screen readers (a live region that stays in the page and is filled by `app.js`), and check it in VoiceOver.
+  evidence: BH-1 of the build review: the script shows «Ingen produkter passer søket.» by removing `hidden`, which a screen reader may not announce (WCAG 4.1.3); marked unverified because no screen reader was run. Closed on 2026-11-28: the code review of Story 2.11 judged it a markup defect (no `role`), and it was patched in the story (a `role="status"` region that the script fills).

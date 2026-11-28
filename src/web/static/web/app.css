@@ -304,7 +304,8 @@ label {
 }
 
 input[type="text"],
-input[type="password"] {
+input[type="password"],
+input[type="search"] {
   display: block;
   width: 100%;
   padding: var(--space-2) var(--space-3);
@@ -447,6 +448,50 @@ input[type="password"] {
   font-size: var(--font-body-sm-size);
 }
 
+/* The place in the review and the previous and next links of the product header
+   (UX-DR34, UX-DR35). The segments are decoration beside the text, 28 × 6 px and 4 px
+   apart: green for done, blue for the current product and the border color for the rest. */
+
+.review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.seg {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.seg i {
+  width: 28px;
+  height: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--color-border);
+}
+
+.seg .seg-done {
+  background: var(--color-green);
+}
+
+.seg .seg-now {
+  background: var(--color-blue);
+}
+
+.progress-text {
+  font-size: var(--font-body-sm-size);
+}
+
+.neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-left: auto;
+  font-size: var(--font-body-sm-size);
+}
+
 /* The settings bar of every page after login (UX-DR15): a white strip with a hairline
    below. It wraps onto more lines instead of being cut off (UX-DR7). The values are in
    ink, weight 600, and the scope note is pushed to the right. */
@@ -477,7 +522,8 @@ input[type="password"] {
   font-size: var(--font-meta-size);
 }
 
-/* The overview page: the list in a tidy column until «Denne uken» comes (Story 2.11). */
+/* A company without products: the overview is one tidy column with the «No products»
+   message, and «Denne uken» is not shown (UX-DR45). */
 
 .list-column {
   max-width: 640px;
@@ -515,8 +561,168 @@ input[type="password"] {
   line-height: var(--font-subsection-title-line-height);
 }
 
-.group:first-child .grp {
+.list > .group:first-of-type .grp {
   margin-top: 0;
+}
+
+/* The search field of the list (UX-DR19), the state without a match and the keyboard
+   hint at the end of the list (UX-DR36). The hint is for keyboards and is hidden on
+   touch screens. */
+
+.search label {
+  margin: 0 var(--space-1) var(--space-1);
+}
+
+.search input {
+  margin-bottom: var(--space-3);
+}
+
+.no-match {
+  margin: 0 var(--space-1) var(--space-3);
+}
+
+.keys {
+  margin: var(--space-4) var(--space-1) 0;
+  color: var(--color-muted);
+  font-size: var(--font-meta-size);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--color-field);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* «Denne uken» (UX-DR9, UX-DR32, UX-DR33): the path of two steps, the four week figures
+   between two hairlines with no boxes, the button of the review and the trust legend. */
+
+.start .lead {
+  margin: 0 0 var(--space-6);
+  color: var(--color-muted);
+}
+
+.path {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.path li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.dot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--color-field);
+  border-radius: var(--radius-full);
+  color: var(--color-muted);
+  font-weight: var(--font-page-title-weight);
+}
+
+.path .now .dot {
+  border-color: var(--color-blue);
+  background: var(--color-blue);
+  color: var(--color-on-blue);
+}
+
+.path b {
+  display: block;
+  font-family: var(--font-card-title-family);
+  font-size: var(--font-card-title-size);
+  line-height: var(--font-card-title-line-height);
+}
+
+.path small {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-muted);
+  font-size: var(--font-meta-size);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-week-figure-family);
+  font-size: var(--font-week-figure-size);
+  font-weight: var(--font-week-figure-weight);
+  line-height: var(--font-week-figure-line-height);
+}
+
+.stats dt {
+  color: var(--color-muted);
+  font-size: var(--font-body-sm-size);
+}
+
+.start-action {
+  margin: 0;
+}
+
+.start-link {
+  display: inline-block;
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.legend-title {
+  margin: var(--space-7) 0 var(--space-3);
+  font-family: var(--font-subsection-title-family);
+  font-size: var(--font-subsection-title-size);
+  line-height: var(--font-subsection-title-line-height);
+}
+
+.key {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-body-sm-size);
+}
+
+.key .pill {
+  flex: none;
+  min-width: 92px;
 }
 
 .empty {
@@ -1151,6 +1357,10 @@ input[type="password"] {
 }
 
 @media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .has-shell {
     display: block;
     height: auto;
@@ -1171,6 +1381,12 @@ input[type="password"] {
     overflow: visible;
     border-top: 1px solid var(--color-border);
     border-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .path {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1195,6 +1411,22 @@ input[type="password"] {
   .header-nav a {
     display: inline-flex;
     align-items: center;
+  }
+
+  /* The links that Story 2.11 adds, and the keyboard hint, which has no keyboard to
+     serve here (UX-DR36). */
+  .neighbours a,
+  .no-match a,
+  .path a,
+  .start-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .keys {
+    display: none;
   }
 
   input,

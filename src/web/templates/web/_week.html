@@ -1,0 +1,28 @@
+{# «Denne uken» (UX-DR9, UX-DR32, UX-DR33): the title (the name of the `main` that holds it), the line, the path of two steps, the four figures, the button of the review and the trust legend. Every text and every count comes ready from explanation/week.py and build_overview, and is only placed here (AD-2, AD-4). #}
+<section class="panel start">
+  <h1 id="t-week">{{ week.title }}</h1>
+  {% if week.lead %}<p class="lead">{{ week.lead }}</p>{% endif %}
+  <ol class="path">
+    {% for step in week.steps %}
+    <li{% if step.current %} class="now" aria-current="step"{% endif %}>
+      <span class="dot">{{ forloop.counter }}</span>
+      <span>
+        {% if forloop.counter == 2 %}<b><a href="{% url 'product' week.first.number %}">{{ step.title }}</a></b>{% else %}<b>{{ step.title }}</b>{% endif %}
+        <small>{{ step.meta }}</small>
+      </span>
+    </li>
+    {% endfor %}
+  </ol>
+  <dl class="stats">
+    {% for figure in week.figures %}
+    <div><dt>{{ figure.label }}</dt><dd>{{ figure.number }}</dd></div>
+    {% endfor %}
+  </dl>
+  <p class="start-action"><a class="button-primary start-link" href="{% url 'product' week.first.number %}">{{ week.first.label }}</a></p>
+  <h2 class="legend-title">{{ week.legend_title }}</h2>
+  <ul class="key">
+    {% for item in week.legend %}
+    <li>{% include "web/_trust_label.html" with label=item.label %}<span>{{ item.condition }}</span></li>
+    {% endfor %}
+  </ul>
+</section>

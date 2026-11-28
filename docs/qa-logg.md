@@ -1720,3 +1720,91 @@ PR-en er `MERGEABLE` og `CLEAN`, og 28 filer er endret uten uvedkommende filer. 
 **Bevart uendret.** Kjente begrensninger og prosessavvik står som de er i oppføringene over og i spesifikasjonen: den første gjennomgangen ble gjort for hånd, rettingene ligger i tre commits og ikke én per funn, `bmad-build` er ikke kjørt som skille, underagenter kunne ikke kjøres synkront, den originale sensorveiledningen ligger ikke i repoet, kontrasten er regnet ut og ikke målt, og iPhone 13 og VoiceOver er ikke testet. Det som gjenstår etter flettingen er sesjonseksporten (maskert, i den siste dokumentasjons-PR-en) og at story 2.11 ikke er startet.
 
 **Sesjonseksport (DR-5, NFR-4).** Eksporten er `.logs/mounia-03/sessions/2-10-2026-11-28.txt` (3912 linjer). Den ble først lagret med et filnavn som inneholdt skråstreker og havnet i en dyp mappestruktur i prosjektroten; filen ble flyttet til riktig sted og de tomme mappene slettet. Maskeringen endret 13 linjer: toppteksten (`~/G40-lyamouri` ble `<project-root>`), seks absolutte stier til prosjektmappen (`<project-root>`), den midlertidige arbeidsmappen som eksporten har brutt over to linjer (`<scratchpad>`, som også fjernet økt-ID-en), og fem steder med interne agent-ID-er (`<agent-id>`). Skanningen etter maskering gir null treff på stier, brukernavn, økt-ID-er, e-postadresser, private IP-adresser og nøkler. De offentlige testpassordene fra README står i eksporten, som i tidligere eksporter, og utførernavnet `Mounia-03` står der også (tillatt). En kopi av råeksporten er bare lagret utenfor repoet, i den midlertidige arbeidsmappen. Kontrollen mot dokumentasjonen fant ingen avvik. Et avvik i prosessen: `/export` fikk et filnavn med skråstreker og laget en mappestruktur i prosjektroten, som måtte ryddes; det ga ingen innhold utenfor eksportfilen.
+
+
+## 2026-11-28 – «Denne uken», fremdriftslinjen og søket i headless Chrome (Story 2.11; FR-2, FR-24, NFR-6, NFR-11; UX-DR7, UX-DR9, UX-DR19, UX-DR32 til UX-DR36, UX-DR43 til UX-DR45)
+
+**Hva som ble målt.** Fem sider fra Testbedrift A ble lagret fra testklienten og åpnet i headless Chrome 120 (gammel modus) med det ekte stylesheetet og det ekte `app.js`: oversikten, et søk med ett treff (`?sok=iss`), et søk uten treff, en produktside med fremdriftslinje og en produktside blant «Øvrige produkter». De ble målt ved 1366 × 640, 820 × 1180, 390 × 844 og 320 × 640. Etter rettelsene ble oversikten, søket, søket uten treff og produktsiden målt på nytt ved de samme fire størrelsene (16 målinger).
+
+**Resultat.** Sidens rullebredde er lik vinduets i alle målingene, og ingen side ruller sidelengs. Skriptet viste riktig antall synlige produkter (30, 1 og 0). Skjermbildene av oversikten ved 1366, 901 og 320 px og av produktsiden ved 1366 og 390 px ble sett på: de fire tallene står på en rad fra 901 px, stiene står side ved side og under hverandre (under 600 px), fremdriftslinjen og forrige/neste ligger i produktoverskriften, og den første gruppeoverskriften ligger rett under søkefeltet.
+
+**Ikke målt (føres som åpent).** Safari på Mac (brukeren melder resultatet i chatten, og versjonen skal oppgis), den ekte iPhone 13, VoiceOver (både annonseringen av «Ingen produkter passer søket.» og leserekkefølgen), Tab-rekkefølgen i en ekte nettleser (bare HTML-rekkefølgen er testet), og rulleposisjonen i en nettleser (bare `node`-testen med en falsk lagring er kjørt).
+
+## 2026-11-28 – Feil i KI-generert kode og tekst fra byggingen av story 2.11 (DR-9)
+
+| Funnet av | Feil | Rettelse |
+|---|---|---|
+| Testen `test_the_line_gives_the_year_to_the_first_week_of_a_new_year` | Claude antok at 2026 har 52 ISO-uker, men 2026 har 53. Testen forventet «uke 1/2027» etter uke 52. Koden var riktig, testen feil | Testen bruker 2025 (52 uker) og 2026 (53 uker) |
+| 14 eksisterende tester av listen | `data-number` og `data-name` på hvert kort og hver rad brøt regexene som leser `<a class="pcard" href=…>` | Attributtene ble fjernet, og skriptet leser nummeret fra adressen og navnet fra `.nm` |
+| `test_no_script_formats_a_number` (vakten fra story 2.3) | `toLocaleLowerCase` i skriptet regnes som tallformatering av vakten | `toLowerCase`, og forskjellen fra `casefold` er ført i kommentarene |
+| `test_rules_take_colors_fonts_and_radii_only_from_the_tokens` | `kbd` med `font: inherit` og `.dot` med `font-weight: 700` brøt token-vakten | `font-family` og `font-size` fra tokens, og `.dot` bruker tokenet for sidetittelen |
+| `test_script_reloads_a_page_…` og overskriftstesten | To eksisterende tester låste atferd som storyen med vilje erstatter (ingen `sessionStorage`, enkolonne-oversikten) | Begge er endret med begrunnelse (spesifikasjonen, AD-11), og nye tester fastlåser det som gjelder nå |
+| `node`-testen for kartrullingen | Den falske `document` hadde ingen `querySelector`, som skriptet nå kaller når det kjører | `querySelector` lagt til i den falske `document`; testen forventer det samme som før |
+| Mutasjonskjøringen | Én mutasjon overlevde fordi ingen test hadde et varenummer med bokstav i skriptet (nummeret ble sammenlignet uten små bokstaver); en annen var en tom mutasjon fra Claude | En test med nummeret `H10001`, og den tomme mutasjonen ble droppet |
+
+**Resultat av byggekontrollene.** `uv run pytest` 1372 bestått og 1 hoppet over (Docker), mot 1280 og 1 før. 31 mutasjoner av den nye koden fanget. Ruff og `makemigrations --check` rene.
+
+## 2026-11-28 – BMAD Code Review av story 2.11 og rettelsene etterpå (DR-9)
+
+**Hvordan.** Skillen `bmad-code-review` ble kjørt på grenen slik den var committet (`git diff main...HEAD` for `src`, `tests` og de tre planleggingsdokumentene: 17 filer, +1864 −28, 2 223 linjer), mot `15399f4`, i modus `full` med spesifikasjonen og `epic-2-context.md`, og de to commit-meldingene som claims-fil. Fire kontekstfrie underagenter av typen `general-purpose` uten modellvalg (de arver sesjonens Sonnet 5.5; rapportene oppgir ikke modell, så det er ikke bekreftet av dem): Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor. Prompten sa skrivebeskyttet, og fingeravtrykket av alle filer under `src`, `tests` og `_bmad-output` var identisk før og etter. Agent-verktøyet har ingen blokkerende modus, så skillens krav om synkron kjøring ble ikke oppfylt; rapportene kom som tilbakemeldinger, og ingen stoppet på rate limit. Acceptance Auditor fikk i tillegg i oppdrag å kontrollere hvert akseptansekriterium, NFR-11 og UX-DR44, lærerens tilbakemelding (4.4), sensorkriteriene (3, 4 og 1), de to endrede testene og de sju funnene fra byggets review.
+
+**Funn.** 34 funn i 22 grupper: 2 beslutninger for brukeren, 9 patcher, 0 utsatt og 13 forkastet (alle med grunn i spesifikasjonen). De viktigste:
+
+| Funn | Alvorlighet | Utfall |
+|---|---|---|
+| Søkeresultatet («Ingen produkter passer søket.») ble vist ved å fjerne `hidden` fra et avsnitt uten live-region, så en skjermleser får ingen beskjed (WCAG 2.2 SC 4.1.3, UX-DR44, NFR-11). Byggets review hadde utsatt det som «ikke verifisert», og det var feil vurdert | middels | Rettet: et `role="status"`-område som alltid står i siden og aldri skjules, som skriptet fyller fra en `<template>` fra serveren; tester for at området finnes og er tomt, for at skriptet aldri setter `hidden` på det, og for at ordlyden ikke står i malene eller skriptet |
+| På en side som allerede var søkt, kunne ikke skriptet hente tilbake produkter serveren hadde utelatt, så en ny tekst ga et falskt «ingen treff» | middels | Brukerens valg A: serveren beholder alle produktene i siden og skjuler de som ikke treffer, så skriptet filtrerer hele listen |
+| Oversikten hadde ingen skip-lenke, og en test låste fraværet; «Start med …» lå rundt 30 tabulatorstopp unna | lav til middels | Brukerens valg A: «Gå til Denne uken» som første fokuserbare element |
+| Ingen test viste at krokene skriptet leter etter (`data-product-search`, `data-product-list`, kortene og radene, `.nm`, gruppene, statusområdet) finnes i den ekte siden | middels | En test på oversikten og produktsiden |
+| Rulleposisjonen ble bare lagret ved klikk, så forrige/neste, «Start med …» og midtklikk mistet den | lav | Lagres også ved `pagehide` |
+| `main` og `section` hadde samme navn; `.group:first-child` traff ingenting; søkeregelen ble kuttet ved 100 tegn bare på serveren | lav | Rettet (navnet på `main`, `.list > .group:first-of-type`, `maxlength`) |
+| Loggene for DR-5, DR-7 og DR-9 var avkrysset men ikke skrevet; endringsloggene hadde «hashen står i git-loggen» | middels / lav | Loggene er skrevet; hashen `5d36dcf` er ført |
+
+**Rettelsene.** `uv run pytest` 1379 bestått og 1 hoppet over (1380 samlet), kjørt én gang etter siste kodeendring; de berørte testfilene ble kjørt for seg underveis. Ruff og `makemigrations --check` rene. 17 nye mutasjoner av rettelsene fanget, og én overlevde fordi koden er likeverdig (`needle !== ""` kan ikke endre noe, siden en tom tekst alltid gir synlige produkter). Sidene ble tegnet og målt på nytt (16 målinger).
+
+**Målrettet kontroll av rettelsene i en ekte nettleser (28. november 2026).** `node`-testen bruker en falsk DOM, så det ekte `app.js` ble i tillegg kjørt i headless Chrome 120 (gammel modus) mot tre lagrede sider: oversikten, `?sok=iss` og et søk uten treff. Skriptet skrev tekst i søkefeltet og leste av siden (ingen tester ble kjørt på nytt). Resultat: statusområdet har `role="status"`, er aldri `hidden` og har `display: block` i alle tilstander; det er tomt ved last, fylles med «Ingen produkter passer søket. Vis alle produkter» når teksten ikke treffer (`zzz`, `zzzz`) og tømmes igjen når den treffer eller slettes. På siden som serveren allerede hadde søkt (`?sok=iss`, ett synlig produkt) henter `str` tilbake tre produkter, og en tom tekst alle 30; på siden uten treff fra serveren (statusområdet fylt ved last) gjør `str` det samme. Skip-lenken «Gå til Denne uken» er det første fokuserbare elementet og peker på et `main` som finnes. ↓ fra søkefeltet fokuserer første synlige produkt, ↓ og ↑ flytter mellom produktene, ↑ fra det første går til søkefeltet, og etter filtreringen hoppes skjulte produkter over. Landemerkene er `nav` «Hovedmeny», `nav` «Produkter», søkeskjemaet, statusområdet og `main` navngitt av `h1`, og bare ett element har `aria-labelledby="t-week"`. Det er altså ett `h1`, ingen doble navn og ingen skjult live-region.
+
+**Fortsatt ikke verifisert.** Hva en skjermleser faktisk sier (VoiceOver i Safari), Tab-tasten i en ekte nettleser (første fokuserbare element og piltastene er målt, ikke Tab selv), at rulleposisjonen holdes og gjenopprettes i en nettleser (`sessionStorage` i en `file://`-side ble ikke prøvd), Safari på Mac og iPhone 13.
+
+**Det som ikke var verifisert da (se den manuelle testen under).** Safari, iPhone 13 og VoiceOver var ikke testet; spesielt skal annonseringen av søkeresultatet høres i VoiceOver. Den originale sensorveiledningen ligger ikke i repoet, så bare sammendraget av kriteriene er kontrollert. Det er ikke gjort en tredje review-runde av rettelsene etter review. (Tilstanden etter denne seksjonen: rettelsene ligger i `84968a0`, Safari og VoiceOver er testet av brukeren for det som er meldt, og PR #54 er åpnet; se seksjonene under.)
+
+
+## 2026-11-28 – Manuelle kontroller av story 2.11 i Safari og VoiceOver (FR-24, NFR-6, NFR-11; UX-DR9, UX-DR19, UX-DR34 til UX-DR36, UX-DR44; DR-9)
+
+**Oppsett.** Prognose ble startet lokalt på grenen `story/2-11-go-through-the-weeks-products-and-find-a-product-quickly` (HEAD `986ffe0`, ren arbeidskopi) med `runserver --insecure` mot den eksisterende Docker-databasen med testdataene (ingen ny innlasting, ingen kodeendring, ingen nye tester). Brukeren testet i Safari på Mac og med VoiceOver, innlogget som Testbedrift A (kundenummer 1001), åpnet med `open -a Safari`. Ingen fanger, faner eller vinduer ble styrt av skript, og Claude leste ingen fanetitler. Serveren ble stoppet etterpå (porten 8000 er fri); databasen i Docker ble stående.
+
+**Versjon.** Brukeren meldte ikke Safari-, macOS- eller VoiceOver-versjonen. Den installerte Safari 18.6 på macOS 15.6.1 ble lest fra systemet (`CFBundleShortVersionString` i Safari-appen og `sw_vers`), og det er ikke bekreftet at det var den som kjørte. VoiceOver er den som følger macOS.
+
+**Resultater, slik brukeren meldte dem (28. november 2026).**
+
+| Kontroll | Kilde | Resultat |
+|---|---|---|
+| «Denne uken» viser 4 produkter, 31 enheter, 1 uten prognose og 4 med varsel | FR-24, UX-DR9, UX-DR33 | Bestått |
+| Søk med `iss`, `zzz` og `10012` virker uten Enter | UX-DR19, UX-DR36 | Bestått |
+| Pil ned gir synlig fokus, og Enter åpner riktig produkt | UX-DR36, UX-DR43 | Bestått |
+| Fremdriftslinjen viser riktig produktnummer, og forrige/neste virker | UX-DR34, UX-DR35 | Bestått |
+| Safari husker rulleposisjonen ved tilbakeknappen | UX-DR36 | Bestått, men det er ikke avgjort om det er skriptets lagring eller Safaris egen gjenoppretting som gjør det (se under) |
+| VoiceOver gjenkjenner skip-lenken og søkefeltet | NFR-11, UX-DR44 | Bestått |
+| VoiceOver leste automatisk opp «Ingen produkter passer søket» ved `zzz`, uten Enter | NFR-11, WCAG 2.2 SC 4.1.3 | Bestått: `role="status"`-området fra rettelsen etter BMAD Code Review blir annonsert |
+
+Det siste punktet er det byggets egen review hadde utsatt som «ikke verifisert» og den uavhengige reviewen omgjorde til en patch. Brukerens test viser at patchen virker i VoiceOver i Safari for dette tilfellet.
+
+**Ikke meldt eller ikke prøvd (føres som åpent, ikke som testet).**
+- iPhone 13, og alle smale bredder i Safari (320 px, 390 × 844 og 820 × 1180 er bare målt i headless Chrome).
+- Skriptet slått av: søkeskjemaet, Tab og Enter alene.
+- Knappen «Start med Isskrape» og trinn 2 i ukestien; at skip-lenken ble aktivert (VoiceOver gjenkjente den, men det er ikke meldt at den ble fulgt).
+- Tab-tasten gjennom hele siden, og pil opp (også fra første produkt til søkefeltet).
+- Rulleposisjonen etter at et produkt velges med klikk i listen. Tilbakeknappen kan gjenopprettes av Safari uten skriptet, så testen skiller ikke skriptets `sessionStorage` fra nettleserens egen gjenoppretting; en kontroll uten tilbakeknappen, for eksempel via forrige/neste, gjenstår.
+- VoiceOvers leserekkefølge og hva som leses på oversikten og produktsiden utover skip-lenken, søkefeltet og søkeresultatet.
+- Testbedrift B og produktene uten prognose (`/produkter/10040/`).
+
+**Avvik.** Ingen avvik ble meldt. Spesifikasjonens manuelle kontroller (Safari og iPhone 13) er dermed delvis utført: Safari og VoiceOver for det som står i tabellen, iPhone 13 ikke.
+
+
+## 2026-11-28 – Pull request #54 og CI for story 2.11 (DR-9)
+
+**Push og PR.** Grenen `story/2-11-go-through-the-weeks-products-and-find-a-product-quickly` ble pushet over SSH (`git@github.com`) etter at `main` på GitHub var kontrollert uendret (`15399f4`). PR #54 ble åpnet mot `main` og er `MERGEABLE` og `CLEAN`. CI på `5a9bfb2` (hodet til PR-en) er grønn for begge påkrevde jobber. **Tests and Ruff** (kjøring 46171522266, 1 min 5 s): `uv run pytest` ga 1380 bestått og ingen hoppet over (lokalt 1379 bestått og 1 hoppet over; Docker-testen kjørte i CI, og `makemigrations --check` dekkes av `tests/test_company.py`), `uv run ruff check` og `uv run ruff format --check` er rene. **Setup on Windows without Docker** (kjøring 46171522497, 43 s): alle trinn bestått (PostgreSQL på runneren, `uv sync --locked`, `migrate`, `load_seed`, tilgangen til `.secret_key` og `runserver --insecure`); jobben kjører ingen pytest og har ingen testtellere i loggen.
+
+**Hva CI viser og ikke viser.** CI bekrefter testpakken, Ruff og Windows-oppsettet på `5a9bfb2`. Den bekrefter ikke noe som bare en nettleser eller en skjermleser kan avgjøre: Safari, VoiceOver og iPhone 13 er dokumentert i seksjonen over (manuell test) og i `issues.md`. Skriptets `node`-test kjørte i CI (testen feiler i stedet for å hoppes over når `CI` er satt).
+
+**Ikke gjort.** PR #54 er ikke flettet, spesifikasjonen og sprintstatus er ikke satt til `done`, og sesjonseksporten er ikke laget. CI på denne dokumentasjonscommiten er kontrollert etterpå og står i PR-en, ikke her (en commit kan ikke inneholde sin egen CI-status).
