@@ -240,7 +240,119 @@ def test_touch_screens_get_44_pixel_targets_and_16_pixel_fields():
     )
 
     assert rule(targets, TOUCH) == {"min-width": "44px", "min-height": "44px"}
-    assert rule("input, select, textarea", TOUCH) == {"font-size": "16px"}
+    assert rule(FIELDS_TOUCH, TOUCH) == {"font-size": "16px"}
+
+
+def split_selectors(text):
+    """The selectors of a list, split at the commas that are not inside parentheses."""
+    return [part.strip() for part in re.split(r",\s*(?![^()]*\))", text)]
+
+
+def specificity(selector):
+    """The specificity (ids, classes, attributes and pseudo-classes, elements and
+    pseudo-elements) of a selector as this stylesheet writes them: elements, `#id`,
+    `.class`, `[attribute]`, `:pseudo-class`, `::pseudo-element` and `:not(…)`, which
+    counts as its most specific argument."""
+    inner = max(
+        (
+            specificity(argument)
+            for part in re.findall(r":not\(([^)]*)\)", selector)
+            for argument in split_selectors(part)
+        ),
+        default=(0, 0, 0),
+    )
+    selector = re.sub(r":not\([^)]*\)", "", selector)
+    pseudo_elements = len(re.findall(r"::[a-z-]+", selector))
+    selector = re.sub(r"::[a-z-]+", "", selector)
+    pseudo_classes = len(re.findall(r":[a-z-]+(?:\([^)]*\))?", selector))
+    selector = re.sub(r":[a-z-]+(?:\([^)]*\))?", "", selector)
+    own = (
+        selector.count("#"),
+        selector.count("[") + len(re.findall(r"\.[a-z-]+", selector)) + pseudo_classes,
+        len(re.findall(r"(?:^|[\s>+~])[a-z]+", selector)) + pseudo_elements,
+    )
+    return tuple(a + b for a, b in zip(own, inner, strict=True))
+
+
+FIELDS_TOUCH = 'input:not([type="radio"], [type="checkbox"]), select, textarea'
+FIELD_ELEMENT = re.compile(r"(?<![\w.#-])(input|select|textarea)\b")
+
+
+def test_the_touch_rule_for_the_size_of_a_field_is_as_specific_as_every_base_rule():
+    """NFR-6, UX-DR7, DESIGN.md (the cleanup of Story 2.11): a phone zooms in on a field
+    with text under 16 px, so the touch rule must win. It once did not: `input, select,
+    textarea` (0, 0, 1) lost to `input[type="search"]` (0, 1, 1) and the fields kept 15 px.
+    Every rule outside the touch block that sets the font size of a field, whatever its
+    shape (`.search input`, `input:focus`, a rule inside another media query), has a
+    selector that the touch rule equals or beats and comes before it in the stylesheet;
+    none uses `!important` or the `font` shorthand, which the touch rule would not beat.
+    The test models the cascade, and the real proof is the computed size in a browser
+    (the cleanup spec)."""
+    rules = css_rules()
+    touch_index = next(
+        i
+        for i, (media, selector, _) in enumerate(rules)
+        if (media, selector) == (TOUCH, FIELDS_TOUCH)
+    )
+    touch = {
+        re.match(r"[a-z]+", part)[0]: specificity(part)
+        for part in split_selectors(FIELDS_TOUCH)
+    }
+    assert set(touch) == {"input", "select", "textarea"}
+    checked = []
+    for index, (media, selectors, declared) in enumerate(rules):
+        if media == TOUCH or not ({"font-size", "font"} & set(declared)):
+            continue
+        for selector in split_selectors(selectors):
+            found = FIELD_ELEMENT.search(selector)
+            if found is None:
+                continue
+            checked.append(selector)
+            assert "font" not in declared, selector
+            assert all("!important" not in value for value in declared.values()), (
+                selector
+            )
+            assert index < touch_index, selector
+            assert touch[found[1]] >= specificity(selector), (selector, touch[found[1]])
+
+    assert 'input[type="search"]' in checked, (
+        "the base rules must exist for the test to mean anything"
+    )
+
+
+def test_the_specificity_helper_counts_what_the_stylesheet_uses():
+    """The helper of the test above: elements, ids, classes, attributes, pseudo-classes,
+    pseudo-elements, descendants and `:not(…)` with a list inside."""
+    assert specificity("input") == (0, 0, 1)
+    assert specificity('input[type="search"]') == (0, 1, 1)
+    assert specificity('input:not([type="radio"], [type="checkbox"])') == (0, 1, 1)
+    assert specificity("input:not(.a, #b)") == (1, 0, 1)
+    assert specificity(".pcard") == (0, 1, 0)
+    assert specificity("#a .b") == (1, 1, 0)
+    assert specificity(".search input") == (0, 1, 1)
+    assert specificity("input:focus") == (0, 1, 1)
+    assert specificity("input::placeholder") == (0, 0, 2)
+    assert specificity('form input[type="search"]') == (0, 1, 2)
+    assert split_selectors("a:not(.b, .c), d") == ["a:not(.b, .c)", "d"]
+
+
+def test_the_group_headings_are_flush_below_the_search_and_set_apart_only_between_visible_groups():
+    """UX-DR16, NFR-11 (code review): the first visible group heading sits right below the
+    search field and the message, and a visible group that follows another visible group
+    is set apart, also when a search hides the first group (the old `:first-child` and
+    `:first-of-type` rules counted hidden groups). The status region has no rule of its
+    own, so it takes no space while it is empty."""
+    assert rule(".grp")["margin"] == "0 var(--space-1) var(--space-2)"
+    assert rule(".group:not([hidden]) ~ .group:not([hidden]) .grp") == {
+        "margin-top": "var(--space-6)"
+    }
+    selectors = [selector for _, selector, _ in css_rules()]
+    assert all(selector != ".search-status" for selector in selectors)
+    assert all(
+        "first-child" not in s and "first-of-type" not in s
+        for s in selectors
+        if ".group" in s
+    )
 
 
 def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_targets():
@@ -257,16 +369,6 @@ def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_ta
         "min-height": "44px",
     }
     assert "display" not in rule(".keys")
-
-
-def test_the_first_group_of_the_list_has_no_top_margin_and_the_status_region_none():
-    """UX-DR16, NFR-11 (code review): the first group heading sits right below the search
-    field and the message; the old rule `.group:first-child` matched nothing once the
-    heading and the form came first. The status region has no rule of its own, so it takes
-    no space while it is empty."""
-    assert rule(".list > .group:first-of-type .grp") == {"margin-top": "0"}
-    assert all(selector != ".search-status" for _, selector, _ in css_rules())
-    assert all(".group:first-child" not in selector for _, selector, _ in css_rules())
 
 
 def test_the_week_path_and_the_figures_stack_on_narrow_screens():
@@ -594,7 +696,8 @@ function build(options) {
   });
   const groups = [group(links.slice(0, 2)), group(links.slice(2))];
   const status = {
-    firstElementChild: null,
+    // A page that the server filtered to nothing has already put the message in the region.
+    firstElementChild: options.statusPrefilled ? { sentence: "Ingen produkter passer søket." } : null,
     writes: 0,
     replaceChildren(node) { this.firstElementChild = node || null; this.writes += 1; },
   };
@@ -666,8 +769,9 @@ page = build({ field: "isskr", hiddenLinks: [false, true, true] });
 out.onLoad = state(page);
 page.type("str"); out.broadened = state(page);
 page.type(""); out.broadenedAll = state(page);
-page = build({ field: "zzz", hiddenLinks: [true, true, true] });
+page = build({ field: "zzz", hiddenLinks: [true, true, true], statusPrefilled: true });
 out.serverNoMatch = state(page);
+out.writesAtLoad = page.status.writes;
 page.type("isskr"); out.serverNoMatchThenMatch = state(page);
 page.type("zzzz"); page.type("zzzzz"); out.writes = page.status.writes;
 
@@ -703,8 +807,7 @@ page.list.scrollTop = 33;
 page.leave();
 out.leftBy = page.stored["prognose.list-scroll"];
 page = build({ refuse: true });
-page.leave();
-out.leftRefused = true;
+try { page.leave(); out.leftRefused = true; } catch { out.leftRefused = false; }
 console.log(JSON.stringify(out));
 """
 
@@ -758,14 +861,22 @@ def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll
     # A page that the server filtered holds every product, so the script can bring back what
     # the search had hidden, and the status follows the text and not the page it started on.
     assert seen["onLoad"]["links"] == [False, True, True]
+    assert seen["onLoad"]["groups"] == [False, True]
+    assert seen["onLoad"]["noMatch"] is False
     assert seen["broadened"]["links"] == [True, False, True]
     assert seen["broadened"]["noMatch"] is False
     assert seen["broadenedAll"] == everything
     assert seen["serverNoMatch"]["noMatch"] is True
+    # The server already filled the region, so the script writes nothing at load and a
+    # screen reader is not told the same thing twice.
+    assert seen["writesAtLoad"] == 0
     assert seen["serverNoMatchThenMatch"]["noMatch"] is False
     # The status is written when the state changes, not on every key, so that a reader is
-    # not told the same thing twice: shown at load, emptied, shown, and then left alone.
-    assert seen["writes"] == 3
+    # not told the same thing twice: emptied when the text matches, shown when it does not,
+    # and then left alone (the message the server put there at load is not written again).
+    assert seen["writes"] == 2
+    # A refusing storage on pagehide throws nothing.
+    assert seen["leftRefused"] is True
     assert seen["leftBy"] == "33"
     assert seen["keys"] == [
         "false:field",

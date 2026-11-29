@@ -21,6 +21,7 @@ from test_product_list import groups_of, page, plain
 from explanation import week
 from web import company_data
 from web.models import Company
+from web.search import MAX_LENGTH
 
 PRODUCT_ID = re.compile(r"/produkter/(\d+)/")
 TOUCH_FREE = re.compile(r'tabindex="[1-9]')
@@ -30,6 +31,13 @@ TOUCH_FREE = re.compile(r'tabindex="[1-9]')
 def seeded_a(seeded):
     company = Company.objects.get(customer_number="1001")
     return company, page(company)
+
+
+def app_js():
+    """The source of app.js, found through the static finders."""
+    found = finders.find("web/app.js")
+    assert found, "web/app.js is not found by the static finders"
+    return Path(found).read_text(encoding="utf-8")
 
 
 def week_part(html):
@@ -494,7 +502,7 @@ def test_the_search_keeps_the_typed_text_and_goes_to_the_overview(seeded_a):
     )
     assert '<label for="sok">Søk i produktene</label>' in html
     assert re.search(r'<input id="sok" type="search" name="sok" value="iss"', html)
-    assert 'maxlength="100"' in html
+    assert f'maxlength="{MAX_LENGTH}"' in html
     assert "<b>" not in escaped.split('name="sok"')[1].split(">", 1)[1][:20]
     assert 'value="&quot;&gt;&lt;b&gt;"' in escaped
 
@@ -721,10 +729,10 @@ def test_every_hook_that_the_script_finds_is_on_the_rendered_page(seeded_a, path
     assert re.search(
         r'<a class="prow" href="/produkter/\d+/"[^>]*>\s*<span class="nm">', html
     )
-    source = Path(finders.find("web/app.js")).read_text(encoding="utf-8")
-    for selector in re.findall(r'"(\[data-[a-z-]+\])"', source):
-        if selector != "[data-chart-frame]":
-            assert selector.strip("[]") in html, selector
+    source = app_js()
+    for hook in re.findall(r"\[(data-[a-z-]+)\]", source):
+        if hook != "data-chart-frame":
+            assert hook in html, hook
 
 
 def test_the_week_texts_are_written_by_the_explanation_module_only():
@@ -755,7 +763,7 @@ def test_the_week_texts_are_written_by_the_explanation_module_only():
         "Start med",
     ):
         assert text not in placed, text
-    script = Path(finders.find("web/app.js")).read_text(encoding="utf-8")
+    script = app_js()
     for text in ("Ingen produkter passer", "Vis alle produkter", "Søk i produktene"):
         assert text not in script, text
     assert week.TITLE == "Denne uken"

@@ -554,15 +554,18 @@ input[type="search"] {
 }
 
 .grp {
-  margin: var(--space-6) var(--space-1) var(--space-2);
+  margin: 0 var(--space-1) var(--space-2);
   font-family: var(--font-subsection-title-family);
   font-size: var(--font-subsection-title-size);
   font-weight: var(--font-subsection-title-weight);
   line-height: var(--font-subsection-title-line-height);
 }
 
-.list > .group:first-of-type .grp {
-  margin-top: 0;
+/* The first visible group sits right below the search field and the message; every
+   visible group after another visible one is set apart. A group that a search hides
+   (`hidden`) counts for neither, so this holds with a search too. */
+.group:not([hidden]) ~ .group:not([hidden]) .grp {
+  margin-top: var(--space-6);
 }
 
 /* The search field of the list (UX-DR19), the state without a match and the keyboard
@@ -1429,7 +1432,10 @@ kbd {
     display: none;
   }
 
-  input,
+  /* The selector must be as specific as the base rules that set the size of a field,
+     `input[type="search"]` and the others (0, 1, 1), and it comes later, so that it wins;
+     plain `input` (0, 0, 1) lost, and a phone zoomed in on the field. */
+  input:not([type="radio"], [type="checkbox"]),
   select,
   textarea {
     font-size: 16px;
