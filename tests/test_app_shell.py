@@ -240,7 +240,100 @@ def test_touch_screens_get_44_pixel_targets_and_16_pixel_fields():
     )
 
     assert rule(targets, TOUCH) == {"min-width": "44px", "min-height": "44px"}
-    assert rule("input, select, textarea", TOUCH) == {"font-size": "16px"}
+    assert rule(FIELDS_TOUCH, TOUCH) == {"font-size": "16px"}
+
+
+def split_selectors(text):
+    """The selectors of a list, split at the commas that are not inside parentheses."""
+    return [part.strip() for part in re.split(r",\s*(?![^()]*\))", text)]
+
+
+def specificity(selector):
+    """The specificity (ids, classes, attributes and pseudo-classes, elements and
+    pseudo-elements) of a selector as this stylesheet writes them: elements, `#id`,
+    `.class`, `[attribute]`, `:pseudo-class`, `::pseudo-element` and `:not(…)`, which
+    counts as its most specific argument."""
+    inner = max(
+        (
+            specificity(argument)
+            for part in re.findall(r":not\(([^)]*)\)", selector)
+            for argument in split_selectors(part)
+        ),
+        default=(0, 0, 0),
+    )
+    selector = re.sub(r":not\([^)]*\)", "", selector)
+    pseudo_elements = len(re.findall(r"::[a-z-]+", selector))
+    selector = re.sub(r"::[a-z-]+", "", selector)
+    pseudo_classes = len(re.findall(r":[a-z-]+(?:\([^)]*\))?", selector))
+    selector = re.sub(r":[a-z-]+(?:\([^)]*\))?", "", selector)
+    own = (
+        selector.count("#"),
+        selector.count("[") + len(re.findall(r"\.[a-z-]+", selector)) + pseudo_classes,
+        len(re.findall(r"(?:^|[\s>+~])[a-z]+", selector)) + pseudo_elements,
+    )
+    return tuple(a + b for a, b in zip(own, inner, strict=True))
+
+
+FIELDS_TOUCH = 'input:not([type="radio"], [type="checkbox"]), select, textarea'
+FIELD_ELEMENT = re.compile(r"(?<![\w.#-])(input|select|textarea)\b")
+
+
+def test_the_touch_rule_for_the_size_of_a_field_is_as_specific_as_every_base_rule():
+    """NFR-6, UX-DR7, DESIGN.md (the cleanup of Story 2.11): a phone zooms in on a field
+    with text under 16 px, so the touch rule must win. It once did not: `input, select,
+    textarea` (0, 0, 1) lost to `input[type="search"]` (0, 1, 1) and the fields kept 15 px.
+    Every rule outside the touch block that sets the font size of a field, whatever its
+    shape (`.search input`, `input:focus`, a rule inside another media query), has a
+    selector that the touch rule equals or beats and comes before it in the stylesheet;
+    none uses `!important` or the `font` shorthand, which the touch rule would not beat.
+    The test models the cascade, and the real proof is the computed size in a browser
+    (the cleanup spec)."""
+    rules = css_rules()
+    touch_index = next(
+        i
+        for i, (media, selector, _) in enumerate(rules)
+        if (media, selector) == (TOUCH, FIELDS_TOUCH)
+    )
+    touch = {
+        re.match(r"[a-z]+", part)[0]: specificity(part)
+        for part in split_selectors(FIELDS_TOUCH)
+    }
+    assert set(touch) == {"input", "select", "textarea"}
+    checked = []
+    for index, (media, selectors, declared) in enumerate(rules):
+        if media == TOUCH or not ({"font-size", "font"} & set(declared)):
+            continue
+        for selector in split_selectors(selectors):
+            found = FIELD_ELEMENT.search(selector)
+            if found is None:
+                continue
+            checked.append(selector)
+            assert "font" not in declared, selector
+            assert all("!important" not in value for value in declared.values()), (
+                selector
+            )
+            assert index < touch_index, selector
+            assert touch[found[1]] >= specificity(selector), (selector, touch[found[1]])
+
+    assert 'input[type="search"]' in checked, (
+        "the base rules must exist for the test to mean anything"
+    )
+
+
+def test_the_specificity_helper_counts_what_the_stylesheet_uses():
+    """The helper of the test above: elements, ids, classes, attributes, pseudo-classes,
+    pseudo-elements, descendants and `:not(…)` with a list inside."""
+    assert specificity("input") == (0, 0, 1)
+    assert specificity('input[type="search"]') == (0, 1, 1)
+    assert specificity('input:not([type="radio"], [type="checkbox"])') == (0, 1, 1)
+    assert specificity("input:not(.a, #b)") == (1, 0, 1)
+    assert specificity(".pcard") == (0, 1, 0)
+    assert specificity("#a .b") == (1, 1, 0)
+    assert specificity(".search input") == (0, 1, 1)
+    assert specificity("input:focus") == (0, 1, 1)
+    assert specificity("input::placeholder") == (0, 0, 2)
+    assert specificity('form input[type="search"]') == (0, 1, 2)
+    assert split_selectors("a:not(.b, .c), d") == ["a:not(.b, .c)", "d"]
 
 
 def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_targets():
