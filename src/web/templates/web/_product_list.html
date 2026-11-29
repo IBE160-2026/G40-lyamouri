@@ -8,8 +8,8 @@
   <input id="sok" type="search" name="sok" value="{{ search }}" maxlength="{{ search_max }}" placeholder="{{ search_texts.placeholder }}" autocomplete="off" data-product-search>
 </form>
 {# The message for no match (UX-DR19, WCAG 4.1.3): a status region that is always in the page and never hidden, so a screen reader announces what the script puts in it. The server fills it for a search without a match; the script copies the template into it and empties it. #}
-<div class="search-status" role="status" data-search-status>{% if no_match %}<p class="no-match">{{ search_texts.no_match }} <a href="{% url 'products' %}">{{ search_texts.show_all }}</a></p>{% endif %}</div>
-<template data-no-match><p class="no-match">{{ search_texts.no_match }} <a href="{% url 'products' %}">{{ search_texts.show_all }}</a></p></template>
+<div class="search-status" role="status" data-search-status>{% if no_match %}{% include "web/_no_match.html" %}{% endif %}</div>
+<template data-no-match>{% include "web/_no_match.html" %}</template>
 {% endif %}
 {% for group in groups %}
 <section class="group" aria-labelledby="g-{{ group.key }}"{% if group.hidden %} hidden{% endif %}>
