@@ -87,7 +87,8 @@ Etter brukerens godkjenning: committe story 2.12 (kode, tester og dokumentasjon,
 - Sprintstatus 2-12 er `done`; arbeidsloggen, QA-loggen og KI-styringslogg (commit-linjene i #51 til #53) er oppdatert. Klokkeslettene i sesjonsloggens tidligere overskrifter var anslag; rettet i QA-loggen.
 - Forbehold er bevart: sensorveiledningen er uverifisert; Safari og iPhone 13 er ikke kontrollert for den gjenopprettede teksten; en enklere tekst for Strøsand krever en endring av eksempelet og storyen.
 
-### Åpne punkter
-- Den maskerte sesjonseksporten (`/export`) for story 2.12 er ikke laget (brukerens).
-- De to åpne punktene fra tidligere i denne loggen står fortsatt i `issues.md` (Safari/iPhone 13 og beslutningen om en enklere tekst for Strøsand).
+### Sesjonseksport
+- Maskert sesjonseksport (kjørt av brukeren): `.logs/mounia-03/sessions/2-12-2026-11-29.txt`, kontrollert uten hjemmemappe, e-post, nøkler eller tokens; den starter ved `/clear` og viser kontekstkomprimeringen (linje 670); originalen ligger utenfor repoet. Flettingen av PR #59 og sluttkontrollen kan ikke stå i denne filen (en commit kan ikke inneholde sin egen hash) og er rapportert i chatten.
 
+### Åpne punkter
+- De to åpne punktene fra tidligere i denne loggen står fortsatt i `issues.md` (Safari/iPhone 13 og beslutningen om en enklere tekst for Strøsand).
