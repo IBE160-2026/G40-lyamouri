@@ -1034,6 +1034,16 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 
 **Status:** Story 2.11 er `done`: bygd, testet, gjennomgått av fire uavhengige granskere, rettet, kontrollert av brukeren i Safari på Mac med VoiceOver for det som er meldt (iPhone 13, skriptet slått av, Tab-tasten og VoiceOvers leserekkefølge er ikke testet), flettet (PR #54, `39a7950`), og CI på `main` er grønn. Den maskerte sesjonseksporten og oppdateringene ligger i den siste dokumentasjons-PR-en.
 
+### 29. november 2026 – Opprydding av story 2.11
+
+* Brukeren ba om å fortsette oppryddingen i story 2.11 fra gjeldende `main` (`e939313`): lese åpne punkter i `issues.md`, `deferred-work.md` og QA-loggen, kontrollere dem mot kravene, rette reelle feil, lukke det som kan verifiseres, skille kodefeil, manglende manuelle tester og historiske BMAD-avvik, og ikke commit, pushe, åpne PR, flette, `/clear` eller starte story 2.12 uten godkjenning.
+* Claude laget grenen `fix/story-2-11-opprydding`, sorterte punktene og kjørte en kontroll i en ekte nettleser (Chrome 120 over DevTools-protokollen med ekte tastetrykk og klikk, skriptet av og på, 390 × 844 med berøring, tilgjengelighetstreet, Testbedrift A og B). Den fant en reell feil: søke- og innloggingsfeltene hadde 15 px tekst på berøringsskjerm. Claude rettet den med `bmad-build` (oneshot, egen spesifikasjon) og en test som sammenligner spesifisitet.
+* Diffen siden `5d36dcf` (patchene fra første review og opprydningen) gikk gjennom `bmad-code-review` med fire skrivebeskyttede underagenter på sesjonens modell. Ingen AC-brudd; åtte grupper småfeil ble rettet (gruppemargen med skjult første gruppe, server-fylt statusregion i node-testen, spesifisitetstesten, ett sted for «ingen treff»-markupen, kommentarer og README som sa for mye, noen testhull), ett forslag ble utsatt (antall treff som statusmelding), og åtte funn ble forkastet med grunn.
+* De fire ødelagte ankrene i KI-styringsloggen er rettet. README beskriver nå oversikten og hva som virker uten scriptet. Kontrastene for fargene i story 2.11 er regnet ut.
+* `issues.md`: punktet om Tab og rulleposisjon og punktet om andre review-runde er lukket; Safari-, VoiceOver- og iPhone-punktene står åpne fordi Chrome ikke er Safari eller telefonen. Historiske avvik (én commit for alle rettelser, underagenter ikke synkrone og modell ikke bekreftet, original sensorveiledning mangler) er bevart.
+
+**Status:** Story 2.11 er `done` (uendret). Opprydningen er committet lokalt på `fix/story-2-11-opprydding` i seks commits (se KI-styringsloggen), pushet og åpnet som PR mot `main`; den er ikke flettet. Safari, VoiceOver og iPhone 13 gjenstår.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.
