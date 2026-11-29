@@ -21,6 +21,7 @@ from django.test.utils import CaptureQueriesContext
 from pytest_django.asserts import assertRedirects
 from test_company_data import add_product
 from test_error_pages import assert_error_page
+from test_explanation import catalogue_example
 
 from forecasting import trust
 from web import chart, views
@@ -164,7 +165,43 @@ def test_the_two_panels_have_their_headings_and_one_page_title(seed_pages):
         "Kan du stole på prognosen?",
         "Hva skjer med salget?",
         "Slik er tallene regnet ut",
+        "Forklaring",
     ]
+
+
+def test_the_explanation_is_the_last_panel_and_has_the_text_of_the_example(seed_pages):
+    """FR-26, FR-27, UX-DR31: «Forklaring» comes after the worksheet, below every calculated
+    number, and for Strøsand 25 kg it holds the example of EXPERIENCE.md. The text is in
+    one paragraph, and nothing but the panel's heading and paragraph is in it."""
+    html = seed_pages("A", "10012")
+    panel = re.search(
+        r'<section class="panel explanation" aria-labelledby="t-explanation">(.*?)</section>',
+        html,
+        re.DOTALL,
+    )
+
+    assert panel
+    assert html.index("Slik er tallene regnet ut") < html.index(panel[0])
+    assert html.index("Utregning av bestillingsmengde") < html.index(panel[0])
+    assert html[panel.end() :].count("<section") == 0
+    assert re.findall(r"<(h2|p)\b", panel[1]) == ["h2", "p"]
+    assert (
+        text_of(panel[0], r"<p>(.*?)</p>").replace("\u00a0", " ") == catalogue_example()
+    )
+
+
+def test_a_product_without_a_forecast_has_the_explanation_of_the_missing_forecast(
+    seed_pages,
+):
+    """FR-26, FR-8: Snøskuffe aluminium (two valid weeks) says that there is no forecast and
+    why, that the user decides, and the label, in the last panel."""
+    html = seed_pages("A", "10040")
+    panel = text_of(html, r'<section class="panel explanation"[^>]*>.*?<p>(.*?)</p>')
+
+    assert panel.startswith("Det finnes ingen prognose for dette produktet.")
+    assert "Produktet har 2 gyldige uker." in panel
+    assert "Du bestemmer bestillingen selv." in panel
+    assert panel.endswith("færre enn 3 gyldige uker.")
 
 
 def test_a_product_without_a_forecast_says_that_the_user_decides(seed_pages):

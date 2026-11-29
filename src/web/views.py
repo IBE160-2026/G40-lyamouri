@@ -16,7 +16,14 @@ from django.views.decorators.http import (
 )
 
 from explanation import chart as chart_text
-from explanation import decision, product_list, settings_bar, week, worksheet
+from explanation import (
+    decision,
+    explanation,
+    product_list,
+    settings_bar,
+    week,
+    worksheet,
+)
 from explanation import trust as trust_texts
 from forecasting import display, trust
 from web import chart, company_data
@@ -312,6 +319,7 @@ def product_screen(request, product_number):
             "chart": geometry,
             "chart_captions": chart_captions(texts, geometry),
             "sheet": worksheet.worksheet_texts(result, iso_year, iso_week),
+            "explanation": explanation.explanation_text(result, iso_year, iso_week),
             "warnings": [
                 {
                     "text": warning.text,

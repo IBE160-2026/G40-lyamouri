@@ -101,6 +101,23 @@ def week_list(weeks, with_year=False):
     return f"uke {', '.join(items[:-1])} og {items[-1]}"
 
 
+def week_list_marking_year(weeks, current_year):
+    """Weeks as one phrase, with the year only on a week of another year than
+    `current_year`: «uke 38 og 39», «uke 50/2025 og 38», «uke 53, 1/2027 og 2/2027».
+
+    The explanation names a year only next to a week left out, or a horizon week, that lies
+    in another year than the latest data week (FR-27), so a week 1 of `current_year` has
+    none, unlike the lists of `week_item`."""
+    items = [
+        str(week) if year == current_year else f"{week}/{year}" for year, week in weeks
+    ]
+    if not items:
+        raise ValueError("a list of weeks needs at least one week")
+    if len(items) == 1:
+        return f"uke {items[0]}"
+    return f"uke {', '.join(items[:-1])} og {items[-1]}"
+
+
 def horizon_column_label(number, iso_year, iso_week):
     """The column of horizon week `number` (1 to 3) of the scenario table: «Uke 1 · uke 46»."""
     return f"Uke {number} \u00b7 {week_label(iso_year, iso_week)}"

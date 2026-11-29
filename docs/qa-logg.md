@@ -1939,3 +1939,113 @@ Dette er manuelle verifikasjoner som gjenstår, ikke kjente feil; de bør ikke r
 **Sesjonseksport.** Brukeren kjørte `/export` kl. 17:38 (filnavnet var `2-11-2026-29.txt`); filen er flyttet ut av prosjektroten, maskert og lagt som `.logs/mounia-03/sessions/2-11-2026-11-29.txt` (navnet følger mønsteret til de tidligere eksportene). Maskert: prosjektmappen (`<project-root>`), stier i arbeidsmappen for midlertidige filer (`<scratchpad>`), noreply-adressen (`<noreply-adresse>`) og brukernavnet i stier. Kontrollert etter maskeringen uten treff på hjemmemappe, e-postadresser, nøkler, tokens eller andre IP-adresser enn `127.0.0.1`. Testpassordene fra README (seed-data, offentlige i README) står som i de tidligere eksportene. Originalen ligger utenfor repoet og er ikke committet. Eksporten dekker økten til eksporttidspunktet og dermed ikke flettingen av PR #57 eller sluttkontrollen.
 
 **Fortsatt åpent (uendret).** VoiceOvers leserekkefølge og opplesning; tastaturkontroller med skriptet av i Safari; rulleposisjon etter klikk i en bred Safari-visning; zoom i innloggingsfeltene på iPhone (story 1.8-punktet); Safari- og iOS-versjon ikke meldt og årsaken til bevegelsen i designmodusen ubekreftet. Historiske avvik er bevart som før.
+
+## 2026-11-29 – Forklaringen på produktsiden (Story 2.12; FR-26, FR-27, SM-6, NFR-6, UX-DR31)
+
+*Første bygg. Teksten ble skrevet om etter brukerens manuelle test; se «Omskriving etter manuell test» under. Testnavnene og tallene her gjelder første bygg og er bevart som historikk.*
+
+**Kontrollene.** `uv run pytest`: 1507 bestått og 1 hoppet over (Docker-testen), mot 1380 bestått i CI ved start (127 nye tester). `ruff check`, `ruff format --check` og `makemigrations --check` er rene. Testene som dekker kravene:
+
+| Krav | Test | Hva den viser |
+|---|---|---|
+| FR-26, UX-DR31 | `test_the_demo_product_has_the_example_of_the_catalogue` | Teksten for Strøsand 25 kg er eksempelet i EXPERIENCE.md, lest fra fila, med no-break space lest som mellomrom |
+| FR-26 | `test_each_template_has_a_snapshot` (33), `test_every_template_has_a_snapshot` | Hver av de 21 malene har minst én eksakt tekst; en mal uten snapshot feiler |
+| FR-26 | `test_the_same_result_gives_the_same_text`, `test_the_sentences_come_in_the_order_of_fr_26`, `test_the_sentences_keep_their_order_when_every_part_is_there` | Samme resultat gir samme tekst, og rekkefølgen holder med alle delene til stede og uten prognose |
+| FR-27, SM-6 | `test_every_number_of_a_snapshot_case_is_allowed`, `..._a_reference_example_is_allowed` (47 eksempler, tre innstillingssett hver), `..._every_reference_product_is_allowed`, `..._every_seed_product_is_allowed` (62) | Hvert tall i teksten er et tillatt tall for produktet; den tillatte mengden lages i testen fra resultatet, ikke fra forklaringens egne verdier |
+| FR-27 | `test_the_text_leaves_out_sales_figures_and_the_weeks_of_the_calculation`, `test_the_year_stands_only_next_to_a_week_of_another_year`, `test_the_explanation_names_a_year_only_on_a_week_of_another_year` | Ingen salgstall og ingen ukenummer fra beregningsukene; årstall bare ved uker i et annet år enn siste datauke, uke 1 inkludert |
+| AD-5 | `test_every_template_is_filled_from_named_placeholders` | Ingen sifre i malene, bare navngitte plassholdere som `explanation_values` lager |
+| FR-27, NFR-11 | `test_the_explanation_is_the_last_panel_and_has_the_text_of_the_example`, `test_a_product_without_a_forecast_has_the_explanation_of_the_missing_forecast` | Panelet «Forklaring» er det siste, under arbeidsarket, med én `h2` og ett avsnitt |
+
+Spørringene per side er uendret (`test_the_page_makes_the_same_number_of_queries_for_50_products_of_104_weeks` består), og en annen bedrifts produkt gir fortsatt «Siden finnes ikke».
+
+**Mutasjon.** Ett ulovlig tall («Salget var 31 i uke 42») ble lagt i malen for ukeprognosene, og tallkontrollen feilet både for demoproduktet og for et rent produkt. Det er ikke kjørt noen full mutasjonskjøring som i story 2.9 til 2.11.
+
+**Layout.** To sider fra Testbedrift A (10012 med prognose og 10040 uten) ble lagret fra testklienten med det ekte stylesheetet og åpnet i Chrome (gammel hodeløs modus). Sidens rullebredde er lik vinduets, og panelet ligger innenfor skjermen ved 320 × 640, 390 × 844, 820 × 1180 og 1366 × 768 (8 målinger, ingen sidelengs rulling). Panelet er høyest ved 320 px (522 px for 10012). Skjermbildene er ikke sett på; det er bare bredder målt.
+
+**Ikke gjort (føres som åpent).** Safari på Mac, den ekte iPhone 13 og VoiceOver er ikke kontrollert; de er brukerens. Sensorveiledningen ligger ikke i repoet og er ikke lest; bare `review-sensorveiledning.md` er brukt, og det er uverifisert mot originalen. Lærerens tilbakemeldinger på Canvas er bare kjent gjennom PRD-ens endringslogg og filene `extract-teacher-feedback.md`, `reconcile-teacher-feedback.md` og `tilbakemelding-prd.md` (punkt 4.2 og punktene om forklaringen).
+
+## 2026-11-29 – Feil i KI-generert kode og tekst fra byggingen av story 2.12 (DR-9)
+
+| Funnet av | Feil | Rettelse |
+|---|---|---|
+| Claude ved gjennomlesing av hver tekst | Uten prognose sa teksten om gamle data «så prognosen bygger på gamle data», som er selvmotsigende | Egen mal `old_data_no_forecast` uten den leddsetningen |
+| `test_every_number_of_every_seed_product_is_allowed` og fire andre | Tallregexen leser «89,00» uten minustegn, men den tillatte mengden hadde «−89,00» (negativt regnestykke) | Testen fjerner minustegnet fra den tillatte mengden |
+| `test_every_template_has_a_snapshot` | Malen for uvanlige uker uten prognose hadde ingen snapshot | Et eget tilfelle (10 uker, vindu 12) og et snapshot |
+| Ruff (`ISC004`, 15 steder) | Sammensatte strenger uten parenteser i snapshot-listen | Parenteser rundt hver sammensatt streng |
+| Claude, målingen i Chrome | `timeout` finnes ikke på macOS, så første måling ga ingen svar; ingen feil i appen | Målingen kjørt uten `timeout` |
+| Claude, første test av rekkefølgen | To forventninger i testen var feil (uke 10 i stedet for uke 45, og en manglende `confidence_other`); koden hadde rett | Teksten ble lest for hånd, og testen rettet |
+| Claude, prompten til en gransker | Feil sti til diff-fila (skråstrek i stedet for bindestrek) | Rettet med en melding til granskeren før den leste |
+
+## 2026-11-29 – BMAD Code Review av story 2.12 (DR-9)
+
+Tre uavhengige, skrivebeskyttede underagenter (Blind Hunter, Edge Case Hunter, Verification Gap) leste diffen av `src` og `tests` (41 kB). Etter sammenslåing ble det 13 funn: fem rettet, åtte forkastet med begrunnelse, ingen utsatt. Hele tabellen med dom og bevis står i «Review Triage Log» i [spesifikasjonen](../_bmad-output/implementation-artifacts/spec-2-12-explain-each-forecast-in-plain-norwegian.md).
+
+| Funn | Dom | Rettelse |
+|---|---|---|
+| Uten prognose navngis ikke uvanlige uker som innstillingen holder utenfor (Blind og Edge) | medium | `left_out_unusual` for alle produkter med utelatte uvanlige uker; snapshot og rekkefølgetest |
+| Et notat uten mal kan utelates uten feil | medium | `NOTE_KEYS` gir `KeyError`, som tekstene til notatene; test |
+| Åpninger for «færre enn 12» og «færre enn 100 gyldige uker» er ikke låst | medium | to tilfeller og to snapshots |
+| Rekkefølgen er bare testet for demoproduktet | medium | tester for et produkt med alle delene og to uten prognose |
+| Tynn dekning av siden og av plassholdernavnene | medium | skjermtest for produkt uten prognose og test av plassholderfeltene |
+
+De forkastede er blant annet at forklaringen er ett avsnitt med gjentakelser (som eksempelet i EXPERIENCE.md), at scenariosetningen ikke nevner uker (ordlyden er eksempelet), og at tallkontrollen er en mengdekontroll (slik storyen definerer den). Etter rettelsene: 1507 bestått og 1 hoppet over.
+
+## 2026-11-29 – Manuell test av story 2.12 og omskriving av forklaringen (FR-26, FR-27, SM-6, UX-DR31; DR-9)
+
+*Erstattet samme dag: brukeren ba etterpå om at de opprinnelige kravene går foran, og den kravtro teksten er gjenopprettet (se «Gjenoppretting av de opprinnelige kravene» nederst). Dette avsnittet er bevart som historikk; testnavnene og tallene gjelder fire-delersversjonen.*
+
+**Brukerens manuelle test (Safari på Mac og iPhone 13, meldt av brukeren).** Bestått: panelet «Forklaring» vistes riktig uten avkuttet innhold, Strøsand 25 kg viste bestillingsforslaget 11, og Snøskuffe aluminium forklarte riktig hvorfor prognosen mangler. Forbedring: forklaringene var for lange og tekniske for personer uten prognosekunnskap. Versjonene av Safari og iOS er ikke oppgitt i meldingen og er ikke ført her.
+
+**Omskrivingen.** Fire deler («Hva anbefaler Prognose?», «Hvorfor?», «Hvor sikkert er forslaget?», «Hva bør du gjøre?»), 25 maler, kortere og uten det arbeidsarket viser. Strøsand 25 kg: 95 ord mot 125 i første bygg; ingen tekst blant testtilfellene er over 125 ord (testen har den grensen).
+
+**Kontrollene.** `uv run pytest`: 1604 bestått og 1 hoppet over (Docker-testen); `ruff check`, `ruff format --check` og `makemigrations --check` er rene.
+
+| Krav eller ønske | Test | Hva den viser |
+|---|---|---|
+| FR-26, UX-DR31 | `test_the_demo_product_has_the_example_of_the_catalogue` | De fire delene for Strøsand 25 kg er eksempelet i EXPERIENCE.md (lest fra fila; det er en konsistenskontroll, ikke et uavhengig bevis) |
+| Ønsket 29. nov. | `test_every_product_has_the_four_parts_in_order`, `test_the_sentences_come_in_the_four_parts`, `test_the_sentences_keep_their_order_when_every_part_is_there`, `test_the_action_follows_the_label` | De fire spørsmålene i rekkefølge for alle tilfeller; handlingen følger tillitsmerket (høyt, middels, lavt) |
+| Ønsket 29. nov., FR-8 | `test_a_product_without_a_forecast_says_why_and_what_to_do` (3), skjermtest for 10040 | Uten prognose: ingen bestilling kan foreslås, hvorfor, tillitsmerket lavt, brukeren bestemmer, og når en prognose kommer |
+| FR-26 | `test_every_active_warning_and_note_is_in_the_text` (alle tilfeller) | Hvert aktivt varsel og notat er navngitt |
+| FR-26 | `test_each_template_has_a_snapshot` (37), `test_every_template_has_a_snapshot` | Hver av de 25 malene har en eksakt tekst |
+| Ønsket 29. nov. | `test_the_text_is_short_and_plain`, `test_the_text_does_not_repeat_the_worksheet`, `test_many_weeks_left_out_are_not_listed_so_the_text_stays_short` | Setninger på høyst 22 ord, ingen gjentatt setning, ingen faguttrykk fra en liste, ingen tall som bare arbeidsarket viser, og lange lister over uker er forkortet |
+| FR-27, SM-6 | `test_every_number_of_a_snapshot_case_is_allowed` (27), `..._a_reference_example_is_allowed`, `..._every_reference_product_is_allowed`, `..._every_seed_product_is_allowed` (62) | Hvert tall er et tillatt tall; mengden lages i testen fra resultatet og er snevrere enn FR-27 |
+| Kanttilfelle | `test_the_unusual_weeks_sentence_is_true_only_when_a_used_week_is_unusual` | Setningen om uvanlige uker som er tatt med, står bare når uka er brukt i prognosen |
+
+**Mutasjon.** To ulovlige tall («Salget var 31» og «I uke 43») lagt i malen for bestillingsgrunnlaget ble begge fanget av tallkontrollen. Ingen full mutasjonskjøring.
+
+**Layout.** To sider (10012 med prognose og 10040 uten) ble målt på nytt i Chrome (gammel hodeløs modus) med det nye stylesheetet ved 320, 390, 820 og 1366 px: rullebredden er lik vinduets og panelet ligger innenfor skjermen (8 målinger, ingen sidelengs rulling). Skjermbilder er ikke sett.
+
+**BMAD Code Review av omskrivingen.** To skrivebeskyttede underagenter (feil og kanttilfeller; krav, lærerens tilbakemelding og testhull). 14 funn etter sammenslåing: sju rettet, to dokumentert, fem forkastet med begrunnelse (hele tabellen i «Review Triage Log», pass 2, i [spesifikasjonen](../_bmad-output/implementation-artifacts/spec-2-12-explain-each-forecast-in-plain-norwegian.md)). De viktigste rettelsene: en usann setning om uvanlige uker utenfor vinduet (også i eksempelet), lister over utsolgte uker uten grense, svake tester mot gjentakelse og klønete tekst ved lager 0. Granskerne kunne ikke kjøre skjermtestene samtidig fordi testdatabasen var i bruk; alt ble kjørt etter at begge var ferdige.
+
+**KI-feil i omskrivingen (DR-9).**
+
+| Funnet av | Feil | Rettelse |
+|---|---|---|
+| Granskeren for kanttilfeller | Claude lot setningen «Uker med uvanlig høyt salg er tatt med» stå for alle produkter med en uvanlig uke de siste 12 ukene, også når uka ligger utenfor vinduet i glidende gjennomsnitt (Strøsand 25 kg, eksempelet) | Setningen bare når en brukt uke er uvanlig; eksempelet rettet |
+| Begge granskerne | Listene over utsolgte og utelatte uker var uten grense, og testen mot gjentakelse av arbeidsarket gjaldt bare demoproduktet | `MAX_WEEKS_NAMED`; snevrere tillatt mengde i tallkontrollen for alle produkter |
+| Granskeren for kanttilfeller | «dekker de 0 på lager» og «trengs det 2 til» ved lager 0 | Nye ordlyder og snapshots for lager 0 |
+
+**Avvik fra kravene (ført, ikke skjult).** Rekkefølgen i FR-26 og akseptkriteriet er erstattet av de fire delene etter brukerens ønske; bestillingsregnestykket er én setning, og uker dekning, scenarioer og ukeprognoser er bare i arbeidsarket. PRD-en er uendret; `epics.md` har en merknad. Mockupen `konsept-d-kombinert.html` har fortsatt den gamle teksten. «gyldige uker», «salgshistorikk», «nytt nivå» og «faktor» er igjen i teksten fordi de kommer fra årsaken til tillitsmerket som tillitspanelet deler.
+
+**Ikke gjort.** Den nye teksten er ikke sett i Safari på Mac og iPhone 13 (brukerens kontroll). Sensorveiledningen ligger ikke i repoet og er ikke lest; bare `review-sensorveiledning.md` er brukt, og det er uverifisert mot originalen. Lærerens tilbakemelding er lest for punkt 4.2 og punktene om forklaringen og gjennom avstemmingen `reconcile-tilbakemelding-prd.md`, ikke i sin helhet.
+
+## 2026-11-29 – Gjenoppretting av de opprinnelige kravene i story 2.12 (FR-26, FR-27, SM-6, UX-DR31; DR-9)
+
+**Instruksen.** Brukeren ba om at FR-26, FR-27, `epics.md`, PRD-en og lærerens tilbakemelding går foran ønsket om enklere tekst, at hele lærertilbakemeldingen leses, at påkrevd rekkefølge, regnestykker, uker dekning, scenarioer og Strøsand-eksempelet gjenopprettes, og at PRD-en og `epics.md` ikke endres.
+
+**Kravkontroll.** Lærerens tilbakemelding er lest i sin helhet (`tilbakemelding-prd.md`) sammen med avstemmingen `reconcile-tilbakemelding-prd.md`. Relevant for forklaringen: 4.2a og 4.2b (tillatte tall og plassholdere, oppfylt: tallkontrollen og de navngitte plassholdere er testet), G2 (regnestykket og ukene 1 til 3 er tillatt i FR-27 og ikke trimmet bort) og I-3 (brukeren kan følge bestillingsregnestykket for hånd). Tabellen med hvert akseptkriterium og testen som dekker det står i «Requirements check» i [spesifikasjonen](../_bmad-output/implementation-artifacts/spec-2-12-explain-each-forecast-in-plain-norwegian.md). FR-28, FR-9 og FR-17b er ikke bygd, som storyen sier. **Uverifisert:** sensorveiledningen ligger ikke i repoet; bare `review-sensorveiledning.md` er lest.
+
+**Kontrollene.** `uv run pytest`: 1513 bestått og 1 hoppet over (Docker-testen); `ruff check`, `ruff format --check` og `makemigrations --check` rene. Tester som dekker kravene: `test_the_demo_product_has_the_example_of_the_catalogue` (eksempelet lest fra den originale fila), `test_the_sentences_come_in_the_order_of_fr_26` og `..._keep_their_order_when_every_part_is_there`, `test_each_template_has_a_snapshot` (35) og `test_every_template_has_a_snapshot` (21 maler), `test_every_number_of_...` (snapshot-tilfellene, 47 regnearkeksempler i tre innstillingssett, produktene i regnearket og alle 62 seed-produkter), `test_every_template_is_filled_from_named_placeholders`, `test_the_order_calculation_and_the_scenarios_stay_in_the_text` (ny), `test_a_product_with_one_valid_week_reads_in_the_singular` (ny), og to skjermtester.
+
+**Mutasjon.** To ulovlige tall («Salget var 31» og «I uke 43») lagt i malen for uker dekning ble begge fanget av tallkontrollen på den gjenopprettede koden.
+
+**Layout.** To sider (10012 og 10040) målt på nytt for den gjenopprettede teksten i Chrome (gammel hodeløs modus) ved 320, 390, 820 og 1366 px: rullebredden er lik vinduets og panelet ligger innenfor skjermen (8 målinger, ingen sidelengs rulling). Panelet er høyest ved 320 px (522 px for 10012). Skjermbilder er ikke sett.
+
+**Review.** Ingen ny runde med underagenter: koden er den som tre skrivebeskyttede granskere gjennomgikk (13 funn, fem rettet, åtte forkastet), pluss to tester. Funnene fra runde to (fire-delersteksten) er sortert på nytt i spesifikasjonen: begrensningen på listen over uker og setningen om uvanlige uker gjelder ikke, fordi FR-26 ber om hvilke uker som er utelatt og eksempelet fastsetter setningen; lager 0 og entall er dekket av nye tester.
+
+**Kjente begrensninger (ført, ikke skjult).** Teksten er lang for et produkt med mange utsolgte uker (143 ord ved 59 uker), fordi FR-26 krever at hver utelatt uke navngis; arbeidsarket lister de samme ukene. Teksten for Strøsand 25 kg er 125 ord og mer teknisk enn brukeren ønsker (glidende gjennomsnitt, sikkerhetsmargin, uker dekning), fordi eksempelet i EXPERIENCE.md og storyens akseptkriterium fastsetter ordlyden. En enklere tekst der krever at brukeren endrer eksempelet og storyen; det er ikke gjort.
+
+**KI-feil (DR-9).** Fire-delersversjonen ble bygd på en instruks som stred mot FR-26, akseptkriteriene og lærerens I-3; Claude påpekte spenningen og førte den som avvik, men la en merknad i `epics.md` uten å spørre først. Merknaden er fjernet etter den nye instruksen (`epics.md` er som på `main`).
+
+**Ikke gjort.** Safari på Mac og iPhone 13 er ikke kontrollert for den gjenopprettede teksten (brukerens kontroll). Sensorveiledningen er uverifisert.
+

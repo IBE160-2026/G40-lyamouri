@@ -187,8 +187,9 @@ def _condition_phrase(result, warning_phrases):
     raise ValueError(f"no reason text for the condition {condition!r}")
 
 
-def _reason_parts(result):
-    """The deciding condition as a phrase, then each other active warning as a sentence."""
+def reason_phrases(result):
+    """The deciding condition of R-16 as a phrase, then each other active warning as a
+    phrase, for the places that build their own sentence from them (the explanation)."""
     warning_phrases = [
         phrase
         for phrase in (_recent_phrase(result), _old_data_phrase(result))
@@ -200,6 +201,12 @@ def _reason_parts(result):
         if result.confidence_condition == trust.ACTIVE_WARNING
         else warning_phrases
     )
+    return condition, others
+
+
+def _reason_parts(result):
+    """The deciding condition as a phrase, then each other active warning as a sentence."""
+    condition, others = reason_phrases(result)
     return condition, [_sentence(phrase) for phrase in others]
 
 
