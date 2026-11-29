@@ -2049,3 +2049,17 @@ De forkastede er blant annet at forklaringen er ett avsnitt med gjentakelser (so
 
 **Ikke gjort.** Safari på Mac og iPhone 13 er ikke kontrollert for den gjenopprettede teksten (brukerens kontroll). Sensorveiledningen er uverifisert.
 
+## 2026-11-29 – Pull request #58, CI og fletting av story 2.12 (DR-9)
+
+**PR #58.** Åpnet fra `story/2-12-explain-each-forecast-in-plain-norwegian` etter brukerens godkjenning; to commits (kode, tester og dokumentasjon; sesjonslogg og `issues.md`). Før commit: `ruff check`, `ruff format --check` og `makemigrations --check` rene, 1513 bestått og 1 hoppet over lokalt, og en gjennomgang av endringene etter lokale stier og personopplysninger uten treff.
+
+**CI på PR-en.** «Tests and Ruff» bestått (1514 bestått, `ruff check` og `ruff format --check` rene) og «Setup on Windows without Docker» bestått. GitHub: `MERGEABLE`, `CLEAN`. Én test mer enn lokalt, fordi Docker-testen kjører i CI.
+
+**Fletting.** Etter brukerens godkjenning ble det kontrollert at siste CI var grønn og at PR-en kunne flettes uten konflikter; PR #58 ble flettet med `gh pr merge --merge` (flettecommit `279a93e`). CI på `main` (kjøring 46297969163): «Tests and Ruff» bestått, 1514 bestått og Ruff ren. Lokal `main` er lik `origin/main`, og arbeidskopien var ren. Sprintstatus for 2-12 er `done`.
+
+**Avvik og forbehold (bevart).**
+- Klokkeslettene «19:35» og «20:30» i overskriftene til sesjonsloggen og `last_updated` i sprintstatus (19:40 og 20:30) var anslag og stemte ikke med klokka; faktisk klokkeslett var omtrent 19:20 til 19:58. `last_updated` er rettet til 19:58; sesjonsloggens overskrifter er ikke endret etter commit, og feilen står her.
+- Original sensorveiledning ligger ikke i repoet og er uverifisert; bare `review-sensorveiledning.md` er brukt. Lærerens tilbakemelding er lest i sin helhet.
+- Safari på Mac og iPhone 13 er ikke kontrollert for den gjenopprettede teksten (brukerens kontroll). Teksten for Strøsand 25 kg er teknisk fordi eksempelet og akseptkriteriet fastsetter den; en enklere tekst krever en endring av eksempelet og storyen (brukerens beslutning). Lange lister over utsolgte uker gir en lang setning.
+- Den maskerte sesjonseksporten er ikke laget; den er brukerens (`/export`) og føres inn i en egen commit etterpå.
+
