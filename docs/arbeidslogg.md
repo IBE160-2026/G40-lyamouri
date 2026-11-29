@@ -1044,6 +1044,35 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 
 **Status:** Story 2.11 er `done` (uendret). Opprydningen er committet lokalt på `fix/story-2-11-opprydding` i seks commits (se KI-styringsloggen), pushet og åpnet som PR mot `main`; den er ikke flettet. Safari, VoiceOver og iPhone 13 gjenstår.
 
+### 29. november 2026 – Manuell Safari-test av story 2.11 og de uavklarte punktene
+
+* Brukeren meldte resultatene av manuell testing i Safari 29.11.2026: skriptet av, «Start med …» og trinn 2, skip-lenken, produkt 10040, Testbedrift B og listen ved 390 og 320 px var bestått; ↓ uten synlig fokus, sidelengs flytting av siden ved 320 px i designmodus, «Produktoversikt» som går til toppen, VoiceOvers leserekkefølge, iPhone 13 og sidelengs rulling ved alle bredder var uavklart. Brukeren ba om en målrettet undersøkelse, oppdatert dokumentasjon og stopp før commit.
+* Claude målte i Chrome 120 (ikke Safari) og fant ingen bekreftet feil i appen: fokus og ring etter ↓ virker ved 1280 og 390 px, ingen sidelengs overflyt på noen av 68 sider i begge selskapene ved 320, 390, 820 og 1280 px, «Produktoversikt» åpner en ny side øverst som forventet, og tilgjengelighetstreet følger rekkefølgen i EXPERIENCE.md. Ved 240 px flyter fremdriftslinjen over (under kravet på 320 px).
+* Ingen kode eller test ble endret, og ingen BMAD-workflow ble kjørt. ↓ i Safari, sidelengs flytting ved 320 px, VoiceOvers opplesning og iPhone 13 står åpne; for de to første er det gitt to kontroller i Safaris konsoll.
+
+**Status:** Story 2.11 er `done` (uendret). Ukommittert dokumentasjon; ingen push, PR eller fletting.
+
+### 29. november 2026 – Oppfølging i Safari: ↓ og 320 px
+
+* Brukeren meldte fra Safari at tastaturnavigasjonen er bestått (søk på «iss», ↓ to ganger gir blå fokusramme på Isskrape, Enter åpner produkt 10007) og at konsollen ved 320 px viste `[321, 321]` for `scrollWidth` og `innerWidth`. Sidelengs bevegelse ble likevel sett i responsiv designmodus, og årsaken er ikke bekreftet.
+* Claude oppdaterte logger og spesifikasjon med resultatene og forbeholdene. Ingen kode eller test ble endret, fordi ingen overflyt er målt og ingen feil er bekreftet. Sidelengs bevegelse, Tab-punktene, rulleposisjon etter klikk, VoiceOver og iPhone 13 står åpne.
+
+**Status:** Story 2.11 er `done` (uendret). Ukommittert dokumentasjon; ingen push, PR eller fletting.
+
+### 29. november 2026 – iPhone 13 og status for avslutning av story 2.11
+
+* Brukeren meldte at iPhone 13 er bestått for innlogging på Testbedrift A, søk etter «iss», ingen synlig zoom i søkefeltet, åpning av Isskrape uten avkuttet innhold, at sidelengs bevegelse går tilbake når fingrene slippes, og at Safaris tilbakepil bevarer rulleposisjonen. VoiceOver-leserekkefølgen og enkelte tastaturkontroller med skriptet av er fortsatt ikke fullt verifisert.
+* Claude førte resultatene i QA-logg, KI-styringslogg, sesjonslogg, `issues.md`, spesifikasjonen og statustabellen, og vurderte at story 2.11 kan stå som `done` med seks dokumenterte forbehold. Ingen kode eller test ble endret.
+
+**Status:** Story 2.11 er `done` (uendret). Ukommittert dokumentasjon; ingen push, PR eller fletting.
+
+### 29. november 2026 – Avslutning av story 2.11
+
+* Brukeren godkjente avslutningen av story 2.11 med de dokumenterte forbeholdene og ba om én dokumentasjons-PR, kontroller og fletting når CI er grønn, samt en kontrollert sesjonseksport og sikker avslutning av økten.
+* Claude committet dokumentasjonen (`562dde9`) på `docs/story-2-11-manuelle-tester`, pushet over SSH og åpnet PR #57; «Tests and Ruff» bestod. Windows-jobben ble ikke utløst, siden PR-en bare endrer dokumentasjon. Den maskerte eksporten kommer i en siste commit i samme PR før fletting.
+
+**Status:** Story 2.11 er `done`. Forbeholdene og de historiske avvikene er uendret.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.

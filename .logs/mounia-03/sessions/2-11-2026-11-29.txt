@@ -1,0 +1,3191 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   <project-root>
+
+⚠ Your login expires in 1 day · run /login to renew
+
+❯ /clear                                                                        
+
+❯ Start story 2.11 fra ren, synkronisert main.Les først Epic 2, story 2.11,     
+  PRD, arkitektur, DESIGN.md, EXPERIENCE.md, lærerens tilbakemeldinger,         
+  tilgjengelige sensorkriterier og relevante logger. Bruk eksisterende          
+  prosjektkontekst uten å gjenta unødvendig arbeid.Start den faktiske           
+  bmad-build-skillen og følg workflowen. Implementer storyen med høy kvalitet   
+  og full sporbarhet mot akseptansekriteriene. Følg BMAD-reglene for tester,    
+  dokumentasjon, personvern, KI-styring og commits.Planlegg faktisk             
+  bmad-code-review med korrekt modellnivå og gjennomføring etter                
+  prosjektreglene. Hvis verktøyet hindrer et krav, dokumenter avviket           
+  ærlig.Arbeid selvstendig og samle oppgaver. Stopp bare ved nødvendige         
+  beslutninger og før commit/push. Ikke gå videre til story 2.12.Første         
+  rapport: bekreft riktig story, BMAD-workflow, relevante lærerkrav og          
+  eventuelle blokkeringer.                                                      
+
+⏺ Jeg starter bmad-build-skillen og leser prosjektkonteksten.
+
+⏺ Skill(bmad-build)
+  ⎿  Successfully loaded skill
+
+  Read 2 files, listed 2 directories, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg har bekreftet at main er ren og synkronisert, og at story 2.11 er backlog.
+  Nå leser jeg selve storyen, epic-konteksten og forrige story-spec.
+
+  Read 6 files, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Jeg har gjennomgått storyen, koden og story 2.10-spesifikasjonen, og leser nå
+  UX-spesifikasjonen, arkitekturreglene og lærerkravene for 2.11. · summary
+
+  Searched for 1 pattern, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Første rapport for story 2.11, før jeg går videre til planleggingen.
+
+  Riktig story: 2.11 «Go through the week's products and find a product quickly»
+  (2-11-go-through-the-week-s-products-and-find-a-product-quickly, backlog,
+  Must). Den dekker FR-2, FR-24, NFR-6, NFR-11, UJ-1 steg 1–2, AD-2, AD-11 og
+  UX-DR7, 9, 19, 32–36, 43–45. Epic 2 er in-progress, og 2.10 er done (PR #52
+  flettet i 097a317). Lokal main er ren og lik origin/main (15399f4).
+
+  Workflow: bmad-build er startet via render_skill.py. Jeg er ferdig med steg 1
+  (clarify). Neste er steg 2 (plan), deretter implementering, review og
+  avslutning. Dette er den faktiske skillen, ikke en etterligning.
+
+  Hva storyen krever, og hva som allerede finnes:
+  - build_overview (story 2.6) gir allerede de fire ukestallene, review_sequence
+    og forrige/neste på tvers av gruppene. Storyen bygger altså UI-et på dette
+    uten ny regnelogikk.
+  - Nytt i UI: «Denne uken» på /produkter/ (h1, ukelinjen, ukestien med to steg,
+    fire tall, «Start med …» og «Slik leser du tillitsmerket»). Dessuten
+    fremdriftslinjen, forrige/neste-navigasjonen, søket ?sok=, tastaturhintet,
+    og app.js med filtrering mens du skriver, ↑/↓/Enter og rulleposisjon.
+  - Listen flyttes fra enkolonne-siden (valget i story 2.8) inn i
+    tokolonneskallet ved siden av «Denne uken».
+  - Tellerne og fremdriftsteksten skal komme ferdige fra explanation/ i entall
+    og flertall (AD-4).
+  - Storyen overlater to beslutninger til oss. Hva «Start med …» gjør når begge
+    gruppene er tomme, og hvor mange segmenter fremdriftslinjen viser for en
+    lang gruppe. Begge skal dokumenteres i spesifikasjonen og i EXPERIENCE.md
+    med en rad i endringsloggen hvis UX endres.
+  - Åpne punkter fra issues.md som lander her: fremdriftslinjen og forrige/neste
+    (2.7), og listen inn i skallet med søk, hint, piler og rulleposisjon (2.8).
+
+  Lærer- og sensorkrav som gjelder:
+  - PRD-tilbakemeldingen (4.4): konsekvensene skal kunne testes, ikke bare være
+    adjektiver. Ved smalt vindu skal tekst ikke overlappe, og alle kontroller
+    skal nås med tastatur (NFR-6).
+  - Sensorkriterium 4 (Design og brukeropplevelse, 10 %): tilgjengelighet etter
+    NFR-11 (WCAG 2.2 AA, alt med tastatur, synlig fokus, synlig label på
+    søkefeltet) og tomtilstander.
+  - Sensorkriterium 3 (Kvalitetssikring, 15 %): hver test navngir sin FR-n, og
+    feil funnet i review loggføres i QA-loggen med funn, rettelse og commit.
+  - Sensorkriterium 1 (Prosess og KI-styring, 30 %): sporbar vei fra plan til
+    kode. Det betyr KI-styringslogg, arbeidslogg, statustabell og sesjonslogg,
+    og en ærlig avviksliste.
+  - Sjekkstørrelser: endrede sider sjekkes ved 320 px, 390 × 844 og 820 × 1180.
+    Den ekte iPhone 13 føres separat i QA-loggen.
+
+  Blokkeringer og avvik:
+  1. Epic-konteksten er utdatert etter arbeidsflytens regel. epic-2-context.md
+     er eldre enn tre planleggingsdokumenter som ble endret med story 2.10
+     (DESIGN.md, EXPERIENCE.md, ARCHITECTURE-SPINE.md). Endringene gjelder
+     kartet og AD-11 og berører ikke 2.11. Jeg kompilerer konteksten på nytt
+     selv i hovedsesjonen, ikke med en subagent.
+  2. Grenen: jeg står på main. Jeg lager grenen story/2-11-… lokalt før koden
+     skrives. Ingen commit eller push uten din godkjenning.
+  3. Subagenter: arbeidsflyten ber meg spørre én gang for hele kjøringen. Din
+     regel er at de bare brukes til BMAD Code Review (bygg og bygge-review
+     kjøres inline).
+  4. Kjent tooling-avvik fra 2.10, som kan gjenta seg: Agent-verktøyet starter
+     subagenter i bakgrunnen og har ingen blokkerende modus. Skillens krav om
+     synkron kjøring kan derfor ikke oppfylles, og jeg dokumenterer det på nytt.
+     Subagenter kan også stoppe på rate limit (HTTP 429). I så fall gjenopptar
+     jeg dem med SendMessage og starter ikke nye.
+
+  Én beslutning trenger jeg før jeg går videre:
+
+⏺ User answered Claude's questions:
+  ⎿  · Skal jeg bruke subagenter i story 2.11, og på hvilket modellnivå skal de 
+     fire BMAD Code Review-gjennomgangerne kjøre? → Bare review, sesjonsmodellen
+     (Recommended)
+
+⏺ Godkjent: subagenter bare til review, uten modellvalg. Jeg oppdaterer
+  epic-konteksten inline og går til steg 2.
+
+⏺ Update(_bmad-output/implementation-artifacts/epic-2-context.md)
+  ⎿  Added 2 lines
+      45  - Screens show texts verbatim from the Message Catalogue in EXP
+          ERIENCE.md; all text is Norwegian bokmål; everything works with
+          out scripts, by keyboard, and never by color alone (WCAG 2.2 AA
+          ).
+      46  - The overview groups products with «Denne uken» first and is t
+          he only place that sorts them; the product screen shows the dec
+          ision panel, the trust panel, the calculation lines and the cha
+          rt with its text alternative.
+      47  - Stockout weeks, unusual weeks and level-shift weeks each get 
+          their own chart marker, explained in the legend.
+      48 +- `app.js` is the one optional script (AD-11): it reloads a pag
+         +e restored from the back/forward cache and scrolls the chart fr
+         +ame to its newest weeks; the stylesheet and script are linked t
+         +hrough the `asset` tag with the file's modification time as a v
+         +ersion. Every page must work without it, and each new duty is r
+         +ecorded in AD-11's change log.                                 
+      49 +- The product list sits beside the product on the product scree
+         +n; until Story 2.11 `/produkter/` is a one-column page that hol
+         +ds only the list. The overview, the review sequence, the week f
+         +igures and the previous and next product already come from `bui
+         +ld_overview`.                                                  
+      50  
+      51  ## Cross-Story Dependencies
+      52  
+
+  Searched for 2 patterns, read 2 files, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg kartlegger CSS-oppsettet og eksisterende tester for listen og
+  skallet, så spesifikasjonen får et riktig Code Map.
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Undersøkelsen er ferdig. Jeg skriver spesifikasjonen.
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-2-11-go-through-the-weeks-pro
+       ducts-and-find-a-product-quickly.md)
+  ⎿  Wrote 100 lines to _bmad-output/implementation-artifacts/spec-2-11-go-
+     through-the-weeks-products-and-find-a-product-quickly.md
+       1 ---
+       2 title: 'Story 2.11: Go through the week''s products and find a p
+         roduct quickly'
+       3 type: 'feature'
+       4 created: '2026-11-28'
+       5 baseline_commit: '15399f4884fe704fee2561d10c4fb7aee44ea29e'
+       6 status: 'draft'
+       7 route: 'dispatch'
+       8 review_loop_iteration: 0
+       9 context: ['{project-root}/_bmad-output/implementation-artifacts/
+     … +92 lines (~11 KB) (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Spesifikasjonen er lagt som utkast, og jeg har ikke endret kode, laget gren
+  eller gjort commit; den eneste endringen utenfor spesifikasjonen er to linjer
+  i epic-2-context.md. Jeg trenger to svar fra deg før implementeringen, og
+  beslutningene jeg har tatt kan du endre nå. · summary
+
+⏺ User answered Claude's questions:
+  ⎿  · Spesifikasjonen er rundt 3 000 tokens, over grensen på 1 600. Skal jeg 
+     beholde den hel eller dele storyen? → Behold hel (Recommended)
+     · Skal jeg godkjenne spesifikasjonen med de fem beslutningene og gå videre 
+     til implementering i denne sesjonen? → Godkjenn og fortsett (Recommended)
+
+  Read 1 file, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Grunnlinjen er grønn (1280 bestått, 1 hoppet over), og grenen er laget. Nå
+  leser jeg designtokens og eksisterende CSS som jeg gjenbruker.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Nå skriver jeg tekstmodulen explanation/week.py.
+
+⏺ Write(src/explanation/week.py)
+  ⎿  Wrote 170 lines to src/explanation/week.py
+      1 """The wording of «Denne uken» and of the review of the week's pr
+        oducts (AD-4; FR-24,
+      2 UX-DR9, UX-DR19, UX-DR32 to UX-DR36).
+      3 
+      4 Every sentence follows the EXPERIENCE.md Message Catalogue word f
+        or word. The labels of
+      5 the four week figures, the progress text and the button come read
+        y in singular and
+      6 plural, so the templates only place them. Counts and weeks are wr
+        itten through
+     … +164 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Write(src/web/search.py)
+  ⎿  Wrote 23 lines to src/web/search.py
+      1 """The search of the product list (FR-2, UX-DR19; AD-2).
+      2 
+      3 The search only chooses which of the company's own products the l
+        ist shows, after the
+      4 products are grouped and ordered. It never reads the database, an
+        d it never changes a
+      5 calculated value. `app.js` filters the same way while typing.
+      6 """
+      7 
+      8 # A longer text cannot be a product number or a name, and the fie
+     … +16 lines (ctrl+o to expand)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ My comment replacement duplicated text. Jeg retter kommentaren.
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg bytter ut data--attributtene (de brøt eksisterende tester) med å
+  lese navn og nummer fra DOM-et, og ser på de tre skripttestene som feiler.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Node-testen for listeskriptet kaster en feil. Jeg henter selve
+  feilmeldingen fra Node.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg skriver nå testene for tekstmodulen, søket og sidene. Først ser
+  jeg på isolasjonstestens struktur.
+
+  Read 1 file, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg retter tre feil i mine egne tester (regexene tok med
+  legend-listen, og omdirigeringen går til /).
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Alle sjekker er grønne (1369 bestått, Ruff og makemigrations --check rene). Nå
+  tegner jeg sidene i headless Chrome for å kontrollere layouten ved de fire
+  størrelsene.
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Skjermbildene ved 1366 px stemmer med mockupen. Nå ser jeg på de smale
+  størrelsene.
+
+  Read 3 files, ran 1 shell command (ctrl+o to expand)
+
+⏺ Ingen sidelengs rulling på noen side ved noen av størrelsene. Jeg mangler
+  CSS-testene for tastaturhintet på touch-skjermer og de 44 px store målene, så
+  jeg legger dem til før mutasjonene.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Nå mutasjonene. Jeg bruker et skript som tar sikkerhetskopi, muterer én ting
+  om gangen, kjører de relevante testene og gjenoppretter filen (sammenlignet
+  med hash).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ To overlevende: «figures from list» var en tom mutasjon (likeverdig kode), og
+  «js case» avslører at ingen test har varenummer med bokstaver. Jeg legger til
+  det i Node-testen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Alle 31 mutasjoner fanges. Nå dokumentasjonen. Jeg ser først hvordan de
+  eksisterende loggene og change-loggene er formatert.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg fører de eksakte testtallene inn i spesifikasjonen, og går så til
+  steg 3-verifikasjonen (diff og matrisen).
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Diffen er lest, matrisen er dekket (alle 16 rader har en test som kjørte og
+  bestod), og oppgavene er krysset av. Jeg går til steg 4.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Byggesteget kjører sin egen review inline som Blind Hunter, og den uavhengige
+  BMAD-reviewen med subagenter kommer etterpå. Jeg setter status til in-review
+  og fører funnene inn. · summary
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Byggesteget er ferdig. Før jeg stopper for commit, leser jeg BMAD Code
+  Review-skillen for å planlegge den riktig, uten å starte den.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Story 2.11 er bygget og testet, men ikke committet. Jeg stopper her for din
+  godkjenning, slik du ba om. Den uavhengige BMAD Code Review er ikke kjørt
+  ennå.
+
+  Resultat
+  - «Denne uken» står nå på /produkter/ ved siden av listen, med ukestien, de
+    fire tallene, «Start med …» og «Slik leser du tillitsmerket».
+  - Produktsiden har fremdriftslinje og «Forrige og neste produkt».
+  - Søket ?sok= virker, også uten skript. app.js filtrerer mens du skriver,
+    flytter med ↑/↓ og husker listens rulleposisjon.
+  - Alle tekster og tall kommer fra explanation/week.py og build_overview. Ingen
+    kode i forecasting/, modellene, migreringer eller seed er endret.
+  - uv run pytest: 1372 bestått og 1 hoppet over (Docker), mot 1280 og 1 før.
+    Ruff og makemigrations --check er rene.
+  - 31 mutasjoner av den nye koden ble alle fanget. Først overlevde ett tilfelle
+    (et varenummer med bokstav i skriptet), og det har nå en test.
+  - Headless Chrome ved 1366 × 640, 820 × 1180, 390 × 844 og 320 × 640: ingen
+    sidelengs rulling på noen av fem sider.
+  - Byggets egen review, kjørt inline av meg som forfatter og derfor ikke blind:
+    syv funn. Ett er utsatt til deferred-work.md (søkeresultatet bør annonseres
+    for skjermlesere, ikke verifisert). Seks er avvist med begrunnelse i
+    spesifikasjonen.
+
+  Avvik og forbehold, ærlig talt
+  - Spesifikasjonen står på in-review, ikke done. Steg 5 i skillen sier done,
+    men praksisen i 2.8–2.10 er done først etter fletting og grønn CI.
+    Sprintstatus er review.
+  - Ingen commit er laget, fordi du ba meg stoppe før commit. Steg 5 ville
+    ellers ha committet lokalt.
+  - To eksisterende tester er endret, fordi atferden de låste fast er erstattet
+    (begge er ført i spesifikasjonen og i AD-11):
+    - Testen som forbød sessionStorage i skriptet er innsnevret til én nøkkel og
+      to try-pakkede kall. Rulleposisjon mellom sider kan ikke huskes uten
+      lagring.
+    - Overskriftstesten for enkolonne-oversikten er byttet mot en test for
+      tokolonne-skallet, og en ny test beholder enkolonnesiden for en bedrift
+      uten produkter.
+  - Ikke verifisert: Safari, iPhone 13, VoiceOver, og Tab-rekkefølgen i en ekte
+    nettleser (bare HTML-rekkefølgen er testet).
+  - Ikke gjort ennå: docs-loggene (arbeidslogg, statustabell, QA-logg,
+    KI-styringslogg, issues.md), og sesjonsloggen. Jeg skriver dem etter
+    reviewen, som i 2.9 og 2.10.
+
+  Planen for BMAD Code Review, når du har godkjent commit
+  - Jeg kjører skillen bmad-code-review på grenen slik den er committet (git 
+    diff main...HEAD).
+  - De fire reviewerne (Blind Hunter, Edge Case Hunter, Verification Gap,
+    Acceptance Auditor) kjører som read-only general-purpose-subagenter uten
+    modellvalg. De arver da Sonnet 5.5, som sesjonen bekrefter, og modellnavnet
+    kan føres sikkert i loggen.
+  - Reviewerne får «Read-only: do not edit, create, mutate or restore any file»
+    i prompten. Jeg kjører mutasjonstestene selv.
+  - Agent-verktøyet starter subagenter i bakgrunnen og har ingen blokkerende
+    modus. Skillens krav om synkron kjøring kan derfor ikke oppfylles, og jeg
+    dokumenterer det som i 2.10. Stopper noen på rate limit (429), gjenopptar
+    jeg dem med SendMessage.
+
+  Jeg foreslår to commits nå, begge på grenen
+  story/2-11-go-through-the-weeks-products-and-find-a-product-quickly.
+  Meldingene blir på norsk og ender med Co-Authored-By: Claude Sonnet 5.5 
+  <noreply@anthropic.com>:
+  1. Koden, testene og de tre planleggingsdokumentene: Bygg story 2.11: «Denne 
+     uken», fremdriftslinjen og søket i produktlisten.
+  2. Spesifikasjonen, epic-konteksten, sprintstatus og deferred-work.md: Før inn
+     spesifikasjonen og utsatte punkter for story 2.11.
+
+  Skal jeg lage disse to commitene lokalt og deretter starte BMAD Code Review?
+  Jeg pusher ikke.
+
+✻ Cooked for 21m 39s · done Saturday 5:34 PM
+
+※ recap: Målet er å bygge story 2.11 (ukeoversikt, fremdrift og søk) med full BMAD-prosess. Koden er ferdig og testet, men ikke committet. Neste steg: du godkjenner de to lokale commitene, så starter jeg BMAD Code Review.
+
+❯ Jeg godkjenner de to foreslåtte lokale commitene.Start deretter den faktiske  
+  bmad-code-review-skillen med de fire uavhengige Sonnet 5.5-reviewerne,        
+  skrivebeskyttet og i samsvar med prosjektreglene.Kontroller alle              
+  akseptansekriterier, lærerkrav, tilgjengelige sensorkriterier, NFR-11, de to  
+  endrede testene og de sju funnene fra byggestegets review. Vurder spesielt om 
+  annonsering av søkeresultater til skjermlesere må rettes nå.Samle funnene,    
+  dokumenter begrunnelser og foreslå nødvendige rettelser. Ikke gjenta beståtte 
+  tester uten grunn. Stopp før nye commits eller push.Ingen story 2.12.         
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Commitene er laget (5d36dcf, 9de41a4). Nå starter jeg den faktiske
+  bmad-code-review-skillen.
+
+⏺ Skill(bmad-code-review)
+  ⎿  Successfully loaded skill
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Diffen mot main...HEAD er 17 filer med 2 223 endrede linjer, under grensen på
+  3 000, så jeg kjører modus full med spesifikasjonen og epic-2-context.md og
+  går videre til neste steg. · summary
+  Read 1 file (ctrl+o to expand)
+
+⏺ 4 background agents launched (↓ to manage)
+   ├ Blind Hunter review
+   ├ Edge Case Hunter review
+   ├ Verification Gap review
+   └ Acceptance Auditor review
+
+⏺ All fire reviewerne er startet i bakgrunnen: Blind Hunter, Edge Case Hunter,
+  Verification Gap og Acceptance Auditor. Jeg venter på varslene deres og leser
+  ikke resultatene før alle er ferdige.
+
+✻ Baked for 55s · done Saturday 5:40 PM
+
+› Message from general-purpose
+  ### The `data-product-search` hook that enables live filtering and arrow keys
+  is never checked on the rendered page
+
+  - **Changed surface:** `src/web/static/web/app.js:45` finds the search field
+  with `document.querySelector("[data-product-search]")`. The block at
+  `app.js:665` (`if (productList && searchField)`) is the only place the input
+  listener, the keydown handler and the scroll restore are attached. The
+  attribute comes from `src/web/templates/web/_product_list.html:8` (`<input
+  id="sok" type="search" name="sok" ... data-product-search>`).
+  - **Impacted consumer or site:** the overview page (`products.html:10`) and
+  the product screen (`product.html:11`). Both include `_product_list.html`, so
+  every logged-in user who types in the search field, uses ↑/↓ or expects the
+  list's scroll position to be kept is affected.
+  - **Existing test evidence (`Broken-verification gap`):**
+    - `tests/test_app_shell.py:1093-1257` (`LIST_DRIVER` and `test_the_script_fi
+  lters_the_list_moves_between_products_and_keeps_the_scroll_position`) does run
+  the real `app.js`. It runs it against a hand-built fake DOM, where the fake
+  `document.querySelector` hard-codes `"[data-product-search]": field` and
+  `"[data-product-list]": list` (line 599 of the new file).
+    - The fake therefore returns the field no matter what the real template
+  emits.
+    - `tests/test_week_screen.py:1758-1772`
+  (`test_the_search_keeps_the_typed_text_and_goes_to_the_overview`) renders the
+  real page. It asserts only `re.search(r'<input id="sok" type="search"
+  name="sok" value="iss"', html)`, which stops before the `data-product-search`
+  attribute.
+    - I grepped `src` and `tests` for `data-product-search`. It appears only in
+  `app.js`, in `_product_list.html`, and in the fake DOM at
+  `test_app_shell.py:599`. No test that renders the template asserts it.
+    - `data-product-list` is asserted on the rendered pages
+  (`test_week_screen.py:1498`, `test_product_list.py:1279`). The search-field
+  hook has no equivalent.
+    - The classes the script also depends on (`a.pcard`, `a.prow`, `.nm`,
+  `.group`, `.no-match`) are asserted on rendered HTML by the other tests I
+  read. For example `test_isolation.py:111`, `test_product_screen.py:403` and
+  `test_week_screen.py:1785` check `prow`, `nm` and `no-match`. I did not open
+  `ITEM` or `GROUP` in `test_product_list.py`, so I did not confirm that `pcard`
+  and `group` are covered.
+  - **Missing verification:** an assertion on the rendered overview page, and on
+  the product screen, that the search `<input>` carries `data-product-search`.
+  Extending the regex at `test_week_screen.py:1770` would do it.
+  - **Demonstration:** rename or drop `data-product-search` in
+  `_product_list.html`. The server-side search still works, because the form is
+  a plain GET. The `app.js` guard at line 665 makes the script skip all list
+  behaviour without any error. Live filtering, ↑/↓ movement and scroll restore
+  all stop working. The node test still passes because its fake DOM supplies the
+  field. The Python tests still pass because none of them look for the
+  attribute.
+  - **Consequence:** the enhancements in this story (filtering while typing,
+  arrow keys, kept scroll position) could stop working in the browser and no
+  automated check would fail.
+  - **Disposition:** `patch`. Add `data-product-search` to the rendered-HTML
+  assertions in `test_the_search_keeps_the_typed_text_and_goes_to_the_overview`,
+  and to
+  `test_the_search_form_is_on_the_product_screen_and_goes_to_the_overview`.
+
+  ## Other findings
+
+  - `app.js:599-604` filters with `toLowerCase()`, while `web/search.py:286-287`
+  uses `casefold()`. The script's comment says it follows the server's rule.
+  They differ for characters such as «ß»: `"Straße".casefold()` contains
+  "strasse", but `"straße".toLowerCase()` does not. The server and the live
+  filter would then show different lists for the same text. This is unlikely in
+  Norwegian product data. No test compares the two filters on such input.
+  - `tests/test_app_shell.py:1050-1067`
+  (`test_the_script_keeps_only_the_scroll_position_of_the_list`) asserts on the
+  wording of the `app.js` source, such as `code.count("try {") == 2`. This is a
+  source-text check, so it does not verify behaviour. The behaviour is covered
+  separately by the node test (`refused` and `refusedClick`).
+
+⏺ Verification Gap-reviewerens rapport er kommet inn: ett gap og to mindre funn.
+  Jeg venter på de tre andre og triagerer først når alle er levert.
+
+✻ Cooked for 2s · done Saturday 5:41 PM
+
+⏺ Agent "Verification Gap review" finished · 59s
+
+› Message from general-purpose
+  Finding floor: the diff is 105,377 bytes, about 102.9 kB. sqrt(102.9) is about
+  10.14, plus 1 gives 11.14, floored to 11, and min(11, 10) gives N = 10. I
+  found 14.
+
+  - **The browser filter and the server filter use different rules.**
+  `web/search.py` uses `casefold()` and cuts the text at 100 characters.
+  `app.js` uses `toLowerCase()` and does not cut. Special cases such as «ß» will
+  filter differently depending on whether the page is typed live or submitted.
+  The spine and the test docstring say the script filters "by the rule of
+  `web/search.py`", but the two implementations share no parity fixture. The
+  Python and JS tests use separate case lists.
+  - **No Unicode normalization.** Neither side normalizes. Safari on macOS can
+  produce decomposed «å» (a + combining ring), which will not match «Strøsand»
+  or other NFC product names. The tests only cover precomposed «ø». Normalizing
+  both sides to NFC, with a test for a decomposed «å», would close this.
+  - **The product number is parsed from the link's `href`, not read from data.**
+  `numberOf` takes the last path segment and never decodes it. A product number
+  with a space, slash or non-ASCII character is percent-encoded in the address,
+  so the live filter will not find it. The server filter compares the real
+  number. `nameOf` also depends on a `.nm` child and on its raw `textContent`. A
+  `data-number` and `data-name` attribute on each link would be sturdier. The
+  tests' fake DOM only uses plain numbers like `/produkter/10007/`, so none of
+  this is exercised.
+  - **The live filter is not announced to screen readers.** Cards and groups are
+  hidden and the "no match" paragraph is shown or hidden silently. There is no
+  `role="status"` or `aria-live` region and no count of results. The
+  `id="ingen-treff"` on the paragraph is not used by anything, for example
+  `aria-describedby` on the field.
+  - **The count and the headings are misleading while a search is active.** By
+  design the title still says "30 produkter" and each group heading still says
+  "4 produkter · 31 enheter foreslått", while one card is visible. Nothing says
+  "viser 1 av 30". A visible result count, or an explicit note that the
+  summaries cover the whole company, is missing for sighted and screen-reader
+  users.
+  - **The scroll position is stored in one global key and restored on every page
+  load.** `restoreScroll` runs on the overview, after a new search, after
+  logging in as another company, and after the filter has changed the list's
+  height. Nothing is scoped to page or company, and nothing is cleared on «Logg
+  ut». It is only saved on a click on a card or row. The previous and next
+  links, step 2 and «Start med …» do not save it, so the position is lost on
+  exactly the review path.
+  - **The scroll restore only helps at the widest layout.** It reads and writes
+  `productList.scrollTop`. At 900 px or narrower the shell is `display: block;
+  height: auto`, so the list is not a scroll container and the stored value is
+  always 0. The narrow-screen case, and where the window scroll goes, is neither
+  handled nor documented.
+  - **Typed filter text is lost on every navigation.** Selecting a product
+  reloads the page with an empty field and the full list, because the filter
+  lives only in the script and not in the address. The saved scroll offset from
+  the filtered list is then applied to the unfiltered list, so the highlighted
+  product can land out of view. This interaction is not addressed or tested.
+  - **The keyboard hint overpromises.** It reads «Enter åpner produktet», but in
+  the search field Enter submits the form and reloads to `/produkter/?sok=`.
+  There is no Escape-to-clear and no Home/End. The Enter step in the JS driver
+  only checks that the handler does not call `preventDefault`, which proves
+  nothing about the hint. The hint's wording needs a precondition ("på et
+  produkt"), or the field needs separate behaviour.
+  - **The landmarks on the overview have a doubled name.** `products.html` has
+  `<main aria-labelledby="t-week" tabindex="0">`, and `_week.html` nests
+  `<section class="panel start" aria-labelledby="t-week">` inside it, so a main
+  and a region carry the same name from the same h1. Also, `<main tabindex="0">`
+  is a deliberate tab stop on a non-interactive element, which the test only
+  waves through as "the scroll region". The `<nav aria-label="Produkter">` now
+  also wraps a `role="search"` form and an h2. No test checks the resulting
+  landmark tree.
+  - **The tests do not exercise the real markup or CSS.** The JS test drives
+  `app.js` against a hand-built fake DOM, which emulates `:not([hidden])` by
+  substring match. Nothing checks that `a.pcard, a.prow`, `.group`, `.nm` or
+  `.no-match` match the real template. The CSS tests only assert declarations
+  through a rule parser. The test docstring says "nothing is cut off at 320 px",
+  but only the grid declarations are checked. No browser or Safari check of
+  ↑/↓, the live filter or scroll restore is recorded, although the earlier Story
+  2.10 problem was Safari-specific. The skip condition also lets the JS test
+  pass silently where `node` is missing and `CI` is unset.
+  - **The change-log rows have placeholder hashes.** Three rows say "Story 2.11
+  (the hash is in the git log)": the spine AD-11 row, and the EXPERIENCE
+  change-log row. Every earlier row records an actual commit (`4be47a7`,
+  `6562cd2`, …). The commit exists (`5d36dcf`), so these should be filled in
+  rather than leaving a deferred lookup.
+  - **The progress-bar wording is duplicated across spec files.** DESIGN.md
+  hard-codes the sentence «Gå gjennom produktene: produkt 2 av 4 som bør
+  bestilles snart» and the "one per product up to 8" rule. EXPERIENCE.md has the
+  same rule in the Progress text row and the Progress bar row. DESIGN.md also
+  still says "(the mockup shows four)" while the text now differs from the
+  mockup. There are three places to keep in sync, with no single source.
+  - **Smaller points.**
+    - The `.dot` number reuses `--font-page-title-weight`, a token chosen for
+  its value rather than its meaning.
+    - `.progress-text` sets no colour or weight, so it is not tied to the Week
+  figures or Progress text styles in DESIGN.md.
+    - The `names` dict is rebuilt in `list_context`, `week_context` and
+  `review_context`, and `productLinks()` re-queries the DOM on every keystroke
+  and key press.
+    - The server cuts the search at 100 characters, but the `<input>` has no
+  `maxlength`, so longer text is silently truncated.
+
+⏺ Blind Hunter er levert (14 funn). To reviewere gjenstår: Edge Case Hunter og
+  Acceptance Auditor. Jeg venter på dem før triage.
+
+✻ Baked for 1s · done Saturday 5:42 PM
+
+⏺ Agent "Blind Hunter review" finished · 1m 16s
+
+› Message from general-purpose
+  [
+  {"location":"src/web/static/web/app.js:598-612 (vs
+  src/web/search.py:286-287)","trigger_condition":"Search text or name has
+  characters where toLowerCase differs from casefold (ß, ſ, final sigma) or a
+  number is percent-encoded in href","guard_snippet":"compare with the server's
+  rule: use a normalisation that equals str.casefold (e.g. toLocaleLowerCase
+  plus ß->ss) and decodeURIComponent(numberOf(link)), or let the server give
+  each link data-search text","potential_consequence":"On load filterProducts
+  hides server-matched products (e.g. «strasse» vs «Straße») and shows the
+  no-match message wrongly."},
+  {"location":"src/web/static/web/app.js:598-617 and
+  src/web/views.py:96-101","trigger_condition":"Page opened with ?sok=x (server
+  already left out non-matching products); user edits or clears the
+  field","guard_snippet":"on input, if the new text is not a narrowing of the
+  server's text, submit the form (searchField.form.requestSubmit()) or render
+  all products with data attributes and hide server-side
+  too","potential_consequence":"Clearing or broadening the text cannot bring
+  back products the server omitted; list stays filtered, no-match message stays
+  stuck."},
+  {"location":"src/web/static/web/app.js:598 (needle, no length cap) vs
+  src/web/search.py:278","trigger_condition":"Typed text longer than 100
+  characters","guard_snippet":"const needle =
+  searchField.value.trim().toLowerCase().slice(0,
+  100);","potential_consequence":"Client shows no match while Enter on the same
+  text (server cut at 100) shows products."},
+  {"location":"src/web/static/web/app.js:654-663 and
+  674","trigger_condition":"restoreScroll runs on every page with the list:
+  fresh visit, ?sok= result page, arrival via previous/next links or typed
+  address","guard_snippet":"restore only when no search is active and the
+  selected link is not already visible; otherwise call document.querySelector('[
+  aria-current=page]')?.scrollIntoView({block:'nearest'}) and clear a stale
+  key","potential_consequence":"Stale saved offset on a short filtered list
+  scrolls it to the bottom, hiding the search field and first hits; selected
+  product may be out of view."},
+  {"location":"src/web/static/web/app.js:668-672","trigger_condition":"Product
+  opened via the previous/next links, step 2, the «Start med» button, or in a
+  new tab (middle click fires no click)","guard_snippet":"also call
+  rememberScroll on the list's pagehide event, or on a scroll listener that
+  stores scrollTop","potential_consequence":"Saved scroll position is one that
+  no longer matches the list the next page restores."},
+  {"location":"src/web/static/web/app.js:622-641","trigger_condition":"ArrowUp/A
+  rrowDown pressed in the search field during IME composition
+  (event.isComposing)","guard_snippet":"if (event.isComposing || event.altKey ||
+  event.ctrlKey || event.metaKey || event.shiftKey) { return;
+  }","potential_consequence":"Candidate selection in an IME moves focus out of
+  the search field and breaks typing."},
+  {"location":"src/web/static/web/app.css:@media (max-width: 900px) .stats and
+  @media (max-width: 600px) .path","trigger_condition":"Viewport 901-1100 px:
+  the right-hand panel is only the width left beside the list, but the
+  breakpoints use viewport width","guard_snippet":"set the .stats and .path
+  column counts from the panel's width (container query) or raise the
+  breakpoints to where the panel is below ~560 px","potential_consequence":"Four
+  big figures and two steps are squeezed into a narrow panel, with wrapping or
+  cut-off text."},
+  {"location":"src/web/templates/web/products.html:7 (week branch) and
+  src/web/views.py:product_overview","trigger_condition":"Search result changes
+  the list but nothing announces the new count to screen
+  readers","guard_snippet":"give the no-match paragraph role=\"status\" and
+  update a visually hidden live region with the shown count in
+  filterProducts","potential_consequence":"Screen-reader users get no feedback
+  when filtering while typing (already noted as deferred in the commit)."},
+  {"location":"src/web/static/web/app.js:598-617 (and src/web/search.py:5,
+  app.js comment
+  595)","kind":"claim","confidence":"medium","trigger_condition":"«app.js
+  filters the same way while typing» / «filters ... by the rule of
+  web/search.py»","guard_snippet":"The server uses str.casefold on number and
+  name and cuts the text at 100; the script uses toLowerCase, compares the
+  percent-encoded href tail as the number, and has no cap, and after ?sok it
+  only sees the already-filtered subset.","potential_consequence":"A reader
+  trusting the claim expects the same hits from script and server, but ß-names,
+  encoded numbers and long text differ."},
+  {"location":"tests/test_app_shell.py:1073-1081 (DRIVER document mock), commit
+  5d36dcf message","kind":"claim","confidence":"low","trigger_condition":"«To
+  eksisterende tester er endret» (two existing tests
+  changed)","guard_snippet":"The diff changes three existing tests: the script
+  test (sessionStorage), the overview heading test in test_product_list.py, and
+  the chart DRIVER's document mock in test_app_shell.py, which gained
+  querySelector.","potential_consequence":"A reviewer relying on the message
+  misses that the chart-scroll test harness was edited to accommodate the new
+  top-level document.querySelector call."}
+  ]
+
+⏺ Edge Case Hunter er levert (10 funn, to av dem claims). Acceptance Auditor
+  gjenstår.
+
+✻ Baked for 1s · done Saturday 5:42 PM
+
+⏺ Agent "Edge Case Hunter review" finished · 1m 40s
+
+› Message from general-purpose
+  # Acceptance audit, Story 2.11 (diff 15399f4..HEAD, 21 files)
+
+  I read the diff in full and the spec, epics.md (Story 2.11,
+  UX-DR9/16/19/32-36/43-45), the epic context, NFR-6 and NFR-11 in prd.md,
+  tilbakemelding-prd.md (4.4) and review-sensorveiledning.md. I also read the
+  current templates, CSS and app.js in the working tree. I ran no code. The
+  original examiner guidelines are not in the repository
+  (review-sensorveiledning.md says so itself), so I could check the criteria
+  only through that summary.
+
+  Overall, the code meets the story's acceptance criteria. The real gaps are a
+  missing status announcement (BH-1), process records that are marked done but
+  are not in the diff, and some smaller accessibility and documentation points.
+
+  ## 1. Acceptance criteria in epics.md, one by one
+
+  All hold unless a finding is listed. Evidence is from the diff.
+
+  - **Overview as `h1`, line, path, figures.** Holds. `_week.html` has `<h1
+  id="t-week">`, `week.lead()` gives the exact catalogue sentence, the path has
+  two steps with step 1 `aria-current="step"`, and the figures are a `dl` with
+  no links. The tests compare against the mockup.
+  - **Trust legend.** Holds. Three labels come from the `_trust_label` component
+  with the fixed conditions, and a test compares them with the mockup.
+  - **Button «Start med».** Holds. `review_sequence[0]` is used, and
+  `overview.order[0]` when both groups are empty. The choice is tested
+  (`test_with_both_groups_empty...`) and documented in the spec, in the
+  EXPERIENCE.md catalogue row, the State Patterns row and the change log.
+  - **Progress bar and text.** Holds. The text is «Gå gjennom produktene:
+  produkt 2 av 4 som bør bestilles snart», and the place is counted within the
+  group. There is no bar for «Øvrige produkter». Long groups get 8 segments with
+  the floor rule, which is tested exhaustively and documented in DESIGN.md and
+  EXPERIENCE.md. The bar is `aria-hidden`.
+  - **Previous and next links.** Holds. They use `overview.neighbours` in R-12
+  order across groups, inside `<nav aria-label="Forrige og neste produkt">`. The
+  arrows are `aria-hidden`, the search is ignored, and a missing link or an
+  empty nav is left out.
+  - **No products / nothing to order soon.** Holds. `week_context` returns None
+  for a company without products, which gives the one-column page with no «Denne
+  uken», and a new test covers it. With nothing to order soon the first figure
+  is 0, in the plural.
+  - **Search.** Holds. It is a GET form with `name="sok"`, a visible label,
+  `action="/produkter/"` from both pages, and the text kept. The filter runs
+  after grouping on the company's own products. Trim, blank text and `casefold`
+  are tested, as are the figures, summaries and count staying unchanged, and
+  isolation between company A and B. The query count is tested against the
+  loader.
+  - **No match.** Holds. The text and «Vis alle produkter» come from
+  `explanation/week.py`.
+  - **`app.js`.** Holds, with BH-1 and F2 below. It filters while typing, ↑ and
+  ↓ move focus (also from the search field, skipping hidden items), and Enter is
+  left to the browser. The scroll position is stored in `sessionStorage` with a
+  `try` around each access, and the node tests cover storage that refuses. With
+  the script off, the form, Tab and Enter do everything, because the `hidden`
+  attribute is server-rendered and `[hidden]{display:none!important}` is in CSS.
+  - **Keyboard hint.** Holds. It sits after the last group, uses `kbd`, and is
+  `display:none` under `(pointer: coarse)`. A CSS test pins this.
+  - **Tab order.** Holds. HTML order is header, settings bar, list, product,
+  with no positive `tabindex` (tested). At 900 px and below `.detail{order:-1}`
+  changes only the visual order, as already accepted since Story 2.7.
+  - **Singular/plural from `explanation/`.** Holds. `week._plural` sets 1 as
+  singular and 0 as plural.
+  `test_the_week_texts_are_written_by_the_explanation_module_only` scans the
+  templates for any hand-written label text. Numbers go through
+  `display.whole_number`.
+
+  ## 2. NFR-11 and UX-DR44 against the changed files
+
+  Holding:
+  - `lang="nb"` is unchanged from base.html.
+  - There is one `h1` per page (tested).
+  - The search field has a visible `<label for>`.
+  - Focus rings come from the global `:focus-visible`.
+  - The labeled regions are `nav` «Produkter», `nav` «Forrige og neste produkt»
+  and `main` labelled by the `h1`.
+  - Shapes and arrows are decorative (`aria-hidden`).
+  - Touch targets are 44 px (tested).
+  - At 320 px the stats and path stack (tested), and Implementation Notes record
+  20 measurements in Chrome 120.
+  - Nothing depends on hover.
+
+  Findings:
+
+  - **F1 (medium): the no-match status message is not announced, so WCAG 4.1.3
+  and UX-DR44 are not met on the script path.** See BH-1 below.
+  - **F2 (low to medium): the overview has no skip link, and a test pins that
+  absence.**
+    - Evidence: `test_the_list_is_on_the_left...` asserts `"skip-link" not in
+  html`.
+    - On a phone, «Denne uken» is shown first while Tab starts in the list, so a
+  keyboard user passes about 30 cards before reaching «Start med». That puts
+  focus order and visual order apart with no bypass, which touches SC 2.4.3 and
+  2.4.1.
+    - It does not break the letter of any acceptance criterion. EXPERIENCE.md
+  says the skip link is «On Produktside», and the landmarks satisfy 2.4.1
+  formally.
+    - Cheapest fix: a «Gå til Denne uken» skip link, as product.html has.
+  - **F3 (low): duplicate landmark.**
+    - Evidence: `<main aria-labelledby="t-week">` wraps `<section class="panel
+  start" aria-labelledby="t-week">`, so two regions have the same name.
+    - Drop `aria-labelledby` from the `section`, or use a `div`.
+  - **F4 (low): heading order.** The list's `h2` comes before the `h1` in the
+  source. Product.html already does this, so it is accepted practice here.
+
+  ## 3. Teacher feedback and examiner criteria
+
+  - **Feedback 4.4 and NFR-6 at narrow widths: mostly holds.**
+    - CSS tests pin the 900 px and 600 px stacking and the 44 px touch rule.
+    - Measurements in headless Chrome cover 5 saved pages at 1366, 820, 390 and
+  320 px.
+    - Safari, the iPhone 13 and VoiceOver were not measured. The spec's own
+  manual checks (Safari with `open -a Safari`, user reports in chat) are still
+  open. Report them as open, not done.
+  - **Criterion 3, quality assurance and testing: strong.**
+    - Tests are named per FR and UX-DR, the loader's query count is tested, and
+  the script is run in node with a fake DOM.
+    - A mutation run is claimed (31 mutations, one equivalent survivor). The
+  diff cannot verify it.
+    - Weak points: F1 has no test, and the spec's task «tests» is still `[ ]`
+  although the notes describe the tests as done.
+  - **Criterion 4, design and UX: good.**
+    - Strong: texts from the catalogue, 44 px targets, the one-column order, and
+  every state in UX-DR45 for this surface.
+    - Weak: F1 (WCAG 4.1.3), F2, F3.
+  - **Criterion 1, process and AI governance:**
+    - **F5 (medium): the spec says the logs are done, but they are not in the
+  diff.** The task «[x] EXPERIENCE.md, DESIGN.md, AD-11, the logs,
+  sprint-status.yaml» is ticked, but `docs/statustabell.md`, `docs/qa-logg.md`,
+  `docs/ki-styringslogg.md` and `docs/arbeidslogg.md` have no 2.11 entry (grep:
+  they only mention 2.11 as a future story). DR-5, DR-7 and DR-9 and the epic
+  context's «Every story» rule need them. Earlier stories updated them in a
+  follow-up commit, so this may only be a matter of order, but the checkbox is
+  premature and the QA log must record the review findings.
+    - **F6 (low): the AD-11 change-log row says «the hash is in the git log»**,
+  and so does EXPERIENCE.md. The hash `5d36dcf` is now known, so fill it in.
+  Earlier rows carry real hashes.
+    - **F7 (low): the Code Map names `_progress.html`, but the file is
+  `_review.html`.**
+    - Good: the deviations (a) to (c) from existing tests are written in
+  Implementation Notes, the model and effort are stated honestly, and the
+  reviewer-is-author caveat is recorded.
+
+  ## 4. The changed tests
+
+  - **`test_script_reloads_a_page_that_the_browser_restores_from_its_cache`:
+  justified, and not weakened in effect.**
+    - What changed: `"sessionStorage"` was removed from the forbidden list and
+  the docstring was narrowed.
+    - Why it is justified: the epic AC («keeps the list's scroll position when a
+  product is selected», UX-DR36) and the frozen spec require this state. A
+  product is a page of its own, so the position can only survive by being
+  stored. AD-11 and its change log record the new duty.
+    - It still forbids `localStorage`, `cookie`, `fetch(`, `XMLHttpRequest` and
+  any host address.
+  - **`test_the_script_keeps_only_the_scroll_position_of_the_list`: tight, with
+  two soft spots.**
+    - It pins exactly 2 accesses (`setItem` and `getItem`), one key,
+  `try`/`catch` counts of 2, and no `localStorage`, `document.cookie`, `fetch(`
+  or `XMLHttpRequest`.
+    - The node test adds the stored value `"120"`, restore, and a storage that
+  throws (`refused`, `refusedClick`).
+    - Soft spot 1: `count("try {") == 2` counts `try` blocks anywhere in the
+  file and does not show that each access is inside one. The runtime test covers
+  that.
+    - Soft spot 2: an alias such as `const s = sessionStorage` would pass the
+  `"sessionStorage."` count. Counting the bare word would be tighter. This is
+  minor.
+  - **`test_the_list_has_the_headings_of_its_page`: justified by the epic.**
+    - The `h1` «Denne uken» and groups at `h3` follow from the AC and UX-DR44
+  («h3 for list groups»).
+    - The old behaviour is kept by the new
+  `test_a_company_without_products_keeps_the_one_column_page...` (`h1`
+  «Produktoversikt», `list-column`, `h2` groups no longer apply, no search). The
+  new test also asserts exactly one `h1` and the nav's `aria-label` and
+  `data-product-list`.
+  - **Fake `document.querySelector` in the chart-scroll test:** necessary,
+  because the script now calls `querySelector` at load.
+
+  ## 5. The seven build-review findings
+
+  - **BH-1: I disagree with the route (defer). It should be fixed in this
+  story.**
+    - **It is a real WCAG 4.1.3 failure when the script is on.** Typing a
+  non-matching text un-hides a `<p>` that is not a live region. Status messages
+  must be programmatically determinable by role or property (SC 4.1.3, Level
+  AA), and the search-results message is the standard example in WCAG's own
+  explanation of 4.1.3. UX-DR44 opens with «WCAG 2.2 AA on every surface» and
+  Story 2.11 lists NFR-11 and UX-DR44 as requirements. UX-DR44's line
+  «Confirmations use `role="status"`» is narrower, but it points the same way.
+    - **«Unverified (no screen reader run)» misframes it.** Conformance depends
+  on markup, and the markup has no role. What a screen reader run would check is
+  how well an announcement works, not whether one is declared.
+    - **The page-load path is fine.** Without the script, the submitted form
+  reloads the page, which is a change of context, so 4.1.3 does not apply there.
+    - **Deferral has no owner.** The `deferred-work.md` item names no story, and
+  Epic 7's NFR-11 story is a check, not a fix. The code that caused it is new
+  in this story and the fix is about 10 lines.
+    - **Smallest correct fix:**
+      - Render a status container that is always in the page, never `hidden`,
+  and takes no space when empty, for example `<div class="no-match"
+  role="status" data-no-match="{{ search_texts.no_match }}">`. On a
+  server-rendered no match it already holds the `<p>` with the sentence and the
+  link.
+      - The script sets the container's content (or `textContent`) when `shown
+  === 0 && needle !== ""` and empties it otherwise. It never hides the container
+  itself, because a live region that is `display:none` is removed from the
+  accessibility tree and many screen readers, VoiceOver in Safari among them, do
+  not announce its return.
+      - The sentence stays in `explanation/week.py`, which the template passes
+  in the data attribute, so AD-4 holds. The link «Vis alle produkter» can stay
+  in the container or be a sibling toggled with `hidden`.
+    - **What to test:**
+      - Template: the `role="status"` element is present, not `hidden`, and
+  empty when something matches or no search is given. It holds the sentence and
+  link on `?sok=zzzz`.
+      - Node: typing a non-match sets the sentence in the container, typing a
+  match or clearing empties it, and the container's `hidden` is never set.
+      - A test that the template and `app.js` hold no copy of the wording,
+  extending the existing «written by explanation only» test.
+      - CSS: an empty status adds no margin.
+      - A mutation: removing `role` fails a test.
+      - Manual: VoiceOver in Safari belongs in the manual checks for the quality
+  of the announcement, not for the verdict.
+    - **A deferral would be acceptable only if the user chooses it knowingly,**
+  with the item moved to a named story. It would count against criteria 3 and 4.
+  - **BH-2 (reject): agree.** Product numbers are limited to 5 characters and
+  names have no ß. One more difference: the server trims with Python's `strip()`
+  and the script with `trim()`, which differ at the margins of Unicode
+  whitespace. Both are harmless.
+  - **BH-3 (reject): agree.** The stored value is a number, and up to 900 px the
+  list is not a scroll frame, so it is 0 and never restored. The same tab keeps
+  the number across logout and login as another company, which is harmless as
+  it holds no data.
+  - **BH-4 (reject): agree on its own terms.** I found a related defect the
+  review missed (see below).
+  - **BH-5 (reject): agree.** Both sides are tested against the same cases. The
+  server also cuts the text at 100 characters, which the frozen block does not
+  mention and the script does not repeat. This is unreachable in practice.
+  - **BH-6 (no finding): agree.**
+  - **BH-7 (reject): agree**, for the reasons in section 4.
+
+  ## What the build review missed
+
+  - F1 (above, which is BH-1 at a higher route), F2, F3, F5 and F6.
+  - **Dead CSS:** `.group:first-child .grp{margin-top:0}` no longer matches,
+  because the search form and the no-match paragraph now come before the first
+  group. The first group heading therefore keeps its 24 px top margin below the
+  search field. This is cosmetic, but the rule is dead and BH-4 describes only
+  part of the effect.
+  - **Group summaries during filtering:** the headings keep the company-wide
+  counts («4 produkter · 31 enheter foreslått») above a filtered list showing
+  fewer cards, and nothing tells the reader that a filter is on. This is the
+  user-approved decision 4 and is documented, so I list it only as a UX
+  observation.
+  - **Unrequested truncation:** `MAX_LENGTH = 100` in `web/search.py` is not in
+  the frozen block or the epic, and the input has no `maxlength`. It is
+  harmless.
+  - **Unticked tasks:** the spec's «tests» task is `[ ]` and
+  `review_loop_iteration` is 0, while the notes describe the tests as done.
+
+  ## Relevant files
+
+  - <project-root>/_bmad-output/implementation-artifacts/spec
+  -2-11-go-through-the-weeks-products-and-find-a-product-quickly.md
+  - <project-root>/src/web/static/web/app.js
+  - <project-root>/src/web/templates/web/_product_list.html
+  (no-match paragraph, `hidden` toggle)
+  - <project-root>/src/web/templates/web/products.html (no
+  skip link, duplicate landmark)
+  - <project-root>/src/web/templates/web/_week.html
+  - <project-root>/src/web/static/web/app.css (the
+  `.group:first-child` rule)
+  - <project-root>/tests/test_week_screen.py (the `skip-link
+  not in html` assertion)
+  - <project-root>/tests/test_app_shell.py
+  - <project-root>/tests/test_product_list.py
+  - <project-root>/_bmad-output/implementation-artifacts/defe
+  rred-work.md (BH-1 entry)
+  - <project-root>/docs/statustabell.md,
+  <project-root>/docs/qa-logg.md,
+  <project-root>/docs/ki-styringslogg.md and
+  <project-root>/docs/arbeidslogg.md (no 2.11 entry)
+
+
+⏺ Alle fire reviewere har levert. Jeg bekrefter først at ingen av dem har endret
+  filer (read-only-kravet), og leser så triage-steget.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Acceptance Auditor review" finished · 3m 34s
+
+⏺ Reviewerne endret ingenting, og git status er rent. Jeg sjekker nå
+  varenummerlengden og layouten mellom 901 og 1100 px før jeg gir verdikter. 
+  · summary
+
+  Read 2 files, ran 1 shell command (ctrl+o to expand)
+
+⏺ Alle verdikter er klare. Jeg skriver funnene til spesifikasjonen (ikke
+  committet) før jeg presenterer dem.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Code review ferdig. 2 decision-needed, 9 patch, 0 defer, 13 forkastet. Funnene
+  står i ### Review Findings og i et nytt triage-avsnitt i spesifikasjonen. Det
+  er ikke committet, og ingen kode er rettet.
+
+  Gjennomføring
+  - De fire reviewerne kjørte som general-purpose uten modellvalg og arver
+    dermed Sonnet 5.5. Rapportene deres oppgir ikke modell, så det er ikke
+    bekreftet av dem.
+  - Skrivebeskyttelsen holdt: fingeravtrykket av alle filer under src, tests og
+    _bmad-output er identisk før og etter, og git status var rent.
+  - Agent-verktøyet har ingen blokkerende modus, så kravet om synkron kjøring er
+    ikke oppfylt (som i 2.10). Det kom ingen rate limit.
+  - Diffen var 17 filer, +1864 −28, 2 223 linjer.
+  - Jeg kjørte ikke de beståtte testene på nytt. Jeg tegnet bare siden ved 901
+    og 1000 px for å sjekke ett funn.
+
+  Skjermleserannonsering (BH-1): må rettes nå.
+  - Byggets review deferte den som «ikke verifisert», og det var feil vurdert.
+    Mangelen ligger i markupen: skriptet fjerner hidden fra en <p> uten rolle
+    (WCAG 4.1.3, UX-DR44, NFR-11). Det avhenger ikke av hvordan en skjermleser
+    oppfører seg.
+  - Fire reviewere pekte på den, og Acceptance Auditor ba eksplisitt om å
+    omgjøre vurderingen.
+  - Skriptet er nytt i denne storyen, og rettelsen er liten.
+  - Forslaget er en role="status"-beholder som alltid står i siden og aldri får
+    hidden (en skjult live-region kan miste annonseringen i VoiceOver). Skriptet
+    setter og tømmer innholdet, og teksten kommer fra explanation/week.py.
+    Testene og mutasjonen er beskrevet i spesifikasjonen.
+  - Det manuelle VoiceOver-tilsynet gjelder kvaliteten på annonseringen, ikke
+    vurderingen av om rettelsen er nødvendig.
+
+  Akseptansekriterier, lærerkrav, sensorkriterier og NFR-11 (Acceptance Auditor)
+  - Alle akseptansekriterier for 2.11 i epics.md holder.
+  - NFR-6 ved smale bredder og lærerens punkt 4.4 holder. Safari, iPhone 13 og
+    VoiceOver er fortsatt ikke testet.
+  - NFR-11 holder, bortsett fra annonseringen og skip-linken (se beslutning 2).
+  - Sensorkriterium 3 (testing) er sterkt. Sensorkriterium 4 (design) er godt
+    bortsett fra annonseringen og skip-linken. Sensorkriterium 1 (prosess)
+    krever at loggene skrives, og de mangler fortsatt.
+  - Den originale sensorveiledningen ligger ikke i repoet, så jeg sjekket bare
+    sammendraget av kriteriene.
+
+  De to endrede testene er begrunnet av epikken og UX-DR36, og ingen er svekket
+  for å få koden til å bestå:
+  - Reload-testen mistet bare ordet sessionStorage fra listen over forbudte ord,
+    fordi rulleposisjon mellom sider ikke kan huskes uten lagring. En ny test
+    fastlåser den ene bruken.
+  - Overskriftstesten følger UX-DR9 og UX-DR44. En ny test beholder
+    enkolonnesiden for en bedrift uten produkter.
+
+  De sju byggefunnene: BH-2 til BH-7 er bekreftet. BH-1 er omgjort fra defer til
+  patch. BH-3 og BH-4 ga hvert sitt patch-funn.
+
+  Beslutninger du må ta
+  1. Søk, deretter redigering. Etter ?sok=iss har siden bare treffene, så å
+     skrive str viser feilaktig «Ingen produkter passer søket.» selv om Strøsand
+     finnes. Dette er det eneste mellomnivå-funnet som er en reell feil i
+     brukerflyten.
+     - A (anbefalt): serveren tar med alle bedriftens produkter og setter hidden
+       på de som ikke treffer. Skriptet filtrerer da alltid hele listen. Et
+       annet selskaps produkter er fortsatt aldri i siden.
+     - B: skriptet filtrerer ikke på en side som ble lastet med søk. Enter gjør
+       jobben.
+  2. Skip-lenke på oversikten. Den mangler, og en test låser fraværet. På mobil
+     vises «Denne uken» først, men Tab starter i listen, så «Start med …» ligger
+     rundt 30 tabulatorstopp unna.
+     - A (anbefalt): «Gå til Denne uken», som på produktsiden.
+     - B: ingen, slik EXPERIENCE.md sier. Landmerkene oppfyller 2.4.1 formelt.
+
+  De 9 patchene (oppsummert):
+  - Annonseringen (beskrevet over).
+  - En test for at skriptets hooks finnes på den rendrede siden. Verification
+    Gap fant at skriptet kunne slutte å virke uten at noen test feiler.
+  - Lagre rulleposisjon også ved pagehide, slik at forrige/neste og «Start med»
+    ikke mister den.
+  - Fjern det doble landemerket (main og section med samme navn).
+  - Fiks den døde CSS-regelen .group:first-child.
+  - maxlength på søkefeltet.
+  - Kommentarene må nevne de kjente forskjellene mellom serverens og skriptets
+    filter.
+  - Fyll inn hashen 5d36dcf i to endringslogger.
+  - Prosess: skriv loggene for DR-5, DR-7 og DR-9, og rett de feilaktige
+    avkrysningene og filnavnet _progress.html.
+
+  Merk: statusen står uendret (in-review og review), siden du ikke har valgt
+  hvordan patchene håndteres. Etter skillens regel blir den in-progress hvis de
+  blir stående som oppgaver.
+
+⏺ User answered Claude's questions:
+  ⎿  · Beslutning 1: Hvordan skal listen oppføre seg når du redigerer 
+     søketeksten på en side som allerede er søkt? → A: skjul på serveren 
+     (Recommended)
+     · Beslutning 2: Skal oversikten ha en skip-lenke «Gå til Denne uken»? → A: 
+     ja (Recommended)
+     · Hvordan vil du håndtere de 9 patchene (og de to valgene over)? Ingen 
+     commit eller push uten din godkjenning. → Bruk alle patcher
+
+⏺ Valgene er klare: A for søkelisten, A for skip-linken, og alle patcher brukes.
+  Jeg starter med serversiden og malene.
+
+  Searched for 2 patterns, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg retter en test som leter etter main uten id, og går deretter til
+  node-testen og CSS-/skall-testene.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg retter importrekkefølgen i testfilen og kjører så lint og de
+  berørte testene på nytt.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Siden ser riktig ut: første gruppeoverskrift ligger nå rett under søkefeltet.
+  Nå dokumentene i planleggingsfilene.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Nå prosessloggene (DR-5, DR-7, DR-9). Jeg ser først på formatet til
+  2.10-oppføringene.
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg retter ankerlenkene i KI-loggen og oppdaterer spesifikasjonen med
+  funn, avkrysninger og notater.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Commitene er laget, BMAD Code Review er kjørt, og alle ni patchene og begge
+  beslutningene (valg A) er rettet i arbeidskopien. Rettelsene og loggene er
+  ikke committet, og ingenting er pushet.
+
+  Commitene
+  - 5d36dcf: kode, tester og planleggingsdokumenter.
+  - 9de41a4: spesifikasjon, epic-kontekst, sprintstatus og utsatte punkter.
+  - Personvernskanningen av begge, og av de nye endringene, ga ingen treff.
+
+  Gjennomføring av reviewen
+  - Fire uavhengige general-purpose-reviewere uten modellvalg, så de arver
+    Sonnet 5.5. Rapportene oppgir ikke modell, så det er ikke bekreftet av dem.
+  - Skrivebeskyttet: filfingeravtrykket var identisk før og etter, og git status
+    var rent.
+  - Agent-verktøyet har ingen blokkerende modus, så kravet om synkron kjøring er
+    ikke oppfylt (som i 2.10). Det kom ingen rate limit.
+  - Resultat: 34 funn i 22 grupper, altså 2 beslutninger, 9 patcher, 0 utsatt og
+    13 forkastet.
+
+  Skjermleserannonseringen er rettet nå. Byggets «ikke verifisert» var en
+  feilvurdering: feilen ligger i markupen (WCAG 4.1.3, UX-DR44, NFR-11).
+  - Nå er det en role="status"-beholder som alltid står i siden og aldri
+    skjules.
+  - Skriptet fyller den fra en <template> som serveren rendrer, så ordlyden
+    fortsatt kommer fra explanation/week.py.
+
+  Det andre som er rettet
+  - Søk, deretter redigering (valg A): serveren beholder alle produktene i siden
+    og skjuler de som ikke treffer. Skriptet kan dermed utvide listen igjen i
+    stedet for å vise et falskt «ingen treff».
+  - Skip-lenke (valg A): «Gå til Denne uken» er første fokuserbare element på
+    oversikten.
+  - Rulleposisjon: lagres også ved pagehide, så forrige/neste og «Start med»
+    ikke mister den.
+  - Småting:
+    - det doble landemerket er fjernet,
+    - den døde CSS-regelen er erstattet,
+    - søkefeltet har maxlength,
+    - kommentarene nevner forskjellene mellom serverens og skriptets filter,
+    - hashen 5d36dcf er ført i to endringslogger.
+  - Test for skriptets hooks: en ny test sjekker at alle hooks skriptet leter
+    etter finnes i den rendrede siden.
+  - Dokumenter og logger: EXPERIENCE.md og AD-11 har fått hver sin
+    endringslogg-rad. Loggene for DR-5, DR-7 og DR-9 er skrevet (arbeidslogg,
+    statustabell, QA-logg og KI-styringslogg).
+
+  Akseptansekriterier, lærerkrav, sensorkriterier og NFR-11: alle
+  akseptansekriterier holder, og lærerens 4.4 og NFR-6 holder ved smale bredder.
+  De to endrede testene er begrunnet av epikken og ikke svekket. BH-2 til BH-7
+  er bekreftet.
+
+  Kontroller etter rettelsene
+  - uv run pytest: 1379 bestått og 1 hoppet over. Ruff og makemigrations --check
+    er rene. Jeg kjørte full suite én gang på ferdig kode. Underveis kjørte jeg
+    bare de berørte filene.
+  - 17 nye mutasjoner av rettelsene ble kjørt. 16 ble fanget, og én er
+    likeverdig kode (needle !== "" kan ikke endre noe).
+  - Sidene ble tegnet og målt på nytt i headless Chrome (16 målinger): ingen
+    sidelengs rulling.
+
+  Åpent og ikke verifisert
+  - Safari, iPhone 13 og VoiceOver er ikke testet. Annonseringen av
+    søkeresultatet må høres i VoiceOver.
+  - Rettelsene etter reviewen er ikke gransket i en andre runde.
+  - Spesifikasjonen står fortsatt på in-review og sprintstatus på review.
+    Skillens regel ville satt done, men praksisen i 2.8–2.10 er done først etter
+    fletting og grønn CI.
+  - Sesjonsloggen i .logs/ og lukkingen av de to åpne punktene i issues.md er
+    ikke gjort. sesjonslogg-skillen committer lokalt, og du ba meg stoppe før
+    nye commits.
+  - Jeg har ikke startet story 2.12.
+
+  Neste steg, når du godkjenner: to nye lokale commits, én for kode og tester og
+  én for dokumentene, deretter sesjonsloggen, og så push og PR. Si fra om du
+  vil ha annen oppdeling.
+
+✻ Cooked for 22m 1s · done Saturday 6:01 PM
+
+※ recap: Målet er å ferdigstille story 2.11, og BMAD Code Review med alle rettelser er nå gjort i arbeidskopien, uten ny commit. Neste steg er at du godkjenner de to nye lokale commitene, så jeg skriver sesjonsloggen og forbereder push og PR.
+
+❯ Jeg godkjenner de to lokale commitene: én for kode og tester, én for          
+  dokumentasjon.Fullfør sesjonsloggen og oppdater issues.md korrekt. Gjør en    
+  målrettet kontroll av rettelsene etter BMAD Code Review, særlig NFR-11 og     
+  skjermleserannonseringen. Ikke gjenta hele testpakken uten behov.Rapporter    
+  hva som fortsatt må verifiseres manuelt i Safari og VoiceOver, og om noe      
+  hindrer at kravene kan godkjennes.Stopp før SSH-push og PR. Ingen story 2.12. 
+
+⏺ Jeg starter med den målrettede kontrollen i en ekte nettleser, siden
+  node-testen bare bruker en falsk DOM. Jeg lar skriptet kjøre i headless Chrome
+  mot de lagrede sidene og leser av statusområdet.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Den ekte nettleseren bekrefter oppførselen. Én ting til i samme kjøring:
+  skip-lenken, første fokuserbare element og ↑/↓ fra søkefeltet.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Prøven i nettleseren gir tom utskrift, så jeg feilsøker selve prøven,
+  ikke appen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ timeout finnes ikke på macOS. Det var derfor det var tomt. Kjører uten.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Alt er bekreftet i en ekte nettleser. Jeg fører resultatet inn i QA-loggen og
+  spesifikasjonen, og lager så de to commitene.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ De to commitene er laget (84968a0, 7396fec). Nå sesjonsloggen via skillen.
+
+⏺ Skill(sesjonslogg)
+  ⎿  Successfully loaded skill
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Story 2.11 er committet lokalt på
+  story/2-11-go-through-the-weeks-products-and-find-a-product-quickly, og jeg
+  har stoppet før SSH-push og PR. Fem commits er laget, ingenting er pushet, og
+  arbeidskopien er ren:
+  - 5d36dcf: bygget.
+  - 9de41a4: spesifikasjon og utsatt punkt.
+  - 84968a0: rettelsene etter BMAD Code Review.
+  - 7396fec: loggene.
+  - 986ffe0: sesjonsloggen.
+
+  Sesjonsloggen er
+  .logs/mounia-03/965-2026-11-28-18-07-07-story-2-11-denne-uken-og-sok.md. I
+  issues.md er de to 2.11-punktene fra 2.7 og 2.8 lukket, og seks nye åpne
+  punkter er lagt til.
+
+  Målrettet kontroll etter reviewen. Jeg kjørte ikke testpakken på nytt. I
+  stedet kjørte jeg det ekte app.js i headless Chrome mot tre lagrede sider. Det
+  er mer enn node-testen, som bare bruker en falsk DOM.
+  - Statusområdet har role="status" og er aldri hidden.
+  - Det er tomt ved last, fylles med «Ingen produkter passer søket. Vis alle
+    produkter» ved zzz og zzzz, og tømmes igjen ved treff eller tom tekst.
+  - På en side som serveren allerede hadde søkt (?sok=iss) henter str tilbake
+    tre produkter. Det var feilen i det første funnet, og den er borte.
+  - Skip-lenken «Gå til Denne uken» er første fokuserbare element, og målet
+    finnes.
+  - ↑ og ↓ flytter mellom produktene og hopper over skjulte. Fra det første
+    produktet går ↑ til søkefeltet.
+  - Det er ett h1, bare ett element er navngitt av t-week, og det finnes ingen
+    skjult live-region.
+
+  Må fortsatt verifiseres manuelt
+  - Safari på Mac (du melder i chatten, med versjon):
+    - oversikten og «Start med …»,
+    - søket med og uten skript,
+    - ↑ ↓ Enter,
+    - at rulleposisjonen holdes etter valg av produkt,
+    - forrige/neste og skip-lenken.
+  - VoiceOver i Safari:
+    - at «Ingen produkter passer søket.» faktisk blir sagt,
+    - leserekkefølgen på oversikten og produktsiden.
+    - Annonseringen er rettet i markupen, men ikke hørt.
+  - Tab-tasten i en ekte nettleser. Jeg målte første fokuserbare element og
+    piltastene, ikke Tab selv.
+  - Rulleposisjonen i sessionStorage. Den er bare testet med en falsk lagring.
+  - iPhone 13 er ikke testet.
+
+  Hindrer noe godkjenning? Jeg ser ingen kodemessig blokkering.
+  - Alle akseptansekriterier for 2.11 holder.
+  - Reviewens funn er rettet: 2 beslutninger, 9 patcher, 0 utsatt, 13 forkastet.
+  - Ingen test er svekket for å få koden til å bestå.
+  - Det som gjenstår før godkjenning er det manuelle i Safari og VoiceOver.
+    - Skjermleserannonseringen (NFR-11, WCAG 4.1.3) er rettet i markupen men
+      ikke hørt, så jeg vil ikke kalle den verifisert før VoiceOver er prøvd.
+    - Rettelsene etter reviewen er ikke gransket i en andre runde. De er dekket
+      av tester, 16 av 17 mutasjoner (den siste er likeverdig kode) og
+      kontrollen over.
+  - Den originale sensorveiledningen ligger ikke i repoet, så bare sammendraget
+    av kriteriene er kontrollert.
+  - Spesifikasjonen står på in-review og sprintstatus på review til PR er
+    flettet og CI er grønn, slik praksisen var i 2.8–2.10. Skillens regel ville
+    satt done.
+
+  Før du pusher:
+  - Pushen går via git@github.com, siden .github/workflows ikke er berørt men
+    dette er praksis for storygrener.
+  - PR-beskrivelsen må navngi storyen, FR-ene og hva som ble testet, og føre
+    hvert BMAD Code Review-funn med avgjørelse. Rettelsene ligger alle i
+    84968a0.
+  - De to lokale commitene som tar for seg rettelser («9 patcher» og «2
+    beslutninger») står i én commit, ikke én per funn. Det er et avvik fra
+    rutinen i skillen, som i 2.10.
+  - Jeg har ikke startet story 2.12.
+
+✻ Baked for 2m 13s · done Saturday 6:07 PM
+
+❯ Start Prognose lokalt for manuell Safari- og VoiceOver-test av story 2.11.    
+  Bruk eksisterende testdata og oppgi riktig adresse og testbedrift. Ikke endre 
+  kode, kjør nye tester eller lag commits. Hold serveren i gang til jeg sier    
+  fra.                                                                          
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Databasen kjører allerede, er migrert og har testdataene. Jeg trenger ikke å
+  laste noe inn på nytt. Starter serveren.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Prognose kjører lokalt, og jeg har ikke endret kode, kjørt tester eller laget
+  commits. Serveren står på grenen
+  story/2-11-go-through-the-weeks-products-and-find-a-product-quickly (HEAD
+  986ffe0, ren arbeidskopi) og er bare tilgjengelig på din egen maskin.
+
+  Adresse: http://127.0.0.1:8000/
+  Åpne den i Safari med open -a Safari http://127.0.0.1:8000/. Safari kan vise
+  «Ikke sikker» fordi appen bruker vanlig HTTP lokalt, og det er forventet.
+
+  Innlogging
+
+  ┌────────────────────────────────┬─────────────┬───────────────┬───────────┐
+  │            Bedrift             │ Kundenummer │    Passord    │ Produkter │
+  ├────────────────────────────────┼─────────────┼───────────────┼───────────┤
+  │ Testbedrift A (bruk denne)     │ 1001        │ testbedrift-a │ 30        │
+  ├────────────────────────────────┼─────────────┼───────────────┼───────────┤
+  │ Testbedrift B (for             │ 1002        │ testbedrift-b │ 32        │
+  │ isolasjonen)                   │             │               │           │
+  └────────────────────────────────┴─────────────┴───────────────┴───────────┘
+
+  Databasen i Docker var allerede oppe, migrert og seedet, så jeg trengte ikke å
+  laste inn noe på nytt.
+
+  Hva som kan testes med Testbedrift A
+  - Oversikten /produkter/:
+    - «Denne uken» med 4 produkter som bør bestilles snart, 31 enheter, 1 uten
+      prognose og 4 med varsel.
+    - «Start med Isskrape».
+    - Skip-lenken «Gå til Denne uken» vises når du trykker Tab første gang.
+  - Søk i feltet «Søk i produktene»:
+    - iss gir ett treff, og 10012 gir Strøsand 25 kg.
+    - zzz gir «Ingen produkter passer søket.».
+    - Prøv å skrive videre etter Enter, for eksempel str etter iss.
+  - Tastatur: ↑ og ↓ i listen og fra søkefeltet, Enter på et produkt, og at
+    listen står på samme sted etter at du har valgt et produkt.
+  - Produktsiden: /produkter/10012/ (Strøsand 25 kg) viser «produkt 2 av 4 som
+    bør bestilles snart» og forrige/neste (← Isskrape, Lyspære LED E27 9 W →).
+    /produkter/10040/ (Snøskuffe aluminium) skal ha «produkt 1 av 1 uten
+    prognose».
+
+  VoiceOver i Safari: slå på med Cmd+F5. Kontroller at «Ingen produkter passer
+  søket.» blir lest opp når du skriver zzz uten å trykke Enter, og at
+  leserekkefølgen på oversikten og produktsiden er fornuftig. Du melder Safari-,
+  macOS- og VoiceOver-resultatene i chatten, og jeg fører dem inn etterpå.
+
+  Serveren går til du sier fra. Da stopper jeg den, og Docker-databasen lar jeg
+  stå som den var.
+
+✻ Baked for 33s · done Saturday 6:11 PM
+
+※ recap: Vi ferdigstiller story 2.11, og Prognose kjører nå lokalt på http://127.0.0.1:8000/ for din manuelle Safari- og VoiceOver-test. Neste steg er at du logger inn som 1001 / testbedrift-a, tester og melder resultatet, så stopper jeg serveren.
+
+❯ Manuell testing av story 2.11 er gjennomført i Safari på Mac, testbedrift A.  
+                                                                                
+  Bestått:                                                                      
+                                                                                
+  - «Denne uken» viser riktige tall: 4 produkter, 31 enheter, 1 uten prognose   
+  og 4 med varsel.                                                              
+  - Søk med iss, zzz og 10012 fungerer uten Enter.                              
+  - Piltast ned gir synlig fokus, og Enter åpner riktig produkt.                
+  - Fremdriftslinjen viser riktig produktnummer, og forrige/neste fungerer.     
+  - Safari husker rulleposisjonen ved tilbakeknappen.                           
+  - VoiceOver gjenkjenner skip-lenken og søkefeltet.                            
+  - VoiceOver leste automatisk opp «Ingen produkter passer søket» ved zzz uten  
+  Enter.Dokumenter resultatene i QA-logg, arbeidslogg, KI-styringslogg og       
+  sesjonslogg. Ikke påstå at iPhone 13 eller andre uprøvde funksjoner er        
+  testet.Stopp testserveren, og kontroller dokumentasjon, BMAD-status og        
+  personvern. Rapporter eventuelle gjenstående avvik og foreslå neste samlede   
+  steg. Ingen commit eller SSH-push uten min godkjenning. Ikke start story      
+  2.12.                                                                         
+
+⏺ Jeg stopper først testserveren og leser installert Safari-versjon fra systemet
+  (uten å skripte Safari).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Background command "Start the Prognose development server on 127.0.0.1:8000"
+failed with exit code 143
+
+⏺ Serveren er stoppet (porten er fri, exit 143 er forventet etter SIGTERM).
+  Docker-databasen står som den var. Nå dokumenterer jeg resultatene uten å
+  påstå mer enn du har meldt.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Nå kontrollene: lenker og ankere i dokumentene, BMAD-status og personvern over
+  hele grenen.
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Mine 2.11-lenker og ankere stemmer. De fire feilene er eldre lenker fra story
+  2.7–2.10 i KI-loggen, som jeg ikke har rørt. Nå BMAD-status og personvern.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Manuelle resultater er dokumentert, serveren er stoppet, og jeg har ikke
+  committet noe. Det ligger syv endrede filer uten commit, og ingenting er
+  pushet.
+
+  Stoppet og kontrollert
+  - Testserveren er stoppet (port 8000 er fri). Docker-databasen står som den
+    var.
+  - Dokumentasjonen: lenker og ankere i alle endrede Markdown-filer er sjekket
+    (436 lenker). Alle 2.11-lenkene stemmer. Fire eldre ankere i
+    ki-styringslogg.md fra story 2.7–2.10 peker på QA-loggens
+    «hodelos»-overskrifter og treffer ikke. De er ikke fra 2.11, og jeg har ikke
+    rørt dem.
+  - BMAD-status: spesifikasjonen er in-review og sprintstatus review, og de
+    stemmer med hverandre. review_loop_iteration er 0. Alle oppgaver og alle
+    Review Findings er avkrysset. Basislinjen er fortsatt 15399f4.
+  - Grenen: fem commits fra Mounia-03 (noreply-adressen), 27 filer, bare src,
+    tests, docs, _bmad-output og .logs, ingen byggeartefakter og .github er ikke
+    berørt.
+  - Personvern: skanning av hele grenediffen og arbeidskopien ga null treff på
+    absolutte stier, brukernavn og e-post, midlertidige mapper, nøkler og
+    tokens, private IP-adresser og hemmeligheter. .secret_key er git-ignorert og
+    ikke sporet.
+
+  Dokumentert (ikke committet)
+  - QA-loggen: ny seksjon med tabell over det du meldte. Den har et eget avsnitt
+    om det som ikke er meldt eller prøvd. Safari-versjonen ble ikke meldt. Den
+    installerte versjonen (Safari 18.6, macOS 15.6.1) ble lest fra systemet og
+    er ikke bekreftet som den som kjørte.
+  - Arbeidsloggen, KI-styringsloggen, statustabellen og spesifikasjonen er
+    oppdatert.
+  - Sesjonsloggen: dagens seksjon er oppdatert (ikke en dublett), og issues.md
+    er justert. De to Safari- og VoiceOver-punktene er lukket som delvis løst,
+    og to nye, smalere punkter er lagt til.
+  - Det du meldte som bestått er ført som bestått. Opplesningen av «Ingen
+    produkter passer søket» ved zzz bekrefter rettelsen som byggets review hadde
+    utsatt.
+  - Forbehold jeg har skrevet inn, så det ikke overdrives:
+    - Rulleposisjonen ved tilbakeknappen kan være Safaris egen gjenoppretting,
+      så den er ikke ført som bevis for skriptets lagring.
+    - «VoiceOver gjenkjenner skip-lenken» er ikke ført som at den ble fulgt.
+    - iPhone 13 og de andre uprøvde punktene er ikke påstått testet.
+
+  Gjenstående, ikke prøvd
+  - iPhone 13 og smale bredder i Safari.
+  - Skriptet slått av, «Start med …» og trinn 2, å følge skip-lenken, Tab-tasten
+    og pil opp.
+  - Rulleposisjon etter klikk i listen (uten tilbakeknappen), Testbedrift B og
+    produkter uten prognose.
+  - VoiceOvers leserekkefølge.
+  - Rettelsene etter reviewen er ikke gransket i en andre runde.
+  - Spesifikasjonen står på in-review til PR er flettet og CI grønn. Skillens
+    regel ville satt done.
+
+  Ingen av dette hindrer koden i å bli godkjent. Det som gjenstår er manuell
+  dekning, og iPhone 13 kan dere velge å rapportere som ikke testet slik det ble
+  gjort i 2.10.
+
+  Forslag til neste samlede steg, alt avhengig av din godkjenning:
+  1. Én lokal commit med de syv ukommitterte filene (QA-logg, arbeidslogg,
+     KI-logg, statustabell, spesifikasjon, sesjonslogg og issues.md).
+     Sesjonslogg-skillen krever en egen loggcommit, så jeg foreslår to:
+     dokumentasjonen først, og sesjonsloggen og issues.md som Logg: ….
+  2. Push av grenen over SSH (git@github.com) og PR mot main. PR-beskrivelsen
+     skal navngi story 2.11, FR-ene og hva som er testet, og føre alle BMAD Code
+     Review-funn med avgjørelse (alle rettelser står i 84968a0).
+  3. Vent på CI (Tests and Ruff og Windows-jobben), flett lokalt med
+     noreply-adressen etter din godkjenning, sett spesifikasjonen og
+     sprintstatus til done, og la deg kjøre /export til den maskerte
+     sesjonseksporten i den siste dokumentasjons-PR-en.
+
+  Jeg starter ikke story 2.12 og committer eller pusher ingenting før du sier
+  fra.
+
+✻ Sautéed for 1m 43s · done Saturday 6:34 PM
+
+❯ Jeg godkjenner de to foreslåtte lokale dokumentasjonscommitene, deretter      
+  SSH-push og opprettelse av PR for story 2.11.Kontroller først at Safari- og   
+  VoiceOver-resultatene er korrekt dokumentert, og at alle relevante BMAD-funn, 
+  lærerkrav, sensorkriterier og kjente begrensninger er sporbare.Lag commitene  
+  etter prosjektreglene, push over SSH og opprett PR med alle reviewfunn og     
+  avgjørelser. Kontroller begge CI-jobbene, inkludert Windows.Rapporter         
+  PR-nummer, CI-status, eventuelle avvik og git-status. Ikke flett PR, sett     
+  storyen til done eller start story 2.12 uten min godkjenning.                 
+
+⏺ Først kontrollerer jeg at Safari- og VoiceOver-resultatene og sporbarheten
+  står riktig i dokumentene, mot det du faktisk meldte.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Safari- og VoiceOver-avsnittet stemmer med det du meldte. Jeg kontrollerer
+  sporbarheten av lærerkrav, sensorkriterier og begrensninger.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Avsnittet om lærer- og sensorpunktene i spesifikasjonen er utdatert etter
+  patchene og den manuelle testen. Jeg legger til en datert oppdatering i
+  spesifikasjonen, så den ikke motsier QA-loggen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Commit 1 (dokumentasjon) og commit 2 (sesjonslogg og issues.md,
+  stien-begrenset etter skillens regel).
+
+  Pushed to story/2-11-go-through-the-weeks-products-and-find-a-product-quickly, created PR #54, ran 2 shell commands (ctrl+o to expand)
+
+⏺ PR #54 er opprettet. Den relative lenken til spesifikasjonen fungerer ikke i
+  en PR-beskrivelse, så jeg bytter den til en absolutt grenelenke og følger CI.
+
+  Edited PR #54 (ctrl+o to expand)
+
+⏺ Begge jobbene kjører. Jeg venter på dem i bakgrunnen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ PR #54 er opprettet og pushet over SSH, og begge CI-jobbene kjører nå. Jeg
+  venter på resultatet og rapporterer når de er ferdige.
+
+✻ Churned for 1m 29s · done Saturday 6:38 PM
+
+⏺ Background command "Watch the CI checks of PR 54 until they finish" completed
+(exit code 0)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ PR #54 er opprettet: https://github.com/IBE160-2026/G40-lyamouri/pull/54
+  (story 2.11, grenen
+  story/2-11-go-through-the-weeks-products-and-find-a-product-quickly). Den er
+  åpen, MERGEABLE og CLEAN, og er ikke flettet.
+
+  CI på 5a9bfb2: begge påkrevde jobber er grønne.
+  - Tests and Ruff (1 min 5 s): uv run pytest ga 1380 bestått og ingen hoppet
+    over, mot 1379 og 1 lokalt, så Docker-testen kjørte også i CI. ruff check er
+    ren.
+  - Setup on Windows without Docker (43 s): bestått. Jobben har ingen
+    testtellere i loggen.
+
+  Gjort
+  - Kontroll før commit: Safari- og VoiceOver-resultatene i QA-loggen stemmer
+    med det du meldte, og det som ikke er prøvd står som åpent. Spesifikasjonens
+    avsnitt om lærer- og sensorpunkter var utdatert, så jeg la til en datert
+    oppdatering.
+  - Commitene (lokale, etter prosjektreglene):
+    - decbf93: resultatene fra den manuelle testen (QA-logg, arbeidslogg,
+      KI-logg, statustabell og spesifikasjon).
+    - 5a9bfb2: Logg: story-2-11-denne-uken-og-sok, bare sesjonslogg og
+      issues.md.
+  - Push over SSH til git@github.com. Remote main var uendret (15399f4) før
+    pushen, og grenen på GitHub er lik lokal HEAD.
+  - PR-beskrivelsen har krav, hva som er bygd og testet, alle reviewfunn med
+    avgjørelser og commit, lærerkrav og sensorkriterier, og kjente
+    begrensninger. Jeg måtte bytte den relative spesifikasjonslenken til en
+    absolutt lenke, fordi relative lenker ikke virker i en PR-beskrivelse.
+
+  Avvik og forbehold
+  - Alle review-rettelsene ligger i én commit (84968a0), ikke én per funn, som i
+    2.10.
+  - Underagentene kunne ikke kjøres synkront, og modellen deres er ikke
+    bekreftet av rapportene.
+  - Ikke testet manuelt: iPhone 13 og smale bredder i Safari, skriptet slått av,
+    «Start med …», Tab-tasten, rulleposisjon etter klikk i listen og VoiceOvers
+    leserekkefølge.
+  - Rettelsene etter reviewen er ikke gransket i en andre runde.
+  - CI-resultatet er ikke ført inn i QA-loggen eller spesifikasjonen ennå. Det
+    vil kreve en ny dokumentasjons-commit og push, som jeg ikke har gjort uten
+    din godkjenning.
+
+  Git-status: arbeidskopien er ren på grenen story/2-11-…, HEAD 5a9bfb2, og den
+  er lik grenen på GitHub. Fem commits ligger foran main pluss disse to, altså
+  sju i alt. Ikke flettet, ikke satt til done, og story 2.12 er ikke startet.
+
+  Forslag til neste steg, avhengig av din godkjenning: én dokumentasjons-commit
+  som fører CI-resultatet inn (kjøring 46171522266 og 46171522497, 1380
+  bestått). Deretter flettes PR #54 lokalt med --no-ff og noreply-adressen, og
+  main pushes over SSH. Så settes spesifikasjonen og sprintstatus til done, og
+  du kjører /export for den maskerte sesjonseksporten i en egen
+  dokumentasjons-PR, som i 2.10.
+
+✻ Churned for 25s · done Saturday 6:39 PM
+
+❯ Jeg godkjenner én dokumentasjonscommit som fører de bekreftede CI-resultatene 
+  for PR #54 inn i QA-loggen, spesifikasjonen og relevante logger.Kontroller    
+  samtidig at BMAD, KI-styring, lærerkrav, tilgjengelige sensorkriterier,       
+  testresultater og alle kjente avvik er korrekt dokumentert. Ikke gjenta       
+  arbeid eller tester uten konkret behov.Push commiten over SSH til PR #54 og   
+  kontroller at alle påkrevde CI-jobber fortsatt er grønne.Rapporter kort       
+  resultatet og eventuelle vesentlige mangler. Ikke flett PR #54 før min        
+  godkjenning. Ikke start story 2.12.                                           
+
+⏺ Jeg starter med å finne alle formuleringer som nå er utdatert (ikke committet,
+  ikke pushet, ingen PR), siden de må rettes samtidig med at CI føres inn.
+
+  Searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+⏺ makemigrations --check dekkes i CI av en test i tests/test_company.py. Nå
+  fører jeg inn CI-resultatene og retter de utdaterte formuleringene.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Nå en målrettet konsistenskontroll: commit-hasher, testtall, lenker og
+  personvern i det som er endret.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Alt er konsistent: hasher finnes, testtallene stemmer (1372 bygget, 1379
+  lokalt etter review, 1380 i CI), og personvernskanningen er ren. Jeg lager den
+  ene commiten og pusher.
+
+  Pushed to story/2-11-go-through-the-weeks-products-and-find-a-product-quickly, ran 3 shell commands (ctrl+o to expand)
+
+⏺ CI-resultatene er ført inn i dokumentasjonen, commiten er pushet til PR #54,
+  og begge påkrevde CI-jobber er fortsatt grønne på den nye commiten.
+
+  Commit: 8a6de9e («Før inn CI-resultatene for PR #54 og rett utdaterte
+  formuleringer for story 2.11»), pushet over SSH. Remote main er uendret
+  (15399f4).
+
+  Ført inn:
+  - QA-loggen har en ny seksjon om pushen, PR #54 og CI på 5a9bfb2:
+    - Tests and Ruff: 1380 bestått og ingen hoppet over. Ruff er rent, og
+      makemigrations --check dekkes av tests/test_company.py.
+    - Setup on Windows without Docker: alle trinn bestått. Jobben kjører ingen
+      pytest.
+  - Spesifikasjonen, arbeidsloggen, KI-styringsloggen og sesjonsloggen er
+    oppdatert på samme måte.
+  - Fire formuleringer var utdaterte («rettelsene er ikke committet», «ingenting
+    er pushet», «ikke laget PR»). De er rettet, og én dagsgammel setning om at
+    Safari og VoiceOver ikke var testet er merket som tilstanden den gangen.
+
+  CI på den nye commiten 8a6de9e:
+  - Tests and Ruff (kjøring 46172025489): 1380 bestått, ruff check ren.
+  - Setup on Windows without Docker (kjøring 46172025430): bestått.
+  - PR #54 er åpen, MERGEABLE og CLEAN.
+
+  Kontroll av dokumentasjonen
+  - Alle commit-hasher som nevnes i spesifikasjonen og sesjonsloggen finnes i
+    repoet.
+  - Testtallene er konsistente: 1372 etter bygging, 1379 lokalt etter review, og
+    1380 i CI (1373 og 1380 samlet).
+  - Personvernskanningen av de nye endringene ga null treff.
+  - BMAD-status er uendret: spesifikasjonen in-review og sprintstatus review.
+    Alle Review Findings og oppgaver er avkrysset.
+  - Lærerkrav, sensorkriterier, review-triagen og kjente avvik er sporbare i
+    spesifikasjonen, QA-loggen, KI-styringsloggen og PR-beskrivelsen. Den
+    originale sensorveiledningen ligger ikke i repoet, så bare sammendraget av
+    kriteriene er kontrollert.
+
+  Avvik og vesentlige mangler
+  - Sesjonsloggen er med i denne ene dokumentasjonscommiten. Skillen krever
+    vanligvis en egen, stien-begrenset loggcommit. Jeg fulgte din instruks om én
+    commit.
+  - Ikke manuelt testet: iPhone 13 og smale bredder i Safari, skriptet slått av,
+    «Start med …», Tab-tasten, rulleposisjon etter klikk i listen og VoiceOvers
+    leserekkefølge.
+  - Rettelsene etter reviewen er ikke gransket i en andre runde, og reviewerne
+    kunne ikke kjøres synkront (verktøyet).
+  - CI-status for denne commiten står bare her og i PR-en. En commit kan ikke
+    inneholde sin egen CI-status.
+
+  Git-status: ren arbeidskopi på story/2-11-…, HEAD 8a6de9e, lik grenen på
+  GitHub. PR #54 er ikke flettet, spesifikasjonen og sprintstatus er ikke satt
+  til done, og story 2.12 er ikke startet.
+
+✻ Baked for 3m 6s · done Saturday 6:45 PM
+
+❯ Jeg godkjenner fletting av PR #54 dersom siste CI fortsatt er grønn og PR-en  
+  er MERGEABLE og CLEAN.Flett etter prosjektets rutine, synkroniser lokal main  
+  med origin/main og bekreft ren arbeidskopi og grønn CI på main.Forbered       
+  deretter avslutningen av story 2.11: korrekt done-status, fullstendige KI-,   
+  QA- og arbeidslogger, BMAD-sporbarhet, kjente avvik og maskert sesjonseksport 
+  i egen dokumentasjons-PR. Bevar historikken og unngå dobbeltarbeid.Stopp når  
+  /export må utføres av meg, eller når ny fletting krever godkjenning. Ikke     
+  start story 2.12.                                                             
+⏺ Jeg kontrollerer først vilkårene for flettingen: PR-status og siste CI.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ git merge -F - støtter ikke stdin, så flettingen ble ikke utført. Ingenting er
+  endret eller pushet. Jeg bruker en meldingsfil.
+
+  Pushed to main, ran 3 shell commands (ctrl+o to expand)
+
+⏺ PR #54 er flettet, og main er ren og lik origin/main med grønn CI (1380
+  bestått). Jeg forbereder nå avslutningen på en dokumentasjonsgren fra main. 
+  · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ PR #54 er flettet, og jeg har forberedt avslutningen. Nå trenger jeg at du
+  kjører /export.
+
+  Fletting og synkronisering
+  - Vilkårene var oppfylt før jeg flettet. PR #54 var MERGEABLE og CLEAN, og
+    begge påkrevde CI-jobber var grønne på 8a6de9e.
+  - Flettingen ble gjort lokalt med git merge --no-ff og noreply-adressen:
+    - flettecommit 39a7950, foreldre 15399f4 og 8a6de9e,
+    - treet er identisk med PR-hodet,
+    - main er pushet over SSH.
+  - GitHub viser PR #54 som MERGED (17:50:30 UTC). Lokal main er lik origin/main
+    og har ren arbeidskopi.
+  - CI på main: kjøring 46172620783 på 39a7950 er grønn med 1380 bestått og
+    ingen hoppet over. Windows-jobben kjører bare på pull requests, så det
+    finnes ingen Windows-kjøring på main. Det er som for 2.10.
+  - Avvik: første flettingsforsøk feilet fordi git merge -F - ikke leser stdin.
+    Det endret ingenting og pushet ingenting. Jeg gjentok med en meldingsfil, og
+    avviket er ført i loggene.
+
+  Avslutningen er forberedt, men ikke committet. Jeg står på grenen
+  docs/session-export-story-2-11 fra main:
+  - Sprintstatus og spesifikasjonen er satt til done. epic-2 står fortsatt som
+    in-progress.
+  - QA-logg, arbeidslogg, KI-styringslogg og sesjonslogg har fått fletting, CI
+    på main, done og de bevarte avvikene.
+  - issues.md lukkes samtidig med eksporten, så det ikke blir dobbeltarbeid.
+
+  Dette må du gjøre nå: kjør /export i denne sesjonen. Gi gjerne filnavnet
+  2-11-2026-11-28.txt, uten skråstreker eller sti. Ved 2.10 havnet eksporten i
+  en dyp mappestruktur fordi navnet inneholdt skråstreker. Si fra når den er
+  lagret og hvor.
+
+  Etterpå flytter jeg eksporten til .logs/mounia-03/sessions/2-11-2026-11-28.txt
+  og maskerer den (stier, brukernavn, økt-ID-er og interne agent-ID-er) med en
+  kontrollskanning. Jeg sammenligner den med dokumentasjonen, lukker det siste
+  punktet i issues.md og lager én dokumentasjonscommit. Jeg pusher grenen over
+  SSH, åpner dokumentasjons-PR-en og kontrollerer CI. Den PR-en flettes ikke
+  uten din godkjenning, og story 2.12 er ikke startet.
+
+✻ Crunched for 2m 58s · done Saturday 6:52 PM
+
+❯ /export 2-11-2026-11-28.txt                                                   
+  ⎿  Conversation exported to:
+     <project-root>/2-11-2026-11-28.txt
+
+❯ Eksporten er lagret i prosjektmappen som 2-11-2026-11-28.txt.Fortsett med     
+  avtalt avslutning av story 2.11: flytt og masker eksporten, kontroller        
+  personvern og dokumentasjon (BMAD, KI-styring, QA, arbeidslogg og             
+  sesjonslogg), oppdater issues.md og lag dokumentasjonscommit.Push over SSH,   
+  opprett siste dokumentasjons-PR og kontroller CI. Rapporter resultatet. Ikke  
+  flett uten min godkjenning, og ikke start story 2.12.                         
+
+⏺ Eksporten ligger i prosjektmappen. Jeg ser først på hva den inneholder av
+  sensitive mønstre, og tar en kopi utenfor repoet før jeg masker.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Eksporten er maskert (15 linjer endret), og skanningen gir null treff på
+  stier, brukernavn, økt-ID-er, nøkler og interne ID-er. Jeg sammenligner den
+  med dokumentasjonen.
+
+  Pushed to docs/session-export-story-2-11, created PR #55, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Status: Jeg sjekker om Windows-jobben også kjørte på dokumentasjons-PR-en, og
+  tar en endelig git-status.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Avslutningen av story 2.11 er klar, og den siste dokumentasjons-PR-en er åpen.
+  Den er ikke flettet, og story 2.12 er ikke startet.
+
+  Dokumentasjons-PR: #55, https://github.com/IBE160-2026/G40-lyamouri/pull/55,
+  åpen, MERGEABLE og CLEAN. Commit 2ac814c er pushet over SSH, 8 filer, bare
+  dokumentasjon og logger.
+
+  CI
+  - Jobben «Tests and Ruff» er grønn på 2ac814c (1m13s, kjøring 46173559464):
+    1380 bestått, Ruff rent.
+  - Windows-jobben kjørte ikke. Den utløses bare av endringer i src/**,
+    workflowen, pyproject.toml, uv.lock eller .python-version, og denne PR-en
+    berører ingen av dem. Det er forventet, ikke en feil.
+  - main er fortsatt grønn på 39a7950 (1380 bestått).
+
+  Eksporten
+  - Brukeren kjørte /export 2-11-2026-11-28.txt. Jeg flyttet den til
+    .logs/mounia-03/sessions/2-11-2026-11-28.txt (1732 linjer) og slettet kopien
+    i prosjektroten. Rå kopi ligger bare utenfor repoet.
+  - Maskering: 15 linjer endret (<project-root> og 14 absolutte stier ble
+    <project-root>). Skanningen etter maskering gir null treff på brukernavn,
+    absolutte og midlertidige stier, økt-ID-er, interne agent-ID-er, nøkler,
+    tokens og private IP-adresser.
+  - Det som står igjen: git@github.com, noreply@anthropic.com, de offentlige
+    testpassordene fra README og utførernavnet Mounia-03.
+  - Kontroll mot dokumentasjonen: modellen (Sonnet 5.5), alle commit-hasher,
+    kjøringen 46172620783 og PR #54 stemmer. Eksporten viser bare terminalen, så
+    verktøyresultater er avkortet. Testtallene står derfor i dokumentasjonen og
+    CI-loggene, ikke i eksporten.
+
+  Dokumentasjon og status
+  - Spesifikasjonen og sprintstatus er done. epic-2 står fortsatt som
+    in-progress.
+  - QA-logg, arbeidslogg, KI-styringslogg og sesjonslogg er fullført med
+    fletting, CI på main, eksporten og de bevarte avvikene.
+  - I issues.md er det siste punktet for 2.11 lukket. De øvrige åpne punktene
+    for storyen står uendret.
+  - Kontrollene før commit viste ingen utdaterte formuleringer, og en
+    personvernskanning av endringene ga null treff.
+
+  Gjenstående avvik, uendret
+  - Ikke testet manuelt:
+    - iPhone 13 og smale bredder i Safari,
+    - skriptet slått av,
+    - «Start med …» og Tab-tasten,
+    - rulleposisjon etter klikk i listen,
+    - VoiceOvers leserekkefølge.
+  - Rettelsene etter reviewen er ikke gransket i en andre runde.
+  - Underagentene kunne ikke kjøres synkront, og modellen deres er ikke
+    bekreftet av rapportene.
+  - Rettelsene ligger i én commit.
+  - Den originale sensorveiledningen ligger ikke i repoet.
+
+  Git-status: ren arbeidskopi på docs/session-export-story-2-11, HEAD 2ac814c,
+  lik grenen på GitHub. main er 39a7950 lokalt og på GitHub.
+
+  Skal jeg fortsette med å flette PR #55 (lokalt med --no-ff og
+  noreply-adressen, push av main over SSH, og kontroll av CI på main)?
+
+✻ Baked for 2m 51s · done Saturday 7:02 PM
+
+❯ Jeg godkjenner fletting av PR #55 dersom CI fortsatt er grønn og PR-en er     
+  MERGEABLE og CLEAN.Flett lokalt med --no-ff og noreply-adressen etter         
+  prosjektets rutine. Push main over SSH, synkroniser lokal main med            
+  origin/main og kontroller at arbeidskopien er ren og CI på main er            
+  grønn.Bekreft at story 2.11 er done, og at BMAD, lærerkrav, tilgjengelige     
+  sensorkriterier, KI-styringslogg, QA-logg, arbeidslogg, sesjonslogg, maskert  
+  eksport og kjente avvik er dokumentert på main.Rapporter flettecommit,        
+  CI-resultat og eventuelle åpne avvik. Ingen ekstra commits eller push uten    
+  konkret behov. Ikke start story 2.12.                                         
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Vilkårene er oppfylt. Jeg fletter lokalt med meldingsfil (stdin virker ikke
+  for -F).
+
+  Pushed to main, ran 1 shell command (ctrl+o to expand)
+
+⏺ Flettet og CI er grønn. Nå bekrefter jeg at alt er dokumentert på main, ved å
+  lese filene på main direkte.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ PR #55 er flettet, main er synkronisert og ren, og CI på main er grønn. Story
+  2.11 står som done på main.
+
+  Flettecommit og synkronisering
+  - Flettecommit e939313 (foreldre 39a7950 og 2ac814c), laget med git merge 
+    --no-ff og noreply-adressen (Mounia-03
+    <noreply-adresse>). Treet er identisk med
+    PR-hodet.
+  - Vilkårene var oppfylt før flettingen: PR #55 var MERGEABLE og CLEAN, og CI
+    var grønn på 2ac814c.
+  - main er pushet over SSH. GitHub viser PR #55 som MERGED (18:06:33 UTC).
+  - Lokal main er lik origin/main (e939313). Arbeidskopien er ren.
+
+  CI på main: kjøring 46174041260 på e939313 er grønn. Jobben Tests and Ruff ga
+  1380 bestått og ingen hoppet over, og Ruff er rent. Windows-jobben kjører bare
+  på pull requests som berører kode eller konfigurasjon, så den kjørte ikke her
+  (heller ikke på PR #55).
+
+  Bekreftet på main
+  - BMAD: spesifikasjonen har status: 'done', og i sprint-status.yaml står
+    2-11-…: done. epic-2 står fortsatt som in-progress fordi 2.12 gjenstår. Alle
+    11 Review Findings er avkrysset, review-triagen har 24 rader med funn-ID,
+    og avsnittet om lærer- og sensorpunkter er der med den daterte
+    oppdateringen.
+  - KI-styring: tilfelle 48 står i ki-styringslogg.md.
+  - QA-logg: tre seksjoner for 2.11: manuell test i Safari og VoiceOver, PR #54
+    og CI, og fletting og avslutning.
+  - Arbeidslogg: seksjonen for story 2.11 er der. Statustabellen er oppdatert.
+  - Sesjonslogg: .logs/mounia-03/965-… er der.
+  - Maskert eksport: .logs/mounia-03/sessions/2-11-2026-11-28.txt er der. Den
+    har null treff på brukernavn og stier, og 15 linjer er maskert som
+    <project-root>.
+  - issues.md: punktet om done og eksport er lukket.
+  - Kjente avvik er bevart i QA-loggen og spesifikasjonen.
+
+  Åpne avvik for story 2.11 (5 åpne punkter i issues.md)
+  - Ikke testet i Safari: skriptet slått av, «Start med …» og trinn 2, å følge
+    skip-lenken, Tab-tasten og pil opp, rulleposisjon etter klikk i listen,
+    Testbedrift B og produkter uten prognose.
+  - VoiceOvers leserekkefølge er ikke kontrollert.
+  - iPhone 13 og smale bredder i Safari er ikke testet.
+  - Rettelsene etter BMAD Code Review er ikke gransket i en andre runde.
+  - Underagentene kunne ikke kjøres synkront og modellen deres er ikke bekreftet
+    av rapportene. Rettelsene ligger i én commit.
+  - Den originale sensorveiledningen ligger ikke i repoet.
+  - De fire eldre ankerlenkene i ki-styringslogg.md fra 2.7–2.10 (overskrifter
+    med «hodeløs») er fortsatt ødelagte. Det er ikke fra 2.11, og jeg har ikke
+    rettet dem.
+
+  Jeg har ikke laget flere commits eller pushet noe utover flettingen, og story
+  2.12 er ikke startet.
+
+✻ Sautéed for 2m 15s · done Saturday 7:08 PM
+
+❯ Fortsett oppryddingen i story 2.11 fra gjeldende main. Ikke start 2.12.Les    
+  åpne punkter i issues.md, deferred-work.md og QA-loggen. Kontroller dem mot   
+  storyens akseptansekriterier, PRD, DESIGN.md, EXPERIENCE.md, arkitektur,      
+  BMAD, lærerens tilbakemeldinger og tilgjengelige sensorkriterier.Rett reelle  
+  feil og lukk alle punkter som kan verifiseres. Prioriter tilgjengelighet,     
+  søk, navigasjon og brukerflyt. Skill mellom kodefeil, manglende manuelle      
+  tester og historiske BMAD-avvik. Ikke påstå at original sensorveiledning er   
+  lest hvis den mangler, eller at historiske prosessavvik kan slettes.Bruk      
+  faktiske BMAD-workflows der de er relevante. Utfør målrettede tester og       
+  nødvendig review av nye rettelser. Ikke gjenta allerede beståtte kontroller   
+  uten grunn.Oppdater all berørt dokumentasjon: spesifikasjon, QA-logg,         
+  arbeidslogg, KI-styringslogg med beslutninger, sesjonslogg, sprintstatus,     
+  issues.md, deferred-work.md og README.md ved behov. Rett også de fire kjente  
+  ødelagte lenkene i KI-styringsloggen. Bevar ærlig historikk og kontroller     
+  personvern.Arbeid selvstendig og effektivt, med korte rapporter. Samle        
+  oppgavene og avbryt bare ved nødvendige brukerbeslutninger. Ikke endre noe    
+  utenfor prosjektet.Rapporter til slutt kort: rettet, verifisert, fortsatt     
+  åpent og hvorfor. Foreslå nødvendige commits.Ingen commit, SSH-push, PR,      
+  fletting, /clear eller story 2.12 uten min godkjenning.                       
+
+⏺ Jeg starter med å lese alle åpne punkter og klassifisere dem. Først issues.md
+  (åpne punkter), deferred-work.md og QA-loggens åpne deler.
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Mange av punktene gjelder andre stories eller epics; de som gjelder 2.11 kan
+  jeg for det meste teste automatisk i en ekte nettleser, men Safari og
+  VoiceOver må du teste selv. Jeg sjekker verktøyene nå. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Verktøyene finnes (Node 24 med WebSocket, Chrome 120). Jeg lager en gren,
+  starter serveren og skriver en testprøve utenfor repoet (i scratchpad) som
+  styrer Chrome med ekte tastetrykk og musklikk.
+
+  Made 1 scratchpad edit +302, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Fire kontroller feilet: to skyldes feil i min egen test, og den tredje er en
+  ekte feil, fordi søkefeltet har 15 px tekst som får iOS til å zoome inn på
+  berøringsskjerm. Jeg retter testen først. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Alt er verifisert i Chrome unntatt én kodefeil: søkefeltet har 15 px tekst på
+  berøringsskjerm i stedet for 16 px. Jeg retter den med bmad-build-skillen. 
+  · summary
+⏺ Skill(bmad-build)
+  ⎿  Successfully loaded skill
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Dette er en frittstående feilretting, så den går på oneshot-ruten (ingen
+  intensjonshull, ingenting uopprettelig, liten fotavtrykk). Jeg skriver
+  minispesifikasjonen og implementerer.
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-2-11-touch-screen-field-text-
+       size.md)
+  ⎿  Wrote 25 lines to _bmad-output/implementation-artifacts/spec-2-11-touc
+     h-screen-field-text-size.md
+       1 ---
+       2 title: 'Story 2.11 cleanup: fields keep 16 px text on touch scre
+         ens'
+       3 type: 'bugfix'
+       4 created: '2026-11-29'
+       5 baseline_commit: 'e93931377ff6a0057623baede903d08bf174a7c9'
+       6 status: 'in-progress'
+       7 route: 'oneshot'
+       8 review_loop_iteration: 0
+       9 context: []
+     … +16 lines (ctrl+o to expand)
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Rettelsen er verifisert i en ekte nettleser (43 av 43). Jeg sjekker nå
+  kontrasten for tekstene 2.11 la til (NFR-11), siden det er en del av
+  tilgjengelighetsopprydningen.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Min egen gjennomgang fant at testen bare sammenligner input-delen av
+  berøringsregelen, så jeg deler sjekken opp slik at select og textarea også
+  blir sammenlignet. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Jeg sjekker raskt at søkeparameteren tåler uvanlige verdier (NUL-tegn, lister,
+  svært lang tekst, HTML), siden søk er prioritert.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Søket håndterer alle testverdiene uten feil, og nå kjører jeg bmad-code-review
+  på rettelsene og opprydningen fra 84968a0. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Skill(bmad-code-review)
+  ⎿  Successfully loaded skill
+
+⏺ Diffen er 11 filer med 735 linjer, under grensen på 3 000, og jeg kjører full
+  review med spesifikasjonen for 2.11 uten å stoppe for ny bekreftelse.
+  Fingeravtrykket tas før start. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ 4 background agents launched (↓ to manage)
+   ├ Blind Hunter cleanup review
+   ├ Edge Case Hunter cleanup review
+   ├ Verification Gap cleanup review
+   └ Acceptance Auditor cleanup review
+
+⏺ De fire reviewerne kjører i bakgrunnen (Blind Hunter, Edge Case Hunter,
+  Verification Gap og Acceptance Auditor). Jeg skriver ikke til repoet mens de
+  leser, og venter på rapportene før jeg triagerer.
+
+✻ Sautéed for 7m 29s · done 10:54 AM
+
+› Message from general-purpose
+  Finding floor: the diff is 37897 bytes = 37.0 kB, so N = min(floor(sqrt(37.0)
+  + 1), 10) = min(floor(7.08), 10) = 7.
+
+  - **First-group margin rule breaks under a search.** `.list >
+  .group:first-of-type .grp { margin-top: 0 }` matches the first `section` in
+  the DOM, and the server now renders non-matching groups with `hidden`. When
+  the first group is hidden by a search or by the script, the first visible
+  group keeps its top margin. The old `:first-child` rule had the same flaw.
+  `:first-of-type` is also about element type, not the class, so any other
+  `section` sibling shifts it. The new test only checks that the rule string
+  exists. It does not cover the hidden-first-group case.
+
+  - **Scroll saved on `pagehide` is never scoped or cleared.** `rememberScroll`
+  now runs on every page exit, including «Logg ut» and the navigation to the
+  login page. `SCROLL_KEY` is a single global key in `sessionStorage`, and
+  `restoreScroll` never removes it. The next login in the same tab, possibly as
+  a different company, opens the list at the stale offset. The key could be
+  cleared on logout or scoped per company or per page, and `restoreScroll` could
+  consume it. No test covers that case.
+
+  - **`search.py` docstring contradicts the code and tests.** It says "Product
+  numbers are at most 5 characters of digits", but the tests use `H10001` (6
+  characters, with a letter). The `app.js` test also says "A number may hold
+  letters". The claim that "no product name holds such a letter" (ß) is a data
+  assertion with no test or generator constraint behind it. The explanation of
+  why the two filters agree is therefore partly wrong and unenforced.
+
+  - **The CSS fix and its specificity test are fragile and incomplete.**
+    - The fix works by matching the specificity of the base rules and coming
+  later in the file. Any future base rule such as `.search input` or `#sok`
+  brings the bug back.
+    - The test only inspects base selectors that start with `input`, `select` or
+  `textarea`. It misses descendant, id or class selectors that set a field's
+  font size.
+    - The `specificity()` helper ignores pseudo-classes such as `:first-of-type`
+  (which count as a class) and combinators, although its docstring says it
+  handles "simple selectors".
+    - The touch rule now excludes radio and checkbox but still hits submit,
+  button and file inputs. The comment and test don't say whether that is
+  intended.
+    - A more robust fix would set the size on the base rule or through one
+  token, rather than relying on source order.
+
+  - **The no-match status region has no positive feedback and a duplicated
+  message.**
+    - The live region only announces the negative case. A screen-reader user
+  typing gets no "N products shown" message when the list narrows, so SC 4.1.3
+  is only half met.
+    - The sentence and link are written twice in `_product_list.html`: once for
+  the server-rendered region and once in the `<template>`. Wording or markup can
+  drift between the two. An include or a single source would avoid that.
+    - The test for an empty region only runs on `?sok=iss`, not on a no-match
+  page.
+
+  - **Test gaps and vacuous assertions in `test_app_shell.py` and
+  `test_week_screen.py`.**
+    - `out.leftRefused = true` is assigned unconditionally, and no assertion on
+  it is visible in the diff. The "refusing storage on pagehide" case is
+  therefore not really tested.
+    - The fake `status` always starts empty, so the real case of server-rendered
+  content on load is not modelled. The comment "shown at load" in the `writes
+  == 3` assertion does not match what the real page does, which makes no write
+  at load.
+    - `onLoad` asserts links but not groups or `noMatch`.
+    - The new tests hard-code `30`, `29`, `2` and `"10007"`, which ties them to
+  the seed data.
+    - `maxlength="100"` is hard-coded instead of using `MAX_LENGTH`.
+    - The hook test hard-codes the `[data-chart-frame]` exclusion.
+    - `test_every_hook...` does not capture `template[data-no-match]` or
+  `.pcard` / `.prow` / `.nm` as selectors, because its regex only matches a bare
+  `"[data-…]"` string.
+    - One test asserts that no `.search-status` rule exists. A test for the
+  absence of a rule is brittle and would fail if anyone adds legitimate spacing.
+
+  - **`maxlength` mismatch and a comment error.**
+    - The browser's `maxlength` counts UTF-16 code units. The server cut
+  `[:MAX_LENGTH]` counts code points. For astral characters the two limits
+  differ, which the new docstring leaves out while listing other differences.
+    - The `SKIP_LINK` comment in `week.py` says the link "opens the overview",
+  but it jumps to the `main#denne-uken` that holds «Denne uken», so the wording
+  is inaccurate.
+    - The README paragraph is now one long wall of text. It also says "Alt
+  virker uten scriptet … Tab og Enter gjør det samme", which hides that live
+  filtering and ↑/↓ do not work without the script. It does not mention the
+  100-character limit or the new skip link either.
+
+  - **Server-side filtering now renders every product on every search page.**
+    - The page size no longer shrinks with a search, and the hidden items stay
+  in the DOM and in view-source.
+    - The no-JS path now depends entirely on a `[hidden] { display: none }`
+  rule. One exists at `app.css` line 603, but no test checks that it wins over
+  `.pcard` and `.prow` display rules, even though that is now the only filter
+  without the script. A group or product hidden by the server could show if that
+  rule were lost or overridden.
+    - `aria-current="page"` can sit on a product that is `hidden`.
+    - Group summaries and the product count still describe the whole company
+  while the visible list is shorter. The diff acknowledges this in a docstring
+  but gives no on-screen hint of how many products matched.
+
+⏺ Blind Hunter er levert (7+ funn). Tre reviewere gjenstår.
+
+✻ Cogitated for 0s · done 10:55 AM
+
+⏺ Agent "Blind Hunter cleanup review" finished · 58s
+
+› Message from general-purpose
+  ### The no-match status region is never tested starting from the server-filled
+  state, so a duplicate announcement at load would pass
+
+  - **Changed surface:** `src/web/static/web/app.js` `showNoMatch` and the init
+  at the end of the file (diff lines 91-98, 116, 135-147). `showNoMatch` reads
+  `searchStatus.firstElementChild !== null` to decide whether to write, so it
+  does not rewrite a message the server already put in the region.
+  `src/web/templates/web/_product_list.html` fills `<div role="status"
+  data-search-status>` on the server when `no_match` is true.
+  - **Impacted consumer or site:** the real page for `/produkter/?sok=zzzz`. The
+  server renders the `<p class="no-match">` inside the status region, then
+  `filterProducts()` runs at load with the same text. This is the "do not tell a
+  screen reader the same thing twice" path (WCAG 4.1.3).
+  - **Existing test evidence:**
+    - `Regression gap`: I read `tests/test_app_shell.py`, `LIST_DRIVER` and `tes
+  t_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll`.
+    - The fake `status` always starts with `firstElementChild: null` (diff line
+  403). The `serverNoMatch` case (field `zzz`, all links hidden) therefore
+  models a server-filtered page whose status region is empty. That combination
+  never occurs, because the server fills the region whenever nothing matches.
+    - The `writes == 3` assertion (diff lines 468, 531) counts writes from an
+  empty start. It covers repeated typing only, not an initial region that
+  already holds the message.
+    - `tests/test_week_screen.py` checks the server markup of the region but
+  runs no script. No test I read combines the server-filled region with the
+  script's load-time filter.
+  - **Missing verification:** a `LIST_DRIVER` case where
+  `status.firstElementChild` starts non-null and the field value and hidden
+  links match a no-match search. It should assert that `status.writes == 0`
+  after load, and that typing a matching text empties the region.
+  - **Demonstration:** change `showNoMatch` so its "already showing" state is a
+  script-local variable starting `false`, or make it call `replaceChildren`
+  unconditionally. The page then rewrites the server-rendered message at load,
+  and a live region can announce it twice. Every assertion I read still passes:
+  the fake region starts empty, so the first write is expected, and `writes ==
+  3` still holds for the typing sequence.
+  - **Consequence:** a screen reader could hear "Ingen produkter passer søket"
+  twice on a server-side no-match page. The change's own comment says the status
+  is written only on change so that a reader is not told the same thing twice.
+  - **Disposition:** `patch`. Add a `build({field: "zzz", hiddenLinks:
+  [true,true,true], statusPrefilled: true})` case to `LIST_DRIVER` in
+  `tests/test_app_shell.py` and assert zero writes on load.
+
+  ## Other findings
+
+  - The CSS rule `.list > .group:first-of-type .grp { margin-top: 0 }`
+  (`src/web/static/web/app.css:564`) matches the first group element whether or
+  not it is `hidden`. Both the server search and `app.js` now hide whole groups
+  instead of removing them. If the first group is hidden and a later group
+  matches, the first visible heading keeps its top margin and no longer sits
+  flush under the search field and message. This is cosmetic. `test_the_first_gr
+  oup_of_the_list_has_no_top_margin_and_the_status_region_none` only asserts the
+  selector text, so it cannot see it.
+  - The specificity test (`test_the_touch_rule_for_the_size_of_a_field_is_as_spe
+  cific_as_every_base_rule`) only considers base rules whose selector starts
+  with `input`, `select` or `textarea` and that set `font-size`. A future base
+  rule like `.search input { font-size: ... }` (0,1,1 or higher) would not be
+  examined. Today `.search input` (`app.css:576`) sets only `margin-bottom`, so
+  there is no current defect.
+  - `tests/test_product_list.py`'s `ITEM` and `GROUP` regexes require `>` right
+  after `href=` or `aria-current` and right after the `aria-labelledby`
+  attribute. They therefore silently skip any item or group carrying the new
+  `hidden` attribute. The updated search tests in `tests/test_week_screen.py`
+  depend on this. It works, but a markup change that adds attributes in another
+  order would make `groups_of` return nothing instead of failing loudly.
+
+⏺ Verification Gap er levert (ett gap og tre andre funn). To reviewere gjenstår:
+  Edge Case Hunter og Acceptance Auditor.
+
+✻ Cooked for 1s · done 10:56 AM
+
+⏺ Agent "Verification Gap cleanup review" finished · 1m 9s
+
+› Message from general-purpose
+  [
+  {"location":"src/web/static/web/app.css:564 (.list > .group:first-of-type
+  .grp)","trigger_condition":"First group is hidden (server search or app.js)
+  while a later group stays visible","guard_snippet":"Zero the margin from the
+  first visible group, e.g. toggle a class in filterProducts, or use
+  .group:not([hidden]) ~ .group .grp { margin-top: var(--space-6) } with the
+  base margin 0","potential_consequence":"first-of-type counts hidden sections,
+  so the first visible heading keeps its large top margin"},
+  {"location":"src/web/static/web/app.js:144 (window pagehide ->
+  rememberScroll)","trigger_condition":"Page left by logout, a search submit, or
+  while the list is filtered, then reopened","guard_snippet":"Key the saved
+  value to the company and search state, or clear SCROLL_KEY on logout and on a
+  search submit, and save only when productList.scrollTop >
+  0","potential_consequence":"Stale scroll offset restored on another login or
+  filtered list, or 0 overwrites the earlier position"},
+  {"location":"src/web/static/web/app.js:70-86 (filterProducts on
+  load)","trigger_condition":"Server marks items hidden by casefold/strip;
+  script recomputes with toLowerCase/trim at load","guard_snippet":"On load,
+  skip re-filtering unless the field value differs from the server's search
+  text, or share one normalisation","potential_consequence":"Script silently
+  overrides server-hidden state, so no-JS and JS lists can differ for characters
+  like ß"},
+  {"location":"tests/test_app_shell.py:308-323 (specificity helper) and :341-347
+  (base selection)","trigger_condition":"Base rule uses pseudo-classes (:focus,
+  ::placeholder), a compound selector like .search input, font shorthand, or
+  :not(a, b)","guard_snippet":"Count pseudo-classes as (0,1,0) and
+  pseudo-elements as (0,0,1); also match selectors containing
+  input|select|textarea anywhere and a `font` declaration; split selector lists
+  on top-level commas only","potential_consequence":"Test passes while a
+  higher-specificity base rule overrides the 16px touch rule and phones zoom
+  in"},
+  {"location":"tests/test_app_shell.py:341-347 (selector.split(\",
+  \"))","trigger_condition":"A base rule selector list contains :not(a, b) with
+  a comma and space","guard_snippet":"Use re.split(r\",\\s*(?![^()]*\\))\",
+  selector) as done for FIELDS_TOUCH","potential_consequence":"Selector is cut
+  inside :not(), wrong specificity or the rule is dropped from the comparison"},
+  {"location":"tests/test_week_screen.py:714 and :732
+  (Path(finders.find(\"web/app.js\")))","trigger_condition":"finders.find
+  returns None because static finders are not configured in the test
+  run","guard_snippet":"found = finders.find(\"web/app.js\"); assert found,
+  \"web/app.js not found by staticfiles
+  finders\"","potential_consequence":"TypeError from Path(None) instead of a
+  clear failure, and the check is not meaningful"},
+  {"location":"tests/test_app_shell.py:451 (statusNeverHidden:
+  page.status.hidden === undefined)","trigger_condition":"The fake status object
+  has no hidden property, so the check holds even if the script set
+  hidden","guard_snippet":"Give the fake status a hidden setter that records
+  writes, and assert it is never written","potential_consequence":"The
+  never-hidden guarantee for the live region is not actually tested"},
+  {"location":"tests/test_week_screen.py:715 (re.findall of quoted [data-...]
+  selectors)","trigger_condition":"Hook is written as template[data-no-match] or
+  a selector with an element prefix","guard_snippet":"Use
+  re.findall(r\"\\[(data-[a-z-]+)\\]\", source) so prefixed hooks are
+  included","potential_consequence":"Hooks with an element prefix are not
+  checked against the rendered page by the generic loop"},
+  {"location":"README.md:10","kind":"claim","confidence":"medium","trigger_condi
+  tion":"\"Alt virker uten scriptet: søkeskjemaet, Tab og Enter gjør det samme\"
+  (about filter, arrows, scroll memory and chart)","guard_snippet":"Without the
+  script, scroll memory and opening the chart at the newest weeks do not
+  happen; app.js says the frame then opens at the oldest
+  weeks","potential_consequence":"Reader expects the same behaviour without the
+  script and finds the list at the top and the chart at the old end"},
+  {"location":"src/web/search.py:8-10 (docstring)","kind":"claim","confidence":"
+  medium","trigger_condition":"\"Product numbers are at most 5 characters of
+  digits\", so the two filters agree on this application's
+  data","guard_snippet":"models.py: product_number = CharField(max_length=5), no
+  digit check, and the URL uses <str:product_number>; the app's own JS test
+  uses \"H10001\"","potential_consequence":"Letters in numbers are allowed, so
+  the stated reason that the two lists agree is not guaranteed and the
+  case-folding difference may show"},
+  {"location":"src/web/search.py:6-9
+  (docstring)","kind":"claim","confidence":"low","trigger_condition":"\"it does
+  no Unicode normalisation\" is listed as a difference between app.js and this
+  module","guard_snippet":"search.matches also does no normalisation, only
+  casefold(), so this is not a difference","potential_consequence":"Misleads a
+  maintainer into adding or looking for normalisation on the server side"}
+  ]
+
+⏺ Edge Case Hunter er levert (11 funn, tre av dem claims). Acceptance Auditor
+  gjenstår.
+
+✻ Crunched for 1s · done 10:56 AM
+
+⏺ Agent "Edge Case Hunter cleanup review" finished · 1m 44s
+
+› Message from general-purpose
+  Acceptance review, second pass, of Story 2.11 (diff `review-cleanup.diff`
+  against the spec, epic 2 context, epics.md Story 2.11 and the cleanup spec). I
+  read the files only and ran no test, browser or `node`. In short: both
+  decisions and all 9 patches hold. I found no AC violation, no weakened test
+  and no live regression. There are a few low findings and gaps, listed below.
+
+  ## 1. First-pass decisions and patches
+
+  Decision A (the server keeps every product in the page and marks non-matches
+  `hidden`): **holds.**
+  - `list_context` loops over all `numbers`, and sets `"hidden": number not in
+  found` on each item and `"hidden": not found` on each group.
+  - `no_match` now uses `any_found`.
+  - `_product_list.html` renders `hidden` on the `section`, `a.pcard` and
+  `a.prow`.
+  - `[hidden] { display: none !important; }` at app.css line 603 beats the
+  `display:grid` of `.pcard` and `.prow`, so hidden cards, rows and groups do
+  not show.
+  - Hidden links are `display:none`, so they are not in the Tab order and not in
+  the accessibility tree.
+  - The product screen calls `list_context` with `search=""`, so the selected
+  product is never hidden by the server. If the script hides the selected link
+  (it has `aria-current`) while the user types, that is harmless. Focus is in
+  the field then, and `moveBetweenProducts` filters on `!link.hidden`.
+  - A group with every product hidden is hidden as a whole, heading included.
+  - Isolation holds: only the company's own products are in the page.
+  - The frozen block still says the filter leaves non-matching products out. The
+  Spec Change Log is empty, and the decision is recorded only in the
+  Implementation Notes and the triage log. This is a process point, not a
+  behaviour bug.
+
+  Decision A (skip link «Gå til Denne uken»): **holds.**
+  - It is the first element in `body`, before the header, and is emitted only
+  when `week` exists.
+  - It points to `id="denne-uken"` on the `main`, which has `tabindex="0"`, so
+  it is a valid focus target.
+  - It reuses `.skip-link`, shown on `:focus`, and the global `:focus-visible`
+  outline applies.
+  - `week.skip_link` comes from `explanation/week.py` (AD-4).
+  - Tests cover: first before the header, the target exists, exactly one
+  `skip-link`, none for a company without products.
+  - The EXPERIENCE.md row at line 165 exists.
+  - Removing `assert "skip-link" not in html` follows from this decision
+  (UX-DR44).
+
+  Patch 1 (`role="status"` filled from a `<template>`): **holds, with two gaps
+  below.**
+  - The region is always in the page and has no `hidden`.
+  - The server pre-fills it when `no_match` is true.
+  - The script copies the template in or empties the region only on a state
+  change (`showing` check), so it cannot announce twice for the same state.
+  - At load, the pre-filled server state makes `showNoMatch(true)` do nothing,
+  so there is no double announcement on load.
+  - With the script off, the server-rendered sentence is still visible.
+  - On a bfcache restore, the existing `pageshow` handler reloads the page, so
+  the status is rebuilt by the server.
+  - A server-rendered no-match page is not announced as a change, because the
+  region already has content at load. The user's VoiceOver check covered only
+  the typing case («zzz» without Enter). This is acceptable for a full page load
+  and is not an AC violation, but it is unverified.
+  - Gap: the node test's fake `status` starts with `firstElementChild: null`
+  even for `field: "zzz"`. The server pre-filled state is therefore not
+  modelled. Pre-filled followed by no write at load is untested. The `writes ==
+  3` count does not cover it.
+  - Gap: `out.leftRefused = true` is a constant, so that case asserts nothing.
+  It only proves that `pagehide` with refusing storage does not throw.
+
+  Patch 2 (hook test): **holds.**
+  - `test_every_hook_that_the_script_finds_is_on_the_rendered_page` covers the
+  nav, the field, `data-search-status`, `<template data-no-match>`, `.group`,
+  and a card and a row with `.nm`.
+  - It covers both the overview and a product page.
+  - It also scans app.js for `"[data-…]"` selectors. `template[data-no-match]`
+  is not matched by that regex, but the template is asserted explicitly.
+
+  Patch 3 (`pagehide`): **holds.**
+  - `window.addEventListener("pagehide", rememberScroll)` is inside the guarded
+  block, and `rememberScroll` is in try/catch.
+  - Test: `leftBy == "33"`.
+  - Minor, pre-existing (BH-3): `pagehide` also saves on logout and on the
+  search submit. It overwrites the saved value with 0 when the list is not a
+  scroll frame (at 900 px or less). The stale offset after logging out and in as
+  another company is the accepted BH-3 case.
+
+  Patch 4 (double name): **holds.**
+  - `_week.html` has `<section class="panel start">` with no `aria-labelledby`.
+  - The `main` keeps `aria-labelledby="t-week"`.
+  - A test counts exactly one `aria-labelledby="t-week"`.
+
+  Patch 5 (first-group margin): **holds.**
+  - `.list > .group:first-of-type .grp` matches, since the groups are `section`
+  children of `nav.list`.
+  - Cosmetic gap: when the first group is hidden (server search, or the script),
+  the next visible group's heading keeps its top margin (`--space-6`). Decision
+  A makes this more common than before, but it is only visual. BH-4 was
+  rejected on that ground.
+
+  Patch 6 (`maxlength`): **holds.**
+  - `search_max` comes from `MAX_LENGTH`, and the test asserts
+  `maxlength="100"`. That literal copies the value, which is a trivial AD-17
+  point.
+
+  Patch 7 (comments naming the differences): **holds, one inaccuracy.**
+  - The `search.py` comment says «Product numbers are at most 5 characters of
+  digits». The model has `max_length=5` but no digit constraint.
+  - The node test fake uses `H10001` (6 characters, with a letter), and its
+  comment says «a number may hold letters». The comment overstates what the data
+  guarantees. This is low and documentation only.
+
+  Patch 8 (`5d36dcf` in the change logs): **holds.** `5d36dcf` is in
+  EXPERIENCE.md and ARCHITECTURE-SPINE.md. The diff does not show those files; I
+  checked them by grep.
+
+  Patch 9 (logs and ticks): **partly checkable.** The diff has no log files. By
+  grep, `docs/arbeidslogg.md` and `docs/qa-logg.md` mention the patches.
+
+  The unchanged AC claims hold. Epic AC items I checked against the diff:
+  - «Denne uken» as `h1`.
+  - Search shows only matching products, visually and for assistive technology.
+  In the DOM the others are present but `hidden`.
+  - Week figures and group summaries do not change with a search.
+  - No other company's product appears.
+  - The form goes to `/produkter/?sok=`.
+  - Previous and next ignore the filter.
+  - Script off: form, Tab and Enter still work.
+  - The hint is hidden on touch screens.
+  - Tab order is header, settings bar, list, product, with the skip link first.
+
+  ## 2. NFR-11, UX-DR44, UX-DR7 and the touch rules
+
+  - **Specificity (cascade): holds.** The new selector has specificity (0,1,1),
+  the same as `input[type="text"|"password"|"search"]` at app.css lines 306-308.
+  `:not()` takes its most specific argument. It comes later (inside the last
+  `@media (pointer: coarse)` block), so it wins the font size. The earlier
+  `min-width`/`min-height` rule uses the same `:not()` selector, so the two
+  rules are consistent.
+  - **Does the specificity test pin it? Mostly, but it can still pass with a
+  field at 15 px.** Holes:
+    - **Selector shape:** it only looks at base rules whose selector starts with
+  `input|select|textarea`. A later base rule like `.search input { font-size: …
+  }`, `form input` or `#x input` would be ignored. `.search input` exists but
+  sets only `margin-bottom`.
+    - **Media:** it only looks at rules outside any media (`media == ""`). A
+  base rule for fields inside another media block is skipped. The 900 px and 600
+  px blocks come before the touch block, so they would lose a tie, but a
+  higher-specificity one would not.
+    - **Pseudo-classes:** `specificity()` ignores pseudo-classes other than
+  `:not`, so `input[type="search"]:focus { font-size }` would be undercounted
+  (the real value is (0,2,1)).
+    - **Other declarations:** it ignores `!important` and the `font` shorthand.
+    - **It is a model, not a browser:** it does not compute the cascade. The
+  real-browser check in the cleanup spec (Chrome DevTools, computed 15 px) is
+  the actual proof. The test is sound for today's stylesheet.
+  - **Rest of the touch block:** nothing else is shadowed.
+    - `.start-link` (base `display:inline-block`, line 696), `.header-nav a`
+  (line 240) and `.pcard`/`.prow` (lines 733-857) all have equal specificity to
+  their touch rules and come earlier, so the touch rules win.
+    - `.keys` base (0,1,0) is earlier than the touch `display:none`.
+    - No later block follows the touch block.
+  - **WCAG 4.1.3, 2.4.1, 1.3.1:**
+    - The status region is permanent and has a role.
+    - The skip link is first and visible on focus.
+    - A single `h1` names the `main`.
+    - Hidden items leave the Tab order.
+    - The 44 px targets cover `.no-match a`, `.path a` and `.start-link`.
+    - **Check:** the `main tabindex="0"` extra Tab stop and the `h2` before the
+  `h1` were accepted in the first pass (same as the product screen).
+
+  ## 3. Test changes
+
+  No test is weakened to make code pass. Each expectation change traces to a
+  decision or patch:
+  - The touch field rule selector changed to `FIELDS_TOUCH`, as the cleanup spec
+  says. The 16px declaration is still asserted.
+  - `noMatch` in `state()` is redefined as «the status holds the message», and
+  its expected values flip accordingly (patch 1).
+  - `ingen-treff` and the hidden `<p>` assertion are replaced by the
+  status-region and `hidden` assertions (patches 1 and decision A). Nothing else
+  references `ingen-treff` (grep of `src`, `tests` and planning artifacts is
+  empty).
+  - The `skip-link` absence assertion is reversed (decision A).
+  - The `main` tag string gains `id="denne-uken"`.
+  - `groups_of()` (the GROUP and ITEM regexes in `tests/test_product_list.py`,
+  unchanged) only matches visible sections and links. A `hidden` attribute
+  breaks the match. The assertion `groups_of(html) == []` for a search without a
+  match therefore passes partly by regex incompatibility. The new test (29
+  hidden items, 2 hidden groups) pins the real state explicitly, so this is
+  covered.
+  - `test_the_first_group_…` pins the absence of a `.search-status` rule and of
+  `.group:first-child`. That blocks any future styling of the region, which is a
+  mild over-constraint, not a defect.
+
+  ## 4. Other findings and gaps
+
+  - **Scope creep, low:** the README paragraph (not in the cleanup spec) has two
+  over-claims. «Alt virker uten scriptet» sits right after a sentence saying
+  Back can show the old page without script. «↑ og ↓ flytter mellom produktene»
+  is described without saying it needs the script. «Listen står til venstre» is
+  false up to 900 px, where the product comes first. The cleanup spec's Intent
+  and Approach do not mention the README at all.
+  - **Spec mismatch, process only:** the frozen block still says search leaves
+  non-matching products out. The Spec Change Log is empty.
+  - **Not verified:** the touch rule against the iPhone 13 and narrow-width
+  Safari (still an open point in the cleanup spec).
+  - **No AC violation found.**
+
+  Files reviewed:
+  - /<scratchpad>
+  -a213-31ebecbf1bb4/scratchpad/review-cleanup.diff
+  - <project-root>/src/web/static/web/app.css
+  - <project-root>/src/web/static/web/app.js
+  - <project-root>/src/web/templates/web/_product_list.html
+  - <project-root>/tests/test_app_shell.py
+  - <project-root>/tests/test_week_screen.py
+  - <project-root>/tests/test_product_list.py
+
+⏺ Alle fire er levert. Jeg bekrefter at reviewerne ikke endret noe, og triagerer
+  så.
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Acceptance Auditor cleanup review" finished · 2m 45s
+
+⏺ Reviewerne endret ingenting, og triagen fant ingen AC-brudd eller svekkede
+  tester, men noen reelle småfeil. Jeg sjekker CSS-reglene for
+  gruppeoverskriften først. · summary
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Status: Rettelsene er brukt og de berørte testene passer (106 bestått). Jeg
+  restarter serveren, siden den kjører gammel kode, og verifiserer rettelsene i
+  Chrome og med mutasjoner.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Feilen er premisset i min egen prøve: «lysp» treffer et produkt i første
+  gruppe. Jeg velger et søk som bare treffer siste gruppe.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ De to overlevende skyldes mutasjonsskriptet mitt, som bare kjørte
+  test_app_shell.py. De to mutasjonene hører til test_week_screen.py. Kjører dem
+  på riktig fil.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Alle mutasjoner er fanget. Nå én full kjøring på ferdig kode, siden kode er
+  endret på tvers av flere filer.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ 1382 bestått og 1 hoppet over, Ruff og migreringer rene. Nå dokumentasjonen:
+  først den nye minispesifikasjonen med reviewens triage.
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Opprydningen er ferdig i arbeidskopien, og ingenting er committet, pushet
+  eller flettet. Jeg står på grenen fix/story-2-11-opprydding fra main
+  (e939313), med 16 endrede filer. Story 2.12 er ikke startet.
+
+  Rettet
+  - Skriftstørrelse i felt (kodefeil): søkefeltet og innloggingsfeltene hadde 15
+    px tekst på berøringsskjerm, så en telefon zoomer inn ved inntasting.
+    Berøringsregelen tapte på spesifisitet mot grunnreglene, og feilen stammer
+    fra story 1.4. Den gamle testen leste bare deklarasjonen og kunne ikke se
+    det. Nå har regelen riktig selektor, og testen sammenligner spesifisitet for
+    alle regler som setter feltstørrelse.
+  - Gruppeoverskrift: første synlige overskrift beholdt 24 px toppmarg når et
+    søk skjulte første gruppe.
+  - Småfeil fra reviewen:
+    - meldingen «ingen treff» står nå på ett sted i malen,
+    - en node-test modellerer nå en statusregion som serveren allerede har fylt,
+    - en konstant som «testet» ingenting er byttet mot en reell kontroll,
+    - noen testhull er tettet,
+    - search.py, en kommentar og README påsto mer enn de kunne stå inne for.
+  - Dokumentasjon: de fire ødelagte ankerne i KI-styringsloggen er rettet, og
+    alle 219 lenker er kontrollert. Spesifikasjoner, QA-logg, arbeidslogg,
+    KI-logg (tilfelle 49), sesjonslogg, issues.md, deferred-work.md og README er
+    oppdatert. Brukerens beslutning A er ført i Spec Change Log for 2.11.
+
+  Verifisert
+  - I Chrome 120 (ekte Tab, Enter, piltaster og klikk, med skriptet av og på, på
+    390 × 844 med berøring og på 320 px, med tilgjengelighetstreet, og for
+    Testbedrift A og B): 46 av 46 kontroller består etter rettelsene.
+    - Tab og skip-lenken, «Start med …», søk med og uten script og piltastene.
+    - Rulleposisjon etter klikk og etter forrige/neste.
+    - Fremdriftstekst for 10012 og 10040.
+    - Statusområdet har role=status med live: polite.
+    - 44 px-mål og isolasjon mellom A og B.
+  - Søkeparameteren tåler uvanlige verdier (NUL, lister, HTML og 5 000 tegn).
+  - Kontrast er regnet ut for fargene i 2.11 (minst 3,49:1 for UI og 5,86:1 for
+    tekst). Den er regnet ut, ikke målt med verktøy.
+  - Tester: uv run pytest ga 1382 bestått og 1 hoppet over. Ruff og
+    makemigrations --check er rene, og 11 mutasjoner ble alle fanget.
+  - BMAD:
+    - Rettelsen gikk gjennom bmad-build (oneshot).
+    - Diffen siden 5d36dcf (patchene fra første review og opprydningen) gikk
+      gjennom bmad-code-review med fire skrivebeskyttede underagenter på
+      sesjonens modell, og fingeravtrykket var identisk før og etter.
+    - Resultat: ingen AC-brudd og ingen svekkede tester. Av 17 grupper ble 8
+      patchet, 1 utsatt (antall treff som statusmelding, i deferred-work.md) og
+      8 forkastet med grunn.
+
+  Lukket i issues.md: Tab-tasten og rulleposisjon (verifisert i Chrome), og
+  andre review-runde. To nye punkter er lagt til: iPhone 13 og antall treff
+  (utsatt).
+
+  Fortsatt åpent, og hvorfor
+  - Safari og VoiceOver: Chrome er ikke Safari. Skriptet slått av, «Start med
+    …», å følge skip-lenken, Tab og pil opp, rulleposisjon etter klikk og
+    VoiceOvers leserekkefølge står derfor åpne for deg å teste.
+  - iPhone 13: den ekte telefonen er ikke prøvd, heller ikke at feltene slipper
+    zoom etter rettelsen. Punktet fra story 1.8 er dermed forklart, men ikke
+    lukket.
+  - Historiske avvik, bevart og ikke slettet:
+    - rettelsene fra første review ligger i én commit,
+    - underagentene kunne ikke kjøres synkront og modellen deres er ikke
+      bekreftet av rapportene,
+    - byggets første review var inline,
+    - den originale sensorveiledningen ligger ikke i repoet, så bare
+      sammendraget av kriteriene er kontrollert.
+  - Reviewens omfang: den gransket bare kode, tester og README, ikke loggene.
+
+  Foreslåtte commits (rutinen er én per rettelse; app.css og test_app_shell.py
+  har blandede hunker, så jeg bruker git add -p):
+  1. Rett skriftstørrelsen i felt på berøringsskjerm (CSS-selektor,
+     spesifisitetstest og opprydningsspesifikasjonen).
+  2. Rett gruppemargen når første gruppe er skjult.
+  3. Samle «ingen treff»-markupen i én mal (_no_match.html).
+  4. Styrk testene: server-fylt statusregion, hooks, MAX_LENGTH og finders.
+  5. Rett kommentarer i search.py og week.py, og README.
+  6. Før inn dokumentasjonen fra oppryddingen av story 2.11 (spesifikasjoner,
+     logger, issues.md, deferred-work.md, KI-logg med rettede ankre og
+     sesjonslogg).
+
+  Deretter foreslår jeg push over SSH, PR (fix/story-2-11-opprydding), kontroll
+  av begge CI-jobber (Windows-jobben kjører bare ved endringer i src/** og kan
+  derfor kjøre her), og fletting først når du godkjenner. Si fra om du vil ha en
+  annen oppdeling.
+
+✻ Churned for 17m 51s · done 11:05 AM
+
+※ recap: Vi rydder opp i story 2.11, og alle rettelser og logger ligger ferdige men ukommittet på grenen fix/story-2-11-opprydding. Neste skritt er at du godkjenner de seks foreslåtte commitene, så pusher jeg over SSH og åpner PR.
+
+❯ Jeg godkjenner de seks foreslåtte lokale commitene for oppryddingen i story   
+  2.11.Følg prosjektets commit-regler og kontroller at hver commit bare         
+  inneholder tilhørende rettelse. Bevar dokumentert historikk og kjente         
+  avvik.Kontroller at BMAD, lærerens tilbakemeldinger, tilgjengelige            
+  sensorkriterier, README.md, QA-logg, arbeidslogg, KI-styringslogg med         
+  beslutninger, sesjonslogg, issues.md og deferred-work.md er korrekt           
+  oppdatert.Kjør nødvendige målrettede tester og personvernkontroll uten å      
+  gjenta allerede bestått arbeid.Push over SSH og opprett PR for oppryddingen.  
+  Kontroller begge påkrevde CI-jobbene, inkludert Windows.Rapporter kort        
+  commits, PR-nummer, CI-status og hva som fortsatt krever manuell testing.Ikke 
+  flett PR-en, lukk uverifiserte avvik eller start story 2.12 uten min          
+  godkjenning.                                                                  
+
+⏺ Jeg skiller commitene på innhold, ikke bare på fil. app.css og
+  test_app_shell.py har rettelser fra flere commits, så jeg bygger hver
+  mellomtilstand fra de endelige filene og kontrollerer at sluttilstanden blir
+  identisk med den ferdige arbeidskopien. Først sikrer jeg de endelige filene og
+  henter tekstene som skal skilles.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Fem kodecommits er ferdige og testene gikk grønt før hver. Jeg retter
+  utdaterte «ikke committet»-formuleringer og sjekker sporbarheten før
+  dokumentasjonscommitten. · summary
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Sporbarheten mot lærerens tilbakemelding og sensorkriteriene er svak i selve
+  opprydningsoppføringene. Jeg legger inn en eksplisitt kobling i QA-loggen og i
+  opprydningsspesifikasjonen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Personvernskanningen er ren. Jeg lager den sjette commiten (dokumentasjon) og
+  sjekker at ingen kode følger med.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Seks commits, og den siste inneholder bare dokumentasjon. Pusher over SSH og
+  åpner PR.
+
+  Pushed to fix/story-2-11-opprydding, created PR #56, ran 2 shell commands (ctrl+o to expand)
+
+⏺ De seks commitene er laget, pushet over SSH, og PR #56 er åpnet. Begge
+  påkrevde CI-jobber er grønne. PR-en er ikke flettet, og jeg har ikke lukket
+  noen uverifiserte avvik eller startet story 2.12.
+
+  Commits (fix/story-2-11-opprydding, fra main e939313). Hver kodecommit ble
+  prøvd med de berørte testene før commit.
+  1. 631287f: skriftstørrelsen i felt på berøringsskjerm (CSS-selektor og
+     spesifisitetstest).
+  2. e28dff1: gruppemargen når første gruppe er skjult.
+  3. acb68cb: «ingen treff»-markupen samlet i én mal.
+  4. 093da45: styrkede tester.
+  5. e147285: kommentarer og README.
+  6. 3f64bbd: dokumentasjon (bare spesifikasjoner, logger, issues.md og
+     deferred-work.md).
+
+  app.css og test_app_shell.py hadde rettelser fra flere commits. Jeg bygde
+  derfor hver mellomtilstand fra de endelige filene, så hver commit bare har sin
+  egen rettelse. Etter commit 5 var begge filene identiske med den ferdige
+  arbeidskopien (hash-kontroll). Opprydningsspesifikasjonen ligger i
+  dokumentasjonscommiten, ikke i commit 1 som foreslått, fordi triagen i den
+  dekker alle rettelsene.
+
+  PR #56: https://github.com/IBE160-2026/G40-lyamouri/pull/56, 16 filer,
+  MERGEABLE og CLEAN, HEAD 3f64bbd (lik grenen på GitHub). Beskrivelsen har
+  commits, verifisering, reviewfunn med avgjørelser, lærer- og sensorkobling og
+  det som er åpent.
+
+  CI på 3f64bbd
+  - Tests and Ruff (1m9s): 1383 bestått og ingen hoppet over. Lokalt var det
+    1382 bestått og 1 hoppet over (Docker-testen kjørte i CI). Ruff er rent.
+  - Setup on Windows without Docker (51s): bestått. Den kjørte fordi PR-en
+    endrer src/**.
+
+  Kontrollert før push
+  - BMAD, README, QA-logg, arbeidslogg, KI-logg (tilfelle 49), sesjonslogg,
+    issues.md og deferred-work.md er oppdatert.
+  - De utdaterte «uncommitted»-formuleringene er rettet til commitlisten.
+  - Koblingen til lærerens tilbakemelding og sensorkriteriene er lagt inn i
+    QA-loggen og spesifikasjonen. Den originale sensorveiledningen er ikke lest,
+    og det står eksplisitt.
+  - Personvernskanningen av kodecommitene og dokumentasjonen ga null treff.
+  - Jeg kjørte ikke full testpakke på nytt lokalt, siden koden er identisk med
+    den som ga 1382 bestått. CI dekker den.
+
+  Krever fortsatt manuell testing (ikke lukket)
+  - Safari på Mac: skriptet slått av, «Start med …» og trinn 2, å følge
+    skip-lenken, Tab og pil opp, rulleposisjon etter klikk, Testbedrift B og
+    produkter uten prognose. Chrome er ikke Safari.
+  - VoiceOver: leserekkefølgen på oversikten og produktsiden.
+  - iPhone 13 og smale bredder i Safari: inkludert at feltene slipper zoom etter
+    16 px-rettelsen. Punktet fra story 1.8 er forklart, men ikke lukket.
+  - Historiske avvik er bevart: rettelsene fra første review ligger i én commit
+    (84968a0), underagentene kunne ikke kjøres synkront og modellen deres er
+    ikke bekreftet, og den originale sensorveiledningen mangler. Reviewen av
+    opprydningen gjaldt kode, tester og README, ikke loggene.
+
+  Merk: CI-resultatet og PR-nummeret står bare her og i PR-en, siden en commit
+  ikke kan inneholde sin egen PR-status. Jeg har ikke laget noen ekstra commit
+  for å føre dem inn i loggene. Si fra om du vil ha en slik commit.
+
+✻ Cooked for 4m 40s · done 11:13 AM
+
+※ recap: Mål: rydde ferdig story 2.11. Opprydningen er committet og lagt i PR #56, og begge CI-jobbene er grønne. Neste steg er din godkjenning av å flette PR #56; Safari-, VoiceOver- og iPhone-testene står fortsatt åpne.
+
+❯ Jeg godkjenner fletting av PR #56 dersom siste CI fortsatt er grønn og PR-en  
+  er MERGEABLE og CLEAN.Flett etter prosjektets rutine, push main over SSH,     
+  synkroniser lokal main med origin/main og bekreft grønn CI og ren             
+  arbeidskopi.Kontroller at BMAD, lærerkrav, tilgjengelige sensorkriterier,     
+  README.md, QA-logg, arbeidslogg, KI-styringslogg, sesjonslogg og kjente avvik 
+  er bevart på main. Ikke lukk uverifiserte testpunkter.Rapporter kort          
+  flettecommit, CI-status og eventuelle vesentlige avvik. Ingen nye commits     
+  eller dokumentasjons-PR uten konkret behov. Ikke start story 2.12.            
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Vilkårene er oppfylt. Fletter lokalt med --no-ff, meldingsfil og
+  noreply-adressen.
+
+  Pushed to main, ran 1 shell command (ctrl+o to expand)
+
+⏺ PR #56 er flettet, main er synkronisert og ren, og CI på main er grønn.
+
+  Flettecommit: c5ab858, foreldre e939313 og 3f64bbd. Treet er identisk med
+  PR-hodet, og commiten er laget med --no-ff og noreply-adressen (Mounia-03).
+  main er pushet over SSH. GitHub viser PR #56 som MERGED (10:19 UTC).
+
+  Vilkår og synkronisering
+  - Vilkårene var oppfylt før flettingen: PR #56 var MERGEABLE og CLEAN, og
+    begge CI-jobbene var grønne på 3f64bbd.
+  - Lokal main er lik origin/main (c5ab858), og arbeidskopien er ren.
+
+  CI på main: kjøring 46251710194 på c5ab858 er grønn (Tests and Ruff). Det ble
+  1383 bestått og ingen hoppet over. Windows-jobben kjører bare på pull
+  requests, og den var grønn på PR-en (51s).
+
+  Bevart på main
+  - Status: story 2.11 er done i spesifikasjonen og i sprint-status.yaml.
+    Opprydningsspesifikasjonen (spec-2-11-touch-screen-field-text-size.md) er
+    done.
+  - README: er oppdatert med oversikten og med hva som virker uten scriptet.
+  - QA-logg: opprydningsseksjonen er der, med koblingen til lærerens
+    tilbakemelding og sensorkriteriene. Den originale sensorveiledningen er
+    fortsatt ikke lest, og det står eksplisitt.
+  - Arbeidslogg og KI-styringslogg: arbeidsloggen har opprydningsseksjonen, og
+    KI-styringsloggen har tilfelle 49.
+  - Sesjonslogg: sesjonsloggen har sin 29. november-seksjon, og den maskerte
+    eksporten fra 2.11 ligger der.
+  - Åpne punkter: issues.md har 2 punkter lukket 29. november (Tab og
+    rulleposisjon i Chrome, og andre review-runde) og 5 åpne punkter for story
+    2.11. Det utsatte forslaget om antall treff står i deferred-work.md.
+  - Historiske avvik: avvikene rundt 84968a0, underagentene og modellen, og den
+    manglende sensorveiledningen er bevart.
+
+  Ikke lukket, krever manuell testing:
+  - Safari på Mac (skriptet slått av, «Start med …», å følge skip-lenken, Tab og
+    pil opp, rulleposisjon etter klikk, Testbedrift B og produkter uten
+    prognose).
+  - VoiceOvers leserekkefølge.
+  - iPhone 13 og smale bredder i Safari, inkludert at feltene slipper zoom etter
+    16 px-rettelsen.
+
+  Vesentlige avvik:
+  - CI-resultatene for PR #56 og flettecommiten står bare her og i PR-en, ikke i
+    loggene. Jeg har ikke laget noen ekstra commit eller dokumentasjons-PR
+    siden du ikke ba om det.
+  - Reviewen av opprydningen gjaldt kode, tester og README, ikke loggene.
+
+  Story 2.12 er ikke startet.
+
+✻ Cooked for 1m 53s · done 11:20 AM
+※ recap: Story 2.11 er ferdig og flettet til main (inkludert oppryddingen i PR #56), med grønn CI. Neste handling er at du tester i Safari, VoiceOver og på iPhone 13 og melder resultatet, så jeg kan føre det inn.
+
+❯ Start Prognose lokalt for målrettet manuell testing av de åpne punktene i     
+  story 2.11. Bruk eksisterende testdata og oppgi adresse og testbedrifter A og 
+  B.Ikke gjenta tidligere beståtte tester. Ikke endre kode eller dokumentasjon  
+  ennå. Hold serveren i gang til jeg sier fra.Ingen commit, push, PR eller      
+  story 2.12.                                                                   
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Prognose kjører lokalt på main (c5ab858, ren arbeidskopi). Jeg har ikke endret
+  kode eller dokumentasjon, kjørt tester eller laget commits.
+
+  Adresse: http://127.0.0.1:8000/
+  Åpne den med open -a Safari http://127.0.0.1:8000/. Safari kan vise «Ikke
+  sikker» fordi appen bruker vanlig HTTP lokalt.
+
+  ┌───────────────┬─────────────┬───────────────┬───────────┐
+  │    Bedrift    │ Kundenummer │    Passord    │ Produkter │
+  ├───────────────┼─────────────┼───────────────┼───────────┤
+  │ Testbedrift A │ 1001        │ testbedrift-a │ 30        │
+  ├───────────────┼─────────────┼───────────────┼───────────┤
+  │ Testbedrift B │ 1002        │ testbedrift-b │ 32        │
+  └───────────────┴─────────────┴───────────────┴───────────┘
+
+  Databasen i Docker var allerede oppe og seedet.
+
+  De åpne punktene å teste manuelt (ikke gjenta det som allerede er bestått i
+  Safari og VoiceOver)
+
+  Safari på Mac, Testbedrift A (1001):
+  1. Skriptet slått av: Safari → Innstillinger → Avansert → «Vis funksjoner for
+     nettutviklere», deretter Utvikle → «Deaktiver JavaScript». Skriv iss i «Søk
+     i produktene» og trykk Enter, og se at bare Isskrape vises. Tab fra feltet
+     skal gå rett til treffet, og Enter åpner det. Søk zzzz: du skal se «Ingen
+     produkter passer søket. Vis alle produkter». Slå JavaScript på igjen
+     etterpå.
+  2. «Start med Isskrape» og trinn 2 «Gå gjennom produktene»: begge skal åpne
+     første produkt.
+  3. Skip-lenken: trykk Tab én gang på oversikten (lenken «Gå til Denne uken»
+     skal vises), og trykk Enter. Neste Tab skal gå inn i «Denne uken», ikke i
+     listen.
+  4. Tab og pil opp: Tab gjennom toppmeny, søkefelt og produkter. Fra første
+     produkt skal ↑ gå tilbake til søkefeltet.
+  5. Rulleposisjon etter klikk (ikke tilbakeknappen): scroll listen langt ned i
+     et bredt vindu (over 900 px), klikk et produkt, og se om listen står på
+     samme sted på produktsiden. Prøv også forrige/neste-lenkene øverst på
+     produktsiden.
+  6. Produkt uten prognose: /produkter/10040/ (Snøskuffe aluminium) skal vise
+     «produkt 1 av 1 uten prognose».
+
+  Testbedrift B (1002): logg ut og inn som B. Oversikten skal vise «uke 44», og
+  søk etter Isskrape eller Strøsand skal ikke gi treff, siden de bare finnes hos
+  A.
+
+  VoiceOver (Cmd+F5): leserekkefølgen på oversikten (topptekst, skip-lenke, søk,
+  liste, «Denne uken») og på en produktside (header med fremdrift og
+  forrige/neste, beslutnings- og tillitspanel, diagram og tabeller).
+
+  Smale bredder i Safari: Utvikle → Responsive designmodus, eller et smalt
+  vindu, ved 390 × 844, 820 × 1180 og 320 px. «Denne uken» skal komme over
+  listen, tastaturhintet skal være skjult, og ingenting skal rulle sidelengs.
+
+  iPhone 13 (valgfritt): krever PROGNOSE_LAN_HOST og runserver 0.0.0.0:8000 (se
+  README). Jeg har ikke gjort det, siden det åpner serveren på nettverket. Si
+  fra hvis du vil ha det. Du kan da sjekke at søkefeltet og innloggingsfeltene
+  ikke zoomer inn ved inntasting.
+
+  Serveren går til du sier fra. Da stopper jeg den, og Docker-databasen lar jeg
+  stå.
+
+✻ Churned for 22s · done 11:27 AM
+
+※ recap: Mål: avslutte story 2.11 med manuell Safari-, VoiceOver- og iPhone-testing av de åpne punktene. Prognose kjører nå lokalt på 127.0.0.1:8000 (A: 1001, B: 1002). Neste: du tester og melder resultatene, så stopper jeg serveren og fører dem inn.
+  ⎿  Read _bmad-output/implementation-artifacts/spec-2-11-touch-screen-field-tex
+     t-size.md (58 lines)
+  ⎿  Referenced file <scratchpad>
+     amouri/00609753-471c-4061-a213-31ebecbf1bb4/scratchpad/cdp-check.mjs
+  ⎿  Referenced file src/web/static/web/app.css
+  ⎿  Read _bmad-output/implementation-artifacts/epic-2-context.md (57 lines)
+  ⎿  Read src/web/search.py (30 lines)
+  ⎿  Skills restored (bmad-code-review, bmad-build, sesjonslogg)
+
+⏺ Compacted while idle, before the prompt cache expired · turn off with 
+  "idleCompaction": false in settings.json
+
+❯ Fortsett kvalitetssikringen av story 2.11. Her er resultatene fra manuell     
+  testing i Safari 29.11.2026.Bestått:&#x55;ten JavaScript: søk etter «iss»     
+  viser Isskrape, og «zzzz» gir korrekt melding om ingen treff. JavaScript er   
+  aktivert igjen.-Start med Isskrape» og «Gå gjennom produktene» åpner riktig   
+  produktside.-Skip-lenken «Gå til Denne uken» vises med Tab, Enter flytter til 
+  seksjonen, og neste Tab fokuserer «Gå gjennom produktene». Safaris            
+  innstilling for Tab-navigasjon måtte aktiveres.-Produkt 10040 viser korrekt   
+  «produkt 1 av 1 uten prognose».-Testbedrift B viser uke 44. Søk etter         
+  Isskrape og Strøsand gir ingen treff.-Produktlisten ser riktig ut ved 390 og  
+  320 px. Ingen synlig avklipping i kortene.Uavklart:-&#x50;il ned fra          
+  søkefeltet flyttet ikke synlig fokus til Isskrape, heller ikke ved søk etter  
+  «iss». Pil opp førte fokus tilbake til søkefeltet.-Ved 320 px kunne hele      
+  siden flyttes sidelengs i Safaris responsive designmodus, særlig på           
+  produktsiden. Undersøk om dette skyldes selve appen eller                     
+  designmodusen.-Navigering fra en produktside via toppmenyens                  
+  «Produktoversikt» gikk til toppen. Avklar forventet oppførsel; ikke registrer 
+  automatisk som feil.-VoiceOver leste toppområdet og navigasjonen, men hele    
+  leserekkefølgen gjennom «Denne uken», produktlisten og produktsiden ble ikke  
+  bekreftet.-Ekte iPhone 13 er ikke testet, inkludert eventuell zoom i          
+  skjemafelt.-Sidelengs rulling er ikke separat verifisert på alle              
+  bredder.Undersøk de uavklarte punktene selvstendig og målrettet. Skill mellom 
+  bekreftede feil, Safari-spesifikk oppførsel, testbegrensninger og forventet   
+  funksjonalitet. Bruk relevante BMAD-krav, lærerens tilbakemeldinger og        
+  tilgjengelige sensorkriterier. Ikke gjenta beståtte tester.Oppdater QA-logg,  
+  arbeidslogg, KI-styringslogg med beslutninger, sesjonslogg, issues.md,        
+  spesifikasjon og README ved behov. Bevar historiske avvik og personvernet.Gi  
+  én kort samlet rapport med resultatene, nødvendige rettelser og hva som       
+  fortsatt krever manuell verifisering. Stopp før commit, push, PR eller        
+  fletting for min godkjenning. Ikke start story 2.12 eller kjør /clear.        
+
+  Searched for 1 pattern, read 1 file, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Background command "cd /<scratchpad>
+ri/00609753-471c-4061-a213-31ebecbf1bb4/scratchpad && sed -n 1,101p
+cdp-check.mjs | sed 's/const PORT = 9333/const PORT = 9334/' > cdp-open.mjs &&
+cat >> cdp-open.mjs <<'EOF' await send("Page.enable"); await
+send("Runtime.enable"); await send("Network.enable"); await
+send("Accessibility.enable"); const ua = await ev("navigator.userAgent");
+console.log("Browser:", ua.match(/Chrome\/[\d.]+/)?.[0]); const OVERFLOW = `(()
+=> { const vw = document.documentElement.clientWidth; const out = []; const
+clipped = (el) => { for (let p = el.parentElement; p && p !==
+document.documentElement; p = p.parentElement) { const o =
+getComputedStyle(p).overflowX; if (o !== "visible") return true; } return false;
+}; for (const el of document.querySelectorAll("body *")) { const b =
+el.getBoundingClientRect(); if (b.width === 0 || getComputedStyle(el).display
+=== "none") continue; if ((b.right > vw + 0.5 || b.left < -0.5) && !clipped(el))
+out.push(el.tagName.toLowerCase() + "." + String(el.className).split(" ")[0] +
+" r=" + b.right.toFixed(1)); } return { vw, docScroll:
+document.documentElement.scrollWidth, bodyScroll: document.body.scrollWidth,
+out: out.slice(0, 6) }; })()`; const widths = [[320, 640, true], [390, 844,
+true], [820, 1180, true], [1280, 800, false]]; for (const [user, pw] of
+[["1001", "testbedrift-a"], ["1002", "testbedrift-b"]]) { await
+setViewport(1280, 800); await login(user, pw); const links = await
+ev('Array.from(new Set(Array.from(document.querySelectorAll("a.pcard,
+a.prow")).map(a => a.getAttribute("href"))))'); console.log(user, "products:",
+links.length); for (const [w, h, mobile] of widths) { await setViewport(w, h,
+mobile); let worst = 0, bad = []; for (const path of ["/produkter/",
+"/produkter/?sok=zzzz", "/produkter/?sok=iss", ...links]) { await go(path);
+const r = await ev(OVERFLOW); worst = Math.max(worst, r.docScroll - r.vw); if
+(r.docScroll > r.vw || r.out.length) bad.push(path + " " + JSON.stringify(r)); }
+check(`${user} ${w}px: no page overflows sideways (${links.length + 3} pages)`,
+bad.length === 0, bad.slice(0, 3).join(" | ") || `worst +${worst}`); } } //
+login page await send("Network.clearBrowserCookies"); for (const [w, h, mobile]
+of widths) { await setViewport(w, h, mobile); await go("/"); const r = await
+ev(OVERFLOW); check(`login ${w}px no sideways overflow`, r.docScroll <= r.vw &&
+r.out.length === 0, JSON.stringify(r)); } console.log(results.filter(r =>
+!r.ok).length + " failed of " + results.length); ws.close(); chrome.kill();
+process.exit(0); EOF SCRATCH=$PWD node cdp-open.mjs 2>&1 | tail -30" completed
+(exit code 0)
+
+  Searched for 1 pattern, read 1 file, listed 2 directories, ran 23 shell commands (ctrl+o to expand)
+
+⏺ Jeg fant ingen bekreftet feil i appen og endret ingen kode eller tester. Jeg
+  målte i Chrome 120 mot din kjørende server. Chrome er ikke Safari eller
+  WebKit, så Safari-delene av punktene står åpne.
+
+  Resultater per uavklart punkt
+
+  Punkt: ↓ uten synlig fokus
+  Resultat: Ikke reprodusert. I Chrome flytter ↓ fokus til Isskrape med 3 px blå
+
+  ring, både ved 1280 px og ved 390 × 844 med berøring (sett på skjermbilde).
+  app.js, malene og fokusstilen er uendret siden 84968a0. I første Safari-runde
+   28.11 meldte du «↓ med synlig fokus» som bestått. Forskjellen mellom rundene
+   kan være innstillingen for Tab på lenker, men det er en hypotese.
+  Status: Åpen, Safari-spesifikk
+  ────────────────────────────────────────
+  Punkt: Siden kan flyttes sidelengs ved 320 px
+  Resultat: Ikke reprodusert. Jeg målte 68 sider (A og B: oversikt, to søk og
+  alle produktsider) og innloggingssiden ved 320, 390, 820 og 1280 px.
+  Overflyten er 0 overalt, også ved 280 px.
+  Status: Åpen for Safari; kan være designmodusen eller diagrammets egen
+  rulleramme
+  ────────────────────────────────────────
+  Punkt: «Produktoversikt» går til toppen
+  Resultat: Forventet. En lenke åpner en ny side som starter øverst.
+  Rulleposisjonen gjelder bare listens egen ramme fra 901 px og når et produkt
+  velges. Ved 1280 px er listeposisjonen uendret (700 → 700 → 700).
+  Status: Avklart, ikke ført som feil
+  ────────────────────────────────────────
+  Punkt: VoiceOvers leserekkefølge
+  Resultat: Tilgjengelighetstreet følger HTML-rekkefølgen EXPERIENCE.md krever:
+  topptekst, liste, produkt. Opp til 900 px vises produktområdet først mens
+  HTML har listen først. Det er et bevisst valg i EXPERIENCE.md, og skip-lenken
+   avbøter.
+  Status: Strukturen er kontrollert; opplesningen er ikke hørt, åpen
+  ────────────────────────────────────────
+  Punkt: iPhone 13 og zoom i felt
+  Resultat: Uendret. 16 px i feltene er målt bare i Chrome.
+  Status: Åpen, krever LAN-modus
+  ────────────────────────────────────────
+  Punkt: Sidelengs rulling ved alle bredder
+  Resultat: Verifisert i Chrome som beskrevet over, ikke i Safari.
+  Status: Chrome-delen lukket, Safari-delen åpen
+
+  Ved 240 px flyter fremdriftslinjen på Testbedrift Bs produktsider over, men
+  ikke ved 280 px. Det er under kravet på 320 px, så jeg har bare ført det som
+  valgfritt punkt.
+
+  Min første prøve av menyklikket ga et falskt «1500 px», fordi menyen lå
+  utenfor synsfeltet. Jeg ført det som prøvefeil, ikke som funn i appen.
+
+  Nødvendige rettelser: ingen. Jeg har bevisst ikke gjettet på en
+  Safari-rettelse uten en måling der. Siden jeg ikke endret kode, kjørte jeg
+  verken bmad-build eller bmad-code-review, og brukte ingen underagenter.
+
+  Dokumentasjon (ukommittert, 6 filer): QA-logg, arbeidslogg, KI-styringslogg
+  (tilfelle 50), spesifikasjonen for 2.11, sesjonsloggen og issues.md.
+  Historiske avvik er bevart, og ankrene i KI-loggen er sjekket. Jeg har ikke
+  committet loggfilene, selv om CLAUDE.md ber om det, fordi du ba meg stoppe før
+  commit.
+
+  Krever fortsatt manuell verifisering i Safari
+  - ↓-fokus: skriv iss, trykk ↓, og skriv document.activeElement i Web
+    Inspector-konsollen. Gjenta med Tab-på-lenker-innstillingen på og av, i et
+    vanlig vindu.
+  - Sidelengs ved 320 px: skriv [document.documentElement.scrollWidth, 
+    innerWidth] i konsollen. Er tallene like, er det ikke siden som er bredere
+    enn skjermen.
+  - Ikke meldt tidligere: Tab fra søkefeltet med skriptet av rett til treffet og
+    Enter, Tab gjennom topptekst, søkefelt og produkter, og rulleposisjonen
+    etter klikk i listen.
+  - VoiceOver: opplesning gjennom «Denne uken», listen og produktsiden.
+  - iPhone 13: zoom i felt.
+
+  Serveren går fortsatt på http://127.0.0.1:8000/ til du sier fra. Ingen commit,
+  push, PR, fletting eller story 2.12.
+
+✻ Baked for 9m 48s · done 12:44 PM
+
+※ recap: Vi kvalitetssikrer story 2.11 etter din Safari-test. Jeg fant ingen appfeil og dokumenterte alt ukommittert, mens serveren går. Neste steg er at du kjører de to konsollkontrollene i Safari (↓-fokus og sidelengs ved 320 px) og melder resultatet.
+
+❯ Oppdater story 2.11 med disse manuelle testresultatene fra                    
+  Safari:-Tastaturnavigasjon: Bestått. Søk på «iss», pil ned to ganger gir blå  
+  fokusramme på Isskrape. Enter åpner riktig produkt (10007).-320 px bredde:    
+  Konsollen viste [321, 321] for scrollWidth og innerWidth. Ingen               
+  dokumentbredde-overflyt på måletidspunktet. Sidelengs bevegelse ble observert 
+  i responsiv designmodus, men årsaken er ikke bekreftet.Oppdater relevante     
+  logger og dokumentasjon med resultatene og eventuelle gjenværende forbehold.  
+  Ikke endre kode uten bekreftet behov. Bevar historikken.Gi en kort status.    
+  Ingen commit, push, PR, fletting eller oppstart av story 2.12 uten min        
+  godkjenning.                                                                  
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Jeg har ført inn Safari-resultatene i dokumentasjonen. Ingen kode, tester
+  eller README er endret, fordi ingen feil er bekreftet. Alt er ukommittert, og
+  serveren går fortsatt.
+
+  Resultater som er ført inn
+  - Tastaturnavigasjon: bestått. Søk på «iss» og ↓ to ganger gir blå ramme på
+    Isskrape, og Enter åpner 10007. Punktet «↓ gir ikke synlig fokus» er lukket
+    i issues.md.
+  - Forbehold på ↓: det er ikke forklart hvorfor første runde ikke viste ringen.
+    Meldingen sier ikke om ett trykk alene viser den, og heller ikke hvordan
+    Tab-på-lenker-innstillingen sto. Hypotesen om den innstillingen er hverken
+    bekreftet eller avvist.
+  - 320 px: [321, 321] betyr ingen dokumentoverflyt på måletidspunktet, i tråd
+    med Chrome-målingene. At designmodusen viste 321 og ikke 320 px er også
+    ført. Den sidelengse bevegelsen er ikke forklart og står åpen. Mulige
+    årsaker er designmodusen, diagrammets egen rulleramme eller en dra-bevegelse
+    uten varig bredde. Et forebyggende tiltak som overscroll-behavior-x er ikke
+    gjort, siden det ikke kunne verifiseres.
+
+  Oppdatert: QA-logg (ny seksjon), arbeidslogg, KI-styringslogg (oppfølging i
+  tilfelle 50), spesifikasjonen for 2.11, sesjonsloggen og issues.md. Ingen
+  tidligere tekst er slettet, og ankrene er sjekket.
+
+  Fortsatt åpent (manuelt)
+  - Sidelengs bevegelse i Safaris designmodus ved 320 px, med ukjent årsak. En
+    ny måling mens bevegelsen skjer, eller en prøve i et smalt vanlig vindu og
+    på iPhone, vil skille designmodusen fra appen.
+  - Tab fra søkefeltet med skriptet av og Tab gjennom topptekst, søkefelt og
+    produkter.
+  - Rulleposisjonen etter klikk i listen.
+  - VoiceOvers opplesning gjennom «Denne uken», listen og produktsiden.
+  - iPhone 13 (zoom i felt).
+  - Safari-versjonen er ikke meldt.
+
+  Ingen commit, push, PR, fletting eller story 2.12 uten din godkjenning.
+
+✻ Sautéed for 45s · done 1:11 PM
+
+❯ Oppdater story 2.11 med de siste manuelle testresultatene.iPhone 13 –         
+  bestått:-&#x49;nnlogging på Testbedrift A.-Søk etter «iss» viser              
+  Isskrape.-Ingen synlig automatisk zoom i søkefeltet.-Isskrape åpnes riktig,   
+  og produktsiden vises uten avkuttet innhold.-Sidelengs bevegelse går tilbake  
+  av seg selv når fingrene slippes.-Safaris tilbakepil bevarer rulleposisjonen  
+  i produktlisten.Safari på Mac – allerede testet:-&#x54;astaturnavigasjon med  
+  pil ned to ganger og Enter fungerer.-Bredde målt til [321, 321], uten         
+  dokumentoverflyt på måletidspunktet.-Tidligere beståtte tester skal ikke      
+  gjentas.Fortsatt ikke fullt verifisert:-&#x48;ele                             
+  VoiceOver-leserekkefølgen.-Enkelte tastaturkontroller med JavaScript          
+  deaktivert.Oppdater relevante BMAD-/QA-logger, arbeidslogg, KI-styringslogg,  
+  sesjonslogg og issues.md. Bevar historiske funn. Ikke gjør kodeendringer uten 
+  bekreftet behov.Gi kort status og vurder om story 2.11 kan avsluttes med      
+  tydelig dokumenterte forbehold.Ingen commit, push, PR, fletting eller         
+  oppstart av story 2.12 før min godkjenning.                                   
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Jeg har ført inn iPhone 13-resultatene i dokumentasjonen. Story 2.11 kan etter
+  min vurdering stå som done med seks dokumenterte forbehold. Ingen kode,
+  tester eller README er endret, og alt er ukommittert.
+
+  Hva iPhone-testen lukker
+  - iPhone 13 for 2.11: punktet i issues.md er lukket for det du meldte:
+    innlogging, søk, produktside uten avkuttet innhold og tilbakepilen.
+  - Zoom i felt: ingen synlig zoom i søkefeltet er ført som en observasjon, ikke
+    en måling. Punktet er lukket bare delvis. Innloggingsfeltene er ikke meldt
+    særskilt, og punktet fra story 1.8 står åpent for dem.
+  - Sidelengs bevegelse ved 320 px: lukket med forbehold. At bevegelsen går
+    tilbake av seg selv, sammen med [321, 321] på Mac, passer med elastisk
+    tilbakefjæring. Hvorfor designmodusen viste bevegelse, er ikke bevist, og
+    ingen overflyt er målt.
+  - Tilbakepilen: på telefonen er det Safaris egen gjenoppretting av siden.
+    Under 901 px har listen ingen egen ramme, så app.js bruker ingenting.
+    Rulleposisjonen etter klikk i en bred Safari-visning er derfor fortsatt ikke
+    testet i Safari.
+
+  Vurdering av avslutning
+  Story 2.11 er allerede done (PR #54–#56 flettet). Det er ingen kjent åpen
+  kodefeil. Det er ingen kjent åpen kodefeil. De gjenstående punktene er
+  manuelle verifikasjoner, ikke feil, og skal ikke regnes som bestått før de er
+  meldt.
+
+  Forbehold som følger storyen:
+  1. VoiceOver-leserekkefølgen og opplesningen utover statusmeldingen.
+     Strukturen er kontrollert i Chrome, men opplesningen er ikke hørt.
+  2. Tab med skriptet av i Safari (fra feltet til treffet, og gjennom topptekst,
+     felt og produkter). Dette er bare kontrollert i Chrome.
+  3. Rulleposisjonen etter klikk i listen i en bred Safari-visning.
+  4. Zoom i innloggingsfeltene på iPhone.
+  5. Safari- og iOS-versjon er ikke meldt, og årsaken til bevegelsen i
+     designmodusen er ubekreftet.
+  6. De historiske avvikene er uendret: én commit for rettelsene fra første
+     review, underagenter som ikke kjørte synkront og med ubekreftet modell,
+     byggets første review inline, og den originale sensorveiledningen som
+     mangler i repoet.
+
+  Oppdatert: QA-logg (ny seksjon med vurderingen), arbeidslogg, KI-styringslogg
+  (tillegg i tilfelle 50), spesifikasjonen, statustabellen, sesjonsloggen og
+  issues.md. Historikken er bevart, ankrene er sjekket, og jeg fant ingen
+  personopplysninger, lokale stier eller nettverksadresser i endringene.
+
+  Beslutningen om å avslutte ligger hos deg. Ingen commit, push, PR, fletting
+  eller story 2.12 uten din godkjenning.
+
+✻ Brewed for 1m 8s · done 4:31 PM
+
+※ recap: Vi avslutter kvalitetssikringen av story 2.11 (allerede `done`), og alle Safari- og iPhone-resultatene er nå ført i loggene, ukommittert. Neste steg er at du bestemmer om dokumentasjonen skal committes og pushes, eller om story 2.11 avsluttes slik.
+
+❯ Jeg godkjenner avslutning av story 2.11Commit og push de oppdaterte           
+  dokumentasjonsfilene. Opprett én dokumentasjons-PR, kjør nødvendige           
+  kontroller, og flett når CI er grønn.Oppdater avsluttende logger og           
+  sesjonsloggen, inkludert commit, PR, fletting og CI-resultat. Bevar alle      
+  dokumenterte forbehold og historiske avvik.Verifiser at lokal main er         
+  synkronisert med origin/main og at arbeidsområdet er rent. Eksporter og       
+  kontroller sesjonsloggen etter siste oppdatering, uten sensitive              
+  opplysninger.Avslutt story 2.11 og den lokale Claude Code-økten på en trygg   
+  måte. Ikke start story 2.12.Gi meg en kort sluttbekreftelse.                  
+
+  Pushed to docs/story-2-11-manuelle-tester, created PR #57, ran 5 shell commands (ctrl+o to expand)
+
+⏺ PR #57 er åpnet, og «Tests and Ruff» bestod på 562dde9. Jeg har nå pushet en
+  andre commit (295d8bf) som fører PR-nummer og CI-resultat inn i loggene.
+
+  Jeg stopper her fordi /export må kjøres av deg. Skriv /export 
+  2-11-2026-11-29.txt så sent som mulig, altså nå. Da får eksporten med PR-en og
+  CI-kjøringen. Si fra når den er lagt.
+
+  Deretter gjør jeg disse stegene i rekkefølge:
+  1. Flytter eksporten inn i .logs/mounia-03/sessions/ og maskerer den. Jeg
+     kontrollerer at den ikke inneholder lokale stier, e-post, nøkler, passord
+     eller nettverksadresser, og committer den som siste commit i PR #57.
+  2. Venter på grønn CI på siste commit og at PR-en er MERGEABLE og CLEAN.
+  3. Fletter lokalt med --no-ff og noreply-adressen, og pusher main over SSH.
+  4. Sjekker at lokal main er lik origin/main og at arbeidsområdet er rent.
+  5. Stopper testserveren på port 8000. Docker-databasen lar jeg stå.
+
+  Flettingen og sluttkontrollen kan ikke stå i en fil i selve PR-en, så de
+  rapporterer jeg i chatten. Eksporten dekker heller ikke selve flettingen.
+
+  Jeg kan ikke kjøre /clear eller avslutte Claude Code-økten selv. Når alt er på
+  plass, kan du lukke den.
+✻ Baked for 2m 36s · done 4:39 PM
+
+※ recap: Vi avslutter story 2.11 via dokumentasjons-PR #57, som har grønn CI og to commits pushet. Neste steg er at du kjører `/export 2-11-2026-11-29.txt`; så maskerer jeg eksporten, committer, fletter og kontrollerer main.
