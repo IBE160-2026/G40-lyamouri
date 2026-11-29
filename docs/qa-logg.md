@@ -2049,3 +2049,17 @@ De forkastede er blant annet at forklaringen er ett avsnitt med gjentakelser (so
 
 **Ikke gjort.** Safari på Mac og iPhone 13 er ikke kontrollert for den gjenopprettede teksten (brukerens kontroll). Sensorveiledningen er uverifisert.
 
+## 2026-11-29 – Pull request #58, CI og fletting av story 2.12 (DR-9)
+
+**PR #58.** Åpnet fra `story/2-12-explain-each-forecast-in-plain-norwegian` etter brukerens godkjenning; to commits (kode, tester og dokumentasjon; sesjonslogg og `issues.md`). Før commit: `ruff check`, `ruff format --check` og `makemigrations --check` rene, 1513 bestått og 1 hoppet over lokalt, og en gjennomgang av endringene etter lokale stier og personopplysninger uten treff.
+
+**CI på PR-en.** «Tests and Ruff» bestått (1514 bestått, `ruff check` og `ruff format --check` rene) og «Setup on Windows without Docker» bestått. GitHub: `MERGEABLE`, `CLEAN`. Én test mer enn lokalt, fordi Docker-testen kjører i CI.
+
+**Fletting.** Etter brukerens godkjenning ble det kontrollert at siste CI var grønn og at PR-en kunne flettes uten konflikter; PR #58 ble flettet med `gh pr merge --merge` (flettecommit `279a93e`). CI på `main` (kjøring 46297969163): «Tests and Ruff» bestått, 1514 bestått og Ruff ren. Lokal `main` er lik `origin/main`, og arbeidskopien var ren. Sprintstatus for 2-12 er `done`.
+
+**Avvik og forbehold (bevart).**
+- Klokkeslettene «19:35» og «20:30» i overskriftene til sesjonsloggen og `last_updated` i sprintstatus (19:40 og 20:30) var anslag og stemte ikke med klokka; faktisk klokkeslett var omtrent 19:20 til 19:58. `last_updated` er rettet til 19:58; sesjonsloggens overskrifter er ikke endret etter commit, og feilen står her.
+- Original sensorveiledning ligger ikke i repoet og er uverifisert; bare `review-sensorveiledning.md` er brukt. Lærerens tilbakemelding er lest i sin helhet.
+- Safari på Mac og iPhone 13 er ikke kontrollert for den gjenopprettede teksten (brukerens kontroll). Teksten for Strøsand 25 kg er teknisk fordi eksempelet og akseptkriteriet fastsetter den; en enklere tekst krever en endring av eksempelet og storyen (brukerens beslutning). Lange lister over utsolgte uker gir en lang setning.
+- Sesjonseksporten er laget av brukeren (`/export`, filnavnet `2-12-2026-11-29.txt`) og er flyttet ut av prosjektroten, maskert og lagt som `.logs/mounia-03/sessions/2-12-2026-11-29.txt` i en egen commit. Maskert: prosjektmappen (`<project-root>`), arbeidsmappen for midlertidige filer (`<scratchpad>`, `<scratchpad-root>`) og brukernavnet i stier (`<user>`, `<home>`). Kontrollert etter maskeringen uten treff på hjemmemappe, e-postadresser, nøkler, tokens eller IP-adresser. Eksporten har 2 437 linjer, starter ved `/clear` og viser at konteksten ble komprimert underveis (linje 670); det er terminalvisningen slik `/export` gir den. Originalen ligger utenfor repoet og er ikke committet.
+

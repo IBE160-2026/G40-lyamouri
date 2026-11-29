@@ -71,3 +71,24 @@ Fullføre story 2.12 i samsvar med de opprinnelige kravene: FR-26, FR-27, `epics
 - En enklere tekst for Strøsand 25 kg krever at brukeren endrer eksempelet i EXPERIENCE.md og storyens akseptkriterium; ikke gjort, brukerens beslutning.
 - Sensorveiledningen er uverifisert mot originalen (ikke i repoet).
 
+## 2026-11-29 kl. 20:00 — Mounia-03
+
+### Oppgave
+Etter brukerens godkjenning: committe story 2.12 (kode, tester og dokumentasjon, og sesjonsloggen med `issues.md` separat), pushe, åpne PR, kontrollere CI, flette PR #58 etter ny godkjenning, kontrollere CI på `main`, sette sprintstatus til `done`, fullføre loggene, synkronisere lokal `main` og bekrefte ren arbeidskopi. Ikke starte neste story, og ikke avslutte økten før sesjonseksporten er sikret.
+
+### Plan
+- Kontrollere (Ruff, format, `makemigrations --check`, `pytest`, personvern), committe i to omganger, pushe over HTTPS, åpne PR #58 med kravkontroll og forbehold.
+- Etter godkjenning: kontrollere `MERGEABLE`/`CLEAN` og grønn CI, flette, vente på CI på `main`, `git pull --ff-only`.
+- Dokumentasjonsgren `docs/story-2-12-avslutning` med sprintstatus `done`, arbeidslogg, QA-logg, KI-styringslogg, sesjonslogg; egen PR.
+
+### Resultat
+- Commits `1886120` (kode, tester, dokumentasjon) og `a527769` (sesjonslogg og `issues.md`). PR #58: «Tests and Ruff» bestått (1514 bestått) og «Setup on Windows without Docker» bestått; `MERGEABLE`, `CLEAN`.
+- PR #58 flettet (flettecommit `279a93e`). CI på `main` (kjøring 46297969163) grønn: 1514 bestått, Ruff ren. Lokal `main` er lik `origin/main`; arbeidskopien var ren.
+- Sprintstatus 2-12 er `done`; arbeidsloggen, QA-loggen og KI-styringslogg (commit-linjene i #51 til #53) er oppdatert. Klokkeslettene i sesjonsloggens tidligere overskrifter var anslag; rettet i QA-loggen.
+- Forbehold er bevart: sensorveiledningen er uverifisert; Safari og iPhone 13 er ikke kontrollert for den gjenopprettede teksten; en enklere tekst for Strøsand krever en endring av eksempelet og storyen.
+
+### Sesjonseksport
+- Maskert sesjonseksport (kjørt av brukeren): `.logs/mounia-03/sessions/2-12-2026-11-29.txt`, kontrollert uten hjemmemappe, e-post, nøkler eller tokens; den starter ved `/clear` og viser kontekstkomprimeringen (linje 670); originalen ligger utenfor repoet. Flettingen av PR #59 og sluttkontrollen kan ikke stå i denne filen (en commit kan ikke inneholde sin egen hash) og er rapportert i chatten.
+
+### Åpne punkter
+- De to åpne punktene fra tidligere i denne loggen står fortsatt i `issues.md` (Safari/iPhone 13 og beslutningen om en enklere tekst for Strøsand).

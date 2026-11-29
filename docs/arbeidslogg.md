@@ -1104,6 +1104,12 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 
 **Status:** Story 2.12 følger de opprinnelige kravene, er testet og gjennomgått, ukommittert på grenen `story/2-12-explain-each-forecast-in-plain-norwegian`. Ingen commit, push, PR eller fletting uten brukerens godkjenning. Den gjenopprettede teksten er ikke sett i Safari på Mac og iPhone 13 (brukerens).
 
+**Commit, pull request og fletting (samme dag).**
+
+* Brukeren godkjente commit, push og PR. Claude kontrollerte på nytt (Ruff, formatering, `makemigrations --check` og 1513 bestått, 1 hoppet over; ingen lokale stier eller personopplysninger i endringene) og committet i to omganger: kode, tester og dokumentasjon (`1886120`), og sesjonsloggen med `issues.md` separat (`a527769`). Grenen ble pushet over HTTPS (ingenting i `.github/workflows` er berørt), og PR #58 ble åpnet med kravkontroll, forbehold og historikk i teksten. CI på PR-en: «Tests and Ruff» bestått (1514 bestått, Ruff ren) og «Setup on Windows without Docker» bestått; PR-en var `MERGEABLE` og `CLEAN`.
+* Brukeren godkjente flettingen av PR #58. Claude kontrollerte at siste CI var grønn og at PR-en kunne flettes uten konflikter, og flettet med `gh pr merge --merge` (flettecommit `279a93e`, foreldre `a527769` og `45cdd21`). CI på `main` (kjøring 46297969163) er grønn med 1514 bestått og Ruff ren. Lokal `main` er synkronisert med `origin/main` med ren arbeidskopi. Sprintstatus for 2-12 er satt til `done`, som for 2.10 og 2.11.
+* Forbehold og avvik er bevart: original sensorveiledning ligger ikke i repoet og er uverifisert; Safari på Mac og iPhone 13 er ikke kontrollert for den gjenopprettede teksten (brukerens kontroll); en enklere tekst for Strøsand 25 kg krever at brukeren endrer eksempelet i EXPERIENCE.md og storyens akseptkriterium; fire-delersforsøket, den andre reviewen og gjenopprettingen står som historikk. Dokumentasjonen om flettingen og sesjonsloggen ligger i en egen dokumentasjons-PR, og den maskerte sesjonseksporten (`/export`) er ikke laget ennå (brukerens). Story 2.13 er ikke startet.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.
