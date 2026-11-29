@@ -1291,6 +1291,11 @@ kbd {
   font-size: var(--font-meta-size);
 }
 
+/* The panel «Forklaring» (FR-26, UX-DR31): one paragraph that keeps a readable line length. */
+.explanation p {
+  max-width: 70ch;
+}
+
 .fine {
   color: var(--color-muted);
   font-size: var(--font-meta-size);

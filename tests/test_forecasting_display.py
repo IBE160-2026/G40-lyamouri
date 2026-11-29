@@ -188,3 +188,26 @@ def test_a_week_in_a_table_has_no_word_and_the_year_only_when_asked(
 def test_a_smoothing_factor_and_its_complement_have_one_decimal(value, expected):
     """FR-6, R-9: 1 − 0.9 is 0,1, not 0,09999999999999998."""
     assert display.factor(value) == expected
+
+
+@pytest.mark.parametrize(
+    ("weeks", "year", "expected"),
+    [
+        ([(2026, 38), (2026, 39)], 2026, "uke 38 og 39"),
+        ([(2026, 46), (2026, 47), (2026, 48)], 2026, "uke 46, 47 og 48"),
+        ([(2025, 50), (2026, 38)], 2026, "uke 50/2025 og 38"),
+        ([(2026, 53), (2027, 1), (2027, 2)], 2026, "uke 53, 1/2027 og 2/2027"),
+        ([(2026, 1)], 2026, "uke 1"),
+        ([(2025, 52)], 2026, "uke 52/2025"),
+    ],
+)
+def test_the_explanation_names_a_year_only_on_a_week_of_another_year(
+    weeks, year, expected
+):
+    """FR-27, UX-DR31: a week of the latest data week's own year has no year, week 1 included."""
+    assert display.week_list_marking_year(weeks, year) == expected
+
+
+def test_a_list_of_weeks_for_the_explanation_needs_a_week():
+    with pytest.raises(ValueError, match="at least one week"):
+        display.week_list_marking_year([], 2026)
