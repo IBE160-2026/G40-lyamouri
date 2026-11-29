@@ -1925,3 +1925,15 @@ Det siste punktet er det byggets egen review hadde utsatt som «ikke verifisert�
 Dette er manuelle verifikasjoner som gjenstår, ikke kjente feil; de bør ikke regnes som bestått før de er meldt.
 
 **Ikke endret:** kode, tester og README. Ingen `bmad-build` eller `bmad-code-review` ble kjørt, og ingen underagenter ble brukt.
+
+
+## 2026-11-29 – Avslutning av story 2.11: dokumentasjons-PR #57 og CI (DR-9)
+
+**Brukerens beslutning.** Brukeren godkjente avslutningen av story 2.11 med forbeholdene over og ba om én dokumentasjons-PR med commit, push, kontroller og fletting når CI er grønn. Story 2.11 var allerede `done` (PR #54 til #56); avslutningen endrer ikke statusen og lukker ingen av forbeholdene.
+
+**Commit, PR og CI.**
+- Grenen `docs/story-2-11-manuelle-tester` fra `main` (`c5ab858`) fikk én dokumentasjonscommit, `562dde9`, med syv filer (QA-logg, arbeidslogg, KI-styringslogg, statustabell, spesifikasjonen, sesjonsloggen og `issues.md`). Personvernskanning av diffen: ingen lokale stier, e-postadresser, nøkler eller nettverksadresser. Pushet over SSH.
+- PR #57 (`Dokumentasjon: manuelle tester og avslutning av story 2.11`) mot `main`. Jobben «Tests and Ruff» (kjøring 46279465366) bestod på `562dde9` på 1 min 10 s, og PR-en var `MERGEABLE` og `CLEAN`. Jobben «Setup on Windows without Docker» ble ikke kjørt, fordi arbeidsflyten bare utløses av PR-er som endrer `src/**`, arbeidsflyten selv, `pyproject.toml`, `uv.lock` eller `.python-version`, og denne PR-en endrer bare dokumentasjon; Windows-kjøringen er derfor ikke «bestått», men ikke aktuell.
+- Etter denne commiten kommer én commit til med den maskerte sesjonseksporten. CI kjøres på nytt på siste commit før fletting. Flettingen (lokalt med `--no-ff` og noreply-adressen, push av `main` over SSH) og flettecommitens hash kan ikke stå i en fil i selve PR-en; de står i git-historikken og på GitHub, og sluttkontrollen (lokal `main` lik `origin/main`, rent arbeidsområde) er rapportert i chatten og ikke i en commit.
+
+**Fortsatt åpent (uendret).** VoiceOvers leserekkefølge og opplesning; tastaturkontroller med skriptet av i Safari; rulleposisjon etter klikk i en bred Safari-visning; zoom i innloggingsfeltene på iPhone (story 1.8-punktet); Safari- og iOS-versjon ikke meldt og årsaken til bevegelsen i designmodusen ubekreftet. Historiske avvik er bevart som før.

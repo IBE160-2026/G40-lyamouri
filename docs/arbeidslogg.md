@@ -1066,6 +1066,13 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 
 **Status:** Story 2.11 er `done` (uendret). Ukommittert dokumentasjon; ingen push, PR eller fletting.
 
+### 29. november 2026 – Avslutning av story 2.11
+
+* Brukeren godkjente avslutningen av story 2.11 med de dokumenterte forbeholdene og ba om én dokumentasjons-PR, kontroller og fletting når CI er grønn, samt en kontrollert sesjonseksport og sikker avslutning av økten.
+* Claude committet dokumentasjonen (`562dde9`) på `docs/story-2-11-manuelle-tester`, pushet over SSH og åpnet PR #57; «Tests and Ruff» bestod. Windows-jobben ble ikke utløst, siden PR-en bare endrer dokumentasjon. Den maskerte eksporten kommer i en siste commit i samme PR før fletting.
+
+**Status:** Story 2.11 er `done`. Forbeholdene og de historiske avvikene er uendret.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.
