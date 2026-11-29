@@ -336,6 +336,25 @@ def test_the_specificity_helper_counts_what_the_stylesheet_uses():
     assert split_selectors("a:not(.b, .c), d") == ["a:not(.b, .c)", "d"]
 
 
+def test_the_group_headings_are_flush_below_the_search_and_set_apart_only_between_visible_groups():
+    """UX-DR16, NFR-11 (code review): the first visible group heading sits right below the
+    search field and the message, and a visible group that follows another visible group
+    is set apart, also when a search hides the first group (the old `:first-child` and
+    `:first-of-type` rules counted hidden groups). The status region has no rule of its
+    own, so it takes no space while it is empty."""
+    assert rule(".grp")["margin"] == "0 var(--space-1) var(--space-2)"
+    assert rule(".group:not([hidden]) ~ .group:not([hidden]) .grp") == {
+        "margin-top": "var(--space-6)"
+    }
+    selectors = [selector for _, selector, _ in css_rules()]
+    assert all(selector != ".search-status" for selector in selectors)
+    assert all(
+        "first-child" not in s and "first-of-type" not in s
+        for s in selectors
+        if ".group" in s
+    )
+
+
 def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_targets():
     """NFR-6, UX-DR7, UX-DR36 (Story 2.11): a touch screen has no keyboard to use the hint
     with, so it is hidden; the previous and next links, the link of no match, the link of
@@ -350,16 +369,6 @@ def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_ta
         "min-height": "44px",
     }
     assert "display" not in rule(".keys")
-
-
-def test_the_first_group_of_the_list_has_no_top_margin_and_the_status_region_none():
-    """UX-DR16, NFR-11 (code review): the first group heading sits right below the search
-    field and the message; the old rule `.group:first-child` matched nothing once the
-    heading and the form came first. The status region has no rule of its own, so it takes
-    no space while it is empty."""
-    assert rule(".list > .group:first-of-type .grp") == {"margin-top": "0"}
-    assert all(selector != ".search-status" for _, selector, _ in css_rules())
-    assert all(".group:first-child" not in selector for _, selector, _ in css_rules())
 
 
 def test_the_week_path_and_the_figures_stack_on_narrow_screens():
