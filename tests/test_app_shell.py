@@ -696,7 +696,8 @@ function build(options) {
   });
   const groups = [group(links.slice(0, 2)), group(links.slice(2))];
   const status = {
-    firstElementChild: null,
+    // A page that the server filtered to nothing has already put the message in the region.
+    firstElementChild: options.statusPrefilled ? { sentence: "Ingen produkter passer søket." } : null,
     writes: 0,
     replaceChildren(node) { this.firstElementChild = node || null; this.writes += 1; },
   };
@@ -768,8 +769,9 @@ page = build({ field: "isskr", hiddenLinks: [false, true, true] });
 out.onLoad = state(page);
 page.type("str"); out.broadened = state(page);
 page.type(""); out.broadenedAll = state(page);
-page = build({ field: "zzz", hiddenLinks: [true, true, true] });
+page = build({ field: "zzz", hiddenLinks: [true, true, true], statusPrefilled: true });
 out.serverNoMatch = state(page);
+out.writesAtLoad = page.status.writes;
 page.type("isskr"); out.serverNoMatchThenMatch = state(page);
 page.type("zzzz"); page.type("zzzzz"); out.writes = page.status.writes;
 
@@ -805,8 +807,7 @@ page.list.scrollTop = 33;
 page.leave();
 out.leftBy = page.stored["prognose.list-scroll"];
 page = build({ refuse: true });
-page.leave();
-out.leftRefused = true;
+try { page.leave(); out.leftRefused = true; } catch { out.leftRefused = false; }
 console.log(JSON.stringify(out));
 """
 
@@ -860,14 +861,22 @@ def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll
     # A page that the server filtered holds every product, so the script can bring back what
     # the search had hidden, and the status follows the text and not the page it started on.
     assert seen["onLoad"]["links"] == [False, True, True]
+    assert seen["onLoad"]["groups"] == [False, True]
+    assert seen["onLoad"]["noMatch"] is False
     assert seen["broadened"]["links"] == [True, False, True]
     assert seen["broadened"]["noMatch"] is False
     assert seen["broadenedAll"] == everything
     assert seen["serverNoMatch"]["noMatch"] is True
+    # The server already filled the region, so the script writes nothing at load and a
+    # screen reader is not told the same thing twice.
+    assert seen["writesAtLoad"] == 0
     assert seen["serverNoMatchThenMatch"]["noMatch"] is False
     # The status is written when the state changes, not on every key, so that a reader is
-    # not told the same thing twice: shown at load, emptied, shown, and then left alone.
-    assert seen["writes"] == 3
+    # not told the same thing twice: emptied when the text matches, shown when it does not,
+    # and then left alone (the message the server put there at load is not written again).
+    assert seen["writes"] == 2
+    # A refusing storage on pagehide throws nothing.
+    assert seen["leftRefused"] is True
     assert seen["leftBy"] == "33"
     assert seen["keys"] == [
         "false:field",
