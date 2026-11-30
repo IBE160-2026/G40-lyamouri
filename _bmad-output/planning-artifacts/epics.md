@@ -1679,6 +1679,12 @@ So that I see what the change did.
 **When** a product screen opens after a change on a 1366 × 768 screen
 **Then** the suggested order quantity, the confidence label and the active warnings are still visible without scrolling, checked by hand and recorded in the QA log (FR-25)
 
+**Given** the BMAD Code Review of this story
+**When** the findings are fixed
+**Then** the build is committed first, and each fix, or each group of findings with the same root cause, is its own commit on the story branch, made right after the finding's triage and before the next fix, and never in the build commit (routine for code review, step 3)
+**And** because every commit needs the user's approval, the story asks once, when the review starts, for approval of the build commit and of the fix commits
+**And** the Review Triage Log and the BMAD comment in the pull request name the commit of every fixed finding, and the QA log records the check: `git log` on the branch lists at least one fix commit for each fixed group, and none of them is the build commit (DR-7, DR-9)
+
 ### Story 3.3: Switch unusual weeks on the product screen
 
 As a purchasing manager,
@@ -2331,3 +2337,4 @@ This document was approved by the user and set to `final` on 2026-11-18. Every l
 | 2026-11-21 | D-10: a test that verifies no FR names the NFR-n, DR-n or AD-n it verifies instead of an FR-n or E-n. The rule for every story, the AD-17 summary and Story 4.3's check refer to D-10. | The user's decision in the BMAD Code Review of Story 1.1 on 2026-11-21 (finding AA-2): DR-5 asks every test to name an FR-n or E-n, but most tests of Story 1.1 verify no FR, and Story 4.3's check would flag them. No story, priority or requirement changes. | `bcd8223` |
 | 2026-11-23 | UX-DR4: the focus outline in the app header is white. No story or feature added. | The user's decision of 2026-11-23 in Story 1.8, which puts the first links in the navy header (the UX change log of the same date). | `a078c90` (Story 1.8) |
 | 2026-11-23 | AD-11 (summary): `app.js` may also reload a page that the browser restores from its back/forward cache, so that Back after «Logg ut» does not show a company's page. No story or feature added. | The manual test in Safari on 2026-11-23 (Story 1.8) and the user's decision of the same day (the spine change log of the same date). | `a078c90` (Story 1.8) |
+| 2026-11-30 | Story 3.2 gets a criterion that makes step 3 of the routine for code review (one commit per fix) a requirement: the build is committed first and each fix, or group with one root cause, is its own commit, named in the Review Triage Log and the pull request comment, with one approval asked at the start of the review. No story or feature added. | The review of Story 3.1's traceability on 2026-11-30 found, with `git log` over every story pull request, that Stories 1.7 to 2.9, 2.12 and 3.1 each have a single code commit, so step 3 had not been followed (AI steering log, entry 56). | the documentation pull request of 2026-11-30 (learning point) |

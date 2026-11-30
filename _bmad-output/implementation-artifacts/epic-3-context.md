@@ -20,7 +20,7 @@ Let the purchasing manager change the forecasting method, the window, the smooth
 - **Persistence:** settings are saved per company and survive logout and restart (FR-22, SM-5).
 - **Robustness:** number fields accept a decimal comma or point; empty or non-numeric input is refused and the previous value stays; submitting twice, reloading or going back gives the same result without errors.
 - **Answer key:** the effect of each setting is tested against reference examples read from the spreadsheet (E1 to E4, E8); no expected value in code or tests.
-- **Every story:** own branch; tests, Ruff and `makemigrations --check` pass; status table, QA log, AI steering log, work log and session log updated; every page checked at 320 px, 390 × 844 and 820 × 1180; BMAD Code Review before the merge.
+- **Every story:** own branch; tests, Ruff and `makemigrations --check` pass; status table, QA log, AI steering log, work log and session log updated; every page checked at 320 px, 390 × 844 and 820 × 1180; BMAD Code Review before the merge, with each review fix as its own commit after the build commit (Story 3.2 makes this a criterion: Stories 1.7 to 2.9, 2.12 and 3.1 put build and fixes in one commit, AI steering log entry 56).
 
 ## Technical Decisions
 

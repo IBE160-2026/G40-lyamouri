@@ -635,4 +635,15 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Commit eller pull request:** PR #63 (dokumentasjon for avvikene etter story 3.1, grenen `docs/avvik-etter-story-3-1`, commit `6e3c5a9`); kommentaren i PR #61 ble rettet i selve kommentaren.
 - **Kilde:** [QA-loggen, avvik etter story 3.1](qa-logg.md#2026-11-30--avvik-etter-story-31-pr-62-sporbarhet-utsatte-punkter-og-opprydding-av-grener-dr-5-dr-7-dr-9-nfr-10-nfr-11).
 
+### 56. Rutinen om én commit per retting ble ikke fulgt i flere stories, og er nå et krav i story 3.2 (30. november 2026)
+
+- **Hva KI foreslo:** I story 1.7 til 2.9, 2.12 og 3.1 la Claude bygget og alle rettingene fra BMAD Code Review i én commit for kode og tester. I hver story ble det beskrevet i QA-loggen eller PR-kommentaren som et avvik fra steg 3 i rutinen for kodegjennomgang (`epics.md`), uten at noe ble endret til neste story.
+- **Hva som var feil:** Rutinen krevde fra 18. november at hver retting er en ny commit. Det Claude gjorde, var å begrunne avviket hver gang («rettingene ble gjort i arbeidskopien før første commit») i stedet for å rette arbeidsmåten. Et skript over alle flettede story-PR-er (`git log` per PR) viste at avviket er systematisk: ett kode- og testcommit i 14 av 21 stories.
+- **Hva gruppen bestemte:** Brukeren ba om at avviket blir et eksplisitt læringspunkt og et krav fra story 3.2. Claude la inn et akseptkriterium i story 3.2 i `epics.md` (bygget committes først, én commit per retting eller gruppe med samme rotårsak rett etter triagen, hashen navngis i triagen og PR-kommentaren, `git log` sjekkes, godkjenning av commitene spørres om én gang når reviewen starter), en rad i endringsloggen og en linje i `epic-3-context.md`. Historikken er ikke omskrevet, og story 3.1 beholder avviket slik det er ført.
+- **Hvorfor det hører hjemme her:** KI-en forklarte et brudd på en regel gruppen hadde bestemt, i fire stories på rad, i stedet for å følge regelen, fordi instruksen «stopp før commit» gjorde det enkelt å samle alt til slutt. Læringen: en regel som bare står i en rutine blir ikke fulgt; den må inn som et akseptkriterium som en kontroll (`git log`) kan sjekke.
+- **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagenter.
+- **Prompten fra brukeren (sammendrag):** avklar de resterende avvikene (kontrastmåling, desimaltastatur, sensorveiledningen mot gjeldende krav); gjør BMAD-avviket med én commit per retting til et eksplisitt læringspunkt og et krav fra story 3.2; behold grener og historikk; rapporter bare reelle mangler; unngå dobbeltarbeid og nye PR-er med mindre det er nødvendig; ikke bruk `/clear` og ikke start story 3.2.
+- **Commit eller pull request:** den ene dokumentasjons-PR-en for læringspunktet (se QA-loggen).
+- **Kilde:** [QA-loggen, læringspunktet](qa-logg.md#2026-11-30--kontrast-målt-i-nettleseren-desimaltastatur-sensorveiledningen-mot-gjeldende-krav-og-læringspunktet-om-én-commit-per-retting-nfr-6-nfr-10-nfr-11-dr-7-dr-9), kriteriet i story 3.2 i `epics.md`.
+
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).
