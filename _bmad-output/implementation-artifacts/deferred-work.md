@@ -73,3 +73,7 @@
   summary: Consider announcing the number of matches while the list is filtered («3 produkter»), also visibly, as a status message.
   evidence: BH3-5: only the no-match case is announced. WCAG 2.2 SC 4.1.3 asks for a message only where one is shown, and none is shown to sighted readers, so this is an improvement and not a fault; it needs new text in the Message Catalogue and a decision on the wording and the place.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-change-the-company-settings-on-the-settings-page.md`
+  summary: Tell a screen reader that a field on Innstillinger was enabled or disabled when the method changes, and give a refused form an error summary with links and focus for the radio groups too.
+  evidence: The script changes `disabled`, the note and `aria-describedby` without a live region, and only the first refused number field gets `autofocus`; whether VoiceOver needs more is decided by the user's manual check (NFR-11), which is not done yet.
+

@@ -67,6 +67,14 @@ Generatoren kjøres med `uv run python data/generate_seed.py`, og den skriver de
 
 Innloggingen bruker en økt som ligger i databasen. Nøkkelen i `.secret_key` signerer økten, så fila må finnes før du starter appen (`load_seed` lager den). Mangler den, får hver start av serveren en ny nøkkel, og du må logge inn på nytt.
 
+### Endre innstillinger
+
+Knappen «Endre innstillinger» i innstillingslinjen, øverst på alle sidene etter innloggingen, åpner `/innstillinger/`. Siden har ett felt for hver innstilling med dens tillatte verdier: «Prognosemetode» (glidende gjennomsnitt eller eksponentiell glatting), «Vindu» (2–12 uker), «Glattingsfaktor» (0,1–0,9), «Scenarioprosent» (0–50 %), «Sikkerhetsmargin» (0–100 %) og «Uvanlige uker» (tas med eller holdes utenfor). Endringen gjelder alle bedriftens produkter. «Lagre» lagrer innstillingene for den innloggede bedriften og går tilbake til siden du kom fra, og «Avbryt» går tilbake uten å endre noe. Innstillingene ligger igjen etter at du logger ut og inn, og etter at databasen er stoppet og startet.
+
+- Tallfeltene tar både desimalkomma og desimalpunktum (`0,3` og `0.3`), og `10,0` regnes som `10`. En verdi utenfor grensene, et felt som er tomt eller ikke er et tall, og en desimal som innstillingen ikke kan ha (for eksempel `3,5` uker), avvises med en melding over feltet. Da lagres ingenting, og de forrige innstillingene gjelder fortsatt.
+- Vinduet brukes bare med glidende gjennomsnitt, og glattingsfaktoren bare med eksponentiell glatting. Feltet som ikke brukes, er grått og har teksten «Ikke i bruk med …», og det beholder verdien sin; en verdi som står igjen i det, blir ignorert og ikke avvist. Når nettleseren kjører skriptet, slås feltet som den valgte metoden bruker, på med en gang, så metoden og innstillingen lagres sammen. Er skriptet slått av, må metoden lagres først og feltet endres i en ny lagring.
+- Bekreftelsen med gammel og ny verdi (story 3.2) og bryteren for uvanlige uker under diagrammet (story 3.3) er ikke bygd ennå.
+
 ### Test på en ekte telefon over lokalnettet
 
 Dette er bare for den manuelle testen av telefonvisningen (NFR-6), og trengs ikke for å bruke Prognose. Maskinen og telefonen må være på samme private nettverk som du stoler på: appen bruker vanlig HTTP, så passordet og øktinformasjonskapselen går ukryptert over nettverket. Testpassordene er offentlige og gjelder bare testdataene. Telefonen og maskinen får hver sin økt, siden adressen er en annen enn 127.0.0.1.
