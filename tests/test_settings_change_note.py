@@ -186,3 +186,14 @@ def test_a_note_without_a_usable_path_shows_nothing_and_does_not_fail(path):
     note.remember(session, SETTINGS, PAGE, now=1000)
     del session[note.KEY]["path"]
     assert note.take(session, PAGE, now=1001) is None
+
+
+def test_a_second_save_renews_the_age_of_the_note():
+    """FR-21, NFR-10: the limit counts from the last save, so a double submit near the limit
+    is not confirmed as nothing: the first before is read 700 s after it was kept, 200 s
+    after the second save."""
+    session = {}
+    note.remember(session, ForecastSettings(), PAGE, now=1000)
+    note.remember(session, SETTINGS, PAGE, now=1500)
+
+    assert note.take(session, PAGE, now=1700) == ForecastSettings()

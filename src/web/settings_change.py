@@ -56,12 +56,13 @@ def _read(note, now):
 
 def remember(session, settings, path, now=None):
     """Keep `settings`, those in force before a save, for the page at `path`, unless an
-    earlier save has not been confirmed yet: then that one's «before» stays and only the
-    page it is for is the newest."""
+    earlier save has not been confirmed yet: then that one's «before» stays, and the page it
+    is for and its age are the newest save's."""
     now = time.time() if now is None else now
     earlier = session.get(KEY)
     if earlier is not None and _read(earlier, now) is not None:
         earlier["path"] = path
+        earlier["at"] = now
         session[KEY] = earlier
         return
     session[KEY] = {"at": now, "path": path, "settings": _as_dict(settings)}
