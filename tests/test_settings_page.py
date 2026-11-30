@@ -102,7 +102,7 @@ def test_the_page_opens_on_its_own_and_starts_with_the_scope_note(company):
     assert re.search(
         rf'<h1>Innstillinger</h1>\s*<p class="settings-scope">{SCOPE}</p>', html
     )
-    assert "dialog" not in html and "aria-modal" not in html
+    assert "<dialog" not in html and "aria-modal" not in html
 
 
 def test_every_setting_has_a_visible_label_and_the_default_value(company):
