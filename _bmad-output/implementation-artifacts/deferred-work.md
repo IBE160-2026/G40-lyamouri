@@ -7,7 +7,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-start-prognose-locally-from-a-fresh-clone.md`
   summary: Consider amending AD-13 so that the phone test starts the app with `runserver --insecure <PROGNOSE_LAN_HOST>:8000` instead of `0.0.0.0:8000`, which `.env.example` now documents.
   evidence: Review pass 1 of Story 1.1 (BH-8, EC-13): `0.0.0.0` listens on every network interface, and `ALLOWED_HOSTS` checks only the Host header, which any client can set, so it is not access control; binding to the private address limits the app to the network being tested (NFR-3). The command comes from AD-13, so changing it needs the user's approval and a row in the spine's change log.
-  - Routed 2026-11-30: **Story 4.1** (README and the phone test: DR-1, NFR-3, AD-13); the amendment needs the user's approval and a row in the spine's change log.
+  - Routed 2026-11-30: **Story 4.1** (README and the phone test: DR-1, NFR-3, AD-13); the user approved the route on 2026-11-30; the amendment itself still needs a row in the spine's change log when it is made.
 
 ## Deferred from: code review of spec-1-1-start-prognose-locally-from-a-fresh-clone.md (2026-11-21)
 
@@ -26,7 +26,7 @@
 
 - The focus ring and the link color would fail on the navy app header (BH-12). DESIGN.md gives every focusable element a 3 px blue ring and the header no focus color, and blue on navy is about 2.4:1, under the 3:1 that WCAG 2.2 1.4.11 asks of a focus indicator. Nothing in the logged-out header can take focus yet. Story 1.8 adds «Produktoversikt» and «Logg ut» there and needs a design decision, for example a white ring in the header.
 - The database connection has no connect timeout (EC-6). `env.database_config` from Story 1.1 sets none, so psycopg waits up to 130 seconds when the port answers but PostgreSQL does not, for example while the container is paused. A stopped database refuses the connection at once and gives the 503 page. Story 1.4 does not change `env.py`.
-  - Routed 2026-11-30: **Story 4.4** (NFR-10, AD-12): fix with a connect timeout in `env.database_config` if the user approves, otherwise list it as a known limitation in the status table (DR-8). Not reachable in normal use: a stopped database refuses at once and gives the 503 page.
+  - Routed 2026-11-30: **Story 4.4** (NFR-10, AD-12): the user approved the route on 2026-11-30: add a connect timeout in `env.database_config` and test it, or, if it cannot be made safely, list it as a known limitation in the status table (DR-8). Not reachable in normal use: a stopped database refuses at once and gives the 503 page.
 
 ## Deferred from: code review of spec-1-5-reference-spreadsheet-as-the-answer-key.md (2026-11-23)
 

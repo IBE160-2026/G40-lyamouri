@@ -2288,5 +2288,24 @@ Brukeren godkjente flettingen. Claude kontrollerte at CI på PR-ens siste commit
 
 **Årsak.** Claude (KI) skrev testen med to delstreng-sjekker mot hele siden, «77» og «33», for å vise at bedrift B sin innstilling ikke vises hos A og omvendt. Siden har et tilfeldig CSRF-token på 64 tegn og en filtid i lenken til stilarket, som av og til inneholder disse sifrene; en simulering med 20 000 tilfeldige tokens ga «77» i 1,6 %, og det samme gjelder «33», altså omtrent 3 % per kjøring. Testen ble ikke fanget av noen av de lokale kjøringene, reviewen (Verification Gap leste testene, men ikke som en kilde til tilfeldighet) eller de to CI-kjøringene på story 3.1, fordi sannsynligheten er lav. `tests/test_isolation.py` har et eget filter for tokenet av nettopp denne grunnen (`TOKEN`), som ikke ble gjenbrukt.
 
-**Retting (`150e540`).** Testen sammenligner nå verdiene slik feltene har dem (`field_of`), ikke delstrenger av siden. Kontrollert at den nye testen består, og at ingen andre tester i story 3.1 bruker korte tall som delstreng mot hele siden (søkt med `grep`). Én eldre test, `test_product_screen.py` linje 852, sjekker firesifrede tall mot hele siden (sannsynlighet rundt 4 av en million per kjøring) og er ikke endret. `main` har fortsatt den ustabile testen til PR #65 er flettet.
+**Retting (`150e540`).** Testen sammenligner nå verdiene slik feltene har dem (`field_of`), ikke delstrenger av siden. Kontrollert at den nye testen består, og at ingen andre tester i story 3.1 bruker korte tall som delstreng mot hele siden (søkt med `grep`). `main` har fortsatt den ustabile testen til PR #65 er flettet. **Rettelse (samme dag, se oppføringen under):** påstanden i en tidligere versjon av denne oppføringen om at `test_product_screen.py` linje 852 har samme mønster var feil, for den leser bare arbeidsarket (`sheet_html`), ikke hele siden; de svake testene var andre, og de er funnet og rettet under.
+
+## 2026-11-30 – Søk etter samme testmønster og rettelse av ustabile tester (DR-9; FR-2, AD-7)
+
+**Hvordan funnet.** Etter feilen på PR #65 ba brukeren om at den eldre ustabile testen rettes og at samme mønster sjekkes i de øvrige testene. Claude telte først `not in`-påstander i alle testene med et AST-søk (132; 16 med korte tegn), og fant at to av mine tidligere påstander var feil: `test_product_screen.py` linje 852 leser bare arbeidsarket (`sheet_html`), så den er ikke ustabil, og flere av treffene leser små utdrag, ikke hele siden. For å finne de som virkelig er svake lagde Claude to hjelpemoduler utenfor repoet (pytest-utvidelser i den midlertidige mappen) som setter inn **det verste tilfellet** i stedet for å vente på tilfeldigheten: en fast tekst i hvert CSRF-token (sifre, bokstaver, og tallene i testene), og en fast filtid i adressen til stilark og skript (`?v=…`). Hele testsuiten ble kjørt med hver variant.
+
+| Variant | Før rettelsene | Etter rettelsene |
+|---|---|---|
+| Token med sifre eller bokstaver, 64 tegn | de samme 6 feilene som med et nøytralt token (tester av selve CSRF-flyten), ingen nye | ikke gjentatt |
+| Filtid `1773718481` (inneholder lagertallene 7371 og 8481) | 7 feilet: de 4 variantene av `test_each_company_sees_only_its_own_data`, `test_another_companys_product_gives_the_page_of_an_unknown_address` og to tester som sjekker filtiden selv | **bare** de to testene av filtiden selv (de skal feile, for de sjekker nettopp filtiden); resten består |
+| Filtid `1744334477` (77, 33, 44) og `1731183118` (31, 18) | bare de to filtid-testene | – |
+| Den gamle versjonen av to-kontotesten fra story 3.1 (`1f63d93`) mot filtid `1744334477` | feilet (`assert "77" not in a_html`) | den nåværende (`150e540`) består i alle variantene |
+
+**Funn.** (1) `tests/test_isolation.py::test_each_company_sees_only_its_own_data` (4 varianter) fjernet CSRF-tokenet, men ikke filtiden i `?v=…`, og leter etter firesifrede lagertall i hele siden; (2) `tests/test_product_screen.py::test_another_companys_product_gives_the_page_of_an_unknown_address` leter etter «8481» og «8482» i hele 404-siden. Sannsynligheten for et treff i en vanlig kjøring er lav (størrelsesorden en prosent eller mindre for hver), men feilen er reproduserbar med en fast filtid. Ingen andre tester leser hele siden etter korte tegn (de øvrige 14 `not in`-treffene leser utdrag eller kode).
+
+**Rettelser og commits (BMAD, én commit per retting).**
+- `150e540`: to-kontotesten av innstillingssiden (story 3.1) sammenligner feltverdier (allerede ført over).
+- `bf02f54`: ny `tests/page_text.py` med `without_random_text` (fjerner CSRF-token og `?v=…`), brukt av `test_isolation.py` (`page()`) og `test_product_screen.py` (404-testen).
+- `131395a`: `<dialog` i stedet for `dialog` i en av testene for innstillingssiden.
+Målrettet kontroll: de fem berørte testene feilet med filtiden `1773718481` før rettelsen og består etter den; hele suiten med den filtiden feiler nå bare i de to testene som tester filtiden selv; vanlig kjøring 1702 bestått, Ruff og format rene. Ny læring: en test som leter etter tall eller korte ord i en hel side, skal lese siden gjennom `without_random_text`.
 
