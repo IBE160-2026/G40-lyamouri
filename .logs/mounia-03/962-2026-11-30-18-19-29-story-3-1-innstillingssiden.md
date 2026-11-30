@@ -159,3 +159,17 @@ Avklare resterende avvik: kontrastmåling, desimaltastatur og sensorveiledningen
 - Story 4.4: loggene etter den endelige kontrollen endrer den siste committen; planlegg rekkefølgen eller kjør kontrollene på nytt.
 - Fortsatt åpne og planlagt: VoiceOver og zoom i feltene (story 4.2 og 4.4), skjermbilder og README-oversikt (story 4.1), briefen (story 4.3), story 3.2 og 3.3.
 
+
+## 2026-11-30 kl. 23:55 — Mounia-03
+
+### Oppgave
+Flette PR #64 ved grønn CI; legge til BMAD-kommentarer for PR #54 og #58 ut fra dokumenterte funn, beslutninger og commits uten å konstruere noe; kontrollere at alle utsatte punkter har riktig oppfølgingsstory; verifisere `main`.
+
+### Plan
+- Lese spesifikasjonene, PR-beskrivelsene og `git log` for 2.11 og 2.12, skrive to kommentarer, kjøre et skript over `issues.md` for punkter uten story, og føre ruter og resultater i QA-loggen og arbeidsloggen.
+
+### Resultat
+- PR #64 flettet (`2684c78`), CI på `main` bestått. Kommentarer lagt på PR #54 og #58 (tall som ikke stemmer innbyrdes er ført slik de står; en feil formulering i #58 ble rettet). Oppfølging: 23 åpne punkter uten story har fått story og krav, to er lukket, fem oppføringer i `deferred-work.md` har rute. Se [QA-loggen](../../docs/qa-logg.md#2026-11-30--bmad-kommentarer-for-pr-54-og-58-og-oppfølgingsstory-for-alle-åpne-og-utsatte-punkter-dr-5-dr-7-dr-9).
+
+### Åpne punkter
+- Brukerens godkjenning av AD-13-endringen (story 4.1) og av tidsavbruddet i databasen (story 4.4); ellers ingen nye. Dokumentasjons-PR-en for dette venter på godkjenning av fletting.
