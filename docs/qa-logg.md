@@ -2063,3 +2063,58 @@ De forkastede er blant annet at forklaringen er ett avsnitt med gjentakelser (so
 - Safari på Mac og iPhone 13 er ikke kontrollert for den gjenopprettede teksten (brukerens kontroll). Teksten for Strøsand 25 kg er teknisk fordi eksempelet og akseptkriteriet fastsetter den; en enklere tekst krever en endring av eksempelet og storyen (brukerens beslutning). Lange lister over utsolgte uker gir en lang setning.
 - Sesjonseksporten er laget av brukeren (`/export`, filnavnet `2-12-2026-11-29.txt`) og er flyttet ut av prosjektroten, maskert og lagt som `.logs/mounia-03/sessions/2-12-2026-11-29.txt` i en egen commit. Maskert: prosjektmappen (`<project-root>`), arbeidsmappen for midlertidige filer (`<scratchpad>`, `<scratchpad-root>`) og brukernavnet i stier (`<user>`, `<home>`). Kontrollert etter maskeringen uten treff på hjemmemappe, e-postadresser, nøkler, tokens eller IP-adresser. Eksporten har 2 437 linjer, starter ved `/clear` og viser at konteksten ble komprimert underveis (linje 670); det er terminalvisningen slik `/export` gir den. Originalen ligger utenfor repoet og er ikke committet.
 
+
+## 2026-11-30 – Kravkontroll mot den originale sensorveiledningen og begge lærertilbakemeldingene (DR-5, DR-9, NFR-4)
+
+**Kilder og hva som ble lest.** Claude leste hele den originale veiledningen «Sensorveiledning IBE160 – Del 1 applikasjon og prosess» (høst 2026, 7 sider, 356 562 byte, SHA-256 `a0069856666a32e2e5c886fe1c46ade1d666a99bf800bc42b9e20113adc2e509`, tekst hentet ut med macOS PDFKit fordi `pdftotext` mangler), hele tilbakemeldingen på briefen (`tilbakemelding-product-brief.md`, 2026-10-06) og på PRD-en (`tilbakemelding-prd.md`, 2026-11-12), PRD-ens DR-1 til DR-10 og endringslogg, `epics.md` (Epic 4 og reglene for hver story), `sprint-plan.md`, README, `statustabellen`, KI-styringsloggen, `issues.md` og tidligere kontroller i denne loggen (2026-11-28, story 2.10). Hvor veiledningen ble mottatt fra (for eksempel Canvas) er ikke oppgitt av brukeren og er ikke gjettet.
+
+**Er sammendraget i `review-sensorveiledning.md` troverdig?** Ja. De sju kriteriene, vektene (30/20/15/10/10/10/5), delingen 45/55, terskelverdiene og tidsrammen på 15–20 minutter stemmer med originalen. Ingen retting trengs der. «Minst fem tilfeller i KI-styringsloggen» er gruppens eget krav (DR-5); originalen sier «flere tydelige eksempler». De tidligere forbeholdene om at originalen ikke var lest, er med dette løst for kriteriene, men ikke for det som veiledningen ikke sier (fristen, proposalen).
+
+**Beslutning: PDF-en versjoneres ikke.** Repoet er offentlig og har ingen lisens. Veiledningen er lærerens dokument for sensor, og gruppen har ikke rett til å spre den; sensor har originalen, så en kopi i repoet gir ingen ekstra sporbarhet. En sporbar referanse er bedre: tittel, sidetall, størrelse og SHA-256 over, og denne kontrollen. Filen ligger lokalt i `docs/` og er ekskludert i `.git/info/exclude` (ikke i `.gitignore`, så den ikke ser ut som rot i repoet), slik at `git add docs` ikke tar den med. Kriterienavn og vekter står allerede i `review-sensorveiledning.md`.
+
+### Dokumentert og ikke gjentatt
+
+| Veiledningens krav | Hvor det er dokumentert | Vurdering |
+|---|---|---|
+| 1. Planlegging brukt og oppdatert | Endringslogger i PRD (12), `epics.md`, arkitektur, UX; sprintplan | Oppfylt, med spor i flere filer |
+| 1. Beslutninger og KI-styring | KI-styringsloggen: 53 tilfeller, 26 i planleggingen og 27 i byggingen (epic 1 og 2); D-1 til D-10 i `epics.md` | Oppfylt for epic 1 og 2 |
+| 1. Lagrede prompts og KI-økter | 21 maskerte eksporter i `.logs/mounia-03/sessions/` (story 1.1 til 2.12) | Oppfylt for byggefasen. Planleggingsfasen har ingen lagrede prompts, og loggen sier åpent at ingen er rekonstruert |
+| 1. Branches og pull requests | 59 PR-er, 58 flettet; hver story på egen gren | Oppfylt |
+| 3. Tester, CI, feil i KI-kode | 1514 tester bestått i CI på `main` (kjøring etter flettingen av PR #59 er `success`); QA-loggen har egne oppføringer for byggefeil og reviewfeil per story; mutasjonssjekker | Oppfylt. Ikke kjørt på nytt i dag |
+| 4. Designspor | `DESIGN.md`, `EXPERIENCE.md`, mockuper, arkivert UX | Oppfylt |
+| 5. Kode og arkitektur | Arkitekturspinen, Ruff i CI, vakttester for kjernen | Oppfylt, duplisert kode er ikke målt med verktøy (som før) |
+| 6. README: forutsetninger med versjoner, kopierbare kommandoer, `.env.example`, testdata, hvordan testene kjøres | README «Kom i gang», «Testbedrifter», «Nøkler og hemmeligheter», «Tester» | Oppfylt |
+| 7. Hemmeligheter og artefakter | `.gitignore` dekker `.venv`, cacher, `.env`, `.secret_key`, `.DS_Store`; ingen `.env` i historikken (bare `.env.example`) | Oppfylt |
+
+### Funn som er verifisert i dag
+
+- **Personvern, rask kontroll (ikke den formelle i story 4.4).** Søk i alle spor i `HEAD` og i alle tilføyde linjer i hele historikken (170 613 linjer fra `git log --all -p`) fant null treff på lokale stier med brukernavn, private e-postadresser, skoleadresser, API-nøkler, tokens og private nøkler. Treffene i `HEAD` er forklaringstekst («`C:\Users\<navn>`», `runneradmin`) og en testfixtur (`hemmelig-passord`). Forfatteridentitetene i commit-metadata er allerede vurdert 2026-11-16 og er ikke endret. Den formelle skanningen på siste commit gjenstår (story 4.4).
+- **Commit-historikk.** 299 commits på 25 dager fra 7. september til 29. november; 262 av dem (88 %) fra 15. november, etter planleggingen. Det er ikke «alt rett før fristen», men tyngdepunktet er i bygging og fordelingen er ujevn. Én bidragsyter dominerer; veiledningen sier at ujevn fordeling alene ikke gir trekk.
+- **Kodegjennomgang synlig i pull requestene.** 19 av 59 PR-er har kommentar. Alle story-PR-ene fra #8 (1.1) til #52 (2.10) har en kommentar, men **#54 (story 2.11) og #58 (story 2.12) har ingen**, selv om rutinen (`epics.md`, steg 2) og story 4.3 krever BMAD Code Review-kommentar for hver story. Funnene står i spesifikasjonenes Review Triage Log og her, men sensor ser dem ikke i PR-en.
+- **GitHub Issues er tom** (0). Veiledningen godtar «issues eller tilsvarende», og `issues.md` er den tilsvarende lista (KI-styringsloggen, tilfelle 24), men sensor vil se «Issues: 0» først. README må derfor lenke til `issues.md` (story 4.1 krever det).
+- **Bilder og video.** Det finnes ingen skjermbilder eller opptak i repoet (søk etter png, jpg, mp4, mov og webm). Veiledningen bruker dem som reservegrunnlag hvis appen ikke lar seg kjøre.
+
+### Mangler og motstridende krav
+
+| # | Funn | Alvorlighet | Handling |
+|---|---|---|---|
+| 1 | **Epic 3 er ikke bygd.** Briefens kjerneflyt (lærerens tilbakemelding: «juster metode, margin og avvik → se at prognosen endres») kan ikke gjøres i appen ennå, og det er suksesskriteriet «changing them visibly changes the output». Rammer kriterium 2 (20 %) og 3 | Høy | Epic 3 først, M3 er 2. desember. Ingen annen story før den er ferdig |
+| 2 | **Oppsettstid.** SM-2 teller 15 minutter fra klonen når forutsetningene er installert. Veiledningen sier at sensor starter på «en ren maskin» og bruker inntil 15–20 minutter, og at hull en vanlig bruker ikke kan løse, er README-feil. Docker Desktop (og WSL 2 på Windows) kan alene bruke mer enn dette. README har ingen vei uten Docker | Høy for kriterium 6 | Story 4.1 må oppgi total tid inkludert forutsetningene (kan måles på macOS), og brukeren bestemmer om README skal beskrive en vei med egen PostgreSQL via `DATABASE_URL`. Arkitekturen (tilfelle 19) tas ikke opp igjen |
+| 3 | **Skjermbilder og opptak.** Story 4.1 sier at opptaket er «optional»; veiledningen nevner skjermbilder og video som reserve. Ingenting finnes | Middels | Gjør skjermbildene (login, oversikt, produktside) og et kort opptak til krav i story 4.1, uten personopplysninger (NFR-4) |
+| 4 | **Frist.** 8. desember kl. 23.59 kommer fra brukerens melding under sprintplanleggingen (arbeidslogg, 2026-11-19), ikke fra et dokument i repoet. Brukeren har bestemt 2026-11-30 at datoen brukes som **intern arbeidsfrist**, ikke som bekreftet offisiell frist. Lærerens PRD-tilbakemelding (2026-11-12) sier 1. desember, og briefen har ingen dato. Veiledningen oppgir ingen dato | Høy hvis feil | Planlegg etter 8. desember som intern frist. Brukeren bekrefter den offisielle fristen mot Canvas, og kilden føres i PRD-ens endringslogg |
+| 5 | **Briefen er ikke oppdatert.** Læreren ber om å oppdatere briefen i repoet, og at fristen settes inn; briefen sier fortsatt «Confirm the final submission deadline». Story 4.3 dekker det, og punktet står åpent i `issues.md` siden 31. oktober | Middels | Behold i story 4.3 (M4, 4. desember) |
+| 6 | **Proposal.** Veiledningen ber sensor lese gruppens godkjente proposal. Repoet har briefen, men ingen egen proposal | Lav–middels | Brukeren sier hvor proposalen ligger (Canvas?); README lenker til den eller sier at briefen er grunnlaget |
+| 7 | **Kodegjennomgang i PR-ene** for story 2.11 og 2.12 (se over) | Middels | Legg inn BMAD Code Review-kommentar på #54 og #58 etter brukerens godkjenning (utadrettet handling) |
+| 8 | **Skippede Should-krav.** Sesongjustering (tredje metode som læreren foreslo) er Should i Epic 5 og bygges bare etter M4. Veiledningen krever at det utelatte er beskrevet og begrunnet | Middels | Statustabellen og README må si det med grunn (story 4.4 har det i akseptkriteriene) |
+| 9 | **Lisens.** Story 4.1 forutsetter «a license» i roten; det finnes ingen, og veiledningen krever ingen | Lav | Rett ordlyden i story 4.1, eller legg til lisens etter brukerens valg |
+| 10 | **`docs/DESIGN.md` er en symbolsk lenke** som på Windows uten støtte blir en tekstfil (allerede kjent: arbeidsloggen og denne loggen, 2026-11-21) | Lav | README lenker til den virkelige stien under `_bmad-output/` |
+| 11 | **Små commits (DR-7)** er bare delvis oppfylt for story 2.x (flere commits samme dag, ikke fortløpende) | Lav, kan ikke rettes bakover | Forbeholdet står i denne loggen; for epic 3 og 4 foreslås flere små commits, med brukerens godkjenning |
+
+### Må verifiseres senere (ikke gjort nå)
+
+- Hele klonetesten på siste commit på macOS og Windows, og oppsettstiden (story 4.1 og 4.4).
+- Den formelle skanningen av hele historikken og Docker Desktops vilkår (story 4.4).
+- Skjermleser (VoiceOver), den ekte iPhone 13 for de nyeste sidene, og kontrasten målt med verktøy (åpne punkter i `issues.md`).
+- SM-10 med to personer utenfor gruppen (3.–4. desember).
+
+**Det som ikke ble gjort.** Ingen tester ble kjørt på nytt, fordi CI på `main` er grønn og tidligere kjøringer er dokumentert. Ingen kode, PRD, `epics.md` eller README er endret. Ingen commit, push eller PR.
