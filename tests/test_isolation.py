@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 from django.test import Client
+from page_text import without_random_text
 
 from web import queries
 from web.models import CompanySettings, Product
@@ -55,13 +56,10 @@ MANAGER_NAMES = {
 }
 
 
-TOKEN = re.compile(r'name="csrfmiddlewaretoken" value="[^"]+"')
-
-
 def page(client, method, path):
-    """The page as text, without the masked CSRF tokens, which are random text
-    that could hold any digits."""
-    return TOKEN.sub("", getattr(client, method)(path).content.decode())
+    """The page as text, without the masked CSRF tokens and the file times in the asset
+    addresses, which are random or changing digits that a short number can match by chance."""
+    return without_random_text(getattr(client, method)(path).content.decode())
 
 
 @pytest.mark.parametrize(("method", "path"), ROUTES)

@@ -102,7 +102,7 @@ def test_the_page_opens_on_its_own_and_starts_with_the_scope_note(company):
     assert re.search(
         rf'<h1>Innstillinger</h1>\s*<p class="settings-scope">{SCOPE}</p>', html
     )
-    assert "dialog" not in html and "aria-modal" not in html
+    assert "<dialog" not in html and "aria-modal" not in html
 
 
 def test_every_setting_has_a_visible_label_and_the_default_value(company):
@@ -701,7 +701,13 @@ def test_a_company_reads_and_changes_only_its_own_settings(two_companies):
 
     assert field_of(a_html, "window")[1]["value"] == "4"
     assert field_of(b_html, "window")[1]["value"] == "9"
-    assert "77" not in a_html and "33" not in b_html
+    # The values are compared as the fields hold them, not as substrings of the page: the page
+    # holds a random CSRF token and a file time, which can contain «77» or «33» by chance.
+    for name in ("window", "scenario_percentage", "safety_margin"):
+        assert field_of(a_html, name)[1]["value"] != field_of(b_html, name)[1]["value"]
+    assert field_of(a_html, "safety_margin")[1]["value"] == "33"
+    assert field_of(b_html, "safety_margin")[1]["value"] == "77"
+    assert field_of(b_html, "scenario_percentage")[1]["value"] == "44"
     assert "Testbedrift B" not in a_html and "Testbedrift A" not in b_html
     assert "company" not in re.findall(r'name="([^"]+)"', a_html)
 

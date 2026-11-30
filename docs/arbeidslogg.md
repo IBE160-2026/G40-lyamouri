@@ -1147,6 +1147,15 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * Et skript over alle flettede story-PR-er viste at én commit for kode og tester per story er normen fra story 1.7 (unntatt 2.10 og 2.11), så steg 3 i rutinen for kodegjennomgang har ikke vært fulgt. Rettet ved kilden: et akseptkriterium i story 3.2 (`epics.md`, endringslogg og `epic-3-context.md`), KI-styringsloggen #56. Historikken er ikke omskrevet.
 * Ikke gjort: ingen tester kjørt på nytt (bare dokumentasjon er endret), grener urørt, story 3.2 ikke startet, `/clear` ikke brukt.
 
+### 30. november 2026 – BMAD-kommentarer for PR #54 og #58, og oppfølgingsstory for utsatte punkter
+
+* PR #64 (læringspunktet) ble flettet (`2684c78`) etter grønn CI, og CI på `main` (kjøring 46493972036) er grønn.
+* Brukeren opphevet begrensningen om gamle PR-er for #54 og #58. Claude skrev en BMAD Code Review-kommentar for hver, ut fra spesifikasjonene, PR-beskrivelsene og `git log` (hashene kontrollert), uten å legge til noe som ikke er dokumentert. Tallene i dokumentene stemmer ikke helt innbyrdes (36 mot 34 funn for 2.11; 2 mot 1+1 for runde 2 av 2.12), og det står slik i kommentarene og QA-loggen.
+* Oppfølging: 23 av 70 åpne punkter i `issues.md` manglet story; alle har nå story og krav, to er lukket, og fem oppføringer i `deferred-work.md` fikk rute. Ruten for tidsavbrudd i databasen er foreslått og trenger brukerens godkjenning.
+* CI på PR #65 feilet på en ustabil test fra story 3.1 (delstreng «77» mot en side med tilfeldig CSRF-token, omtrent 3 % per kjøring). Rettet i egen commit (`150e540`) på samme gren; ført i QA-loggen og KI-styringsloggen (#57).
+* Brukeren godkjente rutene (AD-13 til story 4.1 og tidsavbruddet i databasen til story 4.4) og ba om å rette den eldre ustabile testen og søke etter samme mønster. Claude telte påstander med et AST-søk og kjørte hele suiten med verste-tilfelle-oppsett (fast tekst i CSRF-tokenet og i filtiden i `?v=…`). Det viste at to eldre tester (`test_isolation.py`, 4 varianter, og en 404-test i `test_product_screen.py`) feiler når filtiden inneholder lagertallene; de er rettet i `bf02f54` med en felles hjelper, og `131395a` er en liten tilsvarende retting. En tidligere påstand om linje 852 i `test_product_screen.py` var feil og er rettet i QA-loggen. Målrettet kontroll: de fem testene feilet før og består etter; vanlig kjøring 1702 bestått.
+* Ikke gjort: historikken er ikke omskrevet, `/clear` er ikke brukt, story 3.2 er ikke startet.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.

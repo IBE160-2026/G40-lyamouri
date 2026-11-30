@@ -18,6 +18,7 @@ from conftest import create_account
 from django.db import connection
 from django.test import Client
 from django.test.utils import CaptureQueriesContext
+from page_text import without_random_text
 from pytest_django.asserts import assertRedirects
 from test_company_data import add_product
 from test_error_pages import assert_error_page
@@ -519,8 +520,9 @@ def test_another_companys_product_gives_the_page_of_an_unknown_address(two_compa
 
     assert_error_page(other, 404, "Not found")
     assert other.content == unknown.content
+    shown = without_random_text(other.content.decode())
     for text in ("Spade fra B", "Rive fra B", "8481", "8482", b.company.name):
-        assert text not in other.content.decode()
+        assert text not in shown
     assert logged_in(b.company).get("/produkter/20001/").status_code == 200
 
 

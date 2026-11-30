@@ -7,6 +7,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-start-prognose-locally-from-a-fresh-clone.md`
   summary: Consider amending AD-13 so that the phone test starts the app with `runserver --insecure <PROGNOSE_LAN_HOST>:8000` instead of `0.0.0.0:8000`, which `.env.example` now documents.
   evidence: Review pass 1 of Story 1.1 (BH-8, EC-13): `0.0.0.0` listens on every network interface, and `ALLOWED_HOSTS` checks only the Host header, which any client can set, so it is not access control; binding to the private address limits the app to the network being tested (NFR-3). The command comes from AD-13, so changing it needs the user's approval and a row in the spine's change log.
+  - Routed 2026-11-30: **Story 4.1** (README and the phone test: DR-1, NFR-3, AD-13); the user approved the route on 2026-11-30; the amendment itself still needs a row in the spine's change log when it is made.
 
 ## Deferred from: code review of spec-1-1-start-prognose-locally-from-a-fresh-clone.md (2026-11-21)
 
@@ -25,6 +26,7 @@
 
 - The focus ring and the link color would fail on the navy app header (BH-12). DESIGN.md gives every focusable element a 3 px blue ring and the header no focus color, and blue on navy is about 2.4:1, under the 3:1 that WCAG 2.2 1.4.11 asks of a focus indicator. Nothing in the logged-out header can take focus yet. Story 1.8 adds «Produktoversikt» and «Logg ut» there and needs a design decision, for example a white ring in the header.
 - The database connection has no connect timeout (EC-6). `env.database_config` from Story 1.1 sets none, so psycopg waits up to 130 seconds when the port answers but PostgreSQL does not, for example while the container is paused. A stopped database refuses the connection at once and gives the 503 page. Story 1.4 does not change `env.py`.
+  - Routed 2026-11-30: **Story 4.4** (NFR-10, AD-12): the user approved the route on 2026-11-30: add a connect timeout in `env.database_config` and test it, or, if it cannot be made safely, list it as a known limitation in the status table (DR-8). Not reachable in normal use: a stopped database refuses at once and gives the 503 page.
 
 ## Deferred from: code review of spec-1-5-reference-spreadsheet-as-the-answer-key.md (2026-11-23)
 
@@ -50,6 +52,7 @@
 ## Deferred from: code review of spec-2-8-list-the-products-in-r-12-order.md (2026-11-27)
 
 - The empty state of the product list says «Ingen data er lastet inn. Kjør uv run python src/manage.py load_seed som står i README.» for a company without products (BH-1). Message Catalogue row «No products» and the criterion fix the sentence and name the README's load command, but `load_seed` stops with a message on a database that is not empty, and a company without products is a row in a database that is not empty, so the command cannot help that user (`--reset` deletes all data and asks for a confirmation). Nothing in the app creates such a company today, so it is not reachable yet. Decide with the next change to the catalogue whether the sentence should name `--reset` or the README's section on a database that is not empty.
+  - Routed 2026-11-30: **Story 4.1** (README explains `load_seed` and `--reset`: DR-1, DR-4); the Message Catalogue row changes then only if the user wants it.
 
 ## Deferred from: code review of spec-2-10-show-the-sales-history-and-the-forecast-in-a-chart-also-as-text.md (2026-11-28)
 
@@ -61,6 +64,7 @@
 
 - The `node` test of `app.js` (`tests/test_app_shell.py`) is skipped when `node` is missing, and `.github/workflows/ci.yml` has no `setup-node` step (VG2-1). A regression of the chart scroll could pass where `node` is absent, such as the Windows work PC. Either add `actions/setup-node` with a pinned version (a workflow change, so the push goes over SSH) or make the skip a failure when `CI` is set.   - Partly resolved 2026-11-28 in Story 2.10 (`6562cd2`): the CI job runs on `ubuntu-24.04`, whose runner-image documentation lists Node.js 22.23.5 (a documentation check, not a CI run), and the test now fails instead of skipping when `CI` is set. Still open then: the first real CI run for Story 2.10, and `actions/setup-node` if a runner image ever drops node. Resolved 2026-11-28 (PR #52): the first real CI run, run 46158878170 on `72d60cd`, was green with 1281 passed and none skipped, and the 25 tests of `tests/test_app_shell.py` passed (25 are collected locally), so the node test ran. The log shows dots and not test names, so this is shown by the count and by the fact that the test cannot skip when `CI` is set. `actions/setup-node` stays a precaution if a runner image ever drops node.
 - The `asset` template tag returns the unversioned URL when `finders.find` finds nothing, and no test covers that branch (BH2-6, EC2-7, VG2-3). That would bring the stale-cache problem back for one file. Add `asset("web/missing.css") == "/static/web/missing.css"` and decide whether a missing file should fail loudly. The tag also does a `stat` on every render, which only matters with many pages, and would version twice behind a hashed static storage, which the project does not use.
+  - Routed 2026-11-30: **Story 4.4** (NFR-1, NFR-2): close the test gaps in this entry and the next two (`ABOVE_RIGHT`, the marker paths) or list them as known limitations in the status table (DR-8).
 - `ABOVE_RIGHT` and the `ABOVE` fallback of the units of an unusual week are pinned by no test (VG2-2). Add two cases that block the other places.
 - `_chart.html` holds the marker paths, `dy`, `dx`, `r` and «Siste 12 uker», on which `marker_box` also depends (BH2-4). A change of `MARKER_RISE` would move the drawing and not the collision box, and no test ties them.
 - The summary and the captions of the chart read `scenarios[0]` while the picture draws each week (BH2-9). Already deferred above for Story 5.1.
@@ -74,6 +78,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-11-touch-screen-field-text-size.md`
   summary: Consider announcing the number of matches while the list is filtered («3 produkter»), also visibly, as a status message.
   evidence: BH3-5: only the no-match case is announced. WCAG 2.2 SC 4.1.3 asks for a message only where one is shown, and none is shown to sighted readers, so this is an improvement and not a fault; it needs new text in the Message Catalogue and a decision on the wording and the place.
+  routed: 2026-11-30 Story 4.2 (the design review may take it in; optional; needs new Message Catalogue text; NFR-11, WCAG 2.2 SC 4.1.3).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-change-the-company-settings-on-the-settings-page.md`
   summary: Tell a screen reader that a field on Innstillinger was enabled or disabled when the method changes, and give a refused form an error summary with links and focus for the radio groups too.

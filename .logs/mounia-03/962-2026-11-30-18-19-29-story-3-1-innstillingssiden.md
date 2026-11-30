@@ -24,7 +24,7 @@ Starte story 3.1 («Endre innstillingene for bedriften») fra oppdatert `main` m
 - Sesjonseksporten (`/export`) av denne økta lages av brukeren, og Claude maskerer den og legger den i `.logs/mounia-03/sessions/`.
 - BMAD Code Review-kommentaren i pull requesten, med funn, avgjørelser og rettelsenes commit.
 
-## 2026-11-30 kl. 19:35 — Mounia-03
+## 2026-11-30 kl. ca. 19:20 (anslått) — Mounia-03
 
 ### Oppgave
 Aktivere midlertidig LAN-tilgang fra iPhone uten kodeendringer, la brukeren teste story 3.1 manuelt i Safari på Mac og iPhone 13, stoppe serveren, dokumentere resultatene og kontrollere kravene for storyen.
@@ -40,7 +40,7 @@ Aktivere midlertidig LAN-tilgang fra iPhone uten kodeendringer, la brukeren test
 ### Åpne punkter
 - Se de åpne punktene for story 3.1 i `issues.md`: godkjenning av commit, push og PR og review-kommentar i PR-en; versjonene og delkontrollene; VoiceOver; sesjonseksporten; kontrasten og FR-25 ved 1366 × 768.
 
-## 2026-11-30 kl. 20:20 — Mounia-03
+## 2026-11-30 kl. ca. 19:30 (anslått) — Mounia-03
 
 ### Oppgave
 Avklare hvilke utestående kontroller som er obligatoriske for story 3.1 etter BMAD, lærerfeedback og sensorveiledning, utføre alle som kan automatiseres, dokumentere resultatene og oppgi bare de obligatoriske manuelle testene som gjenstår. Ingen commit eller push.
@@ -57,7 +57,7 @@ Avklare hvilke utestående kontroller som er obligatoriske for story 3.1 etter B
 - Safari-, macOS- og iOS-versjonene for testen skal meldes i chatten.
 - Commit, push, PR, CI og BMAD Code Review-kommentaren venter på godkjenning.
 
-## 2026-11-30 kl. 20:45 — Mounia-03
+## 2026-11-30 kl. ca. 19:36 (anslått) — Mounia-03
 
 ### Oppgave
 Føre inn den siste manuelle Safari-testen og testmiljøet for story 3.1, oppdatere loggene og bekrefte at storyen er klar for commit, push og PR.
@@ -75,7 +75,7 @@ Føre inn den siste manuelle Safari-testen og testmiljøet for story 3.1, oppdat
 - Sesjonseksporten (`/export`) av denne økta, som Claude maskerer og fører inn.
 - VoiceOver (story 4.2 og 4.4), og zoom i feltene på iPhonen (story 4.4, som fra story 1.8).
 
-## 2026-11-30 kl. 21:15 — Mounia-03
+## 2026-11-30 kl. 19:41 (siste commit i delen) — Mounia-03
 
 ### Oppgave
 Brukeren godkjente commit, push og PR for story 3.1. Fullføre BMAD Code Review-kommentaren med funn, avgjørelser og commits, verifisere grønn CI og oppdatere loggene. Vente på godkjenning før fletting, og beholde økta for den maskerte eksporten.
@@ -92,7 +92,7 @@ Brukeren godkjente commit, push og PR for story 3.1. Fullføre BMAD Code Review-
 - Brukerens godkjenning av flettingen av PR #61; deretter kontroll av CI på `main` og avslutning av storyen (spesifikasjon `done`, sprintstatus `done`).
 - Sesjonseksporten (`/export`) av denne økta: brukeren lager den, Claude maskerer og fører den inn i en egen dokumentasjons-PR.
 
-## 2026-11-30 kl. 21:45 — Mounia-03
+## 2026-11-30 kl. 19:45 (flettingen) — Mounia-03
 
 ### Oppgave
 Brukeren godkjente flettingen av PR #61. Verifisere CI, flette, kontrollere CI på `main`, avslutte storyen i spesifikasjon, sprintstatus og logger, og beholde økta til den maskerte eksporten. Ikke starte story 3.2.
@@ -109,7 +109,7 @@ Brukeren godkjente flettingen av PR #61. Verifisere CI, flette, kontrollere CI p
 - Sesjonseksporten (`/export`) av denne økta: Claude maskerer den og fører den inn (i samme dokumentasjons-PR hvis den kommer før den flettes).
 - VoiceOver og zoom i feltene (story 4.2 og 4.4); story 3.2 er ikke startet.
 
-## 2026-11-30 kl. 22:10 — Mounia-03
+## 2026-11-30 kl. 19:53 (siste commit i delen) — Mounia-03
 
 ### Oppgave
 Fullføre story 3.1: ta med den maskerte sesjonseksporten og avslutningsdokumentasjonen i én dokumentasjons-PR, flette hvis CI er grønn og alle krav er oppfylt, kontrollere CI på `main`, oppdatere loggene og synkronisere lokal `main`.
@@ -124,7 +124,7 @@ Fullføre story 3.1: ta med den maskerte sesjonseksporten og avslutningsdokument
 ### Åpne punkter
 - VoiceOver og zoom i feltene (story 4.2 og 4.4); story 3.2 og 3.3 for FR-21. Ellers ingen.
 
-## 2026-11-30 kl. 22:35 — Mounia-03
+## 2026-11-30 kl. 20:03 (siste commit i delen) — Mounia-03
 
 ### Oppgave
 Håndtere avvikene etter story 3.1: dokumentere PR #62 og CI, sjekke sporbarheten av reviewrettingene mot BMAD, lærerfeedback og sensorveiledning (og merke uverifisert), gi de utsatte punktene riktig story og krav, rydde trygt i flettede grener, samle dokumentasjonen i én PR, flette ved grønn CI og kontrollere `main`. Ikke omskrive historikk, ikke `/clear`, ikke story 3.2.
@@ -142,7 +142,7 @@ Håndtere avvikene etter story 3.1: dokumentere PR #62 og CI, sjekke sporbarhete
 - Se `issues.md`: modellvalidering (story 8.1 og 4.4), skjermleser og feilsammendrag (story 4.2 og 4.4), og slette de tre grenene som gamle PR-er lenker til etter at lenkene er byttet (brukerens godkjenning).
 - VoiceOver, zoom i feltene og desimaltastaturet på iPhonen (story 4.2 og 4.4); story 3.2 og 3.3 for FR-21.
 
-## 2026-11-30 kl. 23:10 — Mounia-03
+## 2026-11-30 kl. 20:13 (siste commit i delen) — Mounia-03
 
 ### Oppgave
 Avklare resterende avvik: kontrastmåling, desimaltastatur og sensorveiledningen mot gjeldende krav; gjøre BMAD-avviket «én commit per retting» til et læringspunkt og et krav fra story 3.2; beholde grener og historikk; rapportere bare reelle mangler; ikke starte story 3.2.
@@ -159,3 +159,34 @@ Avklare resterende avvik: kontrastmåling, desimaltastatur og sensorveiledningen
 - Story 4.4: loggene etter den endelige kontrollen endrer den siste committen; planlegg rekkefølgen eller kjør kontrollene på nytt.
 - Fortsatt åpne og planlagt: VoiceOver og zoom i feltene (story 4.2 og 4.4), skjermbilder og README-oversikt (story 4.1), briefen (story 4.3), story 3.2 og 3.3.
 
+
+## 2026-11-30 kl. 20:23 (siste commit i delen) — Mounia-03
+
+### Oppgave
+Flette PR #64 ved grønn CI; legge til BMAD-kommentarer for PR #54 og #58 ut fra dokumenterte funn, beslutninger og commits uten å konstruere noe; kontrollere at alle utsatte punkter har riktig oppfølgingsstory; verifisere `main`.
+
+### Plan
+- Lese spesifikasjonene, PR-beskrivelsene og `git log` for 2.11 og 2.12, skrive to kommentarer, kjøre et skript over `issues.md` for punkter uten story, og føre ruter og resultater i QA-loggen og arbeidsloggen.
+
+### Resultat
+- PR #64 flettet (`2684c78`), CI på `main` bestått. Kommentarer lagt på PR #54 og #58 (tall som ikke stemmer innbyrdes er ført slik de står; en feil formulering i #58 ble rettet). Oppfølging: 23 åpne punkter uten story har fått story og krav, to er lukket, fem oppføringer i `deferred-work.md` har rute. Se [QA-loggen](../../docs/qa-logg.md#2026-11-30--bmad-kommentarer-for-pr-54-og-58-og-oppfølgingsstory-for-alle-åpne-og-utsatte-punkter-dr-5-dr-7-dr-9).
+
+### Åpne punkter
+- Brukerens godkjenning av AD-13-endringen (story 4.1) og av tidsavbruddet i databasen (story 4.4); ellers ingen nye. Dokumentasjons-PR-en for dette venter på godkjenning av fletting.
+
+## 2026-11-30 kl. 20:48 — Mounia-03
+
+### Oppgave
+Føre inn brukerens godkjenning av begge rutene, rette den eldre ustabile testen i egen commit, søke etter samme mønster i de øvrige testene, teste rettelsene målrettet, dokumentere funn og commit-hasher, og flette PR #65 når kravene er oppfylt og CI er grønn.
+
+### Plan
+- AST-søk etter `not in`-påstander og verste-tilfelle-kjøring av hele suiten (fast tekst i CSRF-token og filtid); rette det som feiler i egne commits; kontrollere før og etter; føre QA-logg, KI-styringslogg, arbeidslogg og `issues.md`.
+
+### Resultat
+- Rutene er godkjent og ført (AD-13 til story 4.1, tidsavbruddet i databasen til story 4.4).
+- To eldre tester var svake mot filtiden i `?v=…` (`test_isolation.py`, 4 varianter, og en 404-test); rettet i `bf02f54` med `tests/page_text.py`; `131395a` og `150e540` er de to andre rettingene. De fem testene feilet før og består etter; hele suiten med en ugunstig filtid feiler bare i de to filtid-testene som skal feile; vanlig kjøring 1702 bestått. Ført i [QA-loggen](../../docs/qa-logg.md#2026-11-30--søk-etter-samme-testmønster-og-rettelse-av-ustabile-tester-dr-9-fr-2-ad-7); en feil påstand fra meg om linje 852 er rettet der.
+
+### Åpne punkter
+- Ingen nye. Rutene i story 4.1 (AD-13) og 4.4 (tidsavbrudd) er godkjent og gjenstår som planlagt arbeid.
+
+*Merknad (30. november 2026 kl. 20:48): klokkeslettene i overskriftene til del to og utover var anslag skrevet før de ble lest av klokka, og senere enn de faktiske. De er rettet til commit-tidene i Git (`git log`) der en commit avslutter delen, og merket «anslått» der det ikke fantes noen.*
