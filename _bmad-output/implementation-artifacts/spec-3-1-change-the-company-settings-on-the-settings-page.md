@@ -3,7 +3,7 @@ title: 'Story 3.1: Change the company settings on the settings page'
 type: 'feature'
 created: '2026-11-30'
 baseline_commit: '7a5da87cb2d753a963b77ec1bf6860aa79af7e05'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md']
@@ -80,6 +80,7 @@ context: ['{project-root}/_bmad-output/implementation-artifacts/epic-3-context.m
 - Parsing avoids `to_integral_value` and `quantize`, which the guard test `test_no_formatting_outside_the_core` forbids outside `rounding.py`; whole numbers are checked with `% 1` and `int()`.
 - The button is left out on Innstillinger itself (decided here, in the change log of EXPERIENCE.md). The baseline was 1514 passing tests; after the build 1659; after the review fixes 1701.
 - Manual checks by the user 2026-11-30: Safari 18.6 on macOS 15.6.1 (24G90) and Safari on an iPhone 13 with iOS 27.0.1: mobile view, keyboard navigation and saving passed; the hand check of the script passed (the smoothing factor enabled and the window disabled before saving, and exponential smoothing with factor 0,5 saved with one press). Recorded in `docs/qa-logg.md`.
+- Merged 2026-11-30 as PR #61 (merge commit `b791125`) after the user's approval; CI on `main` (run 46487886986) passed. Commits: `f4d057a` (code, tests and every review fix), `fc5d56f` (spec, catalogue, README, status table), `e14919f` and `74dedfd` (logs).
 - Layout measured in headless Chrome 120 (old headless) on pages rendered with Django's test client from a separate database `prognose_s31` (the normal database was not touched): the form, the refused form, the form under exponential smoothing and the overview at 1366 × 768, 820 × 1180, 390 × 844 and 320 × 640: no sideways scrolling and no element beyond the width. After the review fix the refused form with `autofocus` could not be measured in the old headless mode (no result, also on reruns); the same page without the attribute measured clean at 390 and 320, so this is a limit of the measuring tool, not of the layout.
 
 ## Spec Change Log

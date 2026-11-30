@@ -1,0 +1,974 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/G40-lyamouri
+
+
+❯ /clear                                                                        
+
+❯ pwd                                                                           
+
+⏺ Login expired · Please run /login
+
+✻ Crunched for 1s · done 1:46 PM
+
+❯ /login                                                                        
+  ⎿  Login interrupted
+
+❯ /login 
+  ⎿  Login successful
+
+⏺ /Users/<bruker>/G40-lyamouri
+
+✻ Crunched for 4m 57s · done 2:59 PM
+
+※ recap: No task is underway yet. This session only ran /clear, a re-login, and a pwd check, which confirmed we're in /Users/<bruker>/G40-lyamouri on a clean main branch. Next, tell me what you want to work on.
+
+❯ Før neste story: Les HELE den originale sensorveiledningen (PDF i docs), hele 
+  lærertilbakemeldingen og relevante BMAD-, PRD- og prosjektkrav.Sammenlign     
+  sensorveiledningen med eksisterende dokumentasjon, KI-styringslogg,           
+  arbeidslogg, QA-logg, sesjonslogger og README.md. Kontroller særlig kravene   
+  til KI-prompter, beslutninger, iterasjoner, testing, sporbarhet og            
+  kjørbarhet.Finn eventuelle mangler eller motstridende krav. Skill mellom det  
+  som er dokumentert, og det som må verifiseres. Ikke gjenta arbeid eller       
+  tester som allerede er godt dokumentert.Oppdater relevante logger med reell   
+  kravkontroll, kilder, funn og beslutninger. Følg BMAD og prosjektets          
+  personvernregler. Kontroller om PDF-en bør lagres i Git, eller om en sporbar  
+  referanse er bedre.Arbeid selvstendig og effektivt. Gi én kort, prioritert    
+  rapport med eventuelle tiltak før neste story.                                
+                                                                                
+  Ikke start neste story. Ingen commit, push eller PR uten min godkjenning.     
+
+  Read 2 files, listed 1 directory, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Jeg har lest hele sensorveiledningen (7 sider, uttrukket via PDFKit). Neste:
+  lærertilbakemeldingen, README og de eksisterende review-dokumentene.
+
+  Read 4 files, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Jeg har lest sensorveiledningen og begge lærertilbakemeldingene. Nå sjekker
+  jeg Epic 4, DR-kravene i PRD-en og planleggingsdokumentene mot koden.
+
+  Ran 9 shell commands (ctrl+o to expand)
+
+⏺ Jeg har nå nok grunnlag. Siste sjekker: åpne punkter i issues.md som angår
+  disse funnene, og briefens frist.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Skill(sesjonslogg)
+  ⎿  Successfully loaded skill
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Kravkontrollen står nå i QA-loggen. Jeg fører den i arbeidsloggen,
+  sesjonsloggen og issues.md.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Jeg har lest hele sensorveiledningen og begge lærertilbakemeldingene. Det er
+  ett funn som blokkerer: kjerneflyten i briefen kan ikke gjøres i appen ennå.
+  Det er ikke committet, pushet eller åpnet noen PR, og jeg har ikke startet
+  noen ny story. Ingen kode, PRD, epics.md eller README er endret.
+
+  Hva jeg kontrollerte
+  - Vektene og kriteriene i review-sensorveiledning.md stemmer med originalen,
+    så den tidligere kontrollen stemte.
+  - Jeg kjørte ingen tester på nytt. CI på main er grønn, og testene er allerede
+    dokumentert.
+  - En rask skanning av HEAD og hele historikken fant ingen lokale stier,
+    private e-poster, nøkler eller tokens. Den formelle skanningen i story 4.4
+    gjenstår.
+  - Jeg sjekket PR-ene, commit-fordelingen og GitHub Issues, og resultatet står
+    under og i QA-loggen.
+
+  PDF-en
+  Jeg anbefaler å ikke lagre den i Git. Repoet er offentlig og har ingen lisens,
+  og dokumentet er lærerens. Sensor har originalen, så en kopi gir ingen ekstra
+  sporbarhet.
+  - Referanse: QA-loggen har nå tittel, sidetall, størrelse og SHA-256.
+  - Lokal kopi: Filen ligger fortsatt i docs/, men er ekskludert i
+    .git/info/exclude. Det er en lokal innstilling, ikke en repo-endring.
+
+  Prioriterte tiltak før neste story
+  1. Epic 3 er ikke bygd. Briefens kjerneflyt er «juster metode, margin og
+     avvik, og se at prognosen endres». Den er ikke mulig i appen ennå. Det
+     rammer kriterium 2, som teller 20 %. Epic 3 må bygges før Epic 4, og planen
+     har det til 2. desember.
+  2. Bekreft fristen mot Canvas. 8. desember kl. 23.59 er bare din opplysning
+     fra sprintplanleggingen. Lærerens PRD-tilbakemelding sier 1. desember, og
+     veiledningen oppgir ingen dato.
+  3. Oppsettstiden. Veiledningen sier at sensor starter på en ren maskin og
+     bruker inntil 15–20 minutter. Gruppens 15 minutter teller først fra klonen,
+     etter at Docker Desktop er installert.
+     - Story 4.1 må oppgi total tid, og du må bestemme om README skal ha en vei
+       uten Docker.
+  4. Skjermbilder og opptak mangler helt i repoet. Veiledningen bruker dem som
+     reserve hvis appen ikke kjører, men story 4.1 kaller opptaket «optional».
+     Jeg foreslår at begge blir krav, uten personopplysninger.
+  5. PR #54 (story 2.11) og #58 (story 2.12) mangler BMAD Code Review-kommentar.
+     Alle tidligere story-PR-er har en. Å legge den inn er en utadrettet
+     handling, så den venter på din godkjenning.
+  6. Briefen er ikke oppdatert. Læreren ba om det, og det er story 4.3.
+  7. Proposal. Veiledningen ber sensor lese gruppens godkjente proposal. Den
+     ligger ikke i repoet, så si hvor den finnes.
+  8. Mindre punkter:
+     - Story 4.1 forutsetter en lisens som ikke finnes.
+     - docs/DESIGN.md er en symbolsk lenke som blir en tekstfil på Windows.
+     - GitHub Issues er tom, så README må lenke til issues.md.
+     - Sesongjustering er Should og bygges trolig ikke, så statustabellen og
+       README må si det med grunn.
+
+  Det som ikke er et problem
+  - Historikken er ikke «alt rett før fristen». Det er 299 commits på 25 dager,
+    og 88 % av dem er fra 15. november.
+  - Det er 59 PR-er, og 58 er flettet.
+  - KI-styringsloggen har 53 tilfeller, og det er 21 maskerte sesjonseksporter
+    fra story 1.1 til 2.12.
+  - Planleggingsfasen har ingen lagrede prompts. Loggen sier det åpent, og det
+    kan ikke rettes bakover.
+
+  Jeg har oppdatert docs/qa-logg.md (ny oppføring), docs/arbeidslogg.md og
+  issues.md (ett punkt lukket, sju nye). Jeg har også laget sesjonsloggen
+  .logs/mounia-03/963-2026-11-30-15-10-01-kravkontroll-sensorveiledningen.md.
+
+  Skillen sesjonslogg vil committe loggfilene. Jeg lot være, siden du sa at jeg
+  ikke skal committe uten din godkjenning. Si fra om jeg skal committe de fire
+  loggfilene og eventuelt legge inn PR-kommentarene på #54 og #58.
+
+✻ Crunched for 6m 29s · done 3:10 PM
+
+※ recap: Målet var å kontrollere prosjektet mot sensorveiledningen før neste story, og det er ferdig: funn og beslutninger står i loggene, ingenting er committet. Neste steg er at du godkjenner commit av de fire loggfilene og bekrefter fristen mot Canvas.
+
+❯ Jeg godkjenner at du committer de fire oppdaterte loggfilene fra              
+  kravkontrollen mot sensorveiledningen.Opprett én dokumentasjons-PR, kjør      
+  nødvendige kontroller og CI, og stopp før fletting for min godkjenning.Ikke   
+  legg kommentarer på gamle PR-er. Bevar historikk og personvern.Planlegg etter 
+  8. desember 2026 som intern arbeidsfrist (ikke bekreftet offisiell            
+  frist).Ikke start Epic 3 ennå. Arbeid selvstendig og gi én kort status.       
+
+  Pushed to docs/kravkontroll-sensorveiledningen, created PR #60, ran 3 shell commands (ctrl+o to expand)
+
+⏺ PR #60 er åpnet og CI er grønn. Jeg har stoppet før fletting og venter på din
+  godkjenning.
+
+  - Commit og PR: Commit 2d89baf på grenen docs/kravkontroll-sensorveiledningen
+    inneholder nøyaktig de fire loggfilene: QA-loggen, arbeidsloggen, issues.md
+    og sesjonsloggen. PR-en er
+    https://github.com/IBE160-2026/G40-lyamouri/pull/60.
+  - Kontroller:
+    - ruff check og ruff format --check er rene, og git diff --check er ren.
+    - Skanningen av de tilføyde linjene fant ingen lokale stier, private
+      e-poster, nøkler eller tokens.
+    - CI («Tests and Ruff») bestod på 1 minutt og 8 sekunder.
+    - Jeg kjørte ikke pytest lokalt, fordi Docker ikke var startet. CI dekker
+      den.
+    - PR-en er MERGEABLE og CLEAN.
+  - Din beslutning om fristen: 8. desember er ført som intern arbeidsfrist, ikke
+    bekreftet offisiell frist. Det står i QA-loggen, sesjonsloggen og
+    arbeidsloggen. Punktet om å bekrefte den offisielle datoen mot Canvas står
+    fortsatt åpent i issues.md.
+  - Gamle PR-er: Jeg la ingen kommentarer på #54 eller #58. Punktet står åpent i
+    issues.md.
+  - PDF-en: Den er ikke committet. Den er ekskludert lokalt i .git/info/exclude,
+    og referansen med SHA-256 står i QA-loggen.
+  - Epic 3: Ikke startet.
+
+  Si fra når jeg skal flette PR #60. Jeg kontrollerer da CI på nytt og logger
+  flettingen først.
+
+✻ Crunched for 2m 13s · done 5:42 PM
+
+※ recap: Vi har kontrollert prosjektet mot den originale sensorveiledningen før Epic 3, og dokumentasjons-PR #60 med funnene er åpnet med grønn CI. Neste steg er at du godkjenner flettingen, så kontrollerer jeg CI på nytt og logger den.
+
+❯ Jeg godkjenner fletting av PR #60.Kontroller at siste CI fortsatt er grønn og 
+  at PR-en er uten konflikter. Flett PR-en, kontroller grønn CI på main,        
+  synkroniser lokal main og bekreft rent arbeidsområde.Bevar dokumentasjonen og 
+  alle historiske avvik. Ikke start neste story ennå.Gi én kort                 
+  sluttbekreftelse.                                                             
+
+  Merged PR #60, ran 2 shell commands (ctrl+o to expand)
+⏺ PR #60 er flettet til main, og CI på main er grønn.
+
+  - Før fletting: CI på PR-ens siste commit (2d89baf) var fortsatt grønn. PR-en
+    var MERGEABLE og CLEAN, og main var uendret siden grenen ble laget.
+  - Fletting: Jeg flettet med en vanlig flettecommit, 7a5da87. Commit 2d89baf og
+    hele historikken er bevart.
+  - CI på main: Kjøringen på 7a5da87 ble success.
+  - Lokalt: Lokal main er synkronisert med origin/main og har et rent
+    arbeidsområde. Den lokale grenen docs/kravkontroll-sensorveiledningen ligger
+    igjen, og jeg har ikke slettet den.
+  - Dokumentasjon: Kravkontrollen, funnene, de historiske avvikene og de åpne
+    punktene i issues.md ligger uendret på main. PDF-en er fortsatt bare lokal
+    og er ikke versjonert.
+  - Neste story: Epic 3 er ikke startet. Si fra når jeg skal begynne på story
+    3.1.
+
+✻ Churned for 1m 39s · done 5:50 PM
+
+※ recap: Målet er å få Prognose klar for innlevering, og kravkontrollen mot sensorveiledningen er nå ferdig og flettet til main med grønn CI. Neste handling er at du sier fra når jeg skal starte story 3.1 i Epic 3.
+
+❯ Start story 3.1 fra oppdatert main. Følg hele BMAD-arbeidsflyten.Les først    
+  den originale sensorveiledningen (PDF lokalt i docs), begge                   
+  lærertilbakemeldingene, Product Brief, PRD, epics.md og relevante             
+  prosjektkrav.Arbeid selvstendig gjennom planlegging, implementering,          
+  automatiske tester og BMAD Code Review. Prioriter kvalitet og                 
+  kravoppfyllelse. Ikke gjenta allerede dokumenterte kontroller uten            
+  grunn.Dokumenter fortløpende alle viktige KI-prompter, beslutninger,          
+  iterasjoner, tester, review-funn og rettelser i KI-styringslogg, arbeidslogg, 
+  QA-logg, sesjonslogg, spesifikasjon og øvrige relevante filer. Oppdater       
+  README.md ved behov.Bevar historikk og personvern. Ikke legg lærerens PDF på  
+  offentlig GitHub. Unngå unødvendige underagenter, dobbeltarbeid og små        
+  avbrudd.Bruk 8. desember som intern arbeidsfrist, ikke som bekreftet          
+  offisiell frist.Gi én kort samlet rapport når storyen er implementert, testet 
+  og gjennomgått. Stopp før commit, push og PR for min godkjenning. Ikke start  
+  neste story.                                                                  
+
+⏺ Skill(bmad-build)
+  ⎿  Successfully loaded skill
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg er i trinn 1 av bmad-build for story 3.1. Grenen er opprettet, og nå leser
+  jeg kravene (FR-20/22, AD-9–11, UX, Message Catalogue) og dagens kode.
+
+  Searched for 1 pattern, read 1 file, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Jeg leser fortsatt kravgrunnlaget (UX og arkitektur for Innstillinger) før jeg
+  skriver spesifikasjonen. Ingen kode er endret ennå.
+
+  Searched for 1 pattern, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Docker er oppe, og utgangspunktet på main er 1514 bestått. Jeg leser nå
+  CSS-mønstrene, de eksisterende testene for innstillingslinjen og
+  isolasjonstesten.
+
+  Read 2 files, ran 11 shell commands (ctrl+o to expand)
+
+⏺ Spesifikasjonen er skrevet og sprintstatusen satt til in-progress. Nå begynner
+  jeg implementeringen, først teksten og skjemalogikken.
+
+  Searched for 1 pattern, ran 13 shell commands (ctrl+o to expand)
+
+⏺ Nå skriver jeg testene: først parseren (uten database), så sidetestene.
+
+  Read 2 files, ran 15 shell commands (ctrl+o to expand)
+
+⏺ Skjemaet ser riktig ut og ingen side ruller sidelengs. Jeg retter ett
+  avstandsproblem (feltet «Uvanlige uker» ligger for tett på forrige felt) og
+  går videre til dokumentene.
+
+  Read 1 file, ran 9 shell commands (ctrl+o to expand)
+
+⏺ 3 background agents launched (↓ to manage)
+   ├ Blind Hunter review
+   ├ Edge Case Hunter review
+   └ Verification Gap review
+
+⏺ Tre skrivebeskyttede review-agenter kjører nå (Blind Hunter, Edge Case Hunter
+  og Verification Gap). Jeg venter på resultatene før jeg triagerer, og rører
+  ikke kode eller spesifikasjon imens.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Review-agentene kjører i bakgrunnen. Jeg fortsetter med triage og
+  dokumentasjon så snart alle tre har levert.
+
+✻ Worked for 17m 38s · done 6:13 PM
+
+› Message from general-purpose
+  Finding floor: the diff is 73,271 bytes, about 71.6 kB. N =
+  min(floor(sqrt(71.6) + 1), 10) = min(floor(9.46), 10) = 9. I list 10 findings.
+
+  - **29 to 32 digit numbers crash the form with a 500.** `parse_number` allows
+  up to `MAX_NUMBER_LENGTH` (32) characters, and `clean_setting` then runs
+  `value % 1` (and `value * 10` for the smoothing factor). `Decimal` uses 28
+  digits of precision, so a number longer than that raises
+  `decimal.InvalidOperation`, which is not a `ValidationError`. I ran
+  `Decimal('9'*32) % 1` and it raised `InvalidOperation`. The tests only cover
+  200 digits and `MAX_NUMBER_LENGTH + 1` digits, both of which the length check
+  catches first. Fix: lower the limit to something like 10 characters, or
+  compare the value to the range before the decimal check, or catch
+  `InvalidOperation`. Add tests for lengths 29 to 32.
+
+  - **The unused field is still validated and saved on the server, and its error
+  can be unfixable.** `SettingsForm` checks any number field that is sent,
+  whatever the chosen method. `settings_form_context` shows the saved value in a
+  disabled field, not what was typed, and still shows the error text for the
+  typed value. So a stale or scripted POST can show «Vindu må være mellom…»
+  above a disabled field that shows a valid saved number, and the user cannot
+  edit it. Either ignore the fields the chosen method does not use, or don't
+  treat their errors as user-fixable. There is no test for sending `window=99`
+  together with `method=exponential_smoothing`.
+
+  - **The page has no way to reach it except the bar button, but the test
+  docstring says "the menu item's name".** `base.html` has no Innstillinger
+  entry in `Hovedmeny`, and `header_context` does not mark it as current. The
+  docstring of `test_the_page_opens_on_its_own_and_starts_with_the_scope_note`
+  ("a title that is the menu item's name") therefore describes something that
+  doesn't exist. Either add the nav entry (with `aria-current` when `current ==
+  "settings"`) or correct the docstring and any spec reference to it.
+
+  - **The scope sentence appears twice on the settings page.** The bar already
+  renders «Endringen gjelder alle produkter i bedriften.», and `settings.html`
+  renders the same text again as `.settings-scope`. Screen-reader users hear it
+  twice. Show it once, or drop the bar's note on this page.
+
+  - **Nothing confirms a successful save.** A valid POST redirects silently. The
+  only sign is that the bar values change, and that is invisible if the user
+  saved nothing new. There is no flash message and no test or spec note on
+  whether UX-DR38 or the catalogue requires one. A save that changes nothing
+  looks the same as a save that failed.
+
+  - **Refused forms have no focus management or error summary.** Errors are
+  `role="alert"` paragraphs rendered with the page, which most screen readers do
+  not announce on load. Focus is not moved to the first invalid field or to an
+  error summary. With several errors on a long form, keyboard and screen-reader
+  users must hunt for them. Add `autofocus` on the first invalid field or a
+  summary linking to the fields, and test it.
+
+  - **The redirect target is not checked against real products.** `return_path`
+  accepts any path that resolves to the `product` URL name, so
+  `/produkter/99999/` or any unknown product number is accepted. After «Lagre»
+  or «Avbryt» the user lands on a 404. The fragment (`#…`) is also accepted and
+  the query string is not validated. Check that the product exists for this
+  company, or fall back to the overview.
+
+  - **`test_the_script_hooks_are_on_the_page` is weaker than its docstring.** It
+  claims to check "each with its note" but asserts only `data-settings-form`,
+  two `data-method-choice` and the two `data-used-by` values. `app.js` also
+  depends on `.field-unused`, an `input` inside each `[data-used-by]` wrapper,
+  `input.dataset.describedby` and the note's `id`. Those are exercised only
+  against a hand-built fake DOM, so a template rename would pass both tests.
+  Also, `test_every_hook_that_the_script_finds_is_on_the_rendered_page` now
+  skips `SETTINGS_HOOKS` for every page, so a hook typo on the real settings
+  page is caught only by the three assertions above.
+
+  - **`app.js` has no guard and no live-region update.**
+  `field.querySelector("input")` and `input.dataset.describedby.split(" ")`
+  throw if the template drifts, and the exception stops the loop, leaving fields
+  in a mixed state. When a field is disabled or enabled and its «Ikke i bruk»
+  note is shown or hidden, nothing is announced. There is no `aria-live` or
+  similar, so screen-reader users don't learn that the other field changed.
+  `aria-invalid` and the error paragraph are not cleared when the method changes
+  either.
+
+  - **No-JS method change takes two saves, and nothing on the page says so.**
+  The comment in `app.js` and the tests admit that without the script a method
+  change leaves the new method's field disabled, so it takes two saves. The page
+  shows no hint for this. A user who changes the method and saves gets the new
+  method with the old (possibly default) value of its setting and no
+  explanation. At minimum add a `<noscript>` note, or render both fields enabled
+  and let the server ignore the unused one.
+
+  - **Smaller gaps in `settings_form_context` and `save_settings`.**
+  `settings_form_context` rebuilds the radio state and the field list from
+  `post` with a lot of duplicated branching, instead of reusing the bound
+  `SettingsForm`. This duplicates the validation rules (method in `METHODS`,
+  unusual in the two tokens). `save_settings` does `update_or_create` without a
+  transaction, a model-level validator or a DB constraint, so ranges are
+  enforced only in this one form (AD-9 risk if another writer such as admin or
+  import is added). `NOT_A_NUMBER` says «Skriv et tall, for eksempel 10 eller
+  0,3», which is misleading for the window and the percentages, since «0,3»
+  would be refused by them with another message.
+
+⏺ Blind Hunter har levert. Jeg venter på Edge Case Hunter og Verification Gap
+  før jeg triagerer alle funnene samlet.
+
+✻ Sautéed for 1s · done 6:14 PM
+
+⏺ Agent "Blind Hunter review" finished · 54s
+
+› Message from general-purpose
+  [
+  {"location":"src/web/forms.py:94-105
+  (clean_setting)","trigger_condition":"Numeric text of 29-32 digits (within
+  MAX_NUMBER_LENGTH) reaches `value % 1` or `(value * 10) %
+  1`","guard_snippet":"catch decimal.InvalidOperation around the remainder
+  checks, or lower MAX_NUMBER_LENGTH to 20 (confirmed: Decimal('9'*29) % 1
+  raises InvalidOperation)","potential_consequence":"Unhandled InvalidOperation
+  gives an HTTP 500 on POST instead of the refusal text."},
+  {"location":"src/web/forms.py:99-101","trigger_condition":"Smoothing factor
+  with a nonzero digit past the 28-digit decimal context, e.g.
+  0,30000000000000000000000000001","guard_snippet":"use
+  `value.as_tuple().exponent` / quantize under `decimal.localcontext(prec=64)`,
+  or compare `value !=
+  value.quantize(Decimal('0.1'))`","potential_consequence":"Product rounds to 28
+  digits, so (value*10)%1 is 0 and a non-one-decimal value is silently accepted
+  as 0,3."},
+  {"location":"src/web/views.py:459","trigger_condition":"raw `fra` or `next`
+  has a scheme and a malformed netloc, e.g. `http://[` or
+  `http://a℀b/`","guard_snippet":"try: parts = urlsplit(raw) except ValueError:
+  return overview","potential_consequence":"urlsplit raises ValueError
+  (confirmed), so GET ?fra=http://[ and POST next=http://[ return a 500."},
+  {"location":"src/web/views.py:462-466 (return_path)","trigger_condition":"Path
+  matches the `product` route but names a product that does not exist for this
+  company","guard_snippet":"check the product number against the company's
+  products, or accept that Avbryt/redirect lands on a
+  404","potential_consequence":"After a valid save, redirect or Avbryt leads to
+  a 404 page."},
+  {"location":"src/web/views.py:466","trigger_condition":"Allowed path carries a
+  fragment or an odd query (`#x`, non-UTF-8 percent bytes) in
+  raw","guard_snippet":"return parts.path + ('?' + parts.query if parts.query
+  else '')","potential_consequence":"Raw string with fragment and unvalidated
+  query is echoed into Location and into the Avbryt href."},
+  {"location":"src/web/views.py:503-519
+  (settings_form_context)","trigger_condition":"Crafted POST sends a bad value
+  for a field disabled under the chosen method","guard_snippet":"validate only
+  fields that are enabled for the posted method, or show the error with the
+  typed value on an enabled field","potential_consequence":"Error shows above a
+  greyed-out field that displays the saved value, not the refused one, so the
+  user cannot fix it."},
+  {"location":"src/web/views.py:471-478
+  (settings_values)","trigger_condition":"Saved smoothing factor has more
+  precision than one decimal, or a method value not in
+  METHOD_OPTIONS","guard_snippet":"show the exact saved value, or leave the
+  radio group unchecked and force a choice","potential_consequence":"An
+  unchanged Save silently rewrites the rounded value, or no method radio is
+  checked."},
+  {"location":"src/web/static/web/app.js:361-382","trigger_condition":"Browser
+  restores form state (back/forward, Firefox form restore) after applyMethod has
+  run","guard_snippet":"window.addEventListener('pageshow',
+  applyMethod)","potential_consequence":"Restored radio choice can disagree with
+  the disabled field and note, so a field the chosen method uses stays disabled
+  and is not sent."},
+  {"location":"src/web/static/web/app.js:371","trigger_condition":"A
+  [data-used-by] field has no data-describedby attribute or no
+  input","guard_snippet":"const tokens = (input.dataset.describedby ||
+  '').split(' ').filter(Boolean)","potential_consequence":"TypeError aborts the
+  toggle, leaving fields in the wrong enabled state."},
+  {"location":"src/web/forms.py:122-127
+  (SettingsForm)","trigger_condition":"Spec claims any field the POST does not
+  send keeps its saved value; method and unusual_weeks missing are refused
+  instead","guard_snippet":"clean_method/clean_unusual_weeks reject None with
+  UNKNOWN_CHOICE; only the four number fields keep the saved
+  value","potential_consequence":"A client that omits the radios gets an error,
+  contradicting the general claim (the matrix row for method says
+  refused).","kind":"claim","confidence":"low"},
+  {"location":"tests/ (diff scope)","trigger_condition":"Code Map lists
+  tests/test_isolation.py among the tests to extend with the two-account check
+  of /innstillinger/","guard_snippet":"the diff does not touch
+  tests/test_isolation.py; the check is only in
+  tests/test_settings_page.py::test_a_company_reads_and_changes_only_its_own_set
+  tings","potential_consequence":"If the isolation suite enumerates routes by
+  file, /innstillinger/ is not covered
+  there.","kind":"claim","confidence":"low"},
+  {"location":"src/web/queries.py:166-179
+  (save_settings)","trigger_condition":"Code Map says `save_settings(company,
+  values)`; the function takes method, unusual_weeks_included and
+  **numbers","guard_snippet":"signature is save_settings(company, method,
+  unusual_weeks_included, **numbers)","potential_consequence":"A caller who
+  followed the spec's signature gets a
+  TypeError.","kind":"claim","confidence":"low"}
+  ]
+
+⏺ Edge Case Hunter har også levert. Jeg venter på Verification Gap.
+
+✻ Churned for 0s · done 6:14 PM
+
+⏺ Agent "Edge Case Hunter review" finished · 1m 16s
+
+⏺ Agent "Verification Gap review" finished · 1m 17s
+
+› Message from general-purpose
+  Note on input: the path in the request
+  (`.../-Users-<bruker>/G40-lyamouri/...`) does not exist. The same file is
+  at `/private/tmp/claude-<uid>/-Users-<bruker>-G40-lyamouri/7f8329ed-77f2-4
+  964-8e99-d5d77b503d6e/scratchpad/story31.diff`, with a hyphen where the
+  request has a slash. I assumed that was the intended content and read all 1887
+  lines of it. I also read the repo's current files, read-only.
+
+  ### Template-to-script contract `data-describedby` / `.field-unused` is only
+  verified against a fake DOM
+
+  - **Changed surface:** `src/web/static/web/app.js:169-176` reads
+  `input.dataset.describedby.split(" ")` and sets `aria-describedby`. The page
+  must therefore render `data-describedby="..."` on each number input, in
+  `src/web/templates/web/settings.html` (the number-field `<input>`, diff line
+  817).
+  - **Impacted consumer or site:** the method-switch script on Innstillinger,
+  which enables and disables the window and the smoothing factor before saving
+  (AD-11, D-4).
+  - **Existing test evidence (Broken-verification gap):**
+    - `tests/test_settings_page.py`
+  `test_the_script_enables_the_setting_the_chosen_method_uses_before_saving`
+  (diff line 1850) runs the real `app.js` against a hand-built fake form. The
+  fake input has `dataset: { describedby: name + "-range" }` (diff line 1804).
+    - `test_the_script_hooks_are_on_the_page` (diff line 1727) checks only
+  `data-settings-form`, two `data-method-choice` and the two `data-used-by`
+  values.
+    - The real-page tests read `aria-describedby`, `id`, `value`, `inputmode`
+  and the `field-unused` notes (the regexes at diff lines 1252-1272).
+    - `grep -rn "data-describedby\|describedby" tests/
+  src/web/static/web/app.js` finds `data-describedby` in no test. The only
+  `describedby` hits in tests are the fake DOM and the `aria-describedby`
+  assertions.
+  - **Missing verification:** an assertion on the rendered Innstillinger page
+  that each number input carries `data-describedby`, that it holds the `-range`
+  id, and that the `.field-unused` note sits inside the same `[data-used-by]`
+  wrapper as the input. Better still, run the real script against the rendered
+  HTML instead of the fake.
+  - **Demonstration:** rename or drop `data-describedby` in `settings.html`, or
+  move the `.field-unused` note outside the `[data-used-by]` wrapper. In a
+  browser, `applyMethod()` throws a TypeError on `undefined.split` as soon as
+  the page loads. Nothing then enables the other method's field before saving,
+  so the "method and its setting in one POST" enhancement is dead. Every test I
+  read would still pass:
+    - the Django tests never look at the attribute;
+    - the node test supplies its own `dataset`;
+    - `test_the_script_hooks_are_on_the_page` checks only the three hooks.
+  - **Consequence:** the progressive enhancement can break silently. Users who
+  change the method then need two saves, and the browser console shows a script
+  error.
+  - **Disposition:** `patch`. Add to `tests/test_settings_page.py` a page test
+  asserting `data-describedby="window-range"` and
+  `data-describedby="smoothing_factor-range"` on the inputs, and that
+  `.field-unused` is inside the `data-used-by` wrapper.
+
+  ### The settings bar and header on Innstillinger itself are not read by any
+  test
+
+  - **Changed surface:** `src/web/company_data.py` (`HeaderData`,
+  `load_header_data`, diff lines 19-44), used by `src/web/views.py`
+  `settings_page` (`header_context(company, "settings", header)`). The page now
+  renders the app header (company name and latest week) and the settings bar
+  from `base.html`.
+  - **Impacted consumer or site:** the header and bar on `/innstillinger/`, on a
+  GET and on a refused POST. The `settings_page` docstring promises that on a
+  refused POST "the saved settings and the settings bar stay as they were."
+  - **Existing test evidence (Regression gap):**
+    - `tests/test_settings_bar.py` and `tests/test_product_overview.py` read the
+  bar and header only on `/produkter/` and `/produkter/<n>/`.
+    - `tests/test_isolation.py:271` checks the header week text only on
+  `/produkter/`.
+    - In `tests/test_settings_page.py`, the saved-values test and the
+  refused-value test read only the form fields and the error. The bar is read
+  only from `/produkter/` (diff line 1301).
+    - `grep -rn "innstillinger/" tests` outside `test_settings_page.py` finds
+  only `test_settings_bar.py:113`, which is the button href on the other pages.
+    - `grep "load_header_data\|HeaderData"` finds only the definition and the
+  one call in `views.py`. No test runs it directly.
+    - No test asserts "Innstillinger i bruk" or "siste registrerte uke" in a
+  response from `/innstillinger/`.
+  - **Missing verification:** a GET of `/innstillinger/` for a company with a
+  non-default settings row, asserting the bar values, the header week text and
+  the absence of the "Endre innstillinger" button. A POST with one refused
+  field, asserting the bar still shows the saved values and not the typed ones.
+  A company with no sales weeks, asserting no week text.
+  - **Demonstration:**
+    - Make `load_header_data` return `ForecastSettings()` defaults or
+  `latest_week=None`.
+    - Or make `settings_page` build the header from the posted values.
+    - The settings page then shows a wrong bar and header, and no test fails.
+  - **Consequence:** the page where users change settings can show settings or a
+  data week different from the ones in use, which is exactly what the bar
+  exists to prevent (UX-DR14, UX-DR15).
+  - **Disposition:** `patch`. Add the three assertions to
+  `tests/test_settings_page.py`.
+
+  ### The button's `fra` link is verified only for paths without a query string
+
+  - **Changed surface:** `src/web/templates/web/_settings_bar.html:6` builds
+  `?fra={{ request.get_full_path|urlencode:'' }}`, so it keeps the query (for
+  example the search `?sok=`) on the overview.
+  - **Impacted consumer or site:** the "Endre innstillinger" link on
+  `/produkter/?sok=...`, and the round trip back through `return_path`
+  (`views.py`) to the same search.
+  - **Existing test evidence (Regression gap):**
+    - `tests/test_settings_bar.py:113` (diff line 648) checks the href only for
+  `("/produkter/", "/produkter/10001/")`. Neither has a query, so
+  `get_full_path` and `path` give the same value.
+    - `return_path` keeping a query is tested only by feeding it
+  `next=/produkter/?sok=hammer` directly (diff line 1571). No test follows a
+  link generated from a page that has a query.
+    - `grep "fra=\|get_full_path"` in `tests/` and `src/` finds no other test.
+  - **Missing verification:** a GET of `/produkter/?sok=hammer` whose bar href
+  equals `/innstillinger/?fra=` plus `quote("/produkter/?sok=hammer", safe="")`.
+  Ideally also following it through a valid POST and asserting the redirect is
+  `/produkter/?sok=hammer`.
+  - **Demonstration:** change the template to `request.path`. Every test I read
+  still passes, because the tested paths have no query. A user who searched,
+  pressed the button and saved lands on the unfiltered overview.
+  - **Consequence:** the return-to-origin behaviour (AD-10) silently drops the
+  search state.
+  - **Disposition:** `patch`. Add a parametrized query-string case to
+  `tests/test_settings_bar.py` next to the existing href assertion.
+
+  ## Other findings
+
+  - None beyond the gaps above. The server-side parsing, ranges, redirect
+  allow-list, CSRF, isolation, cache headers, disabled-field behaviour and
+  saved-value redisplay are asserted by running tests that observe the changed
+  output.
+  - `test_the_script_enables_the_setting_the_chosen_method_uses_before_saving`
+  is skipped when `node` is absent and `CI` is unset. That matches the `skipif`
+  pattern the repo already uses. I did not check whether CI actually has node.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Reviewerne rørte ikke prosjektfilene. To av funnene er bekreftet som reelle
+  500-feil (tall på 29–32 sifre og http://[ i next). Jeg retter dem og de andre
+  reelle funnene.
+  Read 1 file, ran 19 shell commands (ctrl+o to expand)
+
+⏺ Story 3.1 er implementert, testet og gjennomgått. Alt ligger ukommittert på
+  grenen story/3-1-change-the-company-settings-on-the-settings-page, og jeg har
+  ikke committet, pushet eller åpnet noen PR. Neste story er ikke startet.
+
+  Hva som er bygd
+  - Innstillingssiden: /innstillinger/ har ett felt per innstilling i FR-20, og
+    knappen «Endre innstillinger» står i innstillingslinjen.
+  - Verdier og lagring: Grensene leses fra forecasting/settings.py. Tallfeltene
+    tar både komma og punktum. Feil vises over feltet med teksten fra
+    meldingskatalogen, og da lagres ingenting. Innstillingene lagres per
+    bedrift.
+  - Skriptet: app.js slår på feltet som den valgte metoden bruker før lagring.
+    Uten skript tar en endring av metode to lagringer, som D-4 sier.
+  - Status: FR-20 og FR-22 er bygd. FR-21 er delvis bygd, fordi bekreftelsen med
+    gammel og ny verdi kommer i story 3.2 og bryteren under diagrammet i story
+    3.3.
+
+  Tester og kontroller
+  - 1701 tester består (1514 før storyen), og Ruff, formatering og
+    makemigrations --check er rene.
+  - I hodeløs Chrome ruller ingen side sidelengs ved 1366, 820, 390 og 320 px.
+    Den avviste skjemasiden med autofocus ga ikke måleresultat i verktøyet; den
+    samme siden uten attributtet er målt rent ved 390 og 320 px.
+
+  BMAD Code Review
+  - Tre skrivebeskyttede underagenter ga 20 funn. 12 er rettet, 7 er avvist med
+    begrunnelse (blant annet bekreftelsen, som er story 3.2), og 1 er utsatt til
+    deferred-work.md.
+  - To funn ga feilside og er bekreftet: tall på 29–32 sifre, og adressen
+    http://[ i fra eller next. Begge er rettet med tester.
+  - Et tall som ble stående i feltet til metoden som ikke er valgt, ble
+    tidligere avvist over et grått felt. Det ignoreres nå.
+
+  Dokumentasjon
+  - Oppdatert: spesifikasjon med Review Triage Log, epic-3-context.md,
+    EXPERIENCE.md (tre nye rader i meldingskatalogen), README, statustabell og
+    sprintstatus (review).
+  - Ført: arbeidslogg, QA-logg, KI-styringslogg (#54), deferred-work.md,
+    issues.md og sesjonsloggen 962-…-story-3-1-innstillingssiden.md.
+  - Personvernskanningen av endringene fant ingenting. Lærerens PDF er ikke i
+    Git, og 8. desember er brukt som intern frist.
+
+  Gjenstår hos deg
+  - Godkjenne commit, push og PR. PR-kommentaren fra review skal inn etterpå.
+  - Kontroll i Safari på Mac og iPhone 13, håndsjekk av skriptet i en ekte
+    nettleser og VoiceOver.
+  - Sesjonseksporten med /export. Jeg maskerer den etterpå.
+  - Kontrasten av det grå feltet og feilraden er ikke målt med verktøy.
+  - Innstillingslinjen er nå 49 px høy ved 1366 px (var 38 px), og FR-25 er ikke
+    målt på nytt.
+
+✻ Cooked for 25m 45s · done 6:21 PM
+
+※ recap: Målet er å bygge Epic 3 på main, og story 3.1 (innstillingssiden) er implementert, testet og gjennomgått, men ligger ukommittert på sin gren. Neste steg er at du godkjenner commit, push og PR for story 3.1.
+
+❯ Aktiver midlertidig lokal tilgang fra iPhone via 192.168.x.x:8000, uten    
+  permanente kodeendringer eller svekkelse av sikkerheten.                      
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Background command "export PATH="$HOME/.docker/bin:$PATH"; unset DATABASE_URL;
+PROGNOSE_LAN_HOST=192.168.x.x uv run python src/manage.py runserver
+192.168.x.x:8000 --insecure --noreload" failed with exit code 1
+
+⏺ iPhone-tilgangen er ikke aktivert ennå. Port 8000 på 192.168.x.x er opptatt
+  av en annen runserver som ikke er min.
+
+  - Hva som står i veien: Den kjører med --noreload, ble startet 19:06 i et
+    terminalvindu hos deg (PID 77446), og er startet uten PROGNOSE_LAN_HOST.
+    Derfor svarer den 400 DisallowedHost på alle forespørsler fra adressen, og
+    iPhonen får samme feil.
+  - Det jeg prøvde: Å stoppe den prosessen ble nektet av tillatelsessystemet, og
+    jeg har ikke gått rundt nektelsen. Den nye serveren med
+    PROGNOSE_LAN_HOST=192.168.x.x startet ikke, fordi porten er opptatt.
+    Ingen kode, innstilling eller fil er endret.
+  - Adressen: 192.168.x.x er Macens egen adresse og er en privat adresse, så
+    README-oppsettet godtar den.
+
+  Velg ett av disse:
+
+  1. Du stopper den gamle serveren. Skriv ! kill 77446 77445 her, eller trykk
+     Ctrl+C i terminalen der den kjører. Si fra, så starter jeg den nye med
+     PROGNOSE_LAN_HOST=192.168.x.x uv run python src/manage.py runserver 
+     192.168.x.x:8000 --insecure --noreload. Den binder bare til den ene
+     adressen, ikke 0.0.0.0 som README-eksempelet.
+  2. Jeg bruker en annen port, for eksempel 8001, og du åpner
+     http://192.168.x.x:8001/ på iPhonen. Den gamle serveren blir da stående
+     på 8000.
+
+  Sikkerhet og opprydding:
+  - Appen bruker vanlig HTTP, så passordet og øktinformasjonskapselen går
+    ukryptert over nettverket. Bruk bare et privat nettverk du stoler på.
+  - Testpassordene er offentlige og gjelder bare testdataene.
+  - Serveren bruker den vanlige lokale databasen. Innstillinger du endrer fra
+    iPhonen lagres der og kan nullstilles med load_seed --reset.
+  - Når testen er ferdig, stopper jeg serveren.
+
+✻ Worked for 39s · done 7:09 PM
+
+❯ Velg alternativ 2. Start serveren på port 8001 med midlertidig LAN-tilgang,   
+  uten permanente kodeendringer.                                                
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Serveren kjører nå på http://192.168.x.x:8001/, og innloggingssiden svarer
+  200 fra den adressen.
+
+  - LAN-tilgang: Serveren startet med PROGNOSE_LAN_HOST=192.168.x.x og binder
+    bare til den ene adressen, ikke 0.0.0.0. Det er satt som miljøvariabel for
+    denne ene kjøringen, ikke i kode eller filer.
+  - Sikkerheten er ikke svekket: En forespørsel med Host: evil.example får 400,
+    og /innstillinger/ uten innlogging sendes til innloggingssiden.
+    Feilsøkingsmodus er av, og databasen svarer fortsatt bare på 127.0.0.1.
+  - Gamle serveren: Den på port 8000 er urørt og gir fortsatt 400 på
+    LAN-adressen.
+  - Ingen permanente endringer: Ingen kode, innstilling eller fil er endret for
+    dette. Endringene i arbeidskopien er story 3.1.
+
+  Åpne http://192.168.x.x:8001/ i Safari på iPhonen og logg inn som 1001 /
+  testbedrift-a eller 1002 / testbedrift-b. Nettverket må være privat og et du
+  stoler på, siden passordet og økten går ukryptert over HTTP.
+
+  Serveren bruker den vanlige lokale databasen, så innstillinger du endrer fra
+  iPhonen lagres der. De kan nullstilles med uv run python src/manage.py 
+  load_seed --reset.
+
+  Meld fra når testen er ferdig, så stopper jeg serveren på 8001.
+
+✻ Cogitated for 19s · done 7:11 PM
+
+※ recap: Målet er å få story 3.1 (innstillingssiden) godkjent og testet før Epic 3 fortsetter, og akkurat nå kjører en midlertidig server på 192.168.x.x:8001 for iPhone-testen. Neste steg er at du tester i Safari og melder fra, så stopper jeg serveren.
+
+❯ Manuelle tester i Safari på Mac og iPhone 13 er bestått, inkludert            
+  tastaturnavigasjon på Mac, mobilvisning og lagring. Stopp serveren på port    
+  8001, dokumenter resultatene og kontroller om alle BMAD-, lærer- og           
+  sensorkrav for Story 3.1 er oppfylt. Ikke gjenta beståtte tester. Rapporter   
+  kun det som eventuelt gjenstår før avslutning.                                
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Background command "export PATH="$HOME/.docker/bin:$PATH"; unset DATABASE_URL;
+lsof -iTCP:8001 -sTCP:LISTEN -n -P | tail -1; PROGNOSE_LAN_HOST=192.168.x.x
+uv run python src/manage.py runserver 192.168.x.x:8001 --insecure --noreload"
+failed with exit code 143
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Serveren på port 8001 er stoppet, og ingen lyttere er igjen på porten.
+  Resultatene og kravkontrollen er ført i QA-loggen og issues.md, og
+  sesjonsloggen er oppdatert. Ingenting er committet, pushet eller åpnet som PR.
+
+  Kravkontrollen viser at alle akseptkriterier i story 3.1 er oppfylt, med en
+  test per kriterium. DR-7-reglene er også oppfylt, bortsett fra CI og PR, som
+  venter på commit.
+
+  Gjenstår før avslutning
+  1. Commit, push og PR: Venter på din godkjenning. CI kjører først på PR-en.
+     Deretter kommer BMAD Code Review-kommentaren i PR-en, med funn, avgjørelser
+     og commit for hver rettelse.
+  2. Sesjonseksporten: Du kjører /export, og jeg maskerer den og legger den i
+     .logs/mounia-03/sessions/.
+  3. Versjoner og delkontroller: Du meldte bestått i Safari på Mac og iPhone 13,
+     men ikke Safari-, macOS- og iOS-versjonene. Du oppga heller ikke hver
+     delkontroll, så de er ikke ført som bestått:
+     - om feltene ikke zoomer inn på iPhonen
+     - om desimalkomma virker på iOS-tastaturet
+     - om skriptet slår på riktig felt før lagring, og om det tar to lagringer
+       uten skript
+       Meld dem i chatten, så fører jeg dem i QA-loggen.
+  4. VoiceOver, kontrast og FR-25:
+     - VoiceOver er ikke prøvd.
+     - Kontrasten er ikke målt med verktøy.
+     - FR-25 er ikke målt på nytt ved 1366 × 768, siden innstillingslinjen ble
+       49 px høy.
+  5. Story 3.2 og 3.3: FR-21 er delvis bygd. Bekreftelsen med gammel og ny verdi
+     og bryteren under diagrammet kommer der.
+
+  Serveren på port 8000 (PID 77446) er din og kjører fortsatt. Den svarer 400 på
+  LAN-adressen, fordi den er startet uten PROGNOSE_LAN_HOST.
+
+✻ Baked for 52s · done 7:17 PM
+
+❯ Avklar hvilke utestående kontroller som er obligatoriske for Story 3.1 iht.   
+  BMAD, lærerfeedback og sensorveiledning. Utfør selv alle nødvendige           
+  kontroller som kan automatiseres, og dokumenter resultatene. Oppgi kun de     
+  obligatoriske manuelle testene som gjenstår. Ikke gjenta beståtte tester      
+  eller commit/push ennå.                                                       
+
+  Ran 7 shell commands (ctrl+o to expand)
+
+⏺ Alle kontroller som kan automatiseres er kjørt og bestått. Ingenting er
+  committet eller pushet.
+
+  Resultater
+  - Full kjøring: 1702 tester består, og Ruff, formatering og makemigrations 
+    --check er rene. Én ny test er lagt til for skjemaet.
+  - Tilfeldig input (NFR-10): 600 tilfeldige skjemaer ga ingen feilside, bare
+    200 og 302. Lagrede verdier lå alltid innenfor grensene.
+  - Kontrast: Alle par er over WCAG AA, regnet ut fra stilarkets farger. Det
+    laveste er feltkanten på 3,8:1 mot kravet på 3:1.
+  - FR-25 ved 1366 × 768: Mengden, merket og varslene ligger i panelene, som
+    slutter ved 424–542 px av 768 med den nye 49 px høye linjen.
+  - Berøringsmål: Alt er minst 44 px og tallfeltene har 16 px tekst ved 390 og
+    320 px. Radioknappene er 20 px, men labelen er målet (44 px), og ingen side
+    ruller sidelengs.
+  - Personvern og lenker: Ingen treff på personopplysninger, og lenkene i de
+    oppdaterte loggene går til noe som finnes. Lærerens PDF er ikke med.
+
+  Kravene er i docs/qa-logg.md. To punkter i issues.md er lukket (kontrast og
+  FR-25). VoiceOver er merket som ikke obligatorisk for 3.1, siden det hører til
+  story 4.2 og 4.4.
+
+  Obligatoriske manuelle tester som gjenstår for story 3.1
+  1. Håndsjekk av skriptet i Safari: Akseptkriteriet krever at QA-loggen fører
+     den. På /innstillinger/ velger du den andre prognosemetoden og ser at
+     feltet metoden bruker slås på før du lagrer. Lagre så metoden og feltet i
+     én lagring. Du har meldt bestått for lagring, men ikke dette særskilt.
+  2. Versjonene: Meld Safari-, macOS- og iOS-versjonene i chatten, så fører jeg
+     dem i QA-loggen.
+
+  Det øvrige venter på commit: pull request, CI og BMAD Code Review-kommentaren.
+
+✻ Cogitated for 3m 10s · done 7:23 PM
+
+※ recap: Story 3.1 (innstillingssiden) er bygd, testet og gjennomgått, og ligger ukommittert på sin gren. Neste steg er at du håndsjekker i Safari at metodevalget slår på riktig felt før lagring, og melder Safari-, macOS- og iOS-versjonene.
+
+❯ Siste manuelle Safari-test bestått: Glattingsfaktor aktiveres og Vindu        
+  deaktiveres før lagring. Eksponentiell glatting og faktor 0,5 ble lagret med  
+  ett trykk. Testmiljø: macOS 15.6.1 (24G90), Safari 18.6 og iPhone 13 med iOS  
+  27.0.1. Oppdater QA-logg, arbeidslogg, KI-styringslogg, sesjonslogg og        
+  issues.md. Bekreft at Story 3.1 er klar for commit, push og PR. Ikke gjenta   
+  beståtte tester.                                                              
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Story 3.1 er klar for commit, push og PR. Alle obligatoriske kontroller er
+  gjort, og jeg har ikke committet eller pushet noe.
+
+  - Manuell test ført: Håndsjekken av skriptet er bestått. Glattingsfaktor ble
+    slått på og Vindu av før lagring, og eksponentiell glatting med faktor 0,5
+    ble lagret med ett trykk. Testmiljøet er ført som du oppga det: macOS 15.6.1
+    (24G90), Safari 18.6 og iPhone 13 med iOS 27.0.1.
+  - Loggene: QA-loggen har en ny oppføring og en miljøtabell. KI-styringsloggen
+    (#54), arbeidsloggen, spesifikasjonen og sesjonsloggen er oppdatert.
+  - issues.md: Punktet om versjoner og delkontroller er lukket.
+  - Ikke oppgitt: Zoom i tallfeltene og desimalkomma på iOS-tastaturet er ikke
+    ført som bestått. Zoompunktet ligger i story 4.4, som fra story 1.8.
+  - Siste kontroll: Ingen kode er endret siden forrige kjøring, som ga 1702
+    bestått, ren Ruff, ren makemigrations --check og ingen personopplysninger.
+    Serveren på port 8001 er stoppet. Arbeidskopien har bare endringene fra
+    story 3.1.
+
+  Gjenstår etter at du har godkjent
+  1. Commit, push og PR for story 3.1: CI må være grønn før flettingen.
+  2. BMAD Code Review-kommentaren i PR-en: Den skal ha funn, avgjørelser og
+     commit for hver rettelse.
+  3. Sesjonseksporten: Du kjører /export av denne økta, så maskerer jeg den og
+     legger den i .logs/mounia-03/sessions/. Den kommer som egen
+     dokumentasjons-PR, slik som for tidligere stories.
+  4. Senere stories: VoiceOver hører til story 4.2 og 4.4. Bekreftelsen med
+     gammel og ny verdi (FR-21) kommer i story 3.2 og bryteren under diagrammet
+     i story 3.3.
+
+✻ Baked for 32s · done 7:36 PM
+
+❯ Godkjent commit, push og PR for Story 3.1. Fullfør BMAD Code                  
+  Review-kommentaren med funn, avgjørelser og tilhørende commits. Verifiser     
+  grønn CI og oppdater relevante logger. Ikke gjenta beståtte tester. Vent på   
+  min godkjenning før merge, og behold sesjonen for maskert eksport.            
+
+  Pushed to story/3-1-change-the-company-settings-on-the-settings-page, created PR #61, commented on PR #61, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Kommentaren er oppdatert med absolutte lenker. Nå fører jeg commit-hasher,
+  PR-nummer og CI-resultat i loggene.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ PR #61 for story 3.1 er åpnet, og CI er grønn på siste commit. Den er ikke
+  flettet og venter på din godkjenning.
+
+  Commits på grenen
+  - f4d057a: kode, tester og alle rettingene fra reviewen
+  - fc5d56f: spesifikasjon, meldingskatalog, README og statustabell
+  - e14919f: loggene
+  - 74dedfd: loggene oppdatert med hasher og PR-nummer
+
+  CI: Tests and Ruff og Windows-oppsettet bestod på 74dedfd. PR-en er MERGEABLE
+  og CLEAN. Jeg kjørte ikke tester på nytt lokalt.
+
+  BMAD Code Review-kommentaren står i PR #61 med alle 20 funn, beslutning og
+  commit for hvert: 12 rettet, 7 avvist med begrunnelse, 1 utsatt. Rettingene
+  ligger i f4d057a, ikke som én commit per retting. Det er ført åpent i
+  kommentaren og i QA-loggen. Kommentaren hadde først relative lenker som ikke
+  virker i en PR-kommentar, og jeg rettet dem til absolutte.
+
+  Loggene er oppdatert: QA-loggen, KI-styringsloggen (#54), arbeidsloggen,
+  sesjonsloggen og issues.md. Jeg la ingen kommentarer på gamle PR-er.
+
+  Sesjonen er beholdt til den maskerte eksporten. Du kjører /export i denne
+  økta, så maskerer jeg den og legger den i .logs/mounia-03/sessions/ i en egen
+  dokumentasjons-PR.
+
+  Etter flettingen kontrollerer jeg CI på main og avslutter storyen.
+  Spesifikasjonen og sprintstatusen settes da til done.
+✻ Sautéed for 4m 34s · done 7:43 PM
+
+❯ Godkjent merge av PR #61. Verifiser grønn CI på main, oppdater sprintstatus,  
+  spesifikasjon og alle relevante logger. Behold sesjonen til maskert eksport   
+  og dokumentasjons-PR er ferdig. Ikke start Story 3.2.                         
+
+  Merged PR #61, merged PR #61, ran 3 shell commands (ctrl+o to expand)
+
+⏺ PR #61 er flettet, og CI på main er grønn. Avslutningen av story 3.1 er
+  committet lokalt, men ikke pushet.
+
+  Fletting
+  - CI på PR-ens siste commit 74dedfd var grønn, og PR-en var CLEAN uten
+    konflikter.
+  - Jeg flettet med gh pr merge --merge. Flettecommit er b791125, med foreldre
+    74dedfd og 7a5da87.
+  - CI på main (kjøring 46487886986) bestod. Lokal main er synkronisert.
+
+  Oppdatert på grenen docs/story-3-1-avslutning, commit bb74dc0 (ikke pushet)
+  - Spesifikasjonen og sprintstatusen for story 3.1 står på done. Epic 3 står på
+    in-progress.
+  - QA-loggen, KI-styringsloggen (#54), arbeidsloggen, statustabellen,
+    sesjonsloggen og issues.md er oppdatert med merge og CI.
+  - Endringsloggen i EXPERIENCE.md viser nå commit-hashene i stedet for «not yet
+    committed».
+  - Ingen tester er kjørt på nytt.
+
+  Gjenstår
+  1. Push og dokumentasjons-PR for avslutningen: Du godkjenner, så pusher jeg
+     bb74dc0 og åpner PR-en. Den flettes etter grønn CI og din godkjenning.
+  2. Sesjonseksporten: Du kjører /export i denne økta, så maskerer jeg den og
+     legger den i .logs/mounia-03/sessions/. Den kan gå inn i samme
+     dokumentasjons-PR hvis den kommer før PR-en flettes. Sesjonen beholdes til
+     da.
+  3. Senere stories: VoiceOver og zoom i feltene hører til story 4.2 og 4.4.
+     Story 3.2 er ikke startet.
+
+✻ Cooked for 2m 9s · done 7:47 PM
+
+❯ Godkjent fullføring av Story 3.1. Inkluder maskert sesjonseksport og          
+  avslutningsdokumentasjon i samme PR. Gi beskjed når jeg skal kjøre /export.   
+  Godkjent merge dersom CI er grønn og alle krav er oppfylt. Verifiser deretter 
+  grønn CI på main, oppdater alle logger og synkroniser lokal main med ren      
+  arbeidskopi. Rapporter eventuelle avvik. Ikke gjenta beståtte tester, ikke    
+  bruk /clear og ikke start Story 3.2.                                          
+
+⏺ Kjør /export 3-1-2026-11-30.txt nå i denne økta. Filen havner i prosjektroten,
+  /Users/<bruker>/G40-lyamouri/. Si fra når den er laget, så maskerer jeg
+  den og legger den i .logs/mounia-03/sessions/.
+
+  Jeg har ikke pushet noe ennå. Avslutningscommiten bb74dc0 ligger lokalt på
+  docs/story-3-1-avslutning. Når eksporten er maskert og committet, pusher jeg
+  grenen, åpner PR-en og kontrollerer CI. Er CI grønn og alle krav oppfylt,
+  fletter jeg og kontrollerer CI på main. Til slutt oppdaterer jeg loggene,
+  synkroniserer lokal main og rapporterer eventuelle avvik. Jeg bruker ikke
+  /clear og starter ikke story 3.2.
+
+✻ Cooked for 6s · done 7:50 PM
