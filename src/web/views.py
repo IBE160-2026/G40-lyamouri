@@ -25,12 +25,15 @@ from explanation import (
     week,
     worksheet,
 )
+from explanation import settings_change as change_texts
 from explanation import settings_form as settings_texts
 from explanation import trust as trust_texts
 from forecasting import display, trust
 from forecasting import settings as defaults
+from forecasting import settings_change as core_change
 from web import chart, company_data, queries
 from web import search as product_search
+from web import settings_change as pending_change
 from web.forms import LoginForm, SettingsForm
 
 logger = logging.getLogger("django.security.csrf")
@@ -237,6 +240,31 @@ def chart_captions(texts, geometry):
     ]
 
 
+def confirmation_context(request, data, product_number=None):
+    """The confirmation of a settings change at the top of the product area (FR-21,
+    UX-DR37), or nothing. It is shown once: the settings from before the save are taken out
+    of the session by the first page that is read (GET) after it. From a product screen the
+    product's result before and after is compared by the core and worded by `explanation/`
+    (AD-2, AD-4); from a page without a product only the sentence is shown. Nothing but
+    the settings from before the save is kept, so no result is stored."""
+    if request.method != "GET":
+        return {}
+    before = pending_change.take(request.session)
+    if before is None:
+        return {}
+    if product_number is None:
+        text = change_texts.confirmation(
+            core_change.changed_settings(before, data.settings)
+        )
+    else:
+        previous = company_data.result_with(data, product_number, before)
+        change = core_change.describe_settings_change(
+            previous, data.results[product_number]
+        )
+        text = change_texts.confirmation(change.changed, change.values)
+    return {"confirmation": {"sentence": text.sentence, "lines": text.lines}}
+
+
 @login_not_required
 @require_http_methods(["GET", "HEAD", "POST"])
 def login(request):
@@ -288,6 +316,7 @@ def product_overview(request):
         list_context(data, search=product_search.search_text(request.GET.get("sok")))
     )
     context["week"] = week_context(data)
+    context.update(confirmation_context(request, data))
     return render(request, "web/products.html", context)
 
 
@@ -312,6 +341,7 @@ def product_screen(request, product_number):
     context = header_context(company, "products", data)
     context.update(list_context(data, product_number))
     context.update(review_context(data, product_number))
+    context.update(confirmation_context(request, data, product_number))
     context.update(
         {
             "product": product,
@@ -479,6 +509,8 @@ def settings_page(request):
         form = SettingsForm(request.POST)
         if form.is_valid():
             values = form.cleaned_data
+            # The confirmation on the page the user returns to compares with these (FR-21).
+            pending_change.remember(request.session, header.settings)
             queries.save_settings(
                 company,
                 method=values["method"],

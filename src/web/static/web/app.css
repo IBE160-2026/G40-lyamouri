@@ -357,6 +357,29 @@ input[type="search"] {
   font-weight: var(--font-page-title-weight);
 }
 
+/* The confirmation of a settings change (UX-DR37): blue-tint with blue-ink text, 8 × 12 px,
+   at the top of the product area. It is short, so that the order quantity, the label and
+   the warnings of a product stay in view at 1366 × 768 (FR-25). */
+
+.confirmation {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-blue-tint);
+  color: var(--color-blue-ink);
+}
+
+.confirmation p,
+.confirmation ul {
+  margin: 0;
+}
+
+.confirmation ul {
+  margin-top: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
 .note {
   margin-top: var(--space-5);
   color: var(--color-muted);

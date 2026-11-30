@@ -1,5 +1,5 @@
 {% extends "web/base.html" %}
-{# The product overview (FR-2, FR-24; UX-DR7, UX-DR9): the list on the left and «Denne uken» on the right, in the order of the HTML and of Tab, after the skip link «Gå til Denne uken». A company without products keeps one column with the «No products» message, and «Denne uken» is not shown (UX-DR45). #}
+{# The product overview (FR-2, FR-24; UX-DR7, UX-DR9): the list on the left and «Denne uken» on the right, in the order of the HTML and of Tab, after the skip link «Gå til Denne uken». A company without products keeps one column with the «No products» message, and «Denne uken» is not shown (UX-DR45). After a settings change the confirmation stands first in the product area, in both layouts (FR-21, UX-DR37). #}
 {% block title %}Produktoversikt – Prognose{% endblock %}
 {% block body_attrs %}{% if week %} class="has-shell"{% endif %}{% endblock %}
 {% block skip_link %}{% if week %}<a class="skip-link" href="#denne-uken">{{ week.skip_link }}</a>{% endif %}{% endblock %}
@@ -11,11 +11,13 @@
       {% include "web/_product_list.html" with level=3 %}
     </nav>
     <main class="detail" id="denne-uken" aria-labelledby="t-week" tabindex="0">
+      {% include "web/_confirmation.html" %}
       {% include "web/_week.html" %}
     </main>
   </div>
   {% else %}
   <main class="page">
+    {% include "web/_confirmation.html" %}
     <h1 class="list-title">Produktoversikt <span>{{ product_count }}</span></h1>
     <nav class="list-column" aria-label="Produkter">
       {% include "web/_product_list.html" with level=2 %}
