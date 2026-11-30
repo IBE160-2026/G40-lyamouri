@@ -142,3 +142,20 @@ Håndtere avvikene etter story 3.1: dokumentere PR #62 og CI, sjekke sporbarhete
 - Se `issues.md`: modellvalidering (story 8.1 og 4.4), skjermleser og feilsammendrag (story 4.2 og 4.4), og slette de tre grenene som gamle PR-er lenker til etter at lenkene er byttet (brukerens godkjenning).
 - VoiceOver, zoom i feltene og desimaltastaturet på iPhonen (story 4.2 og 4.4); story 3.2 og 3.3 for FR-21.
 
+## 2026-11-30 kl. 23:10 — Mounia-03
+
+### Oppgave
+Avklare resterende avvik: kontrastmåling, desimaltastatur og sensorveiledningen mot gjeldende krav; gjøre BMAD-avviket «én commit per retting» til et læringspunkt og et krav fra story 3.2; beholde grener og historikk; rapportere bare reelle mangler; ikke starte story 3.2.
+
+### Plan
+- Måle kontrast i nettleseren på beregnede stiler, vurdere desimaltastaturet mot kravene, sjekke README mot siden, telle commits per story-PR med `git log`, og føre kriteriet i story 3.2 og loggene i én PR.
+
+### Resultat
+- Kontrasten er målt: ingen par under kravet. Desimaltastaturet er ikke en mangel (kravet er at komma og punktum godtas, og det er testet). README stemmer med siden. Ført i [QA-loggen](../../docs/qa-logg.md#2026-11-30--kontrast-målt-i-nettleseren-desimaltastatur-sensorveiledningen-mot-gjeldende-krav-og-læringspunktet-om-én-commit-per-retting-nfr-6-nfr-10-nfr-11-dr-7-dr-9).
+- Læringspunktet: 14 av 21 story-PR-er har én commit for kode og tester. Kriteriet står i story 3.2 (`epics.md`), med endringslogg og `epic-3-context.md`; KI-styringsloggen #56. Grenene og historikken er urørt.
+
+### Åpne punkter
+- Story 3.2: følge kriteriet om én commit per retting (egen commit per funn, godkjenning spørres om én gang ved start av reviewen).
+- Story 4.4: loggene etter den endelige kontrollen endrer den siste committen; planlegg rekkefølgen eller kjør kontrollene på nytt.
+- Fortsatt åpne og planlagt: VoiceOver og zoom i feltene (story 4.2 og 4.4), skjermbilder og README-oversikt (story 4.1), briefen (story 4.3), story 3.2 og 3.3.
+

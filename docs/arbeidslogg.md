@@ -1140,6 +1140,13 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * Dokumentasjonen er samlet i PR #63 (`6e3c5a9`).
 * Ikke gjort: ingen tester gjentatt lokalt (bare dokumentasjon er endret), `/clear` ikke brukt, story 3.2 ikke startet.
 
+### 30. november 2026 – Kontrast, desimaltastatur, sensorveiledning og commit per retting
+
+* Brukeren ba Claude avklare kontrastmåling, desimaltastatur og sensorveiledningen mot gjeldende krav, gjøre BMAD-avviket med én commit per retting til et læringspunkt og et krav fra story 3.2, og beholde grener og historikk.
+* Kontrasten er målt i nettleseren på beregnede stiler (191 unike tekst- og fargepar på fem sider, ingen under kravet; svakeste 3,75:1 for feltkanten mot 3:1). Desimaltastaturet er ikke et krav (NFR-10 krever bare at komma og punktum godtas, og det er testet), så ingen ny manuell test trengs. README-delen stemmer med siden (sjekket med et skript). Sensorveiledningen strider ikke mot noe krav; ett nytt punkt for story 4.4 er ført (loggene etter den endelige kontrollen).
+* Et skript over alle flettede story-PR-er viste at én commit for kode og tester per story er normen fra story 1.7 (unntatt 2.10 og 2.11), så steg 3 i rutinen for kodegjennomgang har ikke vært fulgt. Rettet ved kilden: et akseptkriterium i story 3.2 (`epics.md`, endringslogg og `epic-3-context.md`), KI-styringsloggen #56. Historikken er ikke omskrevet.
+* Ikke gjort: ingen tester kjørt på nytt (bare dokumentasjon er endret), grener urørt, story 3.2 ikke startet, `/clear` ikke brukt.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.
