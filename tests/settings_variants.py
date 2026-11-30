@@ -10,6 +10,8 @@ from typing import NamedTuple
 
 import answer_key_reader as reader
 
+from explanation import settings_change as texts
+from forecasting import display
 from forecasting import settings_change as change
 from forecasting.settings import ForecastSettings
 from forecasting.weeks import Week
@@ -94,3 +96,18 @@ def stockouts_of(row):
     return tuple(
         position for position, week in enumerate(row["sales"], start=1) if week.stockout
     )
+
+
+def shown(name, value):
+    """A value as the confirmation writes it: one decimal, a whole order quantity, «–» for none."""
+    if value is None:
+        return display.MISSING
+    if name == change.SUGGESTED_ORDER_QUANTITY:
+        return display.whole_number(value)
+    return display.one_decimal(value)
+
+
+def line(name, before, after, unchanged=False):
+    """The confirmation line of a value from the workbook's numbers (AD-17)."""
+    text = f"{texts.VALUE_LABELS[name]}: {shown(name, before)} → {shown(name, after)}"
+    return f"{text} (uendret)" if unchanged else text

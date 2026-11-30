@@ -13,11 +13,9 @@ from decimal import Decimal
 
 import pytest
 from django.test import Client
-from settings_variants import VARIANTS, case, stockouts_of, units_of
+from settings_variants import VARIANTS, case, line, stockouts_of, units_of
 from test_company_data import add_product
 
-from explanation import settings_change as texts
-from forecasting import display
 from forecasting import settings_change as change
 from web import settings_change as note
 from web.models import Company, CompanySettings
@@ -27,6 +25,16 @@ SCOPE = "Endringen gjelder alle produkter i bedriften."
 URL = "/innstillinger/"
 PRODUCT = "30001"
 PRODUCT_URL = f"/produkter/{PRODUCT}/"
+# The values of the confirmation lines, from the workbook (AD-17).
+BASE, OPTIMISTIC, PESSIMISTIC, QUANTITY = (
+    change.BASE_FORECAST,
+    change.OPTIMISTIC,
+    change.PESSIMISTIC,
+    change.SUGGESTED_ORDER_QUANTITY,
+)
+E1_BASE = case("E1")["base_forecast"]
+E4_QUANTITY = case("E4")["suggested_order_quantity"]
+MARGIN_50_QUANTITY = case("FR-21 d")["suggested_order_quantity"]
 BLOCK = re.compile(
     r'<div class="confirmation" role="status">\s*<p>(?P<sentence>.*?)</p>\s*'
     r"(?:<ul>(?P<lines>.*?)</ul>\s*)?</div>",
@@ -103,16 +111,6 @@ def save(client, data):
     return response
 
 
-def shown(value, name):
-    if value is None:
-        return display.MISSING
-    return (
-        display.whole_number(value)
-        if name == change.SUGGESTED_ORDER_QUANTITY
-        else display.one_decimal(value)
-    )
-
-
 @pytest.mark.parametrize("variant", VARIANTS, ids=lambda variant: variant.name)
 def test_each_fr_21_variant_confirms_the_old_and_the_new_value_of_the_spreadsheet(
     db, variant
@@ -129,8 +127,7 @@ def test_each_fr_21_variant_confirms_the_old_and_the_new_value_of_the_spreadshee
     sentence, lines = confirmation_of(response)
     assert sentence.startswith("Innstillingen er endret: ")
     assert lines == tuple(
-        f"{texts.VALUE_LABELS[name]}: {shown(before_row[column], name)} → "
-        f"{shown(after_row[column], name)}"
+        line(name, before_row[column], after_row[column])
         for name, column in variant.values
     )
 
@@ -144,7 +141,7 @@ def test_the_confirmation_says_what_the_catalogue_says(db):
 
     assert confirmation_of(response) == (
         f"Innstillingen er endret: sikkerhetsmargin er nå 50{NBSP}%.",
-        ("Foreslått bestillingsmengde: 11 → 17",),
+        (line(QUANTITY, E4_QUANTITY, MARGIN_50_QUANTITY),),
     )
     assert re.search(
         r'<main class="detail"[^>]*>\s*<div class="confirmation" role="status">',
@@ -157,11 +154,11 @@ def test_the_value_on_the_product_screen_changes_with_the_confirmation(db):
     and not 11, when the confirmation says so."""
     client = logged_in(company_with(case("E4")))
     before = client.get(PRODUCT_URL).content.decode()
-    assert re.search(r'class="quantity[^"]*">11</b>', before)
+    assert re.search(rf'class="quantity[^"]*">{E4_QUANTITY}</b>', before)
 
     after = save(client, form_for(case("FR-21 d"))).content.decode()
 
-    assert re.search(r'class="quantity[^"]*">17</b>', after)
+    assert re.search(rf'class="quantity[^"]*">{MARGIN_50_QUANTITY}</b>', after)
 
 
 def test_the_whole_core_flow_from_the_login(two_companies):
@@ -178,8 +175,12 @@ def test_the_whole_core_flow_from_the_login(two_companies):
     assert confirmation_of(page) is None
     saved = save(client, form_for(case("FR-21 d"), next_page="/produkter/10099/"))
 
-    assert confirmation_of(saved)[1] == ("Foreslått bestillingsmengde: 11 → 17",)
-    assert re.search(r'class="quantity[^"]*">17</b>', saved.content.decode())
+    assert confirmation_of(saved)[1] == (
+        line(QUANTITY, E4_QUANTITY, MARGIN_50_QUANTITY),
+    )
+    assert re.search(
+        rf'class="quantity[^"]*">{MARGIN_50_QUANTITY}</b>', saved.content.decode()
+    )
 
 
 def test_it_is_shown_once(db):
@@ -221,7 +222,7 @@ def test_a_value_that_does_not_change_ends_with_unchanged(db):
 
     assert confirmation_of(response) == (
         "Innstillingen er endret: uvanlige uker holdes nå utenfor.",
-        ("Grunnprognose: 14,3 → 14,3 (uendret)",),
+        (line(BASE, E1_BASE, E1_BASE, unchanged=True),),
     )
 
 
@@ -233,8 +234,8 @@ def test_a_change_that_removes_or_gives_a_forecast_shows_a_dash(db):
     removed = save(client, form_for(case("E1"), window="12"))
     given = save(client, form_for(case("E1"), window="3"))
 
-    assert confirmation_of(removed)[1] == ("Grunnprognose: 14,3 → –",)
-    assert confirmation_of(given)[1] == ("Grunnprognose: – → 14,3",)
+    assert confirmation_of(removed)[1] == (line(BASE, E1_BASE, None),)
+    assert confirmation_of(given)[1] == (line(BASE, None, E1_BASE),)
 
 
 def test_several_settings_in_one_save_give_one_sentence_and_the_union_of_the_lines(db):
@@ -252,9 +253,11 @@ def test_several_settings_in_one_save_give_one_sentence_and_the_union_of_the_lin
             f"sikkerhetsmargin er nå 50{NBSP}%."
         ),
         (
-            "Optimistisk scenario, uke 1: 15,8 → 17,2",
-            "Pessimistisk scenario, uke 1: 12,9 → 11,5",
-            "Foreslått bestillingsmengde: 11 → 17",
+            line(OPTIMISTIC, case("E3")["optimistic"], case("FR-21 c")["optimistic"]),
+            line(
+                PESSIMISTIC, case("E3")["pessimistic"], case("FR-21 c")["pessimistic"]
+            ),
+            line(QUANTITY, E4_QUANTITY, MARGIN_50_QUANTITY),
         ),
     )
 
@@ -311,7 +314,7 @@ def test_a_double_submit_still_confirms_the_whole_change(db):
 
     assert confirmation_of(second) == (
         f"Innstillingen er endret: sikkerhetsmargin er nå 50{NBSP}%.",
-        ("Foreslått bestillingsmengde: 11 → 17",),
+        (line(QUANTITY, E4_QUANTITY, MARGIN_50_QUANTITY),),
     )
 
 

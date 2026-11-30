@@ -78,10 +78,16 @@ def test_a_change_that_removes_the_forecast_gives_none_after():
     given = change.describe_settings_change(result_of(E1, long_window), result_of(E1))
 
     (base,) = removed.values
-    assert (base.before, base.after) == (pytest.approx(14.3333, abs=TOLERANCE), None)
+    assert (base.before, base.after) == (
+        pytest.approx(E1["base_forecast"], abs=TOLERANCE),
+        None,
+    )
     assert not base.unchanged
     (base,) = given.values
-    assert (base.before, base.after) == (None, pytest.approx(14.3333, abs=TOLERANCE))
+    assert (base.before, base.after) == (
+        None,
+        pytest.approx(E1["base_forecast"], abs=TOLERANCE),
+    )
     assert not base.unchanged
 
 
