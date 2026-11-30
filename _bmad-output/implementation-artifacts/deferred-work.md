@@ -39,11 +39,13 @@
 ## Deferred from: code review of spec-1-7-load-the-seed-data-with-an-explicit-reset.md (2026-11-23)
 
 - `CompanySettings` stores any window, factor, percentage or method name, because the FR-20 ranges in `src/forecasting/settings.py` are used only by the tests (BH-6, EC-10). Story 3.1 builds the form that reads the ranges, and should also decide whether the model gets validators or a check constraint, so a value outside the ranges can never reach the core.
+  - Resolved 2026-11-30 in Story 3.1 (PR #61): the form reads the ranges from `forecasting/settings.py` and refuses a value outside them (`tests/test_settings_form.py`, `tests/test_settings_page.py`), and 600 random forms never wrote a value outside the ranges. Decision: no model validators or check constraint now, because the form and `load_seed` (which checks its files) are the only writers; a database-level guard needs a migration and is not a documentation change. Residual risk (a row written another way, such as a database edit) is deferred to **Story 8.1 (FR-23, Could)**, the first story that adds a second writer of settings, and listed as an accepted limitation in the status table by **Story 4.4** if no such story is built. Requirements: FR-20, AD-9, NFR-10.
 - The clone step of `.github/workflows/windows-setup.yml` expects `load_seed` to create `.secret_key` and then stop with exit code 1 and the message «Databasen har allerede data». It cannot be run on macOS, so only the pull request's Windows run shows whether PowerShell passes the output through as the step expects (BH-12, EC-13, VG-3). If the run fails on that step, fix the step; the push needs SSH.
 
 ## Deferred from: code review of spec-2-7-show-what-to-order-and-whether-to-trust-it-on-the-product-screen.md (2026-11-27)
 
 - A `CompanySettings` row with a window, a factor, a percentage or a method outside the FR-20 ranges makes `load_company_data` raise `ValueError` from the core's `check_settings`, so every product screen of that company gives a 500 (EC-1). Nothing in the app writes such a row today (`load_seed` writes the defaults), so it is not reachable yet. Story 3.1's form must stop the value first and keep the previous one, and decide whether the model also validates, as the Story 1.7 entry above says.
+  - Resolved 2026-11-30 in Story 3.1 (PR #61): the form stops the value and keeps the previous one (FR-20, NFR-10), and the decision on the model is recorded under the Story 1.7 entry above.
 
 ## Deferred from: code review of spec-2-8-list-the-products-in-r-12-order.md (2026-11-27)
 
@@ -76,4 +78,4 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-change-the-company-settings-on-the-settings-page.md`
   summary: Tell a screen reader that a field on Innstillinger was enabled or disabled when the method changes, and give a refused form an error summary with links and focus for the radio groups too.
   evidence: The script changes `disabled`, the note and `aria-describedby` without a live region, and only the first refused number field gets `autofocus`; whether VoiceOver needs more is decided by the user's manual check (NFR-11), which is not done yet.
-
+  - Routed 2026-11-30: **Story 4.2** (the manual NFR-11 checklist on the Must build, with VoiceOver; UX-DR45 states) and **Story 4.4** (the final check). Requirements: NFR-11, WCAG 2.2 SC 4.1.3 and 3.3.1, UX-DR38. Not mandatory for Story 3.1, which gives the first refused number field focus and `role="alert"` as the criteria ask.

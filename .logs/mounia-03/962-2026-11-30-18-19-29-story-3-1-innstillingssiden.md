@@ -124,3 +124,21 @@ Fullføre story 3.1: ta med den maskerte sesjonseksporten og avslutningsdokument
 ### Åpne punkter
 - VoiceOver og zoom i feltene (story 4.2 og 4.4); story 3.2 og 3.3 for FR-21. Ellers ingen.
 
+## 2026-11-30 kl. 22:35 — Mounia-03
+
+### Oppgave
+Håndtere avvikene etter story 3.1: dokumentere PR #62 og CI, sjekke sporbarheten av reviewrettingene mot BMAD, lærerfeedback og sensorveiledning (og merke uverifisert), gi de utsatte punktene riktig story og krav, rydde trygt i flettede grener, samle dokumentasjonen i én PR, flette ved grønn CI og kontrollere `main`. Ikke omskrive historikk, ikke `/clear`, ikke story 3.2.
+
+### Plan
+- Kontrollere sporbarheten med et skript, lese `deferred-work.md` og `issues.md` for punkter som peker på story 3.1, slette bare flettede grener som ingen gamle PR-er lenker til, og føre alt i QA-loggen, KI-styringsloggen (#55), arbeidsloggen og `issues.md`.
+
+### Resultat
+- PR #62 flettet (`2366c38`), CI på `main` (kjøring 46489542303) bestått med 1702 tester. Reviewrettingene er sporet (alle 20 rader, testene og kodeendringene i `f4d057a`); BMAD-steg 3 er ført som avvik.
+- Punkter som eksplisitt ba story 3.1 om noe, er lukket eller avgjort (grenseverdiene, avgjørelsen om modellvalidering, knappen, 44 px for radioknappene); utsatt varsling til skjermleser er rutet til story 4.2 og 4.4, og restrisikoen for modellvalidering til story 8.1 og 4.4.
+- Opprydding: 57 eksterne og 59 lokale flettede grener slettet, historikk og tagger urørt; fire eksterne grener beholdt (se QA-loggen). Lenkene i kommentaren til PR #61 er rettet til permalenker.
+- Dokumentasjonen er samlet i én PR (se QA-loggen og `docs/avvik-etter-story-3-1`).
+
+### Åpne punkter
+- Se `issues.md`: modellvalidering (story 8.1 og 4.4), skjermleser og feilsammendrag (story 4.2 og 4.4), og slette de tre grenene som gamle PR-er lenker til etter at lenkene er byttet (brukerens godkjenning).
+- VoiceOver, zoom i feltene og desimaltastaturet på iPhonen (story 4.2 og 4.4); story 3.2 og 3.3 for FR-21.
+

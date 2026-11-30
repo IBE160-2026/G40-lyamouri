@@ -624,4 +624,15 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Kilde:** «Review Triage Log» (rad 1 til 12) og «Design Notes» (valg 5) i [spesifikasjonen for story 3.1](../_bmad-output/implementation-artifacts/spec-3-1-change-the-company-settings-on-the-settings-page.md).
 - **QA-loggen:** [Story 3.1: bygging, review og rettelser](qa-logg.md#2026-11-30--story-31-innstillingssiden-bygging-review-og-rettelser-fr-20-fr-22-nfr-10-nfr-11-dr-9).
 
+### 55. Lenker i en PR-kommentar som ikke virket, og grener som ville tatt lenkene med seg, ved avslutningen av story 3.1 (30. november 2026)
+
+- **Hva KI foreslo:** Claude skrev BMAD Code Review-kommentaren i PR #61 med relative lenker (`../blob/…`) til spesifikasjonen og loggene, og kommentaren lenket til grenen i stedet for til en commit. Etter flettingen foreslo Claude i sin egen avviksrapport å slette de flettede grenene.
+- **Hva som var feil:** Relative lenker i en PR-kommentar peker på `…/pull/blob/…` og virker ikke; Claude oppdaget det ved å lese ut lenkene fra den publiserte kommentaren og rettet dem til absolutte lenker. Da oppryddingen ble planlagt, viste en søk i alle 62 PR-er at fire PR-er (#18, #54, #56 og #61) lenker til grener, så en sletting ville brutt lenkene. En sletting ville ikke ha slettet commits, men lenkene i dokumentasjonen.
+- **Hva gruppen bestemte:** Brukeren ba om trygg opprydding og om at ingen gamle PR-er endres (ingen kommentarer på dem). Claude byttet lenkene i PR #61 (denne storyens egen kommentar) til permalenker, beholdt de tre grenene som gamle PR-er lenker til, og slettet resten (57 eksterne, 59 lokale) som er fullt flettet; punktet om de tre er ført i `issues.md`.
+- **Hvorfor det hører hjemme her:** KI-en la ut en lenke uten å teste den og planla en sletting uten å spørre hva som peker på det som slettes. Kontrollen (lese ut lenkene fra det publiserte, søke etter referanser før sletting) fanget begge.
+- **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagenter.
+- **Prompten fra brukeren (sammendrag):** håndter alle rapporterte avvik etter story 3.1; dokumenter PR #62 og CI; verifiser sporbarheten av reviewrettingene mot BMAD, lærerfeedback og sensorveiledning og marker uverifiserte krav; sørg for at utsatte punkter har riktig story og kravreferanse; rydd trygt opp i flettede grener; oppdater loggene i én PR; flett ved grønn CI; ikke omskriv historikk.
+- **Commit eller pull request:** dokumentasjons-PR-en for avvikene etter story 3.1 (se QA-loggen for nummeret); kommentaren i PR #61 ble rettet i selve kommentaren.
+- **Kilde:** [QA-loggen, avvik etter story 3.1](qa-logg.md#2026-11-30--avvik-etter-story-31-pr-62-sporbarhet-utsatte-punkter-og-opprydding-av-grener-dr-5-dr-7-dr-9-nfr-10-nfr-11).
+
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).
