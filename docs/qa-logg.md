@@ -2282,3 +2282,11 @@ Brukeren godkjente flettingen. Claude kontrollerte at CI på PR-ens siste commit
 
 **Det som er uløst.** Ingen mangel i kommentarene. Uløst er det som er planlagt og avhenger av brukeren: godkjenningen av AD-13-endringen og av tidsavbruddet (story 4.1 og 4.4), den offisielle fristen, proposalen, versjonene i gamle Safari-tester og VoiceOver (story 4.2 og 4.4).
 
+## 2026-11-30 – En ustabil test fra story 3.1 felte CI på PR #65 (DR-9; FR-2, AD-7)
+
+**Hvordan funnet.** CI på PR #65 (bare dokumentasjon) ga ett rødt resultat: `tests/test_settings_page.py::test_a_company_reads_and_changes_only_its_own_settings` feilet på `assert "77" not in a_html` (1 feilet, 1701 bestått, kjøring 46494714022). Ingen kode var endret i PR-en, så feilen kom fra en test som var flettet til `main` med story 3.1 og hadde bestått til da.
+
+**Årsak.** Claude (KI) skrev testen med to delstreng-sjekker mot hele siden, «77» og «33», for å vise at bedrift B sin innstilling ikke vises hos A og omvendt. Siden har et tilfeldig CSRF-token på 64 tegn og en filtid i lenken til stilarket, som av og til inneholder disse sifrene; en simulering med 20 000 tilfeldige tokens ga «77» i 1,6 %, og det samme gjelder «33», altså omtrent 3 % per kjøring. Testen ble ikke fanget av noen av de lokale kjøringene, reviewen (Verification Gap leste testene, men ikke som en kilde til tilfeldighet) eller de to CI-kjøringene på story 3.1, fordi sannsynligheten er lav. `tests/test_isolation.py` har et eget filter for tokenet av nettopp denne grunnen (`TOKEN`), som ikke ble gjenbrukt.
+
+**Retting (`150e540`).** Testen sammenligner nå verdiene slik feltene har dem (`field_of`), ikke delstrenger av siden. Kontrollert at den nye testen består, og at ingen andre tester i story 3.1 bruker korte tall som delstreng mot hele siden (søkt med `grep`). Én eldre test, `test_product_screen.py` linje 852, sjekker firesifrede tall mot hele siden (sannsynlighet rundt 4 av en million per kjøring) og er ikke endret. `main` har fortsatt den ustabile testen til PR #65 er flettet.
+

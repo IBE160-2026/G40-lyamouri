@@ -1152,7 +1152,8 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * PR #64 (læringspunktet) ble flettet (`2684c78`) etter grønn CI, og CI på `main` (kjøring 46493972036) er grønn.
 * Brukeren opphevet begrensningen om gamle PR-er for #54 og #58. Claude skrev en BMAD Code Review-kommentar for hver, ut fra spesifikasjonene, PR-beskrivelsene og `git log` (hashene kontrollert), uten å legge til noe som ikke er dokumentert. Tallene i dokumentene stemmer ikke helt innbyrdes (36 mot 34 funn for 2.11; 2 mot 1+1 for runde 2 av 2.12), og det står slik i kommentarene og QA-loggen.
 * Oppfølging: 23 av 70 åpne punkter i `issues.md` manglet story; alle har nå story og krav, to er lukket, og fem oppføringer i `deferred-work.md` fikk rute. Ruten for tidsavbrudd i databasen er foreslått og trenger brukerens godkjenning.
-* Ikke gjort: ingen tester kjørt på nytt (bare dokumentasjon), historikken ikke omskrevet, `/clear` ikke brukt, story 3.2 ikke startet.
+* CI på PR #65 feilet på en ustabil test fra story 3.1 (delstreng «77» mot en side med tilfeldig CSRF-token, omtrent 3 % per kjøring). Rettet i egen commit (`150e540`) på samme gren; ført i QA-loggen og KI-styringsloggen (#57).
+* Ikke gjort: historikken er ikke omskrevet, `/clear` er ikke brukt, story 3.2 er ikke startet.
 
 ## 4. Videre dokumentasjon
 

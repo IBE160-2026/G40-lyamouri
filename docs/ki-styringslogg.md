@@ -646,4 +646,15 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Commit eller pull request:** PR #64 (grenen `docs/laerepunkt-commit-per-retting`, commit `1e481ae`); flettes etter brukerens godkjenning.
 - **Kilde:** [QA-loggen, læringspunktet](qa-logg.md#2026-11-30--kontrast-målt-i-nettleseren-desimaltastatur-sensorveiledningen-mot-gjeldende-krav-og-læringspunktet-om-én-commit-per-retting-nfr-6-nfr-10-nfr-11-dr-7-dr-9), kriteriet i story 3.2 i `epics.md`.
 
+### 57. En test med delstrenger mot en side med tilfeldig innhold ble ustabil i CI (30. november 2026)
+
+- **Hva KI foreslo:** Claude skrev to-kontotesten for innstillingssiden (story 3.1) med `assert "77" not in a_html and "33" not in b_html` for å vise at hver bedrift bare ser sine egne verdier.
+- **Hva som var feil:** Siden har et tilfeldig CSRF-token og en filtid i stilarklenken, som av og til inneholder tallene; CI på PR #65 feilet av den grunn (omtrent 3 % per kjøring, bekreftet med en simulering). Ingen av de to CI-kjøringene på story 3.1 og ingen lokal kjøring fanget den, og BMAD Code Review ga ingen funn om den.
+- **Hva gruppen bestemte:** Rettet i egen commit (`150e540`): testen sammenligner feltverdiene. Brukeren ba ikke om noe annet; Claude fant årsaken, søkte etter lignende mønstre i story 3.1-testene (ingen) og stilte åpent fram at en eldre test har samme mønster med svært lav sannsynlighet.
+- **Hvorfor det hører hjemme her:** Et KI-skrevet test kan være riktig og likevel ustabil; reviewens lag leser testene for dekning, ikke for tilfeldighet. Læringen er å bruke `TOKEN`-filteret fra `test_isolation.py` eller feltverdier når en test leter etter korte tegn i en side med tilfeldig innhold.
+- **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagenter.
+- **Prompten fra brukeren (sammendrag):** flette PR #64 ved grønn CI; legge til manglende BMAD-kommentarer på PR #54 og #58 uten å konstruere noe; kontrollere oppfølgingsstory for utsatte punkter; verifisere `main`.
+- **Commit eller pull request:** `150e540` i PR #65.
+- **Kilde:** [QA-loggen, den ustabile testen](qa-logg.md#2026-11-30--en-ustabil-test-fra-story-31-felte-ci-på-pr-65-dr-9-fr-2-ad-7).
+
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).
