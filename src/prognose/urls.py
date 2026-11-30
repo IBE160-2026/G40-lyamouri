@@ -9,4 +9,5 @@ urlpatterns = [
     path("logg-ut/", views.logout, name="logout"),
     path("produkter/", views.product_overview, name="products"),
     path("produkter/<str:product_number>/", views.product_screen, name="product"),
+    path("innstillinger/", views.settings_page, name="settings"),
 ]

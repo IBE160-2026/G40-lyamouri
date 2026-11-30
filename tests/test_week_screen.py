@@ -708,6 +708,10 @@ def test_a_visitor_without_a_login_goes_to_the_login_page_from_the_search(client
     assert Client().post("/produkter/?sok=x").status_code in (302, 405)
 
 
+# The hooks of Innstillinger, which the overview and the product screen do not have.
+SETTINGS_HOOKS = {"data-settings-form", "data-method-choice", "data-used-by"}
+
+
 @pytest.mark.parametrize("path", ["/produkter/", "/produkter/10012/"])
 def test_every_hook_that_the_script_finds_is_on_the_rendered_page(seeded_a, path):
     """AD-11, UX-DR19, UX-DR36 (code review): the `node` test gives the script a fake
@@ -731,7 +735,9 @@ def test_every_hook_that_the_script_finds_is_on_the_rendered_page(seeded_a, path
     )
     source = app_js()
     for hook in re.findall(r"\[(data-[a-z-]+)\]", source):
-        if hook != "data-chart-frame":
+        # The chart frame is on the product screen only, and the settings hooks are on
+        # Innstillinger (test_settings_page.py).
+        if hook != "data-chart-frame" and hook not in SETTINGS_HOOKS:
             assert hook in html, hook
 
 

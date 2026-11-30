@@ -1,0 +1,94 @@
+# Story 3.1: innstillingssiden
+
+## 2026-11-30 kl. 18:20 — Mounia-03
+
+### Oppgave
+Starte story 3.1 («Endre innstillingene for bedriften») fra oppdatert `main` med hele BMAD-arbeidsflyten: lese sensorveiledningen, lærertilbakemeldingene og kravene først, bygge, teste og kjøre BMAD Code Review selvstendig, dokumentere underveis, og stoppe før commit, push og PR. Lærerens PDF skal ikke på GitHub, og 8. desember er intern arbeidsfrist.
+
+### Plan
+- Spesifikasjon: [spec-3-1-change-the-company-settings-on-the-settings-page.md](../../_bmad-output/implementation-artifacts/spec-3-1-change-the-company-settings-on-the-settings-page.md) og `epic-3-context.md`.
+- Bygge inline: `explanation/settings_form.py`, `web/forms.py`, `web/queries.py`, `web/views.py`, `settings.html`, knappen i innstillingslinjen, CSS og `app.js`, tester, README og dokumentene.
+- BMAD Code Review med tre skrivebeskyttede underagenter (bare reviewen), sortere og rette.
+
+### Resultat
+- Gren `story/3-1-change-the-company-settings-on-the-settings-page` fra `7a5da87`; ingenting er committet, pushet eller åpnet som PR.
+- `/innstillinger/` med alle seks FR-20-innstillinger, avvisning med katalogtekstene, desimalkomma, lagring per bedrift, videresending bare til oversikten eller en produktside; knappen «Endre innstillinger»; `app.js` slår på feltet metoden bruker. FR-20 og FR-22 er bygd, FR-21 delvis (story 3.2 og 3.3).
+- Lokalt: 1701 bestått (1514 før), Ruff, format og `makemigrations --check` rene. Hodeløs Chrome: ingen sidelengs rulling ved 1366, 820, 390 og 320 px.
+- BMAD Code Review: 20 funn, 12 rettet (to ga feilside: tall på 29–32 sifre og `http://[`), 7 avvist med begrunnelse, 1 utsatt (`deferred-work.md`). Se Review Triage Log i spesifikasjonen, [QA-loggen](../../docs/qa-logg.md#2026-11-30--story-31-innstillingssiden-bygging-review-og-rettelser-fr-20-fr-22-nfr-10-nfr-11-dr-9) og KI-styringsloggen (#54).
+- Oppdatert: spesifikasjonen (`in-review`), sprintstatus (`review`), EXPERIENCE.md, README, statustabellen, arbeidslogg, QA-logg, KI-styringslogg, `deferred-work.md`, `issues.md`. Lærerens PDF er ikke i Git (ekskludert lokalt).
+- Uverifisert: Safari, iPhone 13, VoiceOver og skriptet i en ekte nettleser; kontrasten av den grå tilstanden og feilraden er ikke målt med verktøy.
+
+### Åpne punkter
+- Brukerens godkjenning av commit, push og PR for story 3.1, og flettingen etter grønn CI.
+- Brukerens kontroll i Safari på Mac og iPhone 13 (320, 390, 820 og 1366 px), håndsjekk av skriptet og VoiceOver; versjonene meldes i chatten.
+- Sesjonseksporten (`/export`) av denne økta lages av brukeren, og Claude maskerer den og legger den i `.logs/mounia-03/sessions/`.
+- BMAD Code Review-kommentaren i pull requesten, med funn, avgjørelser og rettelsenes commit.
+
+## 2026-11-30 kl. 19:35 — Mounia-03
+
+### Oppgave
+Aktivere midlertidig LAN-tilgang fra iPhone uten kodeendringer, la brukeren teste story 3.1 manuelt i Safari på Mac og iPhone 13, stoppe serveren, dokumentere resultatene og kontrollere kravene for storyen.
+
+### Plan
+- Start serveren på `192.168.10.137:8001` med `PROGNOSE_LAN_HOST` for den ene kjøringen (port 8000 var opptatt av en annen server uten variabelen, som Claude ikke fikk stoppe), stopp den etter testen, og før resultatet og kravkontrollen i QA-loggen.
+
+### Resultat
+- Brukeren meldte bestått i Safari på Mac og iPhone 13 (tastaturnavigasjon på Mac, mobilvisning, lagring). Serveren på 8001 er stoppet; serveren på port 8000 (brukerens) kjører fortsatt. Ingen kodeendringer.
+- Kravkontrollen står i [QA-loggen](../../docs/qa-logg.md#2026-11-30--manuelle-tester-av-story-31-i-safari-og-på-iphone-13-og-kontroll-mot-kravene-fr-20-fr-22-nfr-6-nfr-11-dr-9): alle akseptkriterier har en test; versjoner og delkontroller er ikke meldt.
+- `issues.md`: Safari-punktet er lukket, med et nytt punkt for versjonene og delkontrollene.
+
+### Åpne punkter
+- Se de åpne punktene for story 3.1 i `issues.md`: godkjenning av commit, push og PR og review-kommentar i PR-en; versjonene og delkontrollene; VoiceOver; sesjonseksporten; kontrasten og FR-25 ved 1366 × 768.
+
+## 2026-11-30 kl. 20:20 — Mounia-03
+
+### Oppgave
+Avklare hvilke utestående kontroller som er obligatoriske for story 3.1 etter BMAD, lærerfeedback og sensorveiledning, utføre alle som kan automatiseres, dokumentere resultatene og oppgi bare de obligatoriske manuelle testene som gjenstår. Ingen commit eller push.
+
+### Plan
+- Skille mellom obligatorisk for storyen og det som hører til story 3.2, 3.3, 4.2 og 4.4; kjøre tilfeldig input mot skjemaet, regne ut kontrasten, måle FR-25 og berøringsmålene i hodeløs Chrome, og sjekke personvern og lenker.
+
+### Resultat
+- Alt som kan automatiseres er kjørt og bestått (se [QA-loggen](../../docs/qa-logg.md#2026-11-30--obligatoriske-og-automatiserte-kontroller-før-avslutning-av-story-31-nfr-6-nfr-10-nfr-11-fr-25-dr-9)): 1702 tester, 600 tilfeldige skjemaer uten feilside (ny test), kontrast over kravene, FR-25 holder, berøringsmål og 16 px-felt ved 390 og 320 px. Midlertidig database og utkast ryddet bort.
+- To punkter i `issues.md` er lukket (kontrasten og FR-25).
+
+### Åpne punkter
+- Obligatorisk manuell test: håndsjekk av skriptet i Safari (metodevalget slår på riktig felt før lagring).
+- Safari-, macOS- og iOS-versjonene for testen skal meldes i chatten.
+- Commit, push, PR, CI og BMAD Code Review-kommentaren venter på godkjenning.
+
+## 2026-11-30 kl. 20:45 — Mounia-03
+
+### Oppgave
+Føre inn den siste manuelle Safari-testen og testmiljøet for story 3.1, oppdatere loggene og bekrefte at storyen er klar for commit, push og PR.
+
+### Plan
+- Føre håndsjekken av skriptet og versjonene i QA-loggen, KI-styringsloggen, arbeidsloggen og `issues.md`; kontrollere at ingen obligatoriske kontroller gjenstår.
+
+### Resultat
+- Brukeren meldte bestått: Glattingsfaktor slås på og Vindu av før lagring, og eksponentiell glatting med faktor 0,5 lagret med ett trykk. Miljø: macOS 15.6.1 (24G90), Safari 18.6, iPhone 13 med iOS 27.0.1. Ført i [QA-loggen](../../docs/qa-logg.md#2026-11-30--håndsjekk-av-skriptet-og-testmiljøet-for-story-31-fr-20-ad-11-d-4-nfr-6-dr-9).
+- Punktet om versjonene og delkontrollene i `issues.md` er lukket. Ingen kode er endret siden forrige kontroll (1702 tester bestått).
+- Story 3.1 er klar for commit, push og PR. Brukeren godkjenner dem.
+
+### Åpne punkter
+- Godkjenning av commit, push og PR, CI og BMAD Code Review-kommentaren i PR-en.
+- Sesjonseksporten (`/export`) av denne økta, som Claude maskerer og fører inn.
+- VoiceOver (story 4.2 og 4.4), og zoom i feltene på iPhonen (story 4.4, som fra story 1.8).
+
+## 2026-11-30 kl. 21:15 — Mounia-03
+
+### Oppgave
+Brukeren godkjente commit, push og PR for story 3.1. Fullføre BMAD Code Review-kommentaren med funn, avgjørelser og commits, verifisere grønn CI og oppdatere loggene. Vente på godkjenning før fletting, og beholde økta for den maskerte eksporten.
+
+### Plan
+- Tre commits, push, PR #61, kommentar med de 20 funnene, vente på CI, føre hasher og PR i loggene.
+
+### Resultat
+- Commits `f4d057a` (kode, tester og rettinger), `fc5d56f` (spesifikasjon og dokumenter) og `e14919f` (logger) på grenen, pushet; PR #61 åpnet; kommentaren «BMAD Code Review» med 20 funn, beslutning og commit for hvert (relative lenker rettet til absolutte).
+- CI på `e14919f`: Tests and Ruff bestått (1 min 28 s) og Windows-oppsettet bestått (55 s). Ingen tester gjentatt lokalt.
+- Loggene er oppdatert med hasher og PR-nummer (egen loggcommit).
+
+### Åpne punkter
+- Brukerens godkjenning av flettingen av PR #61; deretter kontroll av CI på `main` og avslutning av storyen (spesifikasjon `done`, sprintstatus `done`).
+- Sesjonseksporten (`/export`) av denne økta: brukeren lager den, Claude maskerer og fører den inn i en egen dokumentasjons-PR.
+

@@ -145,3 +145,43 @@ if (productList && searchField && searchStatus && noMatchTemplate) {
   filterProducts();
   restoreScroll();
 }
+
+// Innstillinger (AD-11, D-4). Without this script the field that the saved method does not
+// use is disabled, so a change of method and its setting takes two saves. With it, choosing
+// the other method enables the setting that method uses and disables the other at once,
+// before saving, so both go in one POST. A disabled field is not sent and keeps its saved
+// value on the server. The note «Ikke i bruk …» and its place in the field's description
+// follow the field.
+const settingsForm = document.querySelector("[data-settings-form]");
+if (settingsForm) {
+  const methodChoices = Array.from(settingsForm.querySelectorAll("[data-method-choice]"));
+  const methodFields = Array.from(settingsForm.querySelectorAll("[data-used-by]"));
+  const applyMethod = () => {
+    const chosen = methodChoices.find((choice) => choice.checked);
+    if (!chosen) {
+      return;
+    }
+    methodFields.forEach((field) => {
+      const input = field.querySelector("input");
+      if (!input) {
+        return;
+      }
+      const note = field.querySelector(".field-unused");
+      const used = field.dataset.usedBy === chosen.value;
+      input.disabled = !used;
+      const tokens = (input.dataset.describedby || "").split(" ").filter(Boolean);
+      if (note) {
+        note.hidden = used;
+        if (!used) {
+          tokens.push(note.id);
+        }
+      }
+      input.setAttribute("aria-describedby", tokens.join(" "));
+    });
+  };
+  methodChoices.forEach((choice) => choice.addEventListener("change", applyMethod));
+  // A browser that restores the form's state when the page is shown again may check another
+  // choice than the page was rendered with, so the fields follow the choice again.
+  window.addEventListener("pageshow", applyMethod);
+  applyMethod();
+}

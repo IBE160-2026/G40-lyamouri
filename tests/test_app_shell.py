@@ -236,7 +236,7 @@ def test_touch_screens_get_44_pixel_targets_and_16_pixel_fields():
     44 × 44 px, and fields use 16 px text."""
     targets = (
         'button, input:not([type="radio"], [type="checkbox"]), select, textarea, '
-        ".standalone-link, .pcard, .prow, .header-nav a"
+        ".standalone-link, .button-secondary, .choice, .pcard, .prow, .header-nav a"
     )
 
     assert rule(targets, TOUCH) == {"min-width": "44px", "min-height": "44px"}

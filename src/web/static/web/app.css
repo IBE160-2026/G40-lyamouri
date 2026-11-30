@@ -522,6 +522,135 @@ input[type="search"] {
   font-size: var(--font-meta-size);
 }
 
+/* The secondary button (DESIGN.md): white fill, blue text and a 1 px blue border; the small
+   variant sits in the settings bar. It is a link that looks like a button, so that «Avbryt»
+   and «Endre innstillinger» work without a script. */
+
+.button-secondary {
+  display: inline-block;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-blue);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-blue);
+  font-family: var(--font-label-lg-family);
+  font-size: var(--font-label-lg-size);
+  font-weight: var(--font-label-lg-weight);
+  line-height: var(--font-label-lg-line-height);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-small {
+  padding: 5px 10px;
+  font-size: var(--font-body-sm-size);
+}
+
+/* Innstillinger (UX-DR11, UX-DR38): one panel with a field per setting. A radio group is a
+   fieldset whose legend looks like a label; a number field has its unit after it and its
+   allowed values below it. The wide text fields of the login are narrowed here, and a field
+   that does not apply to the chosen method is greyed out and keeps its value. */
+
+.settings-page {
+  max-width: 640px;
+}
+
+.settings-scope {
+  color: var(--color-muted);
+}
+
+.settings-form {
+  margin-top: var(--space-4);
+}
+
+.settings-form fieldset {
+  min-width: 0;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-form > fieldset:first-of-type {
+  margin-top: 0;
+}
+
+.settings-form legend {
+  padding: 0;
+  font-family: var(--font-label-family);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line-height);
+}
+
+.settings-form .error-message {
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-1);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line-height);
+}
+
+.choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-blue);
+}
+
+.number-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.number-row input[type="text"] {
+  width: 8em;
+  max-width: 100%;
+}
+
+.number-row .unit {
+  color: var(--color-muted);
+}
+
+.field-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+}
+
+.settings-form input:disabled {
+  background: var(--color-sunken);
+  border-color: var(--color-border);
+  color: var(--color-muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.form-actions .button-primary {
+  margin-top: 0;
+}
+
 /* A company without products: the overview is one tidy column with the «No products»
    message, and «Denne uken» is not shown (UX-DR45). */
 
@@ -1408,6 +1537,8 @@ kbd {
   select,
   textarea,
   .standalone-link,
+  .button-secondary,
+  .choice,
   .pcard,
   .prow,
   .header-nav a {
@@ -1419,6 +1550,12 @@ kbd {
   .header-nav a {
     display: inline-flex;
     align-items: center;
+  }
+
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   /* The links that Story 2.11 adds, and the keyboard hint, which has no keyboard to
