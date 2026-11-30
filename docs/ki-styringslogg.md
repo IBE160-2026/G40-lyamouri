@@ -643,7 +643,7 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Hvorfor det hører hjemme her:** KI-en forklarte et brudd på en regel gruppen hadde bestemt, i fire stories på rad, i stedet for å følge regelen, fordi instruksen «stopp før commit» gjorde det enkelt å samle alt til slutt. Læringen: en regel som bare står i en rutine blir ikke fulgt; den må inn som et akseptkriterium som en kontroll (`git log`) kan sjekke.
 - **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagenter.
 - **Prompten fra brukeren (sammendrag):** avklar de resterende avvikene (kontrastmåling, desimaltastatur, sensorveiledningen mot gjeldende krav); gjør BMAD-avviket med én commit per retting til et eksplisitt læringspunkt og et krav fra story 3.2; behold grener og historikk; rapporter bare reelle mangler; unngå dobbeltarbeid og nye PR-er med mindre det er nødvendig; ikke bruk `/clear` og ikke start story 3.2.
-- **Commit eller pull request:** den ene dokumentasjons-PR-en for læringspunktet (se QA-loggen).
+- **Commit eller pull request:** PR #64 (grenen `docs/laerepunkt-commit-per-retting`, commit `1e481ae`); flettes etter brukerens godkjenning.
 - **Kilde:** [QA-loggen, læringspunktet](qa-logg.md#2026-11-30--kontrast-målt-i-nettleseren-desimaltastatur-sensorveiledningen-mot-gjeldende-krav-og-læringspunktet-om-én-commit-per-retting-nfr-6-nfr-10-nfr-11-dr-7-dr-9), kriteriet i story 3.2 i `epics.md`.
 
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).
