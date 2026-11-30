@@ -2,8 +2,9 @@
 
 The sentence names each new setting and one line per affected value gives the old and the
 new value: «Foreslått bestillingsmengde: 11 → 17». The numbers are written through
-`forecasting/display.py` (AD-3) and the names of the settings are those of Innstillinger.
-Only the standard library and `forecasting/` are imported (AD-1).
+`forecasting/display.py` (AD-3) and the names of the settings are those of Innstillinger,
+read from `explanation/settings_form.py`. Only the standard library, `forecasting/` and
+`explanation/` are imported (AD-1).
 """
 
 from typing import NamedTuple
