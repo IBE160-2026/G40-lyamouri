@@ -2118,3 +2118,95 @@ De forkastede er blant annet at forklaringen er ett avsnitt med gjentakelser (so
 - SM-10 med to personer utenfor gruppen (3.–4. desember).
 
 **Det som ikke ble gjort.** Ingen tester ble kjørt på nytt, fordi CI på `main` er grønn og tidligere kjøringer er dokumentert. Ingen kode, PRD, `epics.md` eller README er endret. Ingen commit, push eller PR.
+
+## 2026-11-30 – Story 3.1: innstillingssiden, bygging, review og rettelser (FR-20, FR-22, NFR-10, NFR-11; DR-9)
+
+**Hva ble bygd og kontrollert mot hva.** Claude leste først den originale sensorveiledningen (lokalt), begge lærertilbakemeldingene, FR-20 til FR-22, NFR-10, AD-7, AD-9 til AD-11, D-4, UX-DR7, UX-DR11, UX-DR15, UX-DR38, UX-DR40 og meldingskatalogen, og bygde `/innstillinger/` etter spesifikasjonen (`spec-3-1-…`). Kravene ble ikke kontrollert på nytt mot veiledningen utover kriterium 2 (kjerneflyten), 3 (testing), 4 (tilgjengelighet) og 6 (README), siden resten er dokumentert 2026-11-30.
+
+**Automatiske kontroller.** Før storyen: 1514 bestått. Etter bygging: 1659. Etter review og rettelser: 1701 bestått, ingen hoppet over. `ruff check`, `ruff format --check` og `makemigrations --check` er rene. Hver rad i spesifikasjonens I/O-matrise har en test. Mutasjonskontroll av seks rettelser fra reviewen (grensen for lengde, feltet til metoden som ikke er valgt, `ValueError`, `autofocus`, `pageshow` og `request.path` i knappen): alle ble fanget. Den første kjøringen av én mutasjon ga et falskt «bestått», fordi søk-og-erstatt ikke traff den omformaterte koden; det ble oppdaget, mutasjonen kjørt riktig på nytt, og testen feilet som den skal.
+
+**Responsiv visning i hodeløs Chrome 120.** Sidene er tegnet med Djangos testklient mot en egen database `prognose_s31` (den vanlige databasen er ikke rørt) og målt ved 1366 × 768, 820 × 1180, 390 × 844 og 320 × 640: skjemaet, skjemaet under eksponentiell glatting og oversikten med den nye knappen. Ingen sidelengs rulling og ingen element utenfor bredden. Innstillingslinjen på oversikten er 49 px høy ved 1366 px (var 38 px) på grunn av knappen; tillitspanelene på produktsidene sluttet 150 px eller mer før kanten ved 640 px (QA-loggen 2026-11-27), så FR-25 gjelder fortsatt, men høyden ble ikke målt på nytt. **Ikke målt:** den avviste skjemasiden med `autofocus` gir ikke noe resultat i den gamle hodeløse modusen (også ved gjentakelse); den samme siden uten attributtet er målt rent ved 390 og 320 px, så det er et målefeil i verktøyet, ikke i oppsettet. Berøringsmålene er sjekket i CSS-reglene (test), ikke målt på berøring.
+
+**Feil i KI-generert kode funnet av BMAD Code Review (DR-9).** Review: tre skrivebeskyttede underagenter, 20 rader i Review Triage Log, 12 rettet, 3 avvist som feil eller ikke-feil, 3 avvist av andre grunner, 1 utsatt (i `deferred-work.md`), 1 avvist som utenfor intensjonen (bekreftelsen er story 3.2). Rettelsene ligger i arbeidskopien og er ikke committet ennå (commit-hash føres når brukeren har godkjent committen).
+
+| Funn | Hvordan funnet | Retting |
+|---|---|---|
+| Tall på 29–32 sifre ga `InvalidOperation` og feilside | Review (Blind Hunter og Edge Case Hunter), bekreftet med `Decimal('9'*29) % 1` | Grense på 12 tegn; tester for 13, 28, 29, 32 og 200 tegn |
+| `http://[` i `fra` eller `next` ga `ValueError` og feilside | Review (Edge Case Hunter), bekreftet med `urlsplit` | `ValueError` fanges og gir produktoversikten; tester for GET og POST |
+| Verdi i feltet til metoden som ikke er valgt, ble avvist over et grått felt | Review (begge) | Feltet ignoreres, den lagrede verdien står |
+| Fragment i adressen å gå tilbake til | Review (Edge Case Hunter) | Bare sti og søk beholdes |
+| Skriptet fulgte ikke en gjenopprettet skjemastatus, og krasjet hvis et attributt manglet | Review | `pageshow` og vern i `app.js`; node-test |
+| Ingen fokus på første feil | Review (Blind Hunter) | `autofocus` på første avviste tallfelt |
+| Hodet og linjen på siden, `fra` med søk og skriptets avtale med malen var ikke testet | Review (Verification Gap) | Fem tester |
+| Testens kommentar nevnte en menypost som ikke finnes | Review (Blind Hunter) | Rettet |
+
+**Fra byggingen (ikke review).** Fem eksisterende tester feilet etter byggingen, alle ventet: «linjen uten knappen», teksten i linjen, hook-testen for skriptet og kravet om berøringsmål i CSS-testen; de ble oppdatert til det nye kravet, ikke svekket. Vakten `test_no_formatting_outside_the_core` forbyr `quantize` og `to_integral_value` utenfor `rounding.py`, så tolkeren sjekker hele tall med `% 1` og `int()`.
+
+**Ikke gjort, ikke verifisert (brukerens kontroll).**
+- Safari på Mac og iPhone 13: siden og knappen i linjen ved 320, 390, 820 og 1366 px, berøringsmål, ingen zoom i tallfeltene, desimalkomma på iOS-tastaturet (`inputmode="decimal"` kan mangle komma på noen tastaturer: ikke prøvd).
+- Skriptet i en ekte nettleser (håndsjekk som `epics.md` krever): valg av metode slår på riktig felt før lagring, og uten skript tar det to lagringer; testen kjører kun mot en falsk side.
+- VoiceOver: opplesing av feilen, det grå feltet og «Ikke i bruk …»; kontrasten er ikke målt med verktøy.
+- Sesjonseksporten (`/export`) av denne økta er ikke laget.
+- Selve flyten «endre og se prognosen endre seg» i nettleseren og bekreftelsen med gammel og ny verdi er story 3.2 og 3.3.
+
+## 2026-11-30 – Manuelle tester av story 3.1 i Safari og på iPhone 13, og kontroll mot kravene (FR-20, FR-22, NFR-6, NFR-11; DR-9)
+
+**Oppsett.** Claude startet utviklingsserveren på `192.168.10.137:8001` med `PROGNOSE_LAN_HOST` satt for den ene kjøringen (ingen kodeendring, bundet til den ene adressen, ukjent vert ga 400, `/innstillinger/` uten innlogging ble sendt til innloggingen). Port 8000 var tatt av en annen server uten `PROGNOSE_LAN_HOST` (svarte 400), som Claude ikke fikk stoppe og lot stå. Serveren på 8001 er stoppet etter testen (ingen lyttere igjen). Testen brukte den vanlige lokale databasen.
+
+**Resultat meldt av brukeren (30. november 2026).** Bestått i Safari på Mac og på iPhone 13, inkludert tastaturnavigasjon på Mac, mobilvisning og lagring av innstillingene. Brukeren oppga ikke Safari-, macOS- eller iOS-versjonene, og ikke hver delkontroll hver for seg. **Ikke oppgitt:** versjonene; om feltene ikke zoomer inn på iPhonen; om desimalkomma virker på iOS-tastaturet; en egen håndsjekk av skriptet (valg av metode slår på riktig felt før lagring, og to lagringer uten skript); VoiceOver. De er ikke ført som bestått.
+
+**Kontroll av story 3.1 mot kravene (uten å gjenta beståtte tester).**
+
+| Krav | Status | Bevis |
+|---|---|---|
+| `/innstillinger/` er en egen side med «Endringen gjelder alle produkter i bedriften.» først; knappen i linjen åpner den | Oppfylt | `test_the_page_opens_on_its_own_and_starts_with_the_scope_note`, `test_both_pages_show_the_bar_with_the_button`; brukerens Safari-test |
+| Ett felt per FR-20-innstilling med synlig etikett og lagret verdi; ingen sesongjustering | Oppfylt | `test_every_setting_has_a_visible_label_and_the_default_value`, `test_the_page_shows_the_companys_saved_values` |
+| Berøringsmål på 44 px, 16 px tekst og ingen sidelengs rulling fra 320 px | Oppfylt | CSS-testen `test_touch_screens_get_44_pixel_targets_and_16_pixel_fields`, målt i hodeløs Chrome ved fire størrelser, og brukerens mobilvisning på iPhone 13 |
+| Feltet som ikke gjelder, er grått, har «Ikke i bruk …» og beholder verdien | Oppfylt | `test_the_setting_the_saved_method_does_not_use_is_disabled_and_keeps_its_value`, `test_the_field_the_selected_method_does_not_use_is_ignored_not_refused` |
+| Skriptet slår på feltet metoden bruker før lagring, og metode og innstilling går i én POST | Oppfylt i kode og test; håndsjekk ikke ført separat | `test_the_script_enables_the_setting_the_chosen_method_uses_before_saving` (mot en falsk side), `test_the_method_and_its_setting_are_saved_in_one_post`, `test_the_script_finds_what_it_needs_inside_each_method_field` |
+| Komma og punktum; `10,0` er 10; ugyldig og tomt avvises med katalogteksten over feltet (`role="alert"`, `aria-describedby`); forrige verdi står | Oppfylt | `tests/test_settings_form.py` (66+ tilfeller), `test_a_refused_value_saves_nothing_and_is_shown_above_its_field` |
+| Lagre med POST og videresending bare til en side i appen; Avbryt endrer ikke | Oppfylt | `test_a_saved_form_goes_back_only_to_a_page_in_the_app`, `test_avbryt_changes_nothing` |
+| Grenser leses fra `forecasting/settings.py` | Oppfylt | `test_the_form_reads_its_ranges_from_the_core` |
+| Innstillingene består etter utlogging og omstart; bedrift A leser og endrer bare A | Oppfylt | `test_the_settings_are_the_same_after_logging_out_and_in_again`, `test_a_company_reads_and_changes_only_its_own_settings`; databasen er den samme etter omstart (SM-5, story 1.7) |
+| Samme skjema to ganger, omlasting og tilbake gir samme resultat | Oppfylt | `test_the_same_form_twice_gives_the_same_result_without_an_error` |
+
+**Reglene for hver story (epics.md, DR-7) og lærer- og sensorkrav.**
+- Oppfylt: egen gren; tester, Ruff og `makemigrations --check` lokalt (1701 bestått); hver test navngir FR-, NFR-, AD- eller UX-DR-ID (kontrollert med skript for de to nye filene); ingen utkommentert eller ubrukt kode (Ruff); statustabell, QA-logg, KI-styringslogg (#54), arbeidslogg og spesifikasjon oppdatert; tolv review-funn rettet, feil i KI-kode ført (DR-9); sider sjekket i responsiv visning ved 320, 390, 820 og 1366 px; personvernskanning av endringene uten treff; lærerens PDF ikke i Git.
+- Lærerens tilbakemelding: briefens kjerneflyt «juster metode, margin og avvik» er nå mulig i appen; at prognosen synlig endres og bekreftes er story 3.2 og 3.3, og PRD-tilbakemeldingens punkt 4.4 (konsekvenser som kan testes) er fulgt av testene over. Sensorveiledningen (kriterium 2, 3, 4 og 6) er dekket i det Claude kan kontrollere: funksjon, tester og dokumenterte feil, tilgjengelighet i kode og test, README med egen del om siden.
+- **Gjenstår før avslutning:** CI og pull request finnes ikke ennå (commit, push og PR venter på brukerens godkjenning), og BMAD Code Review-kommentaren i PR-en med funn, avgjørelser og commit for hver rettelse; sesjonseksporten (`/export`) og dens maskering; Safari-, macOS- og iOS-versjonene; VoiceOver; kontrasten målt med verktøy og FR-25 målt på nytt ved 1366 × 768 etter at innstillingslinjen ble 49 px høy; story 3.2 og 3.3 for bekreftelsen og bryteren (FR-21).
+
+## 2026-11-30 – Obligatoriske og automatiserte kontroller før avslutning av story 3.1 (NFR-6, NFR-10, NFR-11, FR-25; DR-9)
+
+**Hva som er obligatorisk for story 3.1 og hvorfra.** `epics.md` (akseptkriteriene og «Rules for every story»), DR-7 og DR-9 i PRD-en, lærerens PRD-tilbakemelding (punkt 4.4: konsekvenser som kan testes, og refleksjonsspørsmål 7.2) og sensorveiledningen (kriterium 2, 3, 4 og 6; «kvalitetssikringen er systematisk og dokumentert»). Skillet:
+- **Må gjøres for storyen:** automatiske tester, Ruff og `makemigrations --check` (gjort); to-kontotesten; sider sjekket ved 320, 390 × 844 og 820 × 1180 med bruker-test på den ekte iPhone 13 ført for seg (gjort, versjoner mangler); håndsjekk av skriptet ført i QA-loggen (akseptkriteriet krever det); BMAD Code Review med kommentar i PR-en og CI grønn før fletting (venter på commit, push og PR).
+- **Hører til andre stories, ikke obligatorisk her:** VoiceOver og skjermleser (NFR-11-sjekklisten er story 4.2 og 4.4 på den ferdige bygningen), zoom på iPhonen i feltene (punktet fra story 1.8 ligger i story 4.4), og bekreftelsen og bryteren i story 3.2 og 3.3.
+
+**Automatiske kontroller utført nå (alle bestått).**
+- **Full kjøring:** 1702 bestått (1701 + en ny test, se under), Ruff, `ruff format --check` og `makemigrations --check` rene.
+- **Tilfeldig input mot skjemaet (NFR-10):** ny test `test_no_input_gives_a_server_error` sender 600 skjemaer med tilfeldig tekst, fortegn, skilletegn, ikke-ASCII-sifre, kontrolltegn, ukjente valg, utelatte felt og rare adresser. Ingen ga feilside (bare 200 og 302, begge forekom), og raden som ble lagret hadde alltid verdier innenfor grensene i kjernen. Fast frø, så kjøringen er lik hver gang.
+- **Kontrast (WCAG 2.2 AA), regnet ut fra fargene i stilarket og ikke målt med verktøy, som tidligere:** blekk på feilraden 13,6:1; muted på hvitt 7,0:1 (enhet, hint), på lerretet 6,2:1 (ingress) og på det grå feltet 6,4:1; blått på hvitt 6,6:1 (Avbryt og «Endre innstillinger»); hvitt på blått 6,6:1 (Lagre); feltkanten på hvitt 3,8:1 og radioknappen 6,6:1 (3:1 for grafikk); fokusringen 5,9:1; det røde «!» på feilraden 5,6:1. Alle over kravene.
+- **FR-25 ved 1366 × 768 etter at innstillingslinjen ble 49 px høy (hodeløs Chrome 120):** beslutnings- og tillitspanelene, der mengden, merket og varslene står, slutter ved 448, 447, 424 og 542 px av 768 (produktene 10012, 10025, 10040 og 20015), med header og linje på til sammen 117 px. De er synlige uten rulling, og siden ruller ikke sidelengs.
+- **Berøringsmål og skriftstørrelse (NFR-6, UX-DR7):** stilarkets `@media (pointer: coarse)` ble tvunget på i en kopi og målt ved 390 og 320 px for skjemaet, det avviste skjemaet og oversikten: alle knapper, lenker, tallfelt og valglabler er minst 44 px, tallfeltene har 16 px tekst, radioknappene er 20 px og målet er labelen (44 px), og ingen side ruller sidelengs. Den avviste siden ble målt uten `autofocus` (attributtet stopper målingen i den gamle hodeløse modusen, som før).
+- **Personvern og lenker:** søk i alle endringer og nye filer: ingen lokale stier, e-postadresser, nøkler eller tokens. Alle lenker og anker i de oppdaterte loggene og spesifikasjonen går til noe som finnes. Lærerens PDF er ikke i endringene.
+
+**Obligatoriske manuelle tester som gjenstår for story 3.1.**
+1. **Håndsjekk av skriptet i Safari** (akseptkriteriet «the QA log records a hand check of the script»): på `/innstillinger/` velger du den andre prognosemetoden og ser at feltet metoden bruker blir slått på og det andre grått, før du lagrer; lagre så metoden og feltet i én lagring og se at begge gjelder. Brukeren har meldt bestått for lagring, men ikke særskilt dette.
+2. **Føre testen på den ekte iPhone 13 og Safari på Mac:** meld Safari-, macOS- og iOS-versjonene i chatten (kravet er at testen på en ekte enhet føres for seg).
+
+Utenom disse venter bare det som krever commit: pull request, CI og BMAD Code Review-kommentaren.
+
+## 2026-11-30 – Håndsjekk av skriptet og testmiljøet for story 3.1 (FR-20, AD-11, D-4, NFR-6; DR-9)
+
+**Meldt av brukeren (30. november 2026).** Siste manuelle Safari-test er bestått: på `/innstillinger/` ble «Glattingsfaktor» slått på og «Vindu» slått av før lagring da den andre prognosemetoden ble valgt, og eksponentiell glatting med faktor 0,5 ble lagret med ett trykk på «Lagre». Dette er håndsjekken av skriptet som akseptkriteriet krever (AD-11, D-4), og den bekrefter i en ekte nettleser det `test_the_script_enables_the_setting_the_chosen_method_uses_before_saving` bare prøver mot en falsk side.
+
+**Testmiljø (oppgitt av brukeren).**
+
+| Enhet | System | Nettleser | Type test |
+|---|---|---|---|
+| Mac | macOS 15.6.1 (24G90) | Safari 18.6 | ekte nettleser, tastaturnavigasjon, lagring og håndsjekken av skriptet |
+| iPhone 13 | iOS 27.0.1 | Safari | ekte enhet over lokalnettet (`192.168.10.137:8001`, `PROGNOSE_LAN_HOST` for én kjøring): mobilvisning og lagring |
+
+Testen på den ekte telefonen og testene i hodeløs Chrome (responsiv visning, ikke enhet) er ført hver for seg, som NFR-6 krever. Brukeren oppga ikke iPhonens Safari-versjon utover iOS-versjonen, og ikke særskilt om feltene ikke zoomer inn eller om desimalkomma virker på iOS-tastaturet; disse er ikke ført som bestått, og zoompunktet er et bruker-punkt for story 4.4 (som fra story 1.8).
+
+**Status for story 3.1.** Alle obligatoriske kontroller for storyen er gjort: automatiske tester, kontrastberegning, berøringsmål og FR-25, review med rettelser, og manuelle tester i Safari på Mac og på iPhone 13 med versjoner og skriptet. Det som gjenstår, krever commit eller hører til andre stories: pull request, CI og BMAD Code Review-kommentaren i PR-en; sesjonseksporten; VoiceOver (story 4.2 og 4.4); bekreftelsen og bryteren (story 3.2 og 3.3).
+
