@@ -442,3 +442,20 @@ def test_a_query_on_the_page_does_not_change_which_page_the_note_is_for(db):
     response = save(client, form_for(case("FR-21 d"), next_page="/produkter/?sok=P3"))
 
     assert confirmation_of(response) is not None
+
+
+def test_a_save_that_fails_leaves_no_confirmation(db, monkeypatch):
+    """FR-21, NFR-10: when writing the settings raises, the note is not kept, so no
+    later page confirms a change that never happened."""
+    client = logged_in(company_with(case("E4")))
+    client.raise_request_exception = False
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("the database refused")
+
+    monkeypatch.setattr("web.queries.save_settings", fail)
+    assert client.post(URL, form_for(case("FR-21 d"))).status_code == 500
+    monkeypatch.undo()
+
+    assert note.KEY not in client.session
+    assert confirmation_of(client.get(PRODUCT_URL)) is None

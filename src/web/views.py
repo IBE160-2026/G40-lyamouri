@@ -510,10 +510,6 @@ def settings_page(request):
         form = SettingsForm(request.POST)
         if form.is_valid():
             values = form.cleaned_data
-            # The confirmation on the page the user returns to compares with these (FR-21).
-            pending_change.remember(
-                request.session, header.settings, urlsplit(back).path
-            )
             queries.save_settings(
                 company,
                 method=values["method"],
@@ -522,6 +518,11 @@ def settings_page(request):
                 smoothing_factor=values["smoothing_factor"],
                 scenario_percentage=values["scenario_percentage"],
                 safety_margin=values["safety_margin"],
+            )
+            # The confirmation on the page the user returns to compares with the settings
+            # from before the save; a save that fails leaves no note (FR-21).
+            pending_change.remember(
+                request.session, header.settings, urlsplit(back).path
             )
             return redirect(back)
     context = header_context(company, "settings", header)
