@@ -30,6 +30,17 @@ class CompanyData:
     latest_week: tuple[int, int] | None
 
 
+@dataclass(frozen=True)
+class HeaderData:
+    """What the app header and the settings bar need of a company, for a page that shows
+    no product: the settings in use and the latest data week (UX-DR14, UX-DR15). Like
+    `CompanyData`, it reads the settings row and the sales weeks through `web/queries.py`,
+    but it calculates nothing."""
+
+    settings: ForecastSettings
+    latest_week: tuple[int, int] | None
+
+
 def forecast_settings(row):
     """The core's settings from the company's settings row. Without a row, or for what
     the row does not hold, the FR-20 defaults of the core apply (AD-9)."""
@@ -67,5 +78,13 @@ def load_company_data(company):
         results=results,
         overview=build_overview(results, {}),
         settings=settings,
+        latest_week=queries.latest_data_week(company),
+    )
+
+
+def load_header_data(company):
+    """The settings in use and the latest data week of the company, in two queries."""
+    return HeaderData(
+        settings=forecast_settings(queries.settings_for_company(company)),
         latest_week=queries.latest_data_week(company),
     )

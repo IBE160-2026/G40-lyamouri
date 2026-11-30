@@ -6,6 +6,7 @@ out; the settings come from the company's settings row, or the FR-20 defaults wi
 
 import re
 from decimal import Decimal
+from urllib.parse import quote
 
 import pytest
 from django.test import Client
@@ -90,10 +91,10 @@ def test_an_unknown_method_is_refused_instead_of_left_out():
         words.settings_texts(ForecastSettings(method="other"))
 
 
-def test_both_pages_show_the_bar_without_the_button(two_companies):
-    """UX-DR15: the overview and a product screen show the label, the four values and the
-    note about all products, in that order and without «Endre innstillinger», which
-    comes in Epic 3."""
+def test_both_pages_show_the_bar_with_the_button(two_companies):
+    """UX-DR15: the overview and a product screen show the label, the four values, the
+    button «Endre innstillinger» and the note about all products, in that order. The
+    button is a link to Innstillinger that carries the page it was pressed on (Story 3.1)."""
     for path in ("/produkter/", "/produkter/10001/"):
         bar = bar_of(page(two_companies[0].company, path))
 
@@ -105,10 +106,11 @@ def test_both_pages_show_the_bar_without_the_button(two_companies):
             f"Scenarioprosent 10{NBSP}%",
             f"Sikkerhetsmargin 10{NBSP}%",
             "Uvanlige uker: tas med",
+            "Endre innstillinger",
             "Endringen gjelder alle produkter i bedriften.",
         ]
-        assert "Endre innstillinger" not in bar
-        assert "<button" not in bar and "<a " not in bar
+        assert bar.count("<a ") == 1 and "<button" not in bar
+        assert f'href="/innstillinger/?fra={quote(path, safe="")}"' in bar
 
 
 def test_the_bar_follows_the_company_settings_row(db):
@@ -170,5 +172,6 @@ def test_the_values_are_separated_in_the_text_of_the_bar(two_companies):
     assert text == (
         "Innstillinger i bruk: Glidende gjennomsnitt, 3 uker "
         "Scenarioprosent 10 % Sikkerhetsmargin 10 % "
-        "Uvanlige uker: tas med Endringen gjelder alle produkter i bedriften."
+        "Uvanlige uker: tas med Endre innstillinger "
+        "Endringen gjelder alle produkter i bedriften."
     )

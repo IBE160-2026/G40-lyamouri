@@ -39,3 +39,19 @@ def sales_weeks_for_company(company):
         .order_by("product_id", "position")
         .values_list("product_id", "units_sold", "stockout")
     )
+
+
+def save_settings(company, method, unusual_weeks_included, **numbers):
+    """Save the company's settings from the settings form (FR-20, FR-22, AD-7).
+
+    `numbers` holds the window, the smoothing factor, the scenario percentage and the
+    safety margin; one that is None was not sent and keeps its saved value. The row is
+    made with the FR-20 defaults when the company has none, and the seasonal adjustment
+    (FR-9) is never touched here.
+    """
+    values = {
+        "method": method,
+        "unusual_weeks_included": unusual_weeks_included,
+        **{name: value for name, value in numbers.items() if value is not None},
+    }
+    CompanySettings.objects.update_or_create(company=company, defaults=values)

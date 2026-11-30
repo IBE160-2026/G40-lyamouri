@@ -1,0 +1,51 @@
+{% extends "web/base.html" %}
+{# Innstillinger (FR-20, FR-22, UX-DR7, UX-DR11, UX-DR38): a page of its own with one field per setting, a visible label on each, and a refusal above the field it concerns, with role="alert" and aria-describedby. Every text comes from explanation/settings_form.py (AD-4). app.js only enables the field the chosen method uses before saving (AD-11, D-4); without it every field works as it is rendered. #}
+{% block title %}{{ texts.title }} – Prognose{% endblock %}
+{% block main %}
+  <main class="page settings-page">
+    <h1>{{ texts.title }}</h1>
+    <p class="settings-scope">{{ texts.scope }}</p>
+    <form class="panel settings-form" method="post" action="{% url 'settings' %}" data-settings-form>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ back }}">
+
+      <fieldset class="field-group"{% if method.error %} aria-describedby="method-error"{% endif %}>
+        <legend>{{ method.label }}</legend>
+        {% if method.error %}<p class="error-message" id="method-error" role="alert"><span class="error-icon" aria-hidden="true">!</span>{{ method.error }}</p>{% endif %}
+        <div class="choices">
+          {% for option in method.options %}
+          <label class="choice"><input type="radio" name="method" value="{{ option.value }}" data-method-choice{% if option.checked %} checked{% endif %}>{{ option.label }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      {% for field in numbers %}
+      <div class="field" data-setting="{{ field.name }}"{% if field.used_by %} data-used-by="{{ field.used_by }}"{% endif %}>
+        <label for="id_{{ field.name }}">{{ field.label }}</label>
+        {% if field.error %}<p class="error-message" id="{{ field.name }}-error" role="alert"><span class="error-icon" aria-hidden="true">!</span>{{ field.error }}</p>{% endif %}
+        <div class="number-row">
+          <input type="text" inputmode="decimal" autocomplete="off" id="id_{{ field.name }}" name="{{ field.name }}" value="{{ field.value }}"{% if field.disabled %} disabled{% endif %}{% if field.error %} aria-invalid="true"{% endif %}{% if field.autofocus %} autofocus{% endif %} data-describedby="{{ field.name }}-range{% if field.error %} {{ field.name }}-error{% endif %}" aria-describedby="{{ field.name }}-range{% if field.error %} {{ field.name }}-error{% endif %}{% if field.used_by and field.disabled %} {{ field.name }}-unused{% endif %}">
+          {% if field.unit %}<span class="unit">{{ field.unit }}</span>{% endif %}
+        </div>
+        <p class="field-hint" id="{{ field.name }}-range">{{ field.range }}</p>
+        {% if field.not_in_use %}<p class="field-hint field-unused" id="{{ field.name }}-unused"{% if not field.disabled %} hidden{% endif %}>{{ field.not_in_use }}</p>{% endif %}
+      </div>
+      {% endfor %}
+
+      <fieldset class="field-group"{% if unusual.error %} aria-describedby="unusual_weeks-error"{% endif %}>
+        <legend>{{ unusual.label }}</legend>
+        {% if unusual.error %}<p class="error-message" id="unusual_weeks-error" role="alert"><span class="error-icon" aria-hidden="true">!</span>{{ unusual.error }}</p>{% endif %}
+        <div class="choices">
+          {% for option in unusual.options %}
+          <label class="choice"><input type="radio" name="unusual_weeks" value="{{ option.value }}"{% if option.checked %} checked{% endif %}>{{ option.label }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="button-primary">{{ texts.save }}</button>
+        <a class="button-secondary" href="{{ back }}">{{ texts.cancel }}</a>
+      </div>
+    </form>
+  </main>
+{% endblock %}

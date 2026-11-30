@@ -1,12 +1,13 @@
 """Views (AD-11)."""
 
 import logging
+from urllib.parse import urlsplit
 
 from django.contrib import auth
 from django.contrib.auth.decorators import login_not_required
 from django.http import Http404
 from django.shortcuts import redirect, render
-from django.urls import reverse
+from django.urls import Resolver404, resolve, reverse
 from django.views import csrf
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import (
@@ -24,11 +25,13 @@ from explanation import (
     week,
     worksheet,
 )
+from explanation import settings_form as settings_texts
 from explanation import trust as trust_texts
 from forecasting import display, trust
-from web import chart, company_data
+from forecasting import settings as defaults
+from web import chart, company_data, queries
 from web import search as product_search
-from web.forms import LoginForm
+from web.forms import LoginForm, SettingsForm
 
 logger = logging.getLogger("django.security.csrf")
 
@@ -71,6 +74,7 @@ def header_context(company, current, data):
                 "label": settings_bar.LABEL,
                 "values": settings_bar.settings_texts(data.settings),
                 "note": settings_bar.SCOPE_NOTE,
+                "open_button": settings_texts.OPEN_BUTTON,
             },
         }
     }
@@ -331,6 +335,170 @@ def product_screen(request, product_number):
         }
     )
     return render(request, "web/product.html", context)
+
+
+# The pages that Innstillinger may return to: the product overview and a product screen.
+RETURN_PAGES = {"products", "product"}
+
+
+def return_path(raw):
+    """The page that Innstillinger returns to (AD-10): `raw` if it is a path in the app that
+    leads to the product overview or a product screen, with its query, otherwise the product
+    overview. An address outside the app, a path that starts with two slashes or holds a
+    backslash or a control character, and Innstillinger itself all give the overview."""
+    overview = reverse("products")
+    if not raw or len(raw) > 2000:
+        return overview
+    if any(ord(char) < 32 or char == "\\" for char in raw) or raw.startswith("//"):
+        return overview
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        # For example «http://[», which is no address at all.
+        return overview
+    if parts.scheme or parts.netloc or not parts.path.startswith("/"):
+        return overview
+    try:
+        match = resolve(parts.path)
+    except Resolver404:
+        return overview
+    if match.url_name not in RETURN_PAGES:
+        return overview
+    # The path and the query only: a fragment is not sent to the server and is dropped.
+    return parts.path + (f"?{parts.query}" if parts.query else "")
+
+
+def settings_values(settings):
+    """The saved settings as the fields show them: a decimal comma, no unit (AD-3)."""
+    return {
+        settings_texts.WINDOW: display.whole_number(settings.window),
+        settings_texts.SMOOTHING_FACTOR: display.one_decimal(settings.smoothing_factor),
+        settings_texts.SCENARIO_PERCENTAGE: display.whole_number(
+            settings.scenario_percentage
+        ),
+        settings_texts.SAFETY_MARGIN: display.whole_number(settings.safety_margin),
+    }
+
+
+def first_error(form, name):
+    """The refusal of a field, or None."""
+    errors = form.errors.get(name) if form is not None else None
+    return errors[0] if errors else None
+
+
+def settings_form_context(settings, back, post=None, form=None):
+    """The fields of Innstillinger (UX-DR11, UX-DR38): the saved values, or what the user
+    typed when the form was refused, with each refusal above its field. Which method is
+    selected decides which of the window and the smoothing factor is disabled, and a
+    disabled field always shows its saved value (FR-20)."""
+    saved = settings_values(settings)
+    method = post.get("method") if post is not None else None
+    if method not in defaults.METHODS:
+        method = settings.method
+    unusual = post.get("unusual_weeks") if post is not None else None
+    if unusual not in (settings_texts.INCLUDED, settings_texts.EXCLUDED):
+        unusual = (
+            settings_texts.INCLUDED
+            if settings.unusual_weeks_included
+            else settings_texts.EXCLUDED
+        )
+    numbers = []
+    focus = None
+    for name in (
+        settings_texts.WINDOW,
+        settings_texts.SMOOTHING_FACTOR,
+        settings_texts.SCENARIO_PERCENTAGE,
+        settings_texts.SAFETY_MARGIN,
+    ):
+        used_by = settings_texts.USED_BY.get(name, "")
+        disabled = bool(used_by) and used_by != method
+        typed = post is not None and not disabled and name in post
+        error = first_error(form, name)
+        # The first refused field gets the focus, so a keyboard or screen-reader user lands on
+        # the first problem when the form is shown again (WCAG 2.2 SC 3.3.1).
+        autofocus = bool(error) and focus is None
+        focus = focus or (name if error else None)
+        numbers.append(
+            {
+                "name": name,
+                "label": settings_texts.LABELS[name],
+                "unit": settings_texts.UNITS.get(name, ""),
+                "range": settings_texts.range_hint(name),
+                "value": post[name] if typed else saved[name],
+                "error": error,
+                "autofocus": autofocus,
+                "used_by": used_by,
+                "disabled": disabled,
+                "not_in_use": settings_texts.NOT_IN_USE.get(name, ""),
+            }
+        )
+    return {
+        "texts": {
+            "title": settings_texts.TITLE,
+            "scope": settings_bar.SCOPE_NOTE,
+            "save": settings_texts.SAVE,
+            "cancel": settings_texts.CANCEL,
+        },
+        "method": {
+            "label": settings_texts.METHOD_LABEL,
+            "error": first_error(form, "method"),
+            "options": [
+                {"value": value, "label": label, "checked": value == method}
+                for value, label in settings_texts.METHOD_OPTIONS
+            ],
+        },
+        "numbers": numbers,
+        "unusual": {
+            "label": settings_texts.UNUSUAL_LABEL,
+            "error": first_error(form, "unusual_weeks"),
+            "options": [
+                {"value": value, "label": label, "checked": value == unusual}
+                for value, label in settings_texts.UNUSUAL_OPTIONS
+            ],
+        },
+        "back": back,
+    }
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+def settings_page(request):
+    """Innstillinger at /innstillinger/ (FR-20, FR-22, AD-7, AD-9, AD-10, UX-DR11).
+
+    The page and the POST read and change only the logged-in company's settings. A valid
+    POST is saved and followed by a redirect to the page the user came from (`fra` in the
+    address, `next` in the form); a refused one saves nothing and shows the form again
+    with what was typed, so the saved settings and the settings bar stay as they were.
+    """
+    company = request.user
+    header = company_data.load_header_data(company)
+    posting = request.method == "POST"
+    back = return_path(request.POST.get("next") if posting else request.GET.get("fra"))
+    form = None
+    if posting:
+        form = SettingsForm(request.POST)
+        if form.is_valid():
+            values = form.cleaned_data
+            queries.save_settings(
+                company,
+                method=values["method"],
+                unusual_weeks_included=values["unusual_weeks"],
+                window=values["window"],
+                smoothing_factor=values["smoothing_factor"],
+                scenario_percentage=values["scenario_percentage"],
+                safety_margin=values["safety_margin"],
+            )
+            return redirect(back)
+    context = header_context(company, "settings", header)
+    context.update(
+        settings_form_context(
+            header.settings,
+            back,
+            post=request.POST if form is not None else None,
+            form=form,
+        )
+    )
+    return render(request, "web/settings.html", context)
 
 
 def csrf_failure(request, reason=""):
