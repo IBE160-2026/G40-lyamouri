@@ -108,19 +108,23 @@ def test_no_forecast_on_either_side_gives_no_scenario_and_no_quantity():
 
 
 def test_a_value_that_is_the_same_as_displayed_is_unchanged_even_if_the_numbers_differ():
-    """FR-21, R-9: 14,3 and 14,3 are «uendret» although 14.333 and 14.34 are not equal."""
-    first = result_of(E1)
-    other = result_of(E1, ForecastSettings(window=3, unusual_weeks_included=False))
-    # The same data and window: only the unusual-weeks setting differs, and E1 has none.
-    result = change.describe_settings_change(first, other)
-    (base,) = result.values
+    """FR-21, R-9: with the weeks 14, 14, 14 and 15, a window of 3 gives 14.333 and a window of
+    4 gives 14.25. Both are shown as 14,3, so the base forecast is «uendret»; with a fifth
+    week of 20 the two windows show other numbers and the value is not."""
+    weeks = [Week(units, False) for units in (14, 14, 14, 15)]
+
+    def result_of_window(window):
+        return forecast_product(weeks, 0, ForecastSettings(window=window))
+
+    same = change.describe_settings_change(result_of_window(3), result_of_window(4))
+    (base,) = same.values
+    assert base.before != base.after
     assert base.unchanged
 
-    near = change._same_as_displayed(change.BASE_FORECAST, 14.333, 14.34)
-    assert near
-    assert not change._same_as_displayed(change.BASE_FORECAST, 14.333, 14.36)
-    assert not change._same_as_displayed(change.BASE_FORECAST, None, 14.3)
-    assert change._same_as_displayed(change.BASE_FORECAST, None, None)
+    weeks.append(Week(20, False))
+    other = change.describe_settings_change(result_of_window(3), result_of_window(4))
+    (base,) = other.values
+    assert not base.unchanged
 
 
 def test_several_changed_settings_give_each_affected_value_once_in_the_fixed_order():

@@ -38,9 +38,7 @@ def confirmation_of(response):
     """(the sentence, the lines) of the confirmation on a page, or None."""
     page = response.content.decode()
     found = BLOCK.search(page)
-    assert page.count('role="status"') >= page.count("confirmation"), (
-        "one block at most"
-    )
+    assert page.count('class="confirmation"') <= 1, "one confirmation block at most"
     if found is None:
         return None
     lines = re.findall(r"<li>(.*?)</li>", found["lines"] or "", re.DOTALL)
