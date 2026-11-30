@@ -632,7 +632,7 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Hvorfor det hører hjemme her:** KI-en la ut en lenke uten å teste den og planla en sletting uten å spørre hva som peker på det som slettes. Kontrollen (lese ut lenkene fra det publiserte, søke etter referanser før sletting) fanget begge.
 - **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagenter.
 - **Prompten fra brukeren (sammendrag):** håndter alle rapporterte avvik etter story 3.1; dokumenter PR #62 og CI; verifiser sporbarheten av reviewrettingene mot BMAD, lærerfeedback og sensorveiledning og marker uverifiserte krav; sørg for at utsatte punkter har riktig story og kravreferanse; rydd trygt opp i flettede grener; oppdater loggene i én PR; flett ved grønn CI; ikke omskriv historikk.
-- **Commit eller pull request:** dokumentasjons-PR-en for avvikene etter story 3.1 (se QA-loggen for nummeret); kommentaren i PR #61 ble rettet i selve kommentaren.
+- **Commit eller pull request:** PR #63 (dokumentasjon for avvikene etter story 3.1, grenen `docs/avvik-etter-story-3-1`, commit `6e3c5a9`); kommentaren i PR #61 ble rettet i selve kommentaren.
 - **Kilde:** [QA-loggen, avvik etter story 3.1](qa-logg.md#2026-11-30--avvik-etter-story-31-pr-62-sporbarhet-utsatte-punkter-og-opprydding-av-grener-dr-5-dr-7-dr-9-nfr-10-nfr-11).
 
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).

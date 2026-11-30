@@ -1137,6 +1137,7 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * PR #62 (avslutning og maskert eksport) ble flettet (`2366c38`) etter grønn CI, og CI på `main` (kjøring 46489542303) er grønn med 1702 bestått. Reviewrettingene er sporet med et skript mot koden i `f4d057a`, testene og de 20 radene i Review Triage Log; BMAD-steg 3 (én commit per retting) er ikke fulgt og er ført som avvik.
 * Funn: tre åpne punkter i `issues.md` og to i `deferred-work.md` som eksplisitt ba story 3.1 om noe, var ikke lukket: valideringen av grensene (gjort i skjemaet), avgjørelsen om modellvalidering (avgjort: ikke nå, restrisiko til story 8.1 og 4.4), knappen i innstillingslinjen og målene på 44 px for radioknappene. De er lukket eller ført med riktig story og krav; den utsatte skjermleservarslingen er rutet til story 4.2 og 4.4.
 * Opprydding: 57 eksterne og 59 lokale flettede grener slettet uten å røre historikken; fire grener ble beholdt fordi de er ikke flettet eller fordi gamle PR-kommentarer lenker til dem. Kommentaren i PR #61 hadde lenker som ikke virket og lenker til grenen; de er rettet til permalenker.
+* Dokumentasjonen er samlet i PR #63 (`6e3c5a9`).
 * Ikke gjort: ingen tester gjentatt lokalt (bare dokumentasjon er endret), `/clear` ikke brukt, story 3.2 ikke startet.
 
 ## 4. Videre dokumentasjon

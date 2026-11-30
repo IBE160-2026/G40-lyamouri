@@ -2245,6 +2245,8 @@ Brukeren godkjente flettingen. Claude kontrollerte at CI på PR-ens siste commit
 
 `deferred-work.md` fikk løsningsnotater under de to gamle oppføringene som pekte på story 3.1 og en rutingnotat under oppføringen fra story 3.1; `issues.md` er oppdatert tilsvarende (fire punkter lukket eller avgjort, fire fått notat, tre nye åpne).
 
+**Dokumentasjons-PR for avvikene:** PR #63 (grenen `docs/avvik-etter-story-3-1`, commit `6e3c5a9`), flettet etter grønn CI og brukerens godkjenning; flettingen av PR #63 og CI på `main` for den er rapportert i chatten og ikke ført i en ny PR, for å unngå en uendelig kjede.
+
 **Uverifisert (merket som det).**
 - **Sensorveiledningen:** originalen er lest fra den lokale PDF-en (SHA-256 `a0069856…2e509`, uendret i dag), ikke fra repoet; kriteriene er brukt slik jeg leste dem 2026-11-30.
 - **VoiceOver** og skjermlesere: aldri prøvd for siden.
