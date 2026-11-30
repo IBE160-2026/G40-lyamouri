@@ -1131,6 +1131,15 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * Sesjonseksport og avslutning: brukeren kjørte `/export 3-1-2026-11-30.txt`, Claude maskerte lokal sti, brukernavn og privat IP-adresse (null treff etterpå) og la den i `.logs/mounia-03/sessions/` i dokumentasjons-PR-en for avslutningen, sammen med spesifikasjon, sprintstatus og logger (`bb74dc0`). Eksporten dekker økta fram til eksporten.
 * Ikke gjort: VoiceOver hører til story 4.2 og 4.4. Sesjonseksporten gjenstår. Story 3.2 er ikke startet.
 
+### 30. november 2026 – Avvik etter story 3.1
+
+* Brukeren ba Claude håndtere alle avvik som ble rapportert etter story 3.1: dokumentere PR #62 og CI, kontrollere sporbarheten av reviewrettingene mot BMAD, lærerfeedback og sensorveiledning og merke det som er uverifisert, gi de utsatte punktene riktig story og kravreferanse, rydde i flettede grener og samle dokumentasjonen i én PR.
+* PR #62 (avslutning og maskert eksport) ble flettet (`2366c38`) etter grønn CI, og CI på `main` (kjøring 46489542303) er grønn med 1702 bestått. Reviewrettingene er sporet med et skript mot koden i `f4d057a`, testene og de 20 radene i Review Triage Log; BMAD-steg 3 (én commit per retting) er ikke fulgt og er ført som avvik.
+* Funn: tre åpne punkter i `issues.md` og to i `deferred-work.md` som eksplisitt ba story 3.1 om noe, var ikke lukket: valideringen av grensene (gjort i skjemaet), avgjørelsen om modellvalidering (avgjort: ikke nå, restrisiko til story 8.1 og 4.4), knappen i innstillingslinjen og målene på 44 px for radioknappene. De er lukket eller ført med riktig story og krav; den utsatte skjermleservarslingen er rutet til story 4.2 og 4.4.
+* Opprydding: 57 eksterne og 59 lokale flettede grener slettet uten å røre historikken; fire grener ble beholdt fordi de er ikke flettet eller fordi gamle PR-kommentarer lenker til dem. Kommentaren i PR #61 hadde lenker som ikke virket og lenker til grenen; de er rettet til permalenker.
+* Dokumentasjonen er samlet i PR #63 (`6e3c5a9`).
+* Ikke gjort: ingen tester gjentatt lokalt (bare dokumentasjon er endret), `/clear` ikke brukt, story 3.2 ikke startet.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.

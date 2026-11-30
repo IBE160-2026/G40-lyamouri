@@ -2220,3 +2220,40 @@ Brukeren godkjente flettingen. Claude kontrollerte at CI på PR-ens siste commit
 
 **Sesjonseksport for story 3.1 (NFR-4, DR-5).** Brukeren kjørte `/export 3-1-2026-11-30.txt` (973 linjer). Før committen søkte Claude etter lokale stier, brukernavn, e-postadresser, nøkler, passord og private IP-adresser. Treff: den lokale stien og brukernavnet (3 + 5 steder, også i en midlertidig sti), bruker-ID-en i `/private/tmp` (1) og den private LAN-adressen fra iPhone-testen (15). De er maskert til `<bruker>`, `claude-<uid>` og `192.168.x.x`; nøyaktig de linjene er endret og resten er original tekst. Etter maskeringen: null treff. Eksporten ligger i `.logs/mounia-03/sessions/3-1-2026-11-30.txt` og dekker økta fram til eksporten, ikke commit, PR og fletting etterpå.
 
+## 2026-11-30 – Avvik etter story 3.1: PR #62, sporbarhet, utsatte punkter og opprydding av grener (DR-5, DR-7, DR-9; NFR-10, NFR-11)
+
+**PR #62 og CI.** Dokumentasjons-PR-en for avslutningen av story 3.1 (`bb74dc0`, eksporten `8682e60`) ble åpnet etter at PR #61 var flettet. CI på PR-en (kjøring 46489232991, Tests and Ruff) bestod på 1 min 22 s på `8682e60`, og PR-en var `CLEAN`. Claude flettet den med `gh pr merge --merge` etter brukerens godkjenning; flettecommit `2366c38`. CI på `main` (kjøring 46489542303) bestod: 1702 bestått, ingen hoppet over (også `node`-testen av skriptet kjørte, for CI feiler uten `node`), og Ruff var ren. Lokal `main` ble synkronisert uten konflikter.
+
+**Sporbarhet av reviewrettingene, kontrollert mot kilden (ikke bare mot loggene).** Claude kontrollerte med et skript at hver av testene som kommentaren i PR #61 og Review Triage Log nevner finnes (`def`-linjen), at hver kodeendring står i `f4d057a` (lengdegrensen på 12, `except ValueError`, fanging av feltet til metoden som ikke er valgt, kutting av fragmentet, `pageshow`, vernet i `app.js` og `autofocus` i malen), at testkommentaren om menyposten er rettet, at Code Map i spesifikasjonen har den nye `save_settings`-signaturen i `fc5d56f`, og at Review Triage Log har 20 rader som i PR-kommentaren (12 rettet, 7 avvist, 1 utsatt). Alle punktene stemte.
+
+| Kilde | Hva den krever | Dekket av |
+|---|---|---|
+| BMAD `bmad-build` og reglene i `epics.md` | Review før flettingen (steg 1), kommentar i PR-en med funn og beslutninger (steg 2), hver retting en ny commit (steg 3), QA-logg og KI-styringslogg (steg 4), fletting ved grønn CI (steg 5); Review Triage Log i spesifikasjonen | Steg 1, 2, 4 og 5 oppfylt. **Steg 3 er ikke fulgt** (alle rettingene i `f4d057a`, fordi de ble gjort før første commit); avviket er ført åpent i kommentaren og her |
+| Lærerens PRD-tilbakemelding 4.4 (konsekvenser, ikke adjektiver), NFR-10 | Testbare konsekvenser og robusthet mot feil input | De eksakte katalogtekstene i `tests/test_settings_form.py` og `tests/test_settings_page.py`; to feilsider funnet av reviewen og rettet; 600 tilfeldige skjemaer |
+| Lærerens refleksjonsspørsmål 7.1 («hva får dere til å forkaste KI-forslag?») og briefens «kontroll på KI-ens arbeid» | At gruppen vurderer og forkaster | 7 avviste funn med begrunnelse i Review Triage Log; KI-styringsloggen #54 og #55 |
+| Sensorveiledningen, kriterium 3 («konkrete eksempler på feil som ble avdekket og rettet», validering av input), 1 («avvist, rettet eller forbedret KI-forslag») og 4 (tilgjengelighet) | Dokumentert, systematisk kvalitetssikring | De samme postene, og `autofocus`, etiketter og `role="alert"` for feltfeil |
+
+**Utsatte punkter og riktig story og krav.**
+
+| Punkt | Hører til | Krav |
+|---|---|---|
+| Varsling til skjermleser og feilsammendrag på `/innstillinger/` | Story 4.2 og 4.4 (NFR-11-sjekklisten, VoiceOver) | NFR-11, UX-DR38, UX-DR45, WCAG SC 3.3.1 og 4.1.3 |
+| Validering av `CompanySettings` i modellen eller databasen (fra story 1.7 og 2.7, som ba story 3.1 avgjøre det) | Avgjort i story 3.1: ikke nå; restrisikoen til story 8.1 (FR-23, ny skriver) og, hvis den ikke bygges, story 4.4 som kjent begrensning | FR-20, AD-9, NFR-10 |
+| Mål på 44 px for radioknapper, bryteren og avkrysningsboksen | Radioknappene løst i story 3.1; bryteren story 3.3; avkrysningsboksen story 5.1 | NFR-6, UX-DR7 |
+| Manuell sjekk av eksponentiell glatting og «holdt utenfor» i nettleseren | Kan gjøres nå; story 3.3 (E8) og 4.2 | FR-16, FR-21 |
+| Bekreftelsen med gammel og ny verdi, og bryteren under diagrammet | Story 3.2 og 3.3 | FR-21, UX-DR37 |
+
+`deferred-work.md` fikk løsningsnotater under de to gamle oppføringene som pekte på story 3.1 og en rutingnotat under oppføringen fra story 3.1; `issues.md` er oppdatert tilsvarende (fire punkter lukket eller avgjort, fire fått notat, tre nye åpne).
+
+**Dokumentasjons-PR for avvikene:** PR #63 (grenen `docs/avvik-etter-story-3-1`, commit `6e3c5a9`), flettet etter grønn CI og brukerens godkjenning; flettingen av PR #63 og CI på `main` for den er rapportert i chatten og ikke ført i en ny PR, for å unngå en uendelig kjede.
+
+**Uverifisert (merket som det).**
+- **Sensorveiledningen:** originalen er lest fra den lokale PDF-en (SHA-256 `a0069856…2e509`, uendret i dag), ikke fra repoet; kriteriene er brukt slik jeg leste dem 2026-11-30.
+- **VoiceOver** og skjermlesere: aldri prøvd for siden.
+- **iPhone:** zoom i feltene og desimaltastaturet er ikke oppgitt (story 4.4).
+- **Kontrast:** regnet ut fra fargene, ikke målt med verktøy.
+- **Berøringsmål:** målt i hodeløs Chrome med `pointer: coarse` tvunget på og i en ekte iPhone 13 (brukerens mobilvisning), men ikke med et eget mål-verktøy på enheten.
+- **Lærerens tilbakemelding** har ingen tekst som gjelder story 3.1 særskilt utover briefens kjerneflyt; kravene er kontrollert mot de punktene som finnes.
+
+**Opprydding av grener (ingen historikk er omskrevet).** Bare grener som er fullt flettet inn i `main` (kontrollert med `git branch --merged`, og alle commits er nåbare fra `main`; GitHub beholder hodene til de flettede PR-ene) er slettet: 57 eksterne grener (`origin`) og 59 lokale. Beholdt eksternt: `main`, `story/1-1-project-skeleton` (ikke flettet; PR #1 og taggen `archive/story-1-1-project-skeleton`) og tre grener som gamle PR-kommentarer lenker til (`story/1-6-generate-the-synthetic-seed-data` i PR #18, `story/2-11-go-through-the-weeks-products-and-find-a-product-quickly` i PR #54, `fix/story-2-11-opprydding` i PR #56). Beholdt lokalt: `main` og `story/1-1-project-skeleton`. Ingen gamle PR-er er endret; lenkene i kommentaren til PR #61, som peket på grenen til story 3.1, er byttet til permalenker (`b791125`) før grenen ble slettet. Ingen tagger er slettet.
+
