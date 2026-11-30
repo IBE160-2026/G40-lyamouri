@@ -243,13 +243,14 @@ def chart_captions(texts, geometry):
 def confirmation_context(request, data, product_number=None):
     """The confirmation of a settings change at the top of the product area (FR-21,
     UX-DR37), or nothing. It is shown once: the settings from before the save are taken out
-    of the session by the first page that is read (GET) after it. From a product screen the
+    of the session by the first overview or product page that is read (GET) after it, and
+    are shown only if that is the page the save returned to. From a product screen the
     product's result before and after is compared by the core and worded by `explanation/`
     (AD-2, AD-4); from a page without a product only the sentence is shown. Nothing but
     the settings from before the save is kept, so no result is stored."""
     if request.method != "GET":
         return {}
-    before = pending_change.take(request.session)
+    before = pending_change.take(request.session, request.path)
     if before is None:
         return {}
     if product_number is None:
@@ -510,7 +511,9 @@ def settings_page(request):
         if form.is_valid():
             values = form.cleaned_data
             # The confirmation on the page the user returns to compares with these (FR-21).
-            pending_change.remember(request.session, header.settings)
+            pending_change.remember(
+                request.session, header.settings, urlsplit(back).path
+            )
             queries.save_settings(
                 company,
                 method=values["method"],

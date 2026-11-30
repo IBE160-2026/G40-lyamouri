@@ -367,14 +367,14 @@ def test_a_damaged_note_is_dropped_without_an_error(db, damaged):
 
 
 def test_only_the_settings_before_the_save_are_kept_and_no_result(db):
-    """FR-21, AD-2: the session holds the settings from before the save and the time, and
+    """FR-21, AD-2: the session holds the settings from before the save, the time and the page, and
     nothing that the core calculated."""
     client = logged_in(company_with(case("E4")))
     client.post(URL, form_for(case("FR-21 d")))
 
     kept = client.session[note.KEY]
 
-    assert set(kept) == {"at", "settings"}
+    assert set(kept) == {"at", "path", "settings"}
     assert kept["settings"]["safety_margin"] == case("E4")["safety_margin"]
     assert kept["settings"]["scenario_percentage"] == case("E4")["scenario_percentage"]
     stored = repr(dict(client.session.items()))
@@ -419,3 +419,26 @@ def test_every_place_where_settings_change_says_the_change_applies_to_every_prod
 
     for url in ("/produkter/", PRODUCT_URL, URL):
         assert SCOPE in client.get(url).content.decode(), url
+
+
+def test_another_page_shows_nothing_and_takes_the_confirmation_with_it(db):
+    """FR-21, UX-DR37: a save that returns to a product screen is not confirmed on the
+    overview, and the product screen shows nothing afterwards; the reverse holds too."""
+    client = logged_in(company_with(case("E4")))
+    client.post(URL, form_for(case("FR-21 d")))
+
+    assert confirmation_of(client.get("/produkter/")) is None
+    assert confirmation_of(client.get(PRODUCT_URL)) is None
+
+    client.post(URL, form_for(case("E4"), next_page="/produkter/"))
+    assert confirmation_of(client.get(PRODUCT_URL)) is None
+    assert confirmation_of(client.get("/produkter/")) is None
+
+
+def test_a_query_on_the_page_does_not_change_which_page_the_note_is_for(db):
+    """FR-21, AD-10: a save that returns to the overview with a search is confirmed there."""
+    client = logged_in(company_with(case("E4")))
+
+    response = save(client, form_for(case("FR-21 d"), next_page="/produkter/?sok=P3"))
+
+    assert confirmation_of(response) is not None

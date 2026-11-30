@@ -2,11 +2,12 @@
 
 After «Lagre» the user is sent to the page they came from, and that page compares the
 product with the settings before and after. The only thing that waits for it is the
-settings from before the save, in the session: inputs, never a result (AD-2). The page
-takes them out when it shows the confirmation, so it is shown once. The first save since the
-last display keeps its «before», so that a second save, for example a double click,
-confirms the whole change. A note that is older than `MAX_AGE_SECONDS`, or that cannot be
-read, is dropped without an error.
+settings from before the save, in the session: inputs, never a result (AD-2), with the path
+of the page they are for. The first overview or product page that is read takes them out,
+so the confirmation is shown once and only on that page: any other page drops the note
+without showing it. The first save since the last display keeps its «before», so that a
+second save, for example a double click, confirms the whole change. A note that is older
+than `MAX_AGE_SECONDS`, or that cannot be read, is dropped without an error.
 """
 
 import time
@@ -53,18 +54,29 @@ def _read(note, now):
     return settings
 
 
-def remember(session, settings, now=None):
-    """Keep `settings`, those in force before a save, unless an earlier save has not been
-    confirmed yet: then that one's «before» stays."""
+def remember(session, settings, path, now=None):
+    """Keep `settings`, those in force before a save, for the page at `path`, unless an
+    earlier save has not been confirmed yet: then that one's «before» stays and only the
+    page it is for is the newest."""
     now = time.time() if now is None else now
-    if KEY in session and _read(session[KEY], now) is not None:
+    earlier = session.get(KEY)
+    if earlier is not None and _read(earlier, now) is not None:
+        earlier["path"] = path
+        session[KEY] = earlier
         return
-    session[KEY] = {"at": now, "settings": _as_dict(settings)}
+    session[KEY] = {"at": now, "path": path, "settings": _as_dict(settings)}
 
 
-def take(session, now=None):
-    """The settings from before the last save as `ForecastSettings`, or None, and forget
-    them: a confirmation is shown once."""
+def take(session, path, now=None):
+    """The settings from before the last save as `ForecastSettings`, if the note is for the
+    page at `path`, and forget them either way: a confirmation is shown once and only on
+    the page it is for."""
     now = time.time() if now is None else now
     note = session.pop(KEY, None)
-    return None if note is None else _read(note, now)
+    if note is None:
+        return None
+    settings = _read(note, now)
+    try:
+        return settings if note["path"] == path else None
+    except (KeyError, TypeError):
+        return None
