@@ -109,3 +109,18 @@ Brukeren godkjente flettingen av PR #61. Verifisere CI, flette, kontrollere CI p
 - Sesjonseksporten (`/export`) av denne økta: Claude maskerer den og fører den inn (i samme dokumentasjons-PR hvis den kommer før den flettes).
 - VoiceOver og zoom i feltene (story 4.2 og 4.4); story 3.2 er ikke startet.
 
+## 2026-11-30 kl. 22:10 — Mounia-03
+
+### Oppgave
+Fullføre story 3.1: ta med den maskerte sesjonseksporten og avslutningsdokumentasjonen i én dokumentasjons-PR, flette hvis CI er grønn og alle krav er oppfylt, kontrollere CI på `main`, oppdatere loggene og synkronisere lokal `main`.
+
+### Plan
+- Maskere eksporten, legge den i `sessions/`, committe, pushe, åpne PR, vente på CI, flette og kontrollere `main`.
+
+### Resultat
+- Eksport: [3-1-2026-11-30.txt](sessions/3-1-2026-11-30.txt), maskert (lokal sti, brukernavn, bruker-ID i en midlertidig sti og privat IP-adresse; null treff etterpå). Den dekker økta fram til eksporten.
+- Dokumentasjons-PR med avslutningen (`bb74dc0`) og eksporten; flettingen og CI på `main` for denne PR-en er rapportert i chatten (ikke ført i en ny PR, for å unngå en uendelig kjede).
+
+### Åpne punkter
+- VoiceOver og zoom i feltene (story 4.2 og 4.4); story 3.2 og 3.3 for FR-21. Ellers ingen.
+
