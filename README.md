@@ -253,12 +253,13 @@ Tabellen viser bare det [QA-loggen](docs/qa-logg.md) fører. Hver rad er merket 
 | iPhone 13 (iOS- og Safari-versjon ikke oppgitt) | ekte enhet | innlogging, søk og produktsiden (story 2.11), bekreftelsen (story 3.2) |
 | Mac, Safari (versjon ikke oppgitt) | ekte nettleser | diagrammet på produktsiden (story 2.10), oversikt og søk (story 2.11) |
 | Safari på Mac ved 320, 390 og 820 px bredde | responsiv visning, ikke enhet | bryteren er lesbar. Ved 820 × 820 kunne oversikten forskyves sidelengs. Ingen horisontal overflyt er målt, og årsaken er ikke bekreftet |
-| Chrome 120 uten vindu, ved 320, 390, 820 og 1366 px bredde | responsiv visning, ikke enhet | utseende og mål på sidene (story 2.8 til 3.3) |
+| Chrome 120 uten vindu, ved 1366 × 640 (innholdet på en skjerm på 1366 × 768), 1180 × 820, 901 × 900, 900 × 900, 820 × 1180 (iPad-størrelsen), 390 × 844 (iPhone 13-størrelsen), 360 × 800 (Android-størrelsen) og 320 × 640 | responsiv visning, ikke en ekte iPad, iPhone eller Android-telefon | utseende og mål på sidene (story 2.8 til 3.3) |
+| Safari på Mac i responsiv visning ved 1366 × 768, 820 × 1180, 390 × 844 og 320 × 844 | responsiv visning, ikke enhet | oversikten og produktlisten (story 2.8) og arbeidsarket til produkt 10012 (story 2.9) |
 
 **Ikke testet:**
 
 - Windows med Docker Desktop, og alle nettlesere på Windows.
-- Chrome, Edge og Firefox som ekte nettlesere, Android og iPad.
+- Chrome, Edge og Firefox som ekte nettlesere. Ingen ekte iPad og ingen ekte Android-telefon er brukt: de to størrelsene over er bare målt i responsiv visning.
 - Skjermleser: bare søkeresultatet er hørt i VoiceOver. Hele leserekkefølgen er ikke hørt.
 - Oppstart uten nett er bare testet på macOS (se [QA-loggen](docs/qa-logg.md)). Den er ikke testet på Windows.
 - Testene av testdataene på Windows. Windows-jobben i GitHub Actions kjører `uv sync --locked`, `migrate`, `load_seed` og `runserver`, men ikke `pytest`.
