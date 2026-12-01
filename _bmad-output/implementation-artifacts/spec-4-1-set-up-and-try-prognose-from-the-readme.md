@@ -3,7 +3,7 @@ title: 'Story 4.1: Set up and try Prognose from the README'
 type: 'feature'
 created: '2026-12-01'
 baseline_commit: '04387b51c4bd06120640aeb125213b2aa63f3c96'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
