@@ -448,7 +448,9 @@ def test_the_table_of_workbook_products_matches_the_workbook_and_the_seed_files(
     readme_rows = tables(section("Testproduktene"))[0]
     expected = workbook_products()
 
-    assert len(expected) == 11
+    assert re.search(r"De første (\d+) har serie", section("Testproduktene"))[1] == str(
+        len(expected)
+    )
     assert [row[0] for row in readme_rows] == [e[0] for e in expected]
     for row, (number, name, company, product, examples) in zip(
         readme_rows, expected, strict=True
@@ -484,7 +486,7 @@ def test_the_table_of_generated_products_matches_the_core_and_the_pattern_table(
     by_number = {product["product_number"]: result for product, result, _ in RESULTS}
     known = patterns()
 
-    assert len(readme_rows) >= 3
+    assert readme_rows
     assert {row[5] for row in readme_rows} == {"høy", "middels", "lav"}
     for number, name, company, pattern, warnings, label in readme_rows:
         result = by_number[number]

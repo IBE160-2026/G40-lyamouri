@@ -212,7 +212,7 @@ Produktene under er laget for å vise én regel, ett varsel eller ett tillitsmer
 | 20008 | Hagesaks | B | R-10 | uvanlige uker | lav | E18 b |
 | 20009 | Kompostbeholder | B | R-10 | utsolgte uker, uvanlige uker | lav | E19 |
 
-Generatoren lager resten av produktene, og seks av dem viser tillitsmerkene «høy», «middels» og «lav» og noen mønstre ([`data/README.md`](data/README.md) har alle mønstrene). Disse har ikke noe eksempel i regnearket. Verdiene er regnet ut av kjernen.
+Generatoren lager resten av produktene, og produktene under viser tillitsmerkene «høy», «middels» og «lav» og noen mønstre ([`data/README.md`](data/README.md) har alle mønstrene). Disse har ikke noe eksempel i regnearket. Verdiene er regnet ut av kjernen.
 
 | Varenr. | Produkt | Bedrift | Mønster | Varsler | Tillitsmerke |
 |---|---|---|---|---|---|
