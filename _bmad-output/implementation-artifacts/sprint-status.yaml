@@ -64,7 +64,7 @@ development_status:
   epic-3: in-progress
   3-1-change-the-company-settings-on-the-settings-page: done
   3-2-confirm-a-settings-change-with-the-old-and-the-new-value: done
-  3-3-switch-unusual-weeks-on-the-product-screen: review
+  3-3-switch-unusual-weeks-on-the-product-screen: done
   epic-3-retrospective: optional
 
   epic-4: backlog

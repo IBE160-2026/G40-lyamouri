@@ -1,0 +1,730 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/G40-lyamouri
+
+
+❯ /clear                                                                        
+
+❯ Gjennomfør Story 3.3 fra oppdatert main med full BMAD-prosess fra start til   
+  avslutning.Les først prosjektets styringsdokumenter, lærerfeedback, original  
+  sensorveiledning, PRD, arkitektur, DESIGN.md, epics.md, epic-3-context.md,    
+  sprintstatus, issues.md, deferred-work.md og relevante læringspunkter fra     
+  tidligere stories. Marker eventuelle utilgjengelige eller uverifiserte        
+  kilder.-Verifiser ren og synkronisert main, og opprett riktig                 
+  story-gren.-Gjennomfør alle obligatoriske BMAD-steg med full                  
+  sporbarhet.-Utarbeid storyspesifikasjonen med samtlige relevante krav,        
+  akseptkriterier, avhengigheter og testplan.-Implementer Story 3.3 innenfor    
+  avtalt scope, inkludert relevante utsatte punkter.-Gjennomfør nødvendige      
+  funksjons-, regresjons-, sikkerhets- og tilgjengelighetstester. Automatiser   
+  mest mulig. Samle nødvendige manuelle tester i én omgang.-Følg det nye        
+  commit-kriteriet: Bygg committes før reviewrettinger. Hver retting får egen   
+  commit; grupper bare ved samme rotårsak dersom BMAD tillater det. Be om       
+  samlet godkjenning ved nødvendige commit-steg.-Gjennomfør faktisk BMAD Code   
+  Review og triage. Dokumenter alle funn, beslutninger, begrunnelser og         
+  commit-hasher.-Kontroller ustabile testmønstre, personvern, sikkerhet og      
+  sporbarhet.-Oppdater QA-logg, arbeidslogg, KI-styringslogg, sesjonslogg,      
+  README, spesifikasjon, issues.md, deferred-work.md og øvrige relevante        
+  dokumenter fortløpende med faktiske resultater.-Før PR og merge: Gjennomfør   
+  samlet krav- og avvikskontroll mot BMAD, lærerfeedback og sensorveiledning.   
+  Løs nødvendige avvik og begrunn eventuelle utsettelser med kravreferanse og   
+  oppfølgingsstory.-Fullfør PR med BMAD Review-kommentar og fungerende          
+  permanente lenker. Verifiser grønn CI før merge.-Etter godkjent merge:        
+  Verifiser grønn CI på main, oppdater status og logger, gjennomfør maskert     
+  sesjonseksport og avslutningsdokumentasjon samlet. Sikre ren, synkronisert    
+  lokal main og trygg grenopprydding.Korriger også QA-dokumentasjonen fra Story 
+  3.2 ved neste relevante dokumentasjonsoppdatering: Startverdiene for den      
+  manuelt beståtte testen med fire samtidige endringer på produkt 10012 var     
+  glidende gjennomsnitt med 3 ukers vindu, inaktiv glattingsfaktor 0,3,         
+  scenarioprosent 15 %, uvanlige uker «Tas med» og sikkerhetsmargin 15 %.       
+  Sluttverdiene var eksponentiell glatting med faktor 0,5, scenarioprosent 20   
+  %, uvanlige uker «Holdes utenfor» og uendret sikkerhetsmargin 15 %. Dette er  
+  bekreftet av brukeren gjennom manuell testing 01.12.2026. Behold øvrige       
+  uverifiserte punkter som uverifisert.Arbeid selvstendig og effektivt. Samle   
+  nødvendige spørsmål og godkjenninger. Ikke gjenta beståtte tester uten        
+  relevant grunn. Ikke konstruer dokumentasjon eller testresultater. Ikke les   
+  utenfor prosjektmappen, omskriv historikk eller svekk sikkerheten.Ikke erklær 
+  storyen ferdig før alle obligatoriske krav er verifisert og alle avvik er     
+  håndtert eller begrunnet. Ikke bruk /clear eller start Story 3.4.             
+
+⏺ Jeg starter med å verifisere main og lese styringsdokumentene.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Skill(bmad-build)
+  ⎿  Successfully loaded skill
+
+  Searched for 1 pattern, read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg leser fortsatt styringsdokumentene: epic-kontekst, utsatte punkter og
+  sprintstatus er lest. Nå leser jeg Story 3.3 i epics.md, Story
+  3.2-spesifikasjonen, issues.md og lærerfeedbacken.
+
+  Read 1 file, listed 1 directory, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Jeg har hentet ut teksten i sensorveiledningen (hash stemmer med QA-loggen),
+  og leser den nå sammen med resten av grunnlaget.
+
+  Read 1 file, listed 2 directories, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Jeg har gått gjennom sensorveiledningen, UX-kravene for bryteren og koden for
+  visning, skjema og bekreftelse. Nå leser jeg PRD-en og arkitekturen før jeg
+  skriver spesifikasjonen. · summary
+
+  Read 2 files, ran 12 shell commands (ctrl+o to expand)
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-3-3-switch-unusual-weeks-on-t
+       he-product-screen.md)
+  ⎿  Wrote 110 lines to _bmad-output/implementation-artifacts/spec-3-3-swit
+     ch-unusual-weeks-on-the-product-screen.md
+      1 ---
+      2 title: 'Story 3.3: Switch unusual weeks on the product screen'
+      3 type: 'feature'
+      4 created: '2026-12-01'
+      5 status: 'draft'
+      6 route: 'dispatch'
+      7 review_loop_iteration: 0
+      8 context: ['{project-root}/_bmad-output/implementation-artifacts/e
+        pic-3-context.md']
+      9 ---
+     … +101 lines (ctrl+o to expand)
+
+⏺ Spesifikasjonen er skrevet. Jeg stopper ved Sjekkpunkt 1, som BMAD krever, og
+  samler godkjenningene i ett spørsmål.
+
+  Spesifikasjon: _bmad-output/implementation-artifacts/spec-3-3-switch-unusual-w
+  eeks-on-the-product-screen.md. Den er på omtrent 3 000 tokens, over BMADs 1
+  600. Det er ett brukermål (bryteren med bekreftelse), så jeg anbefaler å
+  beholde den hel. Det samsvarer med kravet ditt om alle krav, akseptkriterier
+  og testplan, og med Story 3.2 (omtrent 6 000 tokens).
+
+  Grunnlag:
+  - Sensorveiledningen er lest i sin helhet (PDF-hash a0069856… stemmer med
+    QA-loggen).
+  - Story 3.3, PRD, arkitektur, EXPERIENCE.md, DESIGN.md, mockupen,
+    epic-3-context, deferred-work.md, issues.md og Story 3.2-spesifikasjonen er
+    lest.
+  - Lærerfeedbacken finnes bare som utdrag og sitater i repoet, ikke som
+    originalfiler. Det er markert som uverifisert i spesifikasjonen.
+  - main var ren og synkron med origin/main (c191023). Grenen
+    story/3-3-switch-unusual-weeks-on-the-product-screen er opprettet.
+  - Baseline: 1806 bestått og 1 hoppet over (Docker-testen).
+
+  Mine valg, som du kan endre nå:
+  1. Skjemaet sender alltid en eksplisitt verdi (included eller excluded), ikke
+     «bytt». Dobbel innsending, reload og tilbake gir da samme tilstand
+     (NFR-10).
+  2. Teksten for tilstanden «holdt utenfor» er ny, fordi katalogen bare sier at
+     den «speiler» den andre: «Uvanlige uker holdes utenfor.» og «Slå på for å
+     ta dem med.» Den føres inn i EXPERIENCE.md med en rad i endringsloggen.
+  3. Bryteren vises alltid i diagrampanelet, også for et produkt uten salgsuker,
+     fordi innstillingen gjelder hele bedriften.
+  4. En manglende eller ukjent verdi endrer ingenting og gir «Ingen
+     innstillinger er endret.»
+  5. Utsatte punkter som tas med: Safari-sjekken av FR-25 ved 1366 × 768 med
+     bekreftelsen, og at oversikten bare viser setningen. Begge går i den ene
+     manuelle runden. VoiceOver og opplesing av bekreftelsen blir i Story 4.2.
+  6. Rettelsen i QA-loggen for Story 3.2 med startverdiene og sluttverdiene du
+     bekreftet er lagt inn som akseptkriterium. De øvrige uverifiserte punktene
+     står fortsatt som uverifisert.
+
+⏺ User answered Claude's questions:
+  ⎿  · Godkjenner du spesifikasjonen for Story 3.3 (Sjekkpunkt 1) og hvordan jeg
+     går videre? → Godkjenn og fortsett (Anbefalt)
+     · Godkjenner du lokale commits på story-grenen: bygget først, så én commit 
+     per reviewrettelse (grupper bare ved samme rotårsak), så dokumentasjon og 
+     sesjonslogg? → Ja, alle commits på story-grenen (Anbefalt)
+     · Godkjenner du push av story-grenen, oppretting av PR med BMAD Code 
+     Review-kommentar og ventetid på CI? Selve flettingen spør jeg om etter 
+     grønn CI. → Ja, push, PR og kommentar (Anbefalt)
+
+⏺ Godkjent. Setter spesifikasjonen til ready-for-dev og leser neste steg.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Update(_bmad-output/implementation-artifacts/spec-3-3-switch-unusual-weeks-on-
+        the-product-screen.md)
+  ⎿  Added 2 lines, removed 1 line
+      2  title: 'Story 3.3: Switch unusual weeks on the product screen'
+      3  type: 'feature'
+      4  created: '2026-12-01'
+      5 -status: 'draft'                                                 
+      5 +baseline_commit: 'c19102304f3b1b0102db79f15ad115bf648ad950'     
+      6 +status: 'in-progress'                                           
+      7  route: 'dispatch'
+      8  review_loop_iteration: 0
+      9  context: ['{project-root}/_bmad-output/implementation-artifacts/
+         epic-3-context.md']
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Write(src/explanation/unusual_switch.py)
+  ⎿  Wrote 38 lines to src/explanation/unusual_switch.py
+       1 """The wording of the unusual-weeks switch below the chart (AD-4
+         ; FR-21, UX-DR25).
+       2 
+       3 The state is said in bold, then what switching does, then the sc
+         ope of the change. The
+       4 included state is the Message Catalogue's; the catalogue says th
+         e excluded state mirrors it,
+       5 so this story wrote its two sentences with the words of Innstill
+         inger and of the
+       6 confirmation, and added them to EXPERIENCE.md. Only the standard
+     … +33 lines (ctrl+o to expand)
+
+  Searched for 1 pattern, ran 8 shell commands (ctrl+o to expand)
+
+⏺ Good, [hidden] er allerede !important. Nå mal, CSS og skript.
+
+  Searched for 2 patterns, ran 6 shell commands (ctrl+o to expand)
+
+⏺ Write(tests/test_unusual_weeks_switch.py)
+  ⎿  Wrote 531 lines to tests/test_unusual_weeks_switch.py
+       1 """The unusual-weeks switch below the chart, through the web app
+         lication (Story 3.3).
+       2 
+       3 FR-16, FR-21, FR-25, NFR-6, NFR-10, NFR-11, AD-7, AD-10, AD-11, 
+         UX-DR25, D-5. The switch is
+       4 used as a browser uses it: the page is read, the form is posted 
+         with the state the box is in
+       5 and the page it returns to is read. The values of the demo produ
+         ct built from E8 are those of
+       6 the reference spreadsheet (AD-17); the texts are those of the ex
+     … +526 lines (~21 KB) (ctrl+o to expand)
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg har skrevet testfilen for bryteren og retter nå en importfeil
+  (standardverdiene heter noe annet enn jeg antok), før jeg kjører den.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Write(tests/test_core_flow.py)
+  ⎿  Wrote 130 lines to tests/test_core_flow.py
+       1 """The core flow of SM-3, run through the web application (Story
+          3.3).
+       2 
+       3 SM-3, FR-21, FR-25, DR-6, SM-C2: log in with the real password, 
+         open a product, check the
+       4 sales history, the forecast calculation and the scenarios, chang
+         e the forecasting method, the
+       5 safety margin and the unusual-weeks setting, and see each affect
+         ed value change. Every
+       6 number is read from the reference spreadsheet (AD-17): the three
+     … +125 lines (~5 KB) (ctrl+o to expand)
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Scenario-raden heter «Normal», ikke «Normalt». Retter testen og kjører den.
+  Made 1 scratchpad edit +149, ran 15 shell commands (ctrl+o to expand)
+
+⏺ Old headless fungerer. Jeg lar skriptet koble til denne Chrome-instansen i
+  stedet for å starte en ny, og kjører målingen.
+
+  Searched for 1 pattern, read 2 files, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Funnet en reell feil i utseendet: etiketten arver den globale label-stilen
+  (fet 13 px), og switch-scope er bare en id, ikke en klasse. Retter begge, og
+  måler på nytt.
+
+  Read 3 files, ran 11 shell commands (ctrl+o to expand)
+
+⏺ Diffen (54 kB, kun kode og tester) er klar. Starter nå de tre skrivebeskyttede
+  review-agentene samtidig.
+
+⏺ 3 background agents launched (↓ to manage)
+   ├ Blind Hunter code review
+   ├ Edge Case Hunter code review
+   └ Verification Gap code review
+
+⏺ Review-agentene (Blind Hunter, Edge Case Hunter og Verification Gap) kjører
+  nå. De er skrivebeskyttede, og jeg rører ikke prosjektfilene mens de jobber.
+  Bygget er committet som 8d76125edfc8a7fdc96c7cd3c77986f5734d525d før noen
+  reviewrettinger. Jeg fortsetter med triage når alle tre har levert.
+
+✻ Worked for 24m 4s · done 1:43 PM
+
+› Message from general-purpose
+  No verification gaps found.
+
+  What I read and checked (no tests were run; read-only):
+  - `unusual_switch.py` wording: pinned by
+  `test_the_included_state_says_what_the_catalogue_says` and
+  `test_the_excluded_state_mirrors_the_included_one` in
+  `tests/test_unusual_weeks_switch.py`.
+  - `clean_unusual_choice` refactor: the Innstillinger path still runs it.
+  `tests/test_settings_page.py:471` is parametrized over `unusual_weeks` for an
+  unknown choice, and `test_settings_page.py:1038` fuzzes it.
+  - The new view `unusual_weeks_switch` is exercised end to end with
+  `follow=True` and the real confirmation. This covers:
+    - the saved state, in both directions;
+    - a missing, empty or unknown value, and the repeated `["included","x"]`
+  case, parametrized over both previous values;
+    - the return path (open redirects, Innstillinger, unknown path, query kept);
+    - GET gives 405, no login redirects to `/`, CSRF gives 403;
+    - another company's row is untouched, and a `company` field in the form is
+  ignored;
+    - a company with no settings row gets one with the defaults;
+    - a double submit still confirms the whole change.
+  - `save_unusual_weeks` writes only the one field.
+  `test_the_switch_changes_nothing_but_the_unusual_weeks` asserts that the other
+  five settings keep their values.
+  - Both `{% include %}` sites in `_chart.html` (with and without sales weeks)
+  are covered. `_chart.html` is included only from `product.html`, so no other
+  view lacks the `unusual_switch` context.
+  `test_only_the_product_screen_has_the_switch` covers the overview and
+  Innstillinger.
+  - `app.js` behavior is run by
+  `test_the_script_hides_the_button_and_sends_the_switch_when_it_is_toggled`,
+  which executes the real `app.js` in node with a fake DOM. It asserts:
+    - the button is hidden and a change listener is attached;
+    - `requestSubmit` is used when present and `submit` when not;
+    - nothing is hidden or attached when the form, box or button is missing.
+  - The skip guard is `shutil.which("node") is None and not CI`, so a CI run
+  fails instead of skipping.
+  - A script-hidden button cannot be overridden by CSS: `app.css:758` has
+  `[hidden] { display: none !important }`, and `test_app_shell.py:386` pins it.
+  - `test_every_hook_that_the_script_finds_is_on_the_rendered_page` asserts that
+  every new `data-` hook is on the product screen and absent from the overview.
+  A hook renamed in the template but not in `app.js` would fail.
+  - Touch targets, forced colors, focus ring and the visible sizes are asserted
+  through the parsed CSS rules and the touch selector in `test_app_shell.py`.
+  These are static-source checks, so I did not count them as behavioral coverage
+  and did not report anything on them.
+  - The `/produkter/<n>/` end-to-end flow is covered in
+  `tests/test_core_flow.py`: login, then toggling off and on with numbers from
+  the reference workbook, then the settings bar following on other pages.
+
+  Not reported because they cannot be verified deterministically: how a real
+  browser handles the hidden-field-plus-checkbox order, `autocomplete="off"` and
+  bfcache restore, and the visual layout (for example the `.unusual-switch +
+  .fine` spacing). The tests cover the server side of this (last value wins, via
+  a list post) but not a browser.
+
+  Other findings: none.
+
+⏺ Verification Gap-agenten er ferdig og fant ingen gap. Rapporten er bare et
+  review-resultat, ikke en instruksjon. Blind Hunter og Edge Case Hunter kjører
+  fortsatt. Jeg venter på dem før jeg gjør triage.
+
+✻ Crunched for 1s · done 1:44 PM
+
+⏺ Agent "Verification Gap code review" finished · 36s
+
+› Message from general-purpose
+  Finding floor: the diff is 55,066 bytes, which is 53.8 kB. N =
+  min(floor(sqrt(53.8) + 1), 10) = min(floor(8.33), 10) = 8. I list 10 findings
+  below.
+
+  - **Focus and scroll are lost on every toggle.** `app.js` submits the form on
+  `change`, so the whole page reloads and redirects. A keyboard or screen-reader
+  user who presses Space on the switch lands back at the top of the page with
+  focus gone. The same file already keeps the scroll position for the product
+  list, but nothing equivalent exists for the switch. NFR-11 and UX-DR25 are not
+  met for this interaction. Restore focus to `#switch-state` or the box, or
+  keep the scroll position, or use an anchor in `next`. No test covers this.
+
+  - **Repeat toggles are not guarded.** The `change` handler calls
+  `requestSubmit()` with no in-flight guard and no disabled state. Fast toggling
+  or double taps send several posts, each of which also overwrites the
+  pending-change note. The JS test only checks that two toggles give two submits
+  (`toggled == [2, 0]`), which treats this as correct. Disable the box after
+  the first submit, or ignore changes while a submit is pending.
+
+  - **The `next` field is cleared by the server but never visibly checked for
+  the product.** `return_path` accepts any `/produkter/...` path. After a
+  toggle, the user can be redirected to a product that no longer exists, or to a
+  stale query string. The tests cover only paths that exist or are obviously
+  foreign. Add a case for an unknown product number in `next`. The existing
+  `/finnes-ikke/` case covers an unknown top-level path, not a product path.
+
+  - **A refused request is silent and unlogged.** In `unusual_weeks_switch`, an
+  invalid form saves nothing and the view does not use `form.errors` or
+  `UNKNOWN_CHOICE`. The user sees only "Ingen innstillinger er endret.", which
+  reads as a normal no-op. A tampered or broken request, such as a missing
+  hidden field, is indistinguishable from a repeated submit. Log the rejection
+  (the module already has a `logger`), or say that the request was not
+  understood.
+
+  - **Settings are read before the save with no ordering guarantee.** The view
+  calls `load_header_data(company)` and then `save_unusual_weeks`. The note
+  remembered afterwards comes from the pre-save read. If two tabs or devices
+  post at nearly the same time, the "from" value in the confirmation can be
+  wrong. The `NFR-10` double-submit test only covers sequential posts in one
+  client. The comment says the note "holds the settings from before", but
+  nothing makes the read and the write atomic.
+
+  - **The docstring claims `EXPERIENCE.md` was updated, but the diff does not
+  include it.** The `unusual_switch.py` docstring says the excluded-state
+  sentences were "added to EXPERIENCE.md". The new Message Catalogue text and
+  the DESIGN.md `unusual-weeks-switch` component are not in the diff. If the
+  docs were changed elsewhere, the diff is incomplete. If not, the docstring is
+  wrong. The two new sentences also exist only in code and tests.
+
+  - **Test modules import each other.** `test_core_flow.py` imports `toggle`,
+  `read`, `EXCLUDED` and `INCLUDED` from `test_unusual_weeks_switch`. That
+  module in turn imports `TOUCH`, `rule`, `css_rules` and `split_selectors` from
+  `test_app_shell`, and `SCOPE`, `confirmation_of` and `logged_in` from
+  `test_settings_confirmation`. Collecting or running one file in isolation now
+  depends on three others, and a rename in one breaks the rest. Move the shared
+  helpers into a helper module next to `settings_variants`.
+
+  - **The markup tests parse HTML with regexes.** `switch_of` uses regexes over
+  the rendered page for the form, the box, the `next` value and the label text.
+  Attribute order, an added attribute or a whitespace change breaks them, for
+  example `<input class="switch-input"` must come first and `<b
+  id="switch-state">` must be exact. Several assertions are also on class names
+  and `id`s rather than behaviour. Parse the page with an HTML parser
+  (`html.parser` or BeautifulSoup) so the tests check the structure rather than
+  the byte layout.
+
+  - **The JS test uses a hand-made fake DOM and no browser.** `SWITCH_DRIVER`
+  fakes `document.querySelector`, `form.requestSubmit` and
+  `box.addEventListener`. It cannot catch real problems. One example is the
+  `change` event not firing on the invisible, absolutely positioned checkbox in
+  Safari, which the project checks by hand. Another is a button whose `hidden`
+  property does not take effect. The CSS test checks that the `[hidden]` rule
+  exists only indirectly. There is no test that the button is actually invisible
+  when `hidden` is set. At minimum add a stylesheet assertion that
+  `.button-secondary` and `.button-small` do not set `display` in a way that
+  beats `[hidden]`, or note the manual check.
+
+  - **The core-flow test hard-codes a login and leaves flow steps unchecked.**
+  `LOGIN` carries the fixture password `"testbedrift-a"` in the test file. If it
+  is a real seeded credential, it should come from the fixture and not be
+  repeated in a test. The test is described as the whole SM-3 flow, but it never
+  checks the confirmation text of the first toggle against the settings bar, a
+  wrong-password login or the other-company isolation. The second test checks
+  only one status word (`"holdes utenfor"`) across pages, not the bar's full
+  "Uvanlige uker: holdes utenfor" wording.
+
+  - **Two smaller gaps in the CSS and the hook test.** There is no `@media
+  (prefers-reduced-motion)` rule or `transition`, so the knob jumps. Nothing
+  says this is intentional, and a later transition would need that rule. The
+  hook-parity test checks `(hook in html) == (path != "/produkter/")` only for
+  the page that has the chart. The `no_sales` variant of the switch, which
+  includes the partial in a separate branch of `_chart.html`, is checked for the
+  form and the state but not for `data-switch-box` and `data-switch-save`,
+  which the script needs.
+
+⏺ Blind Hunter har levert 10 funn. Edge Case Hunter kjører fortsatt. Jeg venter
+  på den før jeg gjør triage av alle funnene samlet.
+
+✻ Crunched for 1s · done 1:44 PM
+
+⏺ Agent "Blind Hunter code review" finished · 54s
+
+› Message from general-purpose
+  [
+  {"location":"src/web/static/web/app.js:276-282","trigger_condition":"User
+  toggles the switch again before the first submit's navigation
+  finishes","guard_snippet":"let sending = false; box.addEventListener('change',
+  () => { if (sending) return; sending = true; box.disabled = false;
+  requestSubmit... })  // or disable the box after the first
+  submit","potential_consequence":"Two POSTs with opposite states are sent. The
+  spec says 'form submitted once'; the final state depends on request arrival
+  order."},
+  {"location":"src/web/static/web/app.js:270-284 and
+  src/web/templates/web/_unusual_switch.html:321","trigger_condition":"Back or
+  bfcache restore of the product page after a toggle (matrix row
+  'Back')","guard_snippet":"window.addEventListener('pageshow', e => { if
+  (e.persisted) location.reload(); })  // or reset switchBox.checked from a
+  data-initial attribute","potential_consequence":"A restored page can show a
+  box state that disagrees with its bold state text and with the saved setting.
+  Autocomplete=off does not cover bfcache. No test covers Back."},
+  {"location":"src/web/static/web/app.js:276-282 and
+  src/web/views.py:393-420","trigger_condition":"Keyboard (Space) toggle
+  submits; the redirect lands on a fresh page; return_path drops any
+  fragment","guard_snippet":"return the user to the switch: add a fragment such
+  as #unusual-switch after return_path, or focus the switch after load, so focus
+  is not left on <body> at the top","potential_consequence":"A keyboard or
+  screen-reader user loses focus and scroll position after every toggle and must
+  tab back to the control."},
+  {"location":"src/web/views.py:253-266 (next = request.get_full_path()) with
+  return_path len>2000 check","trigger_condition":"Product page URL with a query
+  longer than 2000 characters","guard_snippet":"next = request.path when
+  len(full_path) > 2000","potential_consequence":"The switch silently returns
+  the user to the product overview instead of the product, and the confirmation
+  is shown on the wrong page or not at all."},
+  {"location":"src/web/views.py:559-583
+  (unusual_weeks_switch)","trigger_condition":"next resolves to the 'product'
+  route but the product number does not exist, or belongs to another
+  company","guard_snippet":"verify the product exists for request.user before
+  using it as the return path, else fall back to the
+  overview","potential_consequence":"The setting is saved, the user lands on a
+  404, and the session note stays unconsumed for up to 600 s."},
+  {"location":"src/web/views.py:576-581","trigger_condition":"Refused POST
+  (missing or unknown unusual_weeks) while an earlier, unconfirmed note
+  exists","guard_snippet":"only refresh the earlier note's path/at when the POST
+  is valid; for a refused POST keep the note
+  unchanged","potential_consequence":"remember() rewrites the earlier note's
+  path and age. A confirmation that belongs to another page is moved to the page
+  of the refused request."},
+  {"location":"src/web/views.py:559-583","trigger_condition":"Race: settings
+  changed (Innstillinger or another tab) between load_header_data and
+  save_unusual_weeks","guard_snippet":"read the 'before' settings inside the
+  same transaction as the write, e.g. transaction.atomic() with
+  select_for_update on the CompanySettings row","potential_consequence":"The
+  note holds a stale 'before'. The confirmation can show a wrong old value or
+  '(uendret)' for a change that did happen."},
+  {"location":"src/web/templates/web/_unusual_switch.html:321-323","trigger_cond
+  ition":"Screen reader toggles the switch while JS submits; the name comes only
+  from #switch-state","guard_snippet":"aria-live or focus restoration after
+  reload; or let the name stay static ('Uvanlige uker') with the state carried
+  by aria-checked","potential_consequence":"The accessible name ('tas med') can
+  contradict the checked state during the moment between toggle and reload. The
+  spec defers announcements to Story 4.2, so this is a known gap."},
+  {"location":"src/web/views.py:559-583 versus spec Code Map 'reuses
+  settings_page's way of remembering' (claim)","trigger_condition":"Claim: the
+  new view 'reuses settings_page's way of remembering the settings from
+  before'","guard_snippet":"settings_page calls pending_change.remember only
+  after a valid save ('a save that fails leaves no note'); unusual_weeks_switch
+  calls it unconditionally, also for a refused
+  POST","potential_consequence":"Someone who believed the claim would expect no
+  note after a failed submit. A refused POST in fact creates or refreshes a
+  note. The matrix needs this for 'Ingen innstillinger er endret', so the claim
+  is imprecise.","kind":"claim","confidence":"medium"},
+  {"location":"src/web/queries.py:58-66 versus spec Intent 'reuses Story 3.1's
+  saving'","trigger_condition":"Claim: 'It reuses Story 3.1's saving, validation
+  and return path'","guard_snippet":"Validation (clean_unusual_choice) and
+  return_path are shared. Saving is a new function, save_unusual_weeks, which
+  does its own update_or_create and does not call
+  save_settings.","potential_consequence":"A later change to the shared saving
+  in save_settings, such as audit, versioning or a seasonal-adjustment guard,
+  would not reach the switch path.","kind":"claim","confidence":"low"},
+  {"location":"spec I/O matrix 'With script: form submitted once' versus
+  src/web/static/web/app.js:276","trigger_condition":"Claim: with script,
+  toggling gives 'form submitted once'","guard_snippet":"The handler submits on
+  every change event with no in-flight guard. The node test asserts two toggles
+  give two submits, so it does not check single
+  submission.","potential_consequence":"A double click or two quick Space
+  presses submits twice. The single-submit guarantee is
+  untested.","kind":"claim","confidence":"medium"}
+  ]
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Edge Case Hunter code review" finished · 1m 55s
+
+⏺ Prosjekttreet var uendret gjennom hele reviewen, så agentene var
+  skrivebeskyttede. Etter triage retter jeg ett reelt funn, testhullet for
+  no_sales-varianten, i en egen commit. · summary
+
+  Searched for 1 pattern, read 1 file, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Bygget og reviewen er ferdige. Nå trenger jeg de manuelle testene dine, samlet
+  i én runde.
+
+  Status:
+  - Bygg: commit 8d76125edfc8a7fdc96c7cd3c77986f5734d525d. 1855 tester består,
+    Ruff og makemigrations --check er rene.
+  - Mutasjonskontroll: 20 av 20 mutasjoner ble fanget.
+  - Chrome: i headless Chrome (CDP) ble museklikk, mellomromstasten og «Lagre»
+    uten skript kjørt ende til ende. Ingen sidelengs rulling ved 320, 390, 820
+    og 1366 px. FR-25 ved 1366 × 768 med bekreftelsen: bestillingsmengden
+    slutter på 423 px og varslet på 530 px.
+  - Layoutfeil funnet og rettet under målingen: teksten i bryteren arvet den
+    globale label-stilen (alt fet), og omfangssetningen havnet på samme linje.
+  - Review: tre skrivebeskyttede agenter, og prosjekttreet var byte-identisk før
+    og etter. Verification Gap fant ingenting. Blind Hunter og Edge Case Hunter
+    ga 21 rader. Ett funn er rettet i commit
+    30f1c583dad2c6252d3b7fa493c398861db297b8. Flere av dem avvises fordi de ikke
+    inntreffer eller er ikke-feil, og to utsettes til Story 4.2 (fokus etter
+    reload og det tilgjengelige navnet). Alt føres i Triage Log.
+
+  Manuell testrunde (Safari på Mac, og iPhone 13):
+  Jeg har startet en server for Mac på http://127.0.0.1:8033/ med en egen
+  testdatabase, og åpnet innloggingen i Safari (1001 / testbedrift-a). For
+  iPhone starter du din vanlige server som sist med PROGNOSE_LAN_HOST.
+
+  1. Bryteren på 10025 «Impregnert planke» (E8): under diagramforklaringen står
+     en blå bryter med «Uvanlige uker tas med.» og omfangssetningen. Klikk på
+     den med musen. Forventet er bekreftelsen «Innstillingen er endret: uvanlige
+     uker holdes nå utenfor.» og «Grunnprognose: 41,0 → 21,3». Diagrammet skal
+     fortsatt merke de uvanlige ukene, varselet skal si «holdt utenfor», og
+     «Prognoseutregning» skal liste de utelatte ukene og antall uker brukt.
+  2. Tastatur: Tab til bryteren og mellomrom. Forventet er «21,3 → 41,0», og
+     varselet verken kommer eller forsvinner. Si hvor fokus og rulleposisjon
+     havner etter at siden lastes på nytt.
+  3. Strøsand 25 kg (10012): bryteren skal gi «Grunnprognose: 14,3 → 14,3
+     (uendret)». Sett den tilbake.
+  4. Oppdatering og Tilbake etter en omkobling: bekreftelsen forsvinner, og
+     bryteren stemmer med teksten.
+  5. Skript av (Utvikle-menyen): knappen «Lagre» skal vises ved siden av
+     bryteren og sende endringen.
+  6. Utsatte punkter fra Story 3.2: FR-25 ved 1366 × 768 i Safari med
+     bekreftelsen synlig (bestillingsmengde, tillitsmerke og varsler uten
+     rulling). Fra oversikten, lagre en endring på /innstillinger/ og se at bare
+     setningen vises.
+  7. Smale bredder (320, 390 og 820 px): ingen sidelengs rulling, og bryteren er
+     lesbar.
+  8. iPhone 13: trykk på bryteren, bekreftelsen er lesbar, «Lagre» er skjult,
+     ingen zoom.
+
+  Meld i chatten hva som består, Safari- og macOS-versjon og iOS-versjon på
+  iPhonen. Sett til slutt bryteren tilbake til «tas med».
+
+  Jeg fører dokumentasjonen (QA-logg med rettelsen fra Story 3.2, README,
+  statustabell, logger, deferred-work.md og issues.md) når resultatene er inne,
+  så de får faktiske resultater. Det blir én samlet dokumentasjonscommit på
+  story-grenen.
+
+✻ Churned for 32m 14s · done 1:47 PM
+
+※ recap: Jeg gjennomfører Story 3.3 (bryter for uvanlige uker) med full BMAD-prosess. Bygg og review er ferdige og committet, så nå venter jeg på dine manuelle Safari- og iPhone-testresultater før jeg fører dokumentasjonen og åpner PR.
+
+❯ Manuell testing av Story 3.3 gjennomført 01.12.2026.Testmiljø: macOS 15.6.1,  
+  Safari 18.6 og fysisk iPhone 13 med iOS 27.0.1.BESTÅTT: Produkt 10025.        
+  Museklikk på bryteren ga grunnprognose 41,0 → 21,3. Bekreftelse,              
+  diagrammarkeringer og varsler stemmer. Uke 43 og 44 holdes utenfor. Uke 41,   
+  42 og 45 brukes. Tre uker brukt i beregningen.-BESTÅTT funksjonelt: Tab ga    
+  synlig blå fokusramme. Mellomrom aktiverte bryteren og ga 21,3 → 41,0.        
+  Varselet ble beholdt. Siden rullet til toppen etter innlasting. Fokus etter   
+  innlasting er ikke verifisert og følges opp i Story 4.2.-BESTÅTT: Produkt     
+  10012. Grunnprognose 14,3 → 14,3 (uendret). Bestillingsforslag fortsatt 11.   
+  Bryteren satt tilbake.-BESTÅTT: Oppdatering og tilbakeknapp i Safari.         
+  Bekreftelsen forsvinner, innstillingen beholdes og bryteren samsvarer med     
+  teksten.-BESTÅTT: JavaScript deaktivert via Safari → Innstillinger →          
+  Sikkerhet. Lagre-knappen vises og endringen fungerer. JavaScript aktivert     
+  igjen, og Lagre-knappen forsvant.-BESTÅTT: FR-25 ved 1366 × 768 i Safari med  
+  bekreftelse etter omkobling. Bestillingsmengde, tillitsmerke og begge varsler 
+  synlige uten rulling. Fra produktoversikten ble scenarioprosent endret 10 →   
+  20 %, og bare bekreftelsessetningen ble vist. Scenarioprosent gjenopprettet   
+  til 10 %.-DELVIS BESTÅTT: Bryteren og teksten er lesbare ved 320 × 820, 390 × 
+  820 og 820 × 820. Mulig avvik: Ved 820 × 820 i Safari ble produktoversikten   
+  forskjøvet sidelengs, med tomt område til venstre og avkortet innhold til     
+  høyre. Undersøk om dette er faktisk horisontal overflow, elastisk rulling i   
+  Safari eller annen nettleseratferd. Fravær av sidelengs rulling ved 320 og    
+  390 er ikke sikkert bekreftet.-BESTÅTT: Fysisk iPhone 13. Bryteren fungerer,  
+  bekreftelsen er lesbar, Lagre-knappen er skjult og ingen automatisk zoom      
+  oppstår. Grunnprognose 14,3 → 14,3 (uendret).Bryteren er satt tilbake til     
+  «tas med» på Mac og iPhone. Mobilserveren ble startet med midlertidig         
+  PROGNOSE_LAN_HOST uten kodeendring og er nå stoppet.Undersøk og håndter       
+  avviket i test 7 før PR og merge. Dokumenter årsak, eventuell rettelse,       
+  separat commit og nødvendig målrettet retest. Ikke gjenta øvrige beståtte     
+  tester uten relevant grunn.Fullfør deretter resterende BMAD-prosess, triage,  
+  kravkontroll mot lærerfeedback og sensorveiledning, personvernkontroll,       
+  dokumentasjon og avslutning i henhold til den allerede godkjente              
+  startprompten. Behold alle uverifiserte punkter korrekt merket. Husk          
+  QA-korrigeringen fra Story 3.2.Ikke bruk /clear eller start Story 3.4 før     
+  Story 3.3 er fullstendig avsluttet.                                           
+
+⏺ Jeg undersøker test 7 nå: først måler jeg oversikten i Chrome ved 820 × 820 og
+  de smale bredder, og sammenligner med baseline (main) for å se om avviket er
+  nytt.
+
+  Searched for 2 patterns, read 1 file, ran 12 shell commands (ctrl+o to expand)
+
+⏺ Jeg har undersøkt test 7. Jeg kan ikke avgjøre årsaken uten en kontrolltest i
+  Safari, så jeg trenger en målrettet retest fra deg før jeg lukker den.
+
+  Funn i Chrome:
+  - Ved 320, 390 og 820 px (mobil-emulering), og ved 820 og 900 og 901 px som
+    skrivebord, er dokumentbredden lik visningsbredden på oversikten og
+    produktsiden.
+  - Ingen element stikker utenfor skjermbredden, bortsett fra diagrammets egen
+    rulleramme. På oversikten er det ingen rulleramme.
+  - Oversikten er uendret av Story 3.3. HTML-en til /produkter/ fra baseline
+    (c191023) og fra grenen er byte-identisk, og CSS-en min har bare tilføyde
+    regler for klasser som ikke finnes på oversikten.
+  - Derfor kan avviket ikke være introdusert av 3.3.
+  - Et lignende tilfelle står i issues.md fra Story 2.11 (320 px i Safaris
+    designmodus, [321, 321], gikk tilbake av seg selv, årsak ukjent).
+  - Arbeidshypotesen er at Safaris responsive modus gir elastisk bevegelse som
+    ikke er horisontal overflyt. Den er ikke bekreftet, og jeg endrer ingen kode
+    uten en bekreftet årsak.
+
+  Kontrolltest (to minutter): Jeg har åpnet kontroll.html i Safari. Den er en
+  helt vanlig side uten noe fra Prognose.
+  1. Sett responsiv designmodus til 820 × 820 og gjør samme sidelengs bevegelse
+     som på oversikten. Si om den vanlige siden også kan forskyves sidelengs.
+  2. Åpne http://127.0.0.1:8033/produkter/ (serveren min går fortsatt) i samme
+     størrelse. Mens forskyvningen er synlig, kjør denne i konsollen og lim inn
+     svaret: [document.documentElement.scrollWidth, 
+     document.documentElement.clientWidth, innerWidth, scrollX].
+  3. Gjør det samme på produktsiden, og meld om bevegelsen skjer der også.
+
+  Svarer kontrollsiden likt, er det Safaris oppførsel og ikke appen. Da
+  dokumenterer jeg det og lukker punktet med forbehold, uten kodeendring. Viser
+  konsollen scrollWidth større enn clientWidth, fortsetter jeg å lete etter
+  elementet. Rettelsen får i så fall egen commit og en målrettet retest.
+
+  Dokumentasjonen (spesifikasjon med triage-logg, README, EXPERIENCE.md og
+  utsatte punkter) er allerede skrevet. QA-logg, statustabell, arbeidslogg,
+  KI-styringslogg, issues.md og sesjonslogg, med rettelsen fra Story 3.2,
+  skriver jeg når retesten er inne.
+
+✻ Crunched for 3m 7s · done 2:28 PM
+
+※ recap: Jeg fullfører Story 3.3 (bryteren for uvanlige uker) med full BMAD-prosess, og undersøker nå sideforskyvningen i Safari ved 820 × 820 (test 7). Neste steg er at du kjører kontrolltesten i Safari og limer inn konsollsvaret.
+
+❯ Åpne kontroll.html i safari på nytt og oppgi nøyaktige adressen               
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg har åpnet kontrollsiden i Safari på nytt. Den nøyaktige adressen er:
+
+  file:///private/tmp/claude-<bruker-id>/-Users-<bruker>-G40-lyamouri/<økt-id>
+  /scratchpad/kontroll.html
+
+  Filen finnes (527 byte). Skulle Safari ikke vise den, kan du lime adressen inn
+  i adressefeltet.
+
+  For testen i produktet bruker du http://127.0.0.1:8033/produkter/ (innlogging
+  1001 / testbedrift-a). Serveren min går fortsatt.
+
+  Test: sett responsiv designmodus til 820 × 820 og gjør samme sidelengs
+  bevegelse som sist. Meld om kontrollsiden også kan forskyves, og lim inn
+  konsollsvaret fra oversikten.
+✻ Baked for 7s · done 2:35 PM
+
+※ recap: Målet er å fullføre Story 3.3 (bryteren for uvanlige uker) med BMAD, PR og merge; bygg og review er ferdige, og jeg undersøker nå Safari-avviket i test 7. Neste steg er at du kjører kontrollsiden i Safari og melder resultatet.
+
+❯ Kontrolltest i Safari ved 820 × 820 gjennomført. Kontrollsiden beveger seg    
+  ikke sidelengs. Både produktoversikten og produktsiden Isskrape (10007) kan   
+  forskyves mot høyre, men ikke mot venstre. Konsollen viser [820, 820, 820, 0] 
+  på begge Prognose-sidene etter bevegelsen. Ingen horisontal overflyt målt.    
+  Vurder resultatene, dokumenter eventuelle forbehold og fortsett avslutningen  
+  uten unødvendige kodeendringer eller gjentatte tester.                        
+
+⏺ Vurdering av kontrolltesten: kontrollsiden beveger seg ikke, og
+  Prognose-sidene kan bare dras mot høyre. Konsollen viser [820, 820, 820, 0],
+  altså ingen dokumentoverflyt og scrollX = 0. Det passer best med Safaris
+  sveipebevegelse for «tilbake», ikke med en feil i appen. Jeg ser først på
+  formatet i loggene før jeg skriver dokumentasjonen.
+
+  Pushed to story/3-3-switch-unusual-weeks-on-the-product-screen, created PR #68, commented on PR #68, searched for 3 patterns, ran 19 shell commands (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · PR #68 for Story 3.3 er klar: CI er grønn (1856 bestått; 
+     Windows-oppsettet bestod), PR-en er CLEAN og kan flettes, og BMAD 
+     Review-kommentaren har fungerende permalenker. Godkjenner du flettingen med
+     en vanlig fletting (merge commit)? → Ja, flett PR #68 (Anbefalt)
+
+  Merged PR #68, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Skill(sesjonslogg)
+  ⎿  Successfully loaded skill
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Eksporten av sesjonen gjenstår, og den må du kjøre selv med /export 
+  3-3-2026-12-01.txt. Når den er inne, maskerer jeg den, committer avslutningen
+  og åpner dokumentasjons-PR-en. · summary
+
+⏺ User answered Claude's questions:
+  ⎿  · Godkjenner du at jeg, når du har kjørt /export 3-3-2026-12-01.txt, 
+     committer avslutningsdokumentasjonen, pusher grenen 
+     docs/avslutning-story-3-3, åpner en dokumentasjons-PR og fletter den etter 
+     grønn CI? → Push og PR, men ikke flett
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Du har godkjent push og PR, men ikke fletting. Eksportfilen finnes ikke ennå,
+  så jeg venter på den.
+
+  Skriv /export 3-3-2026-12-01.txt i denne økta. Filen havner i prosjektroten,
+  og jeg tar den derfra: masker, skann, flytt, og commit, push og åpne PR (uten
+  å flette). Før eksporten er inne har jeg ikke committet noe på
+  docs/avslutning-story-3-3.
+
+✻ Crunched for 14m 26s · done 3:14 PM
