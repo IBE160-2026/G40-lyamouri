@@ -37,7 +37,7 @@ E4_QUANTITY = case("E4")["suggested_order_quantity"]
 MARGIN_50_QUANTITY = case("FR-21 d")["suggested_order_quantity"]
 BLOCK = re.compile(
     r'<div class="confirmation" role="status">\s*<p>(?P<sentence>.*?)</p>\s*'
-    r"(?:<ul>(?P<lines>.*?)</ul>\s*)?</div>",
+    r'(?:<ul role="list">(?P<lines>.*?)</ul>\s*)?</div>',
     re.DOTALL,
 )
 

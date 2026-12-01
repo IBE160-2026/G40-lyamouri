@@ -188,6 +188,28 @@ def test_failed_csrf_check_shows_the_expired_form_page():
     assertNotContains(response, heading("Server error"), status_code=403)
 
 
+@pytest.mark.django_db
+def test_the_expired_form_page_sends_the_reader_to_the_overview_not_to_a_reload():
+    """AD-12, NFR-10, UX-DR13, UX-DR41 (Story 4.2): a reload after a POST sends the old form
+    again, so the page says «Gå til produktoversikten og prøv igjen.» and has the link «Til
+    produktoversikten», and never tells the reader to reload."""
+    client = Client(enforce_csrf_checks=True)
+    client.force_login(Company.objects.create_user("1", "x", name="Bedrift"))
+
+    response = client.post("/logg-ut/")
+
+    assertContains(
+        response,
+        "<p>Gå til produktoversikten og prøv igjen.</p>",
+        html=True,
+        status_code=403,
+    )
+    assertContains(
+        response, LINK.format("Til produktoversikten"), html=True, status_code=403
+    )
+    assertNotContains(response, "Last siden på nytt", status_code=403)
+
+
 def test_other_403_shows_the_server_error_page():
     """AD-12, NFR-5, UX-DR13, UX-DR41: a 403 that is not a failed CSRF check
     gives the Server error text and the link, never the expired-form text."""

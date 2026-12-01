@@ -89,6 +89,56 @@ Planning notes for the build (2026-12-01, main session; the dispatch stays bare)
 
 ### Build measurements
 
+Headless Chrome 120.0.6099.234 (old headless mode; the new mode crashes in the sandbox), DevTools protocol over node's WebSocket, database `prognose_s42` (dropped afterwards), 2026-12-01, macOS. Touch emulation gave `(pointer: coarse)`. Not a real device and not Safari.
+
+- **Sizes and pages:** 320x640, 360x800, 390x844, 820x1180, 1180x820 (touch) and 1366x768 (touch and not); login, overview, 10040, 10012, 10025, Innstillinger, Innstillinger refused, not found, expired form; plus a sweep of the overview and all 62 product screens of both companies at 320, 390 and 1366.
+- **Page scroll and cut-off:** horizontal overflow 0 on every page and size; nothing outside the viewport; no clipped text. Only `div.chartwrap` (840 or 1498 px wide) and `div.tablewrap` scroll sideways, inside their frames.
+- **Columns:** up to 820 px one column, product area first (`detail` top 150-260 px, list below at 1171-1703 px), HTML order list first; at 1180 and 1366 two columns (list 340 px wide).
+- **Touch targets:** before the fix two kinds under 44 px: `a.skip-link` 38,5 px high and `summary` of «Tabell med alle ukene i grafen» 37 px high (every product page). Fixed in `app.css`; after the fix no control under 44 px at any touch size (the sweep before the fix showed the same two on all 62 products). Fields: 0 under 16 px.
+- **Chart labels (effective px, scale 1):** `c-label` 12, `c-value` 12, `c-flabel` 12 (bold), `c-region` 13, `c-cap` 13.
+- **FR-25 at 1366x768 (viewport 768):** header 0-47, settings bar 47-95, quantity 270-318, label 270-299, last warning ends 403/427/426, trust panel ends 424/448/447, chart panel starts 440/464/463, chart heading 457-483 / 481-507 / 480-506 (10040 / 10012 / 10025). All above 768.
+- **Text contrast:** 0 failing of 42-79 distinct pairs per page and 93 + 99 sweep pages; lowest 5,19 (`tag-used` «brukt»), 5,33 (pill Høy), 5,55 (pill Lav, tag utsolgt, error icon).
+- **Graphics contrast against the panel (needs 3:1):** sales line and dots 16,14; forecast line, dots and edges 5,68; `m-out` stroke 6,57; `m-unusual` 7,41; `m-shift` 16,14; `m-unusual-out` stroke 7,41; baseline 2,35 (below); grid 1,36 and «Siste 12 uker» line 1,36 (below); forecast band 1,27 and area 1,09 (decorative fills, the edges carry the meaning). Field borders 3,75 (3,49 on the search field); disabled field 1,36 (exempt).
+- **Accessibility tree:** switch: role `switch`, name «Uvanlige uker», description «Uvanlige uker tas med. Slå av for å holde dem utenfor. Endringen gjelder alle produkter i bedriften.», checked true; after the toggle the description is the excluded sentence and checked false. Confirmation: role `status`, live polite, focusable, focused. Chart: role `image`, name = title + summary, description = summary (Chrome repeats the summary in the name). Chart frame: region «Diagram over salg og prognose», focusable. Settings status region: role `status`, empty at load.
+- **Keyboard and focus (1366x768):** Tab order on overview and product: skip link, «Produktoversikt», «Logg ut», «Endre innstillinger», search field, then products. 40 tab stops from the skip link to the switch on 10025. After the switch (Space or click) and after a save by keyboard (Enter in the field) the confirmation has focus (`tabindex=-1`, 3 px blue outline); Tab goes on to the next link («Gå gjennom produktene» on the overview, the previous-product link on a product); after a reload no confirmation and focus on `body`. **Shift+Tab from the confirmation does not reach the header in one step as Design Notes says: the product list comes before `main` in the HTML, so it goes backwards through the list (last product first).** Not changed (the DOM order is UX-DR7).
+- **Search status in the browser:** «str» 3 produkter, «10012» 1 produkt, «zzz» no-match sentence and link, empty and blanks empty; `?sok=str` from the server says the same.
+- **Method status:** exponential: «Vindu: Ikke i bruk med eksponentiell glatting. Glattingsfaktor: 0,1–0,9.»; back: «Vindu: 2–12 uker. Glattingsfaktor: Ikke i bruk med glidende gjennomsnitt.»; fields and `aria-describedby` follow.
+- **Expired form:** the 403 page shows «Skjemaet er utløpt» with the new sentence and the link.
+- **Captures** (scratchpad, outside the repository): `shots/` in the session scratchpad login, overview, 10040, 10012, 10025 at 390x844, 820x1180, 1366x768; `10025-excluded-*`, `settings-refused-390x844.png`, `expired-390x844.png`, `10012-skip-link-focus-390x844.png` (the skip link is not shown in it: headless has no window focus, so `:focus` did not apply).
+
+**Finish review** (`impeccable-finish-reviewer`, read-only, disposition fix; not yet fixed in this build, left to the main session): (1) the sales line runs through the value label «50» of an unusual week at 820 and 1366 (halo on `.c-value`, and placement that avoids the line in `web/chart.py`); (2) right-edge axis labels collide with the baseline and gridlines («0» struck through), and «40» is about 10 px from the last forecast dot (halo, shorten the lines, wider right margin); (3) scenario captions sit on gridlines (halo on `.c-cap` and `.c-region`); (4) nothing tells that the chart frame scrolls, and it opens clipping a glyph at 390 and 820; (5) compact product rows wrap inside a fact («Ukeprognose uke / 1: 9,3») at 390. Deferred points: baseline 2,35:1 fix (use `#738699`, 3,8:1; DESIGN.md `axis` token change needs approval), «Siste 12 uker» line fix (`#9AABBD` or `#738699`; same), grid 1,36:1 record as an accepted exception, overlapping triangles record. DESIGN.md is unchanged. Comp-led checks (state file, comp matrix, diff reports, seed and raster) not applicable.
+
+**UX-DR45 coverage table** (state -> existing test, or new test from this story):
+
+| State | Test |
+|---|---|
+| Logged out | `test_login.py::test_every_page_but_the_login_sends_a_visitor_to_the_login_page` |
+| Login failed | `test_login.py::test_failed_login_shows_one_message_and_keeps_the_number` |
+| No products loaded | `test_product_list.py::test_a_company_without_products_keeps_the_one_column_page_without_denne_uken`, `test_a_company_without_products_is_told_to_load_the_data` |
+| No search match | `test_week_screen.py::test_a_search_without_a_match_says_so_and_links_to_all_products`; new `test_a_search_without_a_match_gives_no_count`; the node test of `app.js` |
+| (new) Search match count | new `test_a_search_with_matches_says_how_many_products_match_in_the_status_region`, `test_a_search_with_one_match_uses_the_singular`, `test_an_empty_search_leaves_the_status_region_empty`, the node test |
+| Nothing to order soon | `test_week_screen.py::test_with_nothing_to_order_soon_the_group_is_absent_and_the_first_figure_is_0` |
+| Nothing to review | `test_week_screen.py::test_with_both_groups_empty_the_button_opens_the_first_product_in_r_12_order` |
+| Product selected | `test_product_list.py::test_the_selected_item_has_aria_current_and_only_one_has` |
+| No forecast, fewer than 3 valid weeks | `test_product_screen.py::test_a_product_without_a_forecast_says_that_the_user_decides`, `test_a_product_without_a_forecast_shows_the_weeks_and_no_forecast_region`, `test_trust_texts.py` (E11 a) |
+| No forecast, window longer than the calculation weeks | `test_trust_texts.py::test_the_window_case_names_the_window_the_weeks_used_and_the_reason_of_e29_e` |
+| Suggested order quantity 0 | `test_product_screen.py::test_an_order_of_zero_is_in_ink_with_its_caption`, `test_decision_text.py::test_an_order_of_zero_is_a_quantity_and_not_a_missing_value` |
+| Week-1 forecast 0 | `test_overview.py::test_a_product_with_a_zero_forecast_has_no_cover_and_no_order_soon_status`, `test_product_screen.py::test_a_forecast_of_zero_has_no_weeks_of_cover` |
+| Unusual weeks excluded | `test_product_screen.py::test_unusual_weeks_left_out_are_told_apart_from_those_taken_in_on_the_page`, `test_unusual_weeks_switch.py` |
+| Level shift in the recent period | `test_trust.py::test_a_level_shift_in_the_recent_period_is_an_active_warning`, `test_product_screen.py::test_a_level_shift_is_a_diamond_and_has_no_triangle` |
+| Old data | `test_trust.py::test_old_data_is_more_than_8_weeks_since_the_latest_valid_week`, `test_product_screen.py` (Parasoll 2 m, E12) |
+| Settings changed | `test_settings_confirmation.py` (all), `test_unusual_weeks_switch.py`; new `test_accessibility.py::test_the_confirmation_is_the_first_thing_in_the_product_area` |
+| Invalid setting | `test_settings_page.py::test_a_refused_value_saves_nothing_and_is_shown_above_its_field`; new `test_accessibility.py` alert roles |
+| Last product reviewed | **not built** (Should; FR-30 not built). Note: EXPERIENCE.md says that without FR-30 the primary button becomes «Tilbake til produktoversikten», and the product header has no such button; the epic marks the state Should. Main session to decide whether it is a gap. |
+| Seasonal adjustment on, seasonal pattern not used, quantity adjusted, language model on | not built (Should) |
+| Not found | `test_error_pages.py::test_unknown_address_shows_the_not_found_page` |
+| Error | `test_error_pages.py` (503, 500, 403, 400, 405) and the new expired-form test |
+| Reload, Back, double submit | `test_unusual_weeks_switch.py::test_a_reload_and_a_second_page_show_no_confirmation_again`, `test_settings_confirmation.py::test_a_double_submit_still_confirms_the_whole_change`, `test_login.py::test_double_submit_of_the_login_form_gives_the_same_result` |
+| Focus | `test_app_shell.py::test_focus_is_a_three_pixel_blue_outline_two_pixels_outside`; new `test_the_script_moves_focus_to_the_confirmation_and_only_then` |
+
+Radio groups on Innstillinger: no error summary (a browser never sends a refused radio value); recorded as not built.
+
+
 ## Spec Change Log
 
 ## Review Triage Log

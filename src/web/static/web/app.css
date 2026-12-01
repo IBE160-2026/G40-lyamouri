@@ -369,6 +369,13 @@ input[type="search"] {
   color: var(--color-blue-ink);
 }
 
+/* app.js moves focus to the confirmation after a saved change (NFR-11, WCAG 2.2 SC 2.4.3), so
+   the ring is shown whatever the browser decides about focus set by a script. */
+.confirmation:focus {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
 .confirmation p,
 .confirmation ul {
   margin: 0;
@@ -393,6 +400,19 @@ input[type="search"] {
   max-width: 880px;
   margin: 0 auto;
   padding: var(--space-2) var(--space-4) var(--space-8);
+}
+
+/* Text for a screen reader only: a status region that repeats what the page already shows
+   (the fields that a change of method switches on Innstillinger). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* The skip link «Gå til produktet» is the first focusable element and shows when it has focus (UX-DR44). */
@@ -734,6 +754,14 @@ input[type="search"] {
 
 .no-match {
   margin: 0 var(--space-1) var(--space-3);
+}
+
+/* How many products match a search (UX-DR19): a short line under the field, in the status region. */
+.match-count {
+  margin: 0 var(--space-1) var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
 }
 
 .keys {
@@ -1680,7 +1708,8 @@ kbd {
   .switch,
   .pcard,
   .prow,
-  .header-nav a {
+  .header-nav a,
+  summary {
     min-width: 44px;
     min-height: 44px;
   }
@@ -1697,12 +1726,15 @@ kbd {
     justify-content: center;
   }
 
-  /* The links that Story 2.11 adds, and the keyboard hint, which has no keyboard to
-     serve here (UX-DR36). */
+  /* The links that Story 2.11 adds, the skip link (Story 4.2: 38.5 px high when measured in
+     headless Chrome), and the keyboard hint, which has no keyboard to serve here (UX-DR36).
+     The summary of the table below the chart was 37 px high in the same measurement and is
+     in the list above. */
   .neighbours a,
   .no-match a,
   .path a,
-  .start-link {
+  .start-link,
+  .skip-link {
     display: inline-flex;
     align-items: center;
     min-width: 44px;

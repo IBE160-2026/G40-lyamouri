@@ -894,7 +894,9 @@ def test_the_chart_panel_stands_between_the_decision_and_the_worksheet(seed_page
 
 def legend_words(markup):
     """The words of the legend, item by item."""
-    legend = re.search(r'<ul class="legend">(.*?)</ul>', markup, re.DOTALL)[1]
+    legend = re.search(
+        r'<ul class="legend"(?: role="list")?>(.*?)</ul>', markup, re.DOTALL
+    )[1]
     return [squash(item) for item in re.findall(r"<li>(.*?)</li>", legend, re.DOTALL)]
 
 
@@ -1049,7 +1051,9 @@ def test_a_product_without_a_forecast_shows_the_weeks_and_no_forecast_region(
 def test_the_legend_icons_keep_their_own_sizes(seed_pages):
     """UX-DR26: 14 px markers and 24 px for the lines and the band, fixed by attributes."""
     page = chart_html(seed_pages("A", "10012"))
-    legend = re.search(r'<ul class="legend">(.*?)</ul>', page, re.DOTALL)[1]
+    legend = re.search(
+        r'<ul class="legend"(?: role="list")?>(.*?)</ul>', page, re.DOTALL
+    )[1]
 
     assert re.findall(
         r'<svg class="legend-icon" width="(\d+)" height="(\d+)"', legend

@@ -2,7 +2,7 @@
 <section class="panel start">
   <h1 id="t-week">{{ week.title }}</h1>
   {% if week.lead %}<p class="lead">{{ week.lead }}</p>{% endif %}
-  <ol class="path">
+  <ol class="path" role="list">
     {% for step in week.steps %}
     <li{% if step.current %} class="now" aria-current="step"{% endif %}>
       <span class="dot">{{ forloop.counter }}</span>
@@ -20,7 +20,7 @@
   </dl>
   <p class="start-action"><a class="button-primary start-link" href="{% url 'product' week.first.number %}">{{ week.first.label }}</a></p>
   <h2 class="legend-title">{{ week.legend_title }}</h2>
-  <ul class="key">
+  <ul class="key" role="list">
     {% for item in week.legend %}
     <li>{% include "web/_trust_label.html" with label=item.label %}<span>{{ item.condition }}</span></li>
     {% endfor %}

@@ -10,6 +10,19 @@ window.addEventListener("pageshow", (event) => {
   }
 });
 
+// The confirmation of a saved settings change (FR-21, UX-DR37, NFR-11). A status message that
+// is already in the page when it loads is often not read, and after the unusual-weeks switch has
+// reloaded the page focus would sit on the page itself. So the script makes the message
+// focusable by script only (tabindex -1, not a tab stop) and moves focus to it: it is read, and
+// Tab goes on from it (WCAG 2.2 SC 2.4.3 and 4.1.3). The server shows the message once, so a
+// reload or Back finds none and nothing moves. Without the script the message is in the page
+// as before and nothing moves.
+const confirmation = document.querySelector(".confirmation");
+if (confirmation) {
+  confirmation.setAttribute("tabindex", "-1");
+  confirmation.focus();
+}
+
 // A long chart is wider than its panel and scrolls inside its own frame. It opens at the
 // right edge, so the newest weeks and the forecast show first (AD-11). The scroll is made
 // when the script runs and again when the page has loaded, because a browser may lay the
@@ -44,21 +57,52 @@ window.addEventListener("load", showNewestWeeks);
 const productList = document.querySelector("[data-product-list]");
 const searchField = document.querySelector("[data-product-search]");
 const searchStatus = productList && productList.querySelector("[data-search-status]");
-const noMatchTemplate = productList && productList.querySelector("template[data-no-match]");
 const productLinks = () => Array.from(productList.querySelectorAll("a.pcard, a.prow"));
 // A product's number is the last part of its address and its name is the title of its card or row.
 const numberOf = (link) => link.getAttribute("href").split("/").filter(Boolean).pop();
 const nameOf = (link) => link.querySelector(".nm").textContent;
 
-// The message for no match goes into a status region that is always in the page, never
-// hidden, so that a screen reader announces it (WCAG 2.2 SC 4.1.3). The wording is the
-// server's: the template holds the sentence and the link, and this copies it in or empties it.
-const showNoMatch = (show) => {
-  const showing = searchStatus.firstElementChild !== null;
-  if (show && !showing) {
-    searchStatus.replaceChildren(noMatchTemplate.content.cloneNode(true));
-  } else if (!show && showing) {
+// What the search says goes into a status region that is always in the page, never hidden,
+// so that a screen reader announces it (WCAG 2.2 SC 4.1.3): the message and the link for no
+// match when nothing matches, and how many products match when something does. The
+// wording is the server's: one template holds the sentence and the link, and another holds the
+// sentence for one match and the pattern for several, with a token for the number. This copies
+// them in or empties the region, and writes only when what is said changes, so a reader is not
+// told the same thing twice.
+const noMatchTemplate = productList && productList.querySelector("template[data-no-match]");
+const matchTemplate = productList && productList.querySelector("template[data-match-count]");
+const COUNT_TOKEN = "{count}";
+// What the region says now: "" when empty, "none" for no match, otherwise the number of matches.
+const statusNow = () => {
+  const first = searchStatus.firstElementChild;
+  if (first === null) {
+    return "";
+  }
+  const count = first.getAttribute("data-count");
+  return count === null ? "none" : count;
+};
+const showMatchCount = (count) => {
+  const fragment = matchTemplate.content.cloneNode(true);
+  const sentence = fragment.firstElementChild;
+  const pattern = count === 1 ? matchTemplate.dataset.singular : matchTemplate.dataset.plural;
+  sentence.textContent = pattern.replace(COUNT_TOKEN, String(count));
+  sentence.setAttribute("data-count", String(count));
+  searchStatus.replaceChildren(fragment);
+};
+const showSearchStatus = (searching, shown) => {
+  let wanted = "";
+  if (searching) {
+    wanted = shown === 0 ? "none" : String(shown);
+  }
+  if (wanted === statusNow()) {
+    return;
+  }
+  if (wanted === "") {
     searchStatus.replaceChildren();
+  } else if (wanted === "none") {
+    searchStatus.replaceChildren(noMatchTemplate.content.cloneNode(true));
+  } else {
+    showMatchCount(shown);
   }
 };
 
@@ -66,7 +110,7 @@ const showNoMatch = (show) => {
 // name contains the text, without regard to case. The page holds every product of the
 // company, and the server hides the ones that do not match a search, so this can both narrow
 // and broaden the list. A group with no product left is hidden, and so is nothing else: the
-// message for no match goes in the status region.
+// message for no match, or the count of matches, goes in the status region.
 const filterProducts = () => {
   const needle = searchField.value.trim().toLowerCase();
   productLinks().forEach((link) => {
@@ -82,7 +126,7 @@ const filterProducts = () => {
     group.hidden = visible === 0;
     shown += visible;
   });
-  showNoMatch(needle !== "" && shown === 0);
+  showSearchStatus(needle !== "", shown);
 };
 
 // ↑ and ↓ move between the visible products, from the search field and from a product,
@@ -133,7 +177,7 @@ const restoreScroll = () => {
   }
 };
 
-if (productList && searchField && searchStatus && noMatchTemplate) {
+if (productList && searchField && searchStatus && noMatchTemplate && matchTemplate) {
   searchField.addEventListener("input", filterProducts);
   productList.addEventListener("keydown", moveBetweenProducts);
   productList.addEventListener("click", (event) => {
@@ -151,11 +195,31 @@ if (productList && searchField && searchStatus && noMatchTemplate) {
 // the other method enables the setting that method uses and disables the other at once,
 // before saving, so both go in one POST. A disabled field is not sent and keeps its saved
 // value on the server. The note «Ikke i bruk …» and its place in the field's description
-// follow the field.
+// follow the field. Enabling and disabling a field is silent to a screen reader, so when the
+// reader changes the method, a status region that is empty when the page loads says which two
+// fields the method switches: the label of each with the hint or the note that the page
+// already holds for it (NFR-11, WCAG 2.2 SC 4.1.3). The script has no wording of its own.
 const settingsForm = document.querySelector("[data-settings-form]");
 if (settingsForm) {
   const methodChoices = Array.from(settingsForm.querySelectorAll("[data-method-choice]"));
   const methodFields = Array.from(settingsForm.querySelectorAll("[data-used-by]"));
+  const methodStatus = settingsForm.querySelector("[data-method-status]");
+  const sentenceOf = (field) => {
+    const label = field.querySelector("label");
+    const used = !field.querySelector("input").disabled;
+    const detail = field.querySelector(used ? ".field-hint:not(.field-unused)" : ".field-unused");
+    if (!label || !detail) {
+      return null;
+    }
+    return `${label.textContent}: ${detail.textContent}`.replace(/\.$/, "");
+  };
+  const announceMethod = () => {
+    if (!methodStatus) {
+      return;
+    }
+    const sentences = methodFields.map(sentenceOf).filter(Boolean);
+    methodStatus.textContent = sentences.length > 0 ? `${sentences.join(". ")}.` : "";
+  };
   const applyMethod = () => {
     const chosen = methodChoices.find((choice) => choice.checked);
     if (!chosen) {
@@ -179,7 +243,12 @@ if (settingsForm) {
       input.setAttribute("aria-describedby", tokens.join(" "));
     });
   };
-  methodChoices.forEach((choice) => choice.addEventListener("change", applyMethod));
+  methodChoices.forEach((choice) =>
+    choice.addEventListener("change", () => {
+      applyMethod();
+      announceMethod();
+    }),
+  );
   // A browser that restores the form's state when the page is shown again may check another
   // choice than the page was rendered with, so the fields follow the choice again.
   window.addEventListener("pageshow", applyMethod);
