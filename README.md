@@ -72,8 +72,8 @@ Hele oppsettet er testet på macOS med Apple M1, også oppstart uten nett med Do
 
 - WSL 2, versjon 2.1.5 eller nyere (`wsl --version` viser versjonen, `wsl --update` oppdaterer),
 - 8 GB RAM og maskinvarevirtualisering slått på i BIOS/UEFI,
-- Windows 10 22H2 (build 19045) eller Windows 11 23H2 (build 22631) eller nyere, i utgavene Pro, Enterprise eller Education. Docker lister ikke Windows Home.
-- Docker støtter Docker Desktop bare på Windows-versjoner som Microsoft fortsatt oppdaterer. Windows 10 22H2 er forbi den perioden, så Windows 11 er det trygge valget. Gruppen har ikke endret plattformkravet over (forslaget ligger i `issues.md`).
+- Windows 10 22H2 (build 19045) eller Windows 11 23H2 (build 22631) eller nyere, i utgavene Pro, Enterprise eller Education. Dockers kravliste nevner Pro, Enterprise og Education, mens samme side sier at Home bare kjører Linux-containere. Gruppen har ikke prøvd Home.
+- Kravet over står som skrevet, men bare macOS er testet. Docker støtter Docker Desktop bare på Windows-versjoner som Microsoft fortsatt oppdaterer. Windows 10 22H2 er forbi den perioden, så Windows 11 er det trygge valget. Gruppen har ikke endret plattformkravet (forslaget er ført i [`.logs/mounia-03/issues.md`](.logs/mounia-03/issues.md)).
 - Åpne et nytt PowerShell-vindu etter installasjonen, og start maskinen på nytt hvis Docker Desktop ber om det, så PowerShell finner `uv` og `docker`.
 - Starter ikke Docker Desktop: sjekk at virtualisering er slått på i BIOS/UEFI, at `wsl --version` viser 2.1.5 eller nyere, og start maskinen på nytt. Dette er fra Dockers dokumentasjon og er **ikke prøvd**, fordi gruppen ikke har en Windows x64-PC der Docker Desktop kan installeres.
 
@@ -117,7 +117,7 @@ Er en `DATABASE_URL` eksportert i terminalen, for eksempel for et annet prosjekt
 
 ### Når noe går galt
 
-Hver feil er merket med om gruppen har gjenskapt den. Meldingene er fra macOS 15.6.1 den 1. desember 2026.
+Hver feil er merket med om gruppen har gjenskapt den. Meldingene er fra macOS 15.6.1 den 1. desember 2026. PowerShell ordlegger dem annerledes, rettingene er de samme, og gruppen har ikke sett meldingene på Windows.
 
 | Problem | Hva du ser | Slik fikser du det | Gjenskapt |
 |---|---|---|---|
@@ -130,7 +130,7 @@ Hver feil er merket med om gruppen har gjenskapt den. Meldingene er fra macOS 15
 
 ### Har du allerede PostgreSQL 18?
 
-Da kan du hoppe over Docker. Lag en tom database, og sett `DATABASE_URL` før de fire siste kommandoene: `export DATABASE_URL=postgresql://bruker@127.0.0.1:5432/prognose` i Terminal på macOS, eller `$env:DATABASE_URL = "postgresql://bruker@127.0.0.1:5432/prognose"` i PowerShell. Spesialtegn i brukernavnet, passordet og databasenavnet må prosentkodes (se [`.env.example`](.env.example)). Databasebrukeren må kunne lage databaser for å kjøre testene. Denne veien er bare testet av Windows-jobben i GitHub Actions ([`.github/workflows/windows-setup.yml`](.github/workflows/windows-setup.yml)), som bruker PostgreSQL på GitHubs egen Windows-maskin. Gruppen har ikke prøvd den for hånd.
+Da kan du hoppe over Docker. Lag en tom database, og sett `DATABASE_URL` før de fire siste kommandoene: `export DATABASE_URL=postgresql://bruker@127.0.0.1:5432/prognose` i Terminal på macOS, eller `$env:DATABASE_URL = "postgresql://bruker@127.0.0.1:5432/prognose"` i PowerShell. Spesialtegn i brukernavnet, passordet og databasenavnet må prosentkodes (se [`.env.example`](.env.example)). Databasebrukeren må kunne lage databaser for å kjøre testene. Denne veien er bare testet av Windows-jobben i GitHub Actions ([`.github/workflows/windows-setup.yml`](.github/workflows/windows-setup.yml)), som bruker PostgreSQL på GitHubs egen Windows-maskin. Jobben kjører på GitHubs Windows Server 2025 x64-maskin for hver pull request som endrer koden eller avhengighetene, og ikke på Windows 10 eller 11. Gruppen har ikke prøvd den for hånd.
 
 ### Test på en ekte telefon over lokalnettet
 
