@@ -942,6 +942,12 @@ kbd {
   font-size: var(--font-meta-size);
 }
 
+/* A line of facts in a compact row breaks between the facts, never inside one: «Ukeprognose
+   uke 1: 9,3» stays on one line (finish review of Story 4.2, DESIGN.md). */
+.prow .fact {
+  white-space: nowrap;
+}
+
 .qty {
   grid-column: 2;
   grid-row: 1 / span 2;

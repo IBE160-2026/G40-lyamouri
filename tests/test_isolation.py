@@ -107,7 +107,7 @@ def test_a_shared_product_number_shows_each_companys_own_product(two_companies):
 
         assert re.search(
             rf'<a class="prow" href="/produkter/10001/">\s*<span class="nm">{name}</span>'
-            rf".*?Varenr\. 10001 · Lager {stock} ·",
+            rf".*?Varenr\. 10001 ·</span> <span class=\"fact\">Lager {stock} ·",
             content,
             re.DOTALL,
         )

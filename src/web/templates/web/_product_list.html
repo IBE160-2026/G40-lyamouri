@@ -35,7 +35,7 @@
     <a class="prow" href="{% url 'product' item.product.product_number %}"{% if item.selected %} aria-current="page"{% endif %}{% if item.hidden %} hidden{% endif %}>
       <span class="nm">{{ item.product.name }}</span>
       <span class="qty"><small>Foreslått</small> <b>{{ item.result.suggested_order_quantity|suggested_quantity }}</b></span>
-      <span class="facts">Varenr. {{ item.product.product_number }} · Lager {{ item.product.stock_on_hand|whole_number }} · Ukeprognose uke 1: {{ item.result.week_forecasts.0|one_decimal }} · Uker dekning {{ item.result.weeks_of_cover|weeks_of_cover }}</span>
+      <span class="facts"><span class="fact">Varenr. {{ item.product.product_number }} ·</span> <span class="fact">Lager {{ item.product.stock_on_hand|whole_number }} ·</span> <span class="fact">Ukeprognose uke 1: {{ item.result.week_forecasts.0|one_decimal }} ·</span> <span class="fact">Uker dekning {{ item.result.weeks_of_cover|weeks_of_cover }}</span></span>
       <span class="trust">{% include "web/_trust_label.html" with label=item.label %}{% if item.reason %}<span class="why">{{ item.reason }}</span>{% endif %}</span>
     </a>
     {% endfor %}
