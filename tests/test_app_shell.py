@@ -232,11 +232,12 @@ def test_header_is_navy_and_wraps_instead_of_being_cut_off():
 
 def test_touch_screens_get_44_pixel_targets_and_16_pixel_fields():
     """NFR-6, UX-DR7, UX-DR14: on a touch screen, buttons, fields, selects, text
-    areas, stand-alone links, the links of the product list and the links of the app header are at least
+    areas, the unusual-weeks switch (Story 3.3), stand-alone links, the links of the product list and the links of the app header are at least
     44 × 44 px, and fields use 16 px text."""
     targets = (
         'button, input:not([type="radio"], [type="checkbox"]), select, textarea, '
-        ".standalone-link, .button-secondary, .choice, .pcard, .prow, .header-nav a"
+        ".standalone-link, .button-secondary, .choice, .switch, .pcard, .prow, "
+        ".header-nav a"
     )
 
     assert rule(targets, TOUCH) == {"min-width": "44px", "min-height": "44px"}
@@ -892,3 +893,76 @@ def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll
     assert seen["restored"] == 120
     assert seen["refused"] == 0
     assert seen["refusedClick"] == 5
+
+
+# Runs the real app.js against a small fake switch: a form, its box and its button, in a page
+# that has them, one whose browser has no requestSubmit, and pages that lack a part of it.
+SWITCH_DRIVER = """
+const vm = require("vm");
+const fs = require("fs");
+const source = fs.readFileSync(process.argv[1], "utf8");
+
+function build(options) {
+  const listeners = {};
+  const out = { submits: 0, plainSubmits: 0 };
+  const button = { hidden: false };
+  const box = { addEventListener: (name, fn) => { listeners[name] = fn; } };
+  const form = {
+    querySelector: (selector) => {
+      if (selector === "[data-switch-box]") return options.noBox ? null : box;
+      if (selector === "[data-switch-save]") return options.noButton ? null : button;
+      return null;
+    },
+    submit() { out.plainSubmits += 1; },
+  };
+  if (!options.noRequestSubmit) form.requestSubmit = () => { out.submits += 1; };
+  const document = {
+    querySelectorAll: () => [],
+    querySelector: (selector) => (selector === "[data-unusual-switch]" && !options.noForm ? form : null),
+  };
+  const window = { addEventListener() {}, location: { reload() {} } };
+  vm.runInNewContext(source, { window, document });
+  out.hiddenAtStart = button.hidden;
+  out.listening = typeof listeners.change === "function";
+  return { out, toggle: () => listeners.change && listeners.change(), listeners };
+}
+
+const result = {};
+let page = build({});
+result.start = [page.out.hiddenAtStart, page.out.listening];
+page.toggle();
+page.toggle();
+result.toggled = [page.out.submits, page.out.plainSubmits];
+page = build({ noRequestSubmit: true });
+page.toggle();
+result.old = [page.out.submits, page.out.plainSubmits];
+result.noButton = (() => { const p = build({ noButton: true }); return [p.out.listening, p.out.hiddenAtStart]; })();
+result.noBox = (() => { const p = build({ noBox: true }); return [p.out.listening, p.out.hiddenAtStart]; })();
+result.noForm = (() => { const p = build({ noForm: true }); return [p.out.listening, p.out.hiddenAtStart]; })();
+console.log(JSON.stringify(result));
+"""
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"),
+    reason="node is not installed (a CI run fails instead of skipping)",
+)
+def test_the_script_hides_the_button_and_sends_the_switch_when_it_is_toggled():
+    """AD-11, D-5, UX-DR25 (Story 3.3): with the script the button «Lagre» is hidden and the
+    form is sent on every toggle, by requestSubmit where the browser has it and by submit
+    where it has not; a page without the form, the box or the button is left alone, so the
+    button is never hidden without anything to send the change."""
+    result = subprocess.run(
+        ["node", "-e", SWITCH_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["start"] == [True, True]
+    assert seen["toggled"] == [2, 0]
+    assert seen["old"] == [0, 1]
+    assert seen["noButton"] == [False, False]
+    assert seen["noBox"] == [False, False]
+    assert seen["noForm"] == [False, False]

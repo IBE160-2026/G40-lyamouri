@@ -185,3 +185,23 @@ if (settingsForm) {
   window.addEventListener("pageshow", applyMethod);
   applyMethod();
 }
+
+// The unusual-weeks switch below the chart (AD-11, D-5, UX-DR25). Without this script the
+// small button «Lagre» next to the switch sends the change. With it, the button is hidden and
+// the form is sent when the switch is toggled by mouse, touch or Space. The form sends the
+// state the box is in, not «change», so a second submit sets the same state (NFR-10).
+const unusualSwitch = document.querySelector("[data-unusual-switch]");
+if (unusualSwitch) {
+  const switchBox = unusualSwitch.querySelector("[data-switch-box]");
+  const switchSave = unusualSwitch.querySelector("[data-switch-save]");
+  if (switchBox && switchSave) {
+    switchSave.hidden = true;
+    switchBox.addEventListener("change", () => {
+      if (typeof unusualSwitch.requestSubmit === "function") {
+        unusualSwitch.requestSubmit();
+      } else {
+        unusualSwitch.submit();
+      }
+    });
+  }
+}

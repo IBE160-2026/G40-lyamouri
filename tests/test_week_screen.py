@@ -710,6 +710,8 @@ def test_a_visitor_without_a_login_goes_to_the_login_page_from_the_search(client
 
 # The hooks of Innstillinger, which the overview and the product screen do not have.
 SETTINGS_HOOKS = {"data-settings-form", "data-method-choice", "data-used-by"}
+# The hooks of the unusual-weeks switch, which only the product screen has (Story 3.3).
+SWITCH_HOOKS = {"data-unusual-switch", "data-switch-box", "data-switch-save"}
 
 
 @pytest.mark.parametrize("path", ["/produkter/", "/produkter/10012/"])
@@ -736,8 +738,11 @@ def test_every_hook_that_the_script_finds_is_on_the_rendered_page(seeded_a, path
     source = app_js()
     for hook in re.findall(r"\[(data-[a-z-]+)\]", source):
         # The chart frame is on the product screen only, and the settings hooks are on
-        # Innstillinger (test_settings_page.py).
-        if hook != "data-chart-frame" and hook not in SETTINGS_HOOKS:
+        # Innstillinger (test_settings_page.py). The switch hooks are on the product screen
+        # only, where they must all be.
+        if hook in SWITCH_HOOKS:
+            assert (hook in html) == (path != "/produkter/"), hook
+        elif hook != "data-chart-frame" and hook not in SETTINGS_HOOKS:
             assert hook in html, hook
 
 

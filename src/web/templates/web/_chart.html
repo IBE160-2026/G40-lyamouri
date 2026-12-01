@@ -1,9 +1,10 @@
-{# The chart «Hva skjer med salget?» (FR-15 to FR-17, FR-25, NFR-7, NFR-11; UX-DR5, UX-DR26, UX-DR27). Every text that depends on a result comes ready from explanation/chart.py and every position from web/chart.py (AD-4, AD-11); the template only places them, with the few fixed labels of the catalogue. A position is written with |coord, which gives a decimal point, so no number is formatted here. Needs chart_text and chart. #}
+{# The chart «Hva skjer med salget?» (FR-15 to FR-17, FR-25, NFR-7, NFR-11; UX-DR5, UX-DR26, UX-DR27). Every text that depends on a result comes ready from explanation/chart.py and every position from web/chart.py (AD-4, AD-11); the template only places them, with the few fixed labels of the catalogue. A position is written with |coord, which gives a decimal point, so no number is formatted here. Needs chart_text and chart, and unusual_switch for the switch below the legend (UX-DR25). #}
 {% load prognose %}
 <section class="panel chart" aria-labelledby="t-chart">
   <h2 id="t-chart">Hva skjer med salget?</h2>
   {% if chart_text.no_sales %}
   <p>{{ chart_text.no_sales }}</p>
+  {% include "web/_unusual_switch.html" %}
   {% else %}
   <p class="sub">{{ chart_text.subtitle }}</p>
   <div class="chartwrap" role="region" aria-label="Diagram over salg og prognose" tabindex="0" data-chart-frame>
@@ -71,6 +72,7 @@
       {% endif %}{{ item.text }}</li>
     {% endfor %}
   </ul>
+  {% include "web/_unusual_switch.html" %}
   <p class="fine">{{ chart_text.note }}</p>
   <details class="chart-table">
     <summary>{{ chart_text.table_heading }}</summary>

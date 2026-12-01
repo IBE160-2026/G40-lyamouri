@@ -28,13 +28,14 @@ from explanation import (
 from explanation import settings_change as change_texts
 from explanation import settings_form as settings_texts
 from explanation import trust as trust_texts
+from explanation import unusual_switch as switch_texts
 from forecasting import display, trust
 from forecasting import settings as defaults
 from forecasting import settings_change as core_change
 from web import chart, company_data, queries
 from web import search as product_search
 from web import settings_change as pending_change
-from web.forms import LoginForm, SettingsForm
+from web.forms import LoginForm, SettingsForm, UnusualWeeksForm
 
 logger = logging.getLogger("django.security.csrf")
 
@@ -240,6 +241,25 @@ def chart_captions(texts, geometry):
     ]
 
 
+def unusual_switch_context(request, settings):
+    """The switch below the chart (FR-21, UX-DR25): the company's setting, its texts and the
+    page the change returns to, which is this page with its query (AD-10)."""
+    included = settings.unusual_weeks_included
+    texts = switch_texts.switch_texts(included)
+    return {
+        "unusual_switch": {
+            "included": included,
+            "state": texts.state,
+            "action": texts.action,
+            "scope": texts.scope,
+            "save": texts.save,
+            "next": request.get_full_path(),
+            "value_included": settings_texts.INCLUDED,
+            "value_excluded": settings_texts.EXCLUDED,
+        }
+    }
+
+
 def confirmation_context(request, data, product_number=None):
     """The confirmation of a settings change at the top of the product area (FR-21,
     UX-DR37), or nothing. It is shown once: the settings from before the save are taken out
@@ -343,6 +363,7 @@ def product_screen(request, product_number):
     context.update(list_context(data, product_number))
     context.update(review_context(data, product_number))
     context.update(confirmation_context(request, data, product_number))
+    context.update(unusual_switch_context(request, data.settings))
     context.update(
         {
             "product": product,
@@ -535,6 +556,28 @@ def settings_page(request):
         )
     )
     return render(request, "web/settings.html", context)
+
+
+@never_cache
+@require_POST
+def unusual_weeks_switch(request):
+    """The switch below the chart at /innstillinger/uvanlige-uker/ (FR-21, AD-7, AD-10,
+    UX-DR25).
+
+    Only the logged-in company's setting «Uvanlige uker» is saved, to the state the form sent,
+    and the user returns to the page they came from (`next`) with the confirmation of Story 3.2.
+    A missing or unknown choice saves nothing: the page then says that no setting changed.
+    """
+    company = request.user
+    header = company_data.load_header_data(company)
+    back = return_path(request.POST.get("next"))
+    form = UnusualWeeksForm(request.POST)
+    if form.is_valid():
+        queries.save_unusual_weeks(company, form.cleaned_data["unusual_weeks"])
+    # The note holds the settings from before, so that a repeated or refused submit says that
+    # nothing changed (Story 3.2).
+    pending_change.remember(request.session, header.settings, urlsplit(back).path)
+    return redirect(back)
 
 
 def csrf_failure(request, reason=""):
