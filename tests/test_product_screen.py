@@ -965,14 +965,14 @@ def test_the_value_axis_is_repeated_at_the_right_edge_of_the_picture(seed_pages)
     width = float(re.search(r'viewBox="0 0 ([\d.]+) ', plot)[1])
 
     ticks = re.findall(
-        r'<text class="c-label" x="([\d.]+)" y="[\d.]+" dy="4" text-anchor="end">(\d+)</text>',
+        r'<text class="c-label(?: c-label-area)?" x="([\d.]+)" y="[\d.]+" dy="4" text-anchor="end">(\d+)</text>',
         plot,
     )
     left = [text for x, text in ticks if float(x) == 46.0]
     right = [text for x, text in ticks if float(x) == width - chart.RIGHT_TICK_GAP]
     assert left == right == ["0", "10", "20", "30", "40"]
     units = re.findall(
-        r'<text class="c-label" x="([\d.]+)" y="18\.0"[^>]*>Enheter per uke</text>',
+        r'<text class="c-label(?: c-label-area)?" x="([\d.]+)" y="18\.0"[^>]*>Enheter per uke</text>',
         plot,
     )
     assert [float(x) for x in units] == [8.0, width - chart.RIGHT_TICK_GAP]

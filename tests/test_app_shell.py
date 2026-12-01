@@ -1074,3 +1074,28 @@ def test_the_confirmation_is_not_focusable_without_the_script():
         "outline": "3px solid var(--color-blue)",
         "outline-offset": "2px",
     }
+
+
+def test_the_texts_of_the_chart_have_a_halo_in_the_colour_they_stand_on():
+    """NFR-11, NFR-7, UX-DR26 (finish review of Story 4.2): a gridline, the baseline or the
+    sales line must not run through a label, so every chart text is painted over a halo of
+    the ground (the panel, or the tint of the forecast area for the labels at the right edge
+    and the captions), and the halo is painted under the glyph, which keeps its size."""
+    for selector, ground in (
+        (".c-label, .c-flabel, .c-value", "var(--color-surface)"),
+        (".c-label-area, .c-region, .c-cap", "var(--color-turquoise-tint)"),
+    ):
+        halo = rule(selector)
+        assert halo["paint-order"] == "stroke"
+        assert halo["stroke"] == ground
+        assert halo["stroke-width"] == "3px"
+    template = (REPO_ROOT / "src/web/templates/web/_chart.html").read_text(
+        encoding="utf-8"
+    )
+    # Both texts at the right edge stand on the tint when there is a forecast.
+    assert (
+        template.count(
+            'c-label{% if region %} c-label-area{% endif %}" x="{{ chart.right_tick_x'
+        )
+        == 2
+    )

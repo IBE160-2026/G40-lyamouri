@@ -1257,6 +1257,10 @@ kbd {
 .c-flabel,
 .c-value {
   font-size: var(--font-chart-label-size);
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .c-label {
@@ -1276,6 +1280,20 @@ kbd {
 .c-cap {
   fill: var(--color-ink);
   font-size: var(--font-chart-caption-size);
+}
+
+/* A halo in the colour of the ground keeps a gridline, the baseline or the sales line from
+   running through a text (finish review of Story 4.2, NFR-11). The labels, the week labels
+   and the units are haloed in the colour of the panel (in the rule above); the labels at the
+   right edge and the captions stand on the tint of the forecast area. The halo is painted
+   first, so the glyph keeps its size. */
+.c-label-area,
+.c-region,
+.c-cap {
+  paint-order: stroke;
+  stroke: var(--color-turquoise-tint);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .c-cap-normal {

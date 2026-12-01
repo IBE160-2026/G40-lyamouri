@@ -19,11 +19,11 @@
       {% for tick in chart.ticks %}
       <line class="c-grid" x1="{{ chart.frame.left|coord }}" y1="{{ tick.y|coord }}" x2="{{ chart.width|coord }}" y2="{{ tick.y|coord }}"/>
       <text class="c-label" x="{{ chart.frame.tick_x|coord }}" y="{{ tick.y|coord }}" dy="4" text-anchor="end">{{ tick.text }}</text>
-      <text class="c-label" x="{{ chart.right_tick_x|coord }}" y="{{ tick.y|coord }}" dy="4" text-anchor="end">{{ tick.text }}</text>
+      <text class="c-label{% if region %} c-label-area{% endif %}" x="{{ chart.right_tick_x|coord }}" y="{{ tick.y|coord }}" dy="4" text-anchor="end">{{ tick.text }}</text>
       {% endfor %}
       <line class="c-base" x1="{{ chart.frame.left|coord }}" y1="{{ chart.baseline|coord }}" x2="{{ chart.width|coord }}" y2="{{ chart.baseline|coord }}"/>
       <text class="c-label" x="{{ chart.frame.title_x|coord }}" y="{{ chart.frame.title_y|coord }}">Enheter per uke</text>
-      <text class="c-label" x="{{ chart.right_tick_x|coord }}" y="{{ chart.frame.title_y|coord }}" text-anchor="end">Enheter per uke</text>
+      <text class="c-label{% if region %} c-label-area{% endif %}" x="{{ chart.right_tick_x|coord }}" y="{{ chart.frame.title_y|coord }}" text-anchor="end">Enheter per uke</text>
       <text class="c-label" x="{{ chart.frame.title_x|coord }}" y="{{ chart.frame.week_label_y|coord }}">Uke</text>
       {% for label in chart.axis_labels %}<text class="c-label" x="{{ label.x|coord }}" y="{{ chart.frame.week_label_y|coord }}" text-anchor="middle">{{ label.text }}</text>
       {% endfor %}
