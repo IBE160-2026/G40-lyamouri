@@ -2553,3 +2553,30 @@ Brukeren godkjente push, PR og BMAD Review-kommentar ved sjekkpunkt 1, og godkje
 **Personvern og sikkerhet.** Skanning av diffen og av README, `.env.example` og bildenes bytes etter lokale stier, kontonavn, e-postadresser, private IP-adresser og hemmeligheter: ingen treff utenom eksempeladressen i telefonteksten. Skjermbildene viser bare testdata. Ingen app-kode, avhengighet eller workflow er endret. Telefontesten lytter nå bare på adressen som testes og ikke på alle nettverkskort (AD-13). Den lokale databasen og dens volum ble ikke slettet eller endret.
 
 **Uverifisert.** (1) README, bildene og lenkene slik GitHub viser dem. (2) Telefontesten med den nye startkommandoen på den ekte iPhone 13. (3) En person som følger bare README og tar tiden (SM-2). (4) Docker Desktop ikke startet, og meldingene på Windows. (5) Tiden for å installere uv og Docker Desktop. (6) At Windows 10 22H2 er forbi Microsofts oppdateringsperiode er ikke kontrollert mot en Microsoft-side. (7) Windows med Docker Desktop. Punkt 1 til 3 gjøres av brukeren i én runde etter at pull requesten er åpnet; resultatet føres i en egen oppføring.
+
+## 2026-12-01 – Manuelle tester av story 4.1 og forskjellen mellom Claudes klonetest og en uavhengig test (DR-1, DR-9; SM-2; NFR-6; AD-13)
+
+**Oppsett.** Brukeren gjorde testene 1. desember 2026 etter at pull request #70 var åpnet, og meldte resultatene i chatten. Brukeren oppga iOS 27.0.1 for iPhone 13. macOS 15.6.1 og Safari 18.6 på Macen er lest av Claude fra maskinen (`sw_vers` og `Info.plist` i `Safari.app`) og er ikke meldt av brukeren. Nettleseren og versjonen som viste README på GitHub er ikke meldt. Serveren ble startet av brukeren og er stoppet.
+
+**Resultat meldt av brukeren.**
+
+| Test | Resultat | Merknad |
+|---|---|---|
+| README på GitHub (grenen) | Bestått | De tre skjermbildene vises riktig. Tabellene, innholdsfortegnelsens anker og lenkene til dokumentene fungerer |
+| AD-13: ny startkommando med den private adressen, `PROGNOSE_LAN_HOST` og `runserver --insecure <adressen>:8000` | Bestått | Innlogging og produktoversikt på fysisk iPhone 13 (iOS 27.0.1, Safari) over lokalnettet fungerte |
+| Safari på Mac mot `127.0.0.1:8000` mens serveren lyttet på den private adressen | Bestått (som forventet) | Safari kunne ikke åpne adressen, i samsvar med Claudes måling med `curl` under bygget |
+| En uavhengig person følger bare README og tar tiden | **Ikke gjennomført** | Brukeren godtok Claudes klonetest 1. desember 2026 i stedet (se under) |
+
+Ikke meldt: Safari-versjonen på iPhonen, adressen og tiden for telefontesten, hvilke deler av produktoversikten som ble åpnet, og om produktsiden ble åpnet. Telefontesten dekker derfor innlogging og oversikten, ikke et enkelt produkt.
+
+**Forskjellen mellom Claudes klonetest og en uavhengig test.** Akseptkriteriet og SM-2 sier at et gruppemedlem følger bare README fra en ny klone og at tiden til innlogget måles. Det som er gjort er **Claudes klonetest**: Claude Code (byggeagenten) kjørte de fem kommandoene fra en ny `git clone` av `main` på macOS 15.6.1 og målte 30 sekunder fra start til innlogget (8,4 sekunder for kommandoene alene), som er ført i oppføringen om story 4.1 over. Den testen:
+- er gjort av en KI-agent som kjenner prosjektet, ikke av en person som bare leser README og møter hullene en ukjent leser ville møtt;
+- er én kjøring på én maskin, med Docker-imaget og Python lagret fra før, og uten installasjon av uv og Docker Desktop;
+- ble gjort på `main` (`04387b5`), der de fem kommandoene er de samme som i README på grenen, og ikke på den pushede grenen;
+- er ikke gjentatt av en person.
+
+Brukeren godtok dette 1. desember 2026 i stedet for den valgfrie uavhengige testen. README sier det i avsnittet om oppsettstid. SM-2 er dermed **bekreftet bare av Claudes kjøring**, ikke av en uavhengig person; en person som følger README er ikke gjort og står som åpent punkt for story 4.4 (sluttkontrollen på siste commit, SM-2, D-3).
+
+**CI.** Kjøring 46707435086 på `c409328` (PR #70) bestod med 1881 tester og Ruff.
+
+**Det som er verifisert og ikke.** Verifisert for hånd: README og bilder på GitHub, telefonkommandoen på den ekte iPhone 13, og at 127.0.0.1 ikke svarer. Fortsatt ikke verifisert: en uavhengig README-test, Docker Desktop ikke startet, Windows, total oppsettstid med installasjon av uv og Docker Desktop (se oppføringen om story 4.1).

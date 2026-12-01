@@ -3,7 +3,7 @@ title: 'Story 4.1: Set up and try Prognose from the README'
 type: 'feature'
 created: '2026-12-01'
 baseline_commit: '04387b51c4bd06120640aeb125213b2aa63f3c96'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
@@ -91,6 +91,10 @@ Planning notes for the build (2026-12-01, main session; the dispatch stays bare,
 - **Screenshots:** make a separate database on the same server (`docker exec g40-lyamouri-db-1 psql -U prognose -d postgres -c "create database prognose_shots"`), point `DATABASE_URL` at it for `migrate` and `load_seed`, render the three pages with Django's test client logged in as 1001 (login page logged out), inline the real `app.css` into the saved HTML, and capture with headless Chrome from `/Applications/Google Chrome.app` (`--headless=old --screenshot`, 1366 px wide for the overview and the product screen, 820 px for the login page if 1366 leaves it mostly empty). The product screen is Strøsand 25 kg (10012). Default settings. Drop the database afterwards. Keep each PNG small (under 300 KB) and look at each one before you keep it.
 - **Tests:** `tests/test_readme.py` follows the style of `tests/test_ci_workflow.py`. Read the answer key through `reference/answer_key_reader.py`; no expected number is typed into the test. No assertion of a short string against a whole page, none that depends on the clock or on random tokens. Run `uv run pytest`, `uv run ruff check`, `uv run ruff format --check` and `uv run python src/manage.py makemigrations --check` at the end, and run the new tests five times.
 - **README facts to get from the repository, not from memory:** tested screens and devices from `docs/qa-logg.md`, versions from tool output, product labels from the workbook, E-numbers from `data/README.md`, the links' targets from the file system. Where a source is missing, say so in the README instead of filling the gap.
+
+### Manual tests (2026-12-01, user)
+
+README and the three screenshots render on GitHub (tables, anchors, links); the phone test with `runserver --insecure <PROGNOSE_LAN_HOST>:8000` logged in and showed the overview on the real iPhone 13 (iOS 27.0.1), and Safari on the Mac could not open `127.0.0.1:8000`. The optional independent README test was not done: the user accepted the clone test that Claude Code ran, so SM-2 is confirmed by that run only (QA log, `issues.md`, README). CI run 46707435086 on `c409328`: 1881 passed.
 
 ### Build measurements
 

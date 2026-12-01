@@ -90,7 +90,7 @@ Hele oppsettet er testet på macOS med Apple M1, også oppstart uten nett med Do
 | `load_seed` | 0,4 s |
 | `runserver --insecure` til innlogging som 1001 | under 4 s |
 
-Fra start av `git clone` til innlogget som 1001 gikk det 30 sekunder, og 8,4 sekunder av det er `git clone` pluss de fire kommandoene før `runserver` (1,3 + 2,9 + 0,9 + 2,9 + 0,4), uten `runserver`. Resten var pausene mellom kommandoene. Det er én kjøring på én maskin, målt på `main`, der kommandoene er de samme som i denne README. Målingen har tre forbehold:
+Fra start av `git clone` til innlogget som 1001 gikk det 30 sekunder, og 8,4 sekunder av det er `git clone` pluss de fire kommandoene før `runserver` (1,3 + 2,9 + 0,9 + 2,9 + 0,4), uten `runserver`. Resten var pausene mellom kommandoene. Det er én kjøring på én maskin, målt på `main`, der kommandoene er de samme som i denne README. Kjøringen ble gjort av Claude Code (en KI-agent), ikke av en person som bare følger README. En uavhengig person har ikke gjort testen; brukeren godtok klonetesten i stedet 1. desember 2026. Målingen har tre forbehold:
 
 - Docker-imaget lå på maskinen fra før. Første gang laster Docker ned PostgreSQL-imaget, og det trenger nett. Nedlastingen (167 MB) tok 17 sekunder da den ble målt 17. november 2026, så tiden avhenger av nettet ditt.
 - uv brukte en tom pakkebuffer, så pakkene ble hentet fra nettet. Python 3.13 lå på maskinen fra før, så nedlasting av Python er ikke målt.
@@ -250,6 +250,7 @@ Tabellen viser bare det [QA-loggen](docs/qa-logg.md) fører. Hver rad er merket 
 | Mac, macOS 15.6.1, Safari 18.6 | ekte nettleser | innstillingssiden, bekreftelsen og bryteren (story 3.1 til 3.3), tastaturnavigasjon, bryteren med skript slått av, FR-25 ved 1366 × 768 |
 | iPhone 13, iOS 27.0.1, Safari (Safari-versjon ikke oppgitt) | ekte enhet, over lokalnettet | innstillingssiden og bryteren (story 3.1 og 3.3) |
 | iPhone 13, iOS 27.0.1, Safari over lokalnettet (Safari-versjon ikke oppgitt) | ekte enhet | innloggingen for begge testbedriftene med egne produkter og egen siste uke, og Tilbake etter utlogging (story 1.8), og de fem produktene 10012, 10025, 10040, 20005 og 20002 med arbeidsarket «Slik er tallene regnet ut» (story 2.9) |
+| iPhone 13, iOS 27.0.1, Safari over lokalnettet (Safari-versjon ikke oppgitt), med den nye startkommandoen på den private adressen | ekte enhet | innlogging og produktoversikt (story 4.1); på Macen, Safari 18.6, svarte ikke `127.0.0.1:8000` mens serveren lyttet på den adressen |
 | iPhone 13 (iOS- og Safari-versjon ikke oppgitt) | ekte enhet | innlogging, søk og produktsiden (story 2.11), bekreftelsen (story 3.2) |
 | Mac, Safari (versjon ikke oppgitt) | ekte nettleser | diagrammet på produktsiden (story 2.10), oversikt og søk (story 2.11) |
 | Safari på Mac ved 320, 390 og 820 px bredde | responsiv visning, ikke enhet | bryteren er lesbar. Ved 820 × 820 kunne oversikten forskyves sidelengs. Ingen horisontal overflyt er målt, og årsaken er ikke bekreftet |
