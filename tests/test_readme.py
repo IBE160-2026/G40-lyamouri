@@ -664,3 +664,25 @@ def test_the_screenshots_hold_no_local_path_or_address():
 
         assert re.findall(rb"/Users/\w|/home/\w|/private/|/var/folders", data) == []
         assert re.findall(rb"[\w.+-]{3,}@[\w-]{3,}\.[a-z]{2,}", data) == [], path.name
+
+
+def test_no_tracked_implementation_artifact_holds_a_local_path():
+    """NFR-4: no story spec or other file under _bmad-output/implementation-artifacts/ names a
+    folder of a user's home directory, a scratchpad or a temporary folder."""
+    if shutil.which("git") is None or not (REPO_ROOT / ".git").exists():
+        pytest.skip("needs git and a clone")
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", "_bmad-output/implementation-artifacts/"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split("\0")
+    named = []
+    for name in filter(None, listed):
+        text = (REPO_ROOT / name).read_text(encoding="utf-8")
+        if re.search(r"/Users/[A-Za-z]|/private/tmp|/var/folders", text):
+            named.append(name)
+
+    assert listed != [""]
+    assert named == []
