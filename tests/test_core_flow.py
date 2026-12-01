@@ -41,6 +41,13 @@ def quantity_of(response):
     return re.search(r'class="quantity[^"]*">([^<]*)</b>', response.content.decode())[1]
 
 
+def sold_of(response):
+    """The units of the sales history in the worksheet's row «Solgt», week by week."""
+    page = response.content.decode()
+    row = re.search(r'<th scope="row">Solgt</th>(.*?)</tr>', page, re.DOTALL)[1]
+    return re.findall(r"<td>(.*?)</td>", row)
+
+
 def calculation_of(response):
     """The line of «Prognoseutregning»: the formula with the base forecast."""
     page = response.content.decode()
@@ -73,8 +80,7 @@ def test_the_whole_core_flow_of_sm_3_from_the_login_to_each_changed_value(
     product = read(client, f"/produkter/{UNUSUAL_PRODUCT}/")
     page = text_of(product)
     assert "Hva skjer med salget?" in page
-    for units in units_of(e8):
-        assert f" {units} " in page
+    assert sold_of(product) == [str(units) for units in units_of(e8)]
     assert "Prognoseutregning" in page
     assert shown(BASE, e8["base_forecast"]) in calculation_of(product)
     assert "Ukeprognoser og scenarioer" in page
