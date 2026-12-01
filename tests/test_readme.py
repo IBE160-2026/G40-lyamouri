@@ -208,7 +208,8 @@ def test_every_external_link_in_the_readme_is_https():
 
 def test_the_screenshots_are_small_png_files_with_alt_text_and_nothing_else_is_there():
     """DR-1: the login page, the product overview and the product screen, each with alt text.
-    Each file stays under 300 KB, and the folder holds only the files that the README shows."""
+    Each file stays under 300 KB, and the folder holds only the files that the README shows
+    (a hidden file such as the Finder's .DS_Store, which Git ignores, is left out)."""
     images = re.findall(r"!\[([^\]]*)\]\(([^)\s]+)\)", TEXT)
     folder = REPO_ROOT / "docs/skjermbilder"
 
@@ -219,9 +220,9 @@ def test_the_screenshots_are_small_png_files_with_alt_text_and_nothing_else_is_t
         assert path.parent == folder
         assert path.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
         assert path.stat().st_size < 300_000, link
-    assert sorted(p.name for p in folder.iterdir()) == sorted(
-        Path(link).name for _, link in images
-    )
+    assert sorted(
+        p.name for p in folder.iterdir() if not p.name.startswith(".")
+    ) == sorted(Path(link).name for _, link in images)
 
 
 # The top and the order of the sections.
