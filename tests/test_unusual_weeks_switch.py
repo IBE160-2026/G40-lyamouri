@@ -210,6 +210,9 @@ def test_the_switch_is_also_there_for_a_product_without_sales_weeks(db):
     assert switch_of(response)["checked"]
     page = response.content.decode()
     assert page.index("Hva skjer med salget?") < page.index("data-unusual-switch")
+    # The script needs the box and the button here too, not only the form.
+    assert "data-switch-box" in page
+    assert "data-switch-save" in page
 
 
 def test_only_the_product_screen_has_the_switch(company_a):
