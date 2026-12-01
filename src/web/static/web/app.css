@@ -12,7 +12,7 @@
   --color-muted: #4A5B6E;
   --color-border: #D4DEE8;
   --color-field: #738699;
-  --color-axis: #9AABBD;
+  --color-axis: #738699;
   --color-header: #0E2236;
   --color-on-header: #FFFFFF;
   --color-header-meta: #BFCDDB;
@@ -1301,7 +1301,7 @@ kbd {
 }
 
 .c-recent {
-  stroke: var(--color-border);
+  stroke: var(--color-axis);
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }

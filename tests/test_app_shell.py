@@ -1099,3 +1099,34 @@ def test_the_texts_of_the_chart_have_a_halo_in_the_colour_they_stand_on():
         )
         == 2
     )
+
+
+def contrast(foreground, background):
+    """The WCAG 2.2 contrast ratio of two #RRGGBB colours."""
+
+    def luminance(color):
+        channels = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (
+            value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+            for value in channels
+        )
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    light, dark = sorted((luminance(foreground), luminance(background)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
+def test_the_baseline_and_the_line_of_the_recent_period_meet_3_to_1_on_the_panel():
+    """NFR-11, UX-DR26, WCAG 2.2 SC 1.4.11 (finish review of Story 4.2): the axis colour was
+    #9AABBD at 2.35:1; it is the field colour now, at least 3:1 on the white panel, and both
+    the baseline and the dashed line «Siste 12 uker» are drawn in it. The gridlines stay in
+    the border colour, which DESIGN.md names as an accepted exception."""
+    colors = design_tokens()["colors"]
+
+    assert colors["axis"] == colors["field"] == "#738699"
+    assert contrast(colors["axis"], colors["surface"]) >= 3
+    assert rule(".c-base")["stroke"] == "var(--color-axis)"
+    assert rule(".c-recent")["stroke"] == "var(--color-axis)"
+    assert rule(".c-grid")["stroke"] == "var(--color-border)"
+    assert contrast(colors["border"], colors["surface"]) < 3
+    assert "accepted exception" in DESIGN.read_text(encoding="utf-8")
