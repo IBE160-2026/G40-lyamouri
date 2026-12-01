@@ -2580,3 +2580,7 @@ Brukeren godtok dette 1. desember 2026 i stedet for den valgfrie uavhengige test
 **CI.** Kjøring 46707435086 på `c409328` (PR #70) bestod med 1881 tester og Ruff.
 
 **Det som er verifisert og ikke.** Verifisert for hånd: README og bilder på GitHub, telefonkommandoen på den ekte iPhone 13, og at 127.0.0.1 ikke svarer. Fortsatt ikke verifisert: en uavhengig README-test, Docker Desktop ikke startet, Windows, total oppsettstid med installasjon av uv og Docker Desktop (se oppføringen om story 4.1).
+
+## 2026-12-01 – Pull request #70, CI og fletting av story 4.1 (DR-7, DR-9)
+
+Brukeren godkjente push og PR (ikke fletting) ved sjekkpunkt 1, og godkjente flettingen etter grønn CI og ferdig kravkontroll. PR #70 ble åpnet med en BMAD Review-kommentar der alle 35 funn har beslutning og commit; de 20 permanente lenkene i den publiserte kommentaren ble kontrollert og svarte alle 200. CI på PR-en: kjøring 46707435086 på `c409328` og kjøring 46714841383 på `5031cfd` (siste commit på grenen), begge grønne med 1881 tester og Ruff. PR #70 er flettet med en flettecommit, `c7fdad9`, og CI på `main` (kjøring 46715555008 på `c7fdad9`) er grønn med 1881 bestått. Lokal `main` er synkronisert, og den lokale story-grenen er slettet etter at den var flettet. Den eksterne story-grenen er beholdt til brukeren har godkjent sletting. Spesifikasjonen var satt til `done` før flettingen (da kravkontrollen, den manuelle testen og CI var grønne), og sprintstatusen til `done` etter flettingen.

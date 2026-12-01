@@ -1,0 +1,1738 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/G40-lyamouri
+
+
+❯ /clear                                                                        
+
+❯ Gjennomfør Story 3.4 fra oppdatert main med full BMAD-prosess fra start til   
+  avslutning.Les først prosjektets styringsdokumenter, lærerfeedback, original  
+  sensorveiledning, PRD, arkitektur, DESIGN.md, epics.md, epic-3-context.md,    
+  sprintstatus, issues.md, deferred-work.md og relevante læringspunkter fra     
+  tidligere stories. Marker eventuelle utilgjengelige eller uverifiserte        
+  kilder.-Verifiser ren og synkronisert main, og opprett riktig                 
+  story-gren.-Gjennomfør alle obligatoriske BMAD-steg med full                  
+  sporbarhet.-Utarbeid storyspesifikasjonen med samtlige relevante krav,        
+  akseptkriterier, avhengigheter og testplan.-Følg BMADs lengdekrav for         
+  spesifikasjonen. Begrunn eventuelle nødvendige avvik og innhent               
+  godkjenning.-Implementer Story 3.4 innenfor avtalt scope, inkludert relevante 
+  utsatte punkter. Bruk underagent til bygg dersom BMAD krever det, fremfor     
+  inline-implementering.-Gjennomfør nødvendige funksjons-, regresjons-,         
+  sikkerhets- og tilgjengelighetstester. Automatiser mest mulig. Samle          
+  nødvendige manuelle tester i én omgang.-Følg det nye commit-kriteriet: Bygg   
+  committes før reviewrettinger. Hver retting får egen commit; grupper bare ved 
+  samme rotårsak dersom BMAD tillater det. Be om samlet godkjenning ved         
+  nødvendige commit-steg.-Gjennomfør faktisk BMAD Code Review og triage.        
+  Dokumenter alle funn, beslutninger, begrunnelser og commit-hasher.-Kontroller 
+  ustabile testmønstre, personvern, sikkerhet og sporbarhet.-Oppdater QA-logg,  
+  arbeidslogg, KI-styringslogg, sesjonslogg, README, spesifikasjon, issues.md,  
+  deferred-work.md og øvrige relevante dokumenter fortløpende med faktiske      
+  resultater.-Lukk det utdaterte punktet i issues.md om at dokumentasjons-PR    
+  #69 fra Story 3.3 venter på fletting. Den er flettet som 04387b5, med grønn   
+  CI på main og 1856 beståtte tester. Behold øvrige uverifiserte punkter.-Før   
+  PR og merge: Gjennomfør samlet krav- og avvikskontroll mot BMAD,              
+  lærerfeedback og sensorveiledning. Løs nødvendige avvik og begrunn eventuelle 
+  utsettelser med kravreferanse og oppfølgingsstory.-Følg BMADs krav til        
+  statusoverganger, inkludert at spesifikasjonen settes til done før fletting   
+  når de nødvendige kriteriene er oppfylt.-Fullfør PR med BMAD Review-kommentar 
+  og fungerende permanente lenker. Verifiser grønn CI før merge. Be om separat  
+  godkjenning av fletting.-Etter godkjent merge: Verifiser grønn CI på main,    
+  oppdater status og logger, gjennomfør maskert sesjonseksport og               
+  avslutningsdokumentasjon samlet. Sikre ren, synkronisert lokal main og trygg  
+  grenopprydding. Be om nødvendige godkjenninger for avslutnings-PR.Arbeid      
+  selvstendig og effektivt. Samle nødvendige spørsmål og godkjenninger. Ikke    
+  gjenta beståtte tester uten relevant grunn. Ikke konstruer dokumentasjon      
+  eller testresultater. Ikke les utenfor prosjektmappen, omskriv historikk      
+  eller svekk sikkerheten.Identifiser og håndter eventuelle BMAD-avvik          
+  fortløpende, fremfor å oppdage dem først ved avslutningen.Ikke erklær storyen 
+  ferdig før alle obligatoriske krav er verifisert og alle avvik er håndtert    
+  eller begrunnet. Ikke bruk /clear eller start Story 3.5.                      
+
+⏺ Jeg starter med å verifisere main og kartlegge styringsdokumentene.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Main er ren og synkronisert (04387b5). Leser nå styringsdokumentene.
+
+  Read 4 files, listed 1 directory (ctrl+o to expand)
+
+⏺ Epic 3-konteksten lister bare 3.1–3.3, og grep etter «Story 3.4» ga ingen
+  treff. Sjekker om Story 3.4 finnes i planen.
+
+  Searched for 1 pattern, listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · Story 3.4 finnes ikke i planen: `epics.md` har bare 3.1–3.3 i Epic 3, 
+     `sprint-status.yaml` og `sprint-plan.md` sier «Epic 3 (3 stories)», og 
+     arbeidsloggen fra Story 3.3 sier «Epic 3 har tre stories og er ferdig; 
+     Story 3.4 finnes ikke». Hva skal jeg gjøre? → Story 4.1 i stedet 
+     (Recommended)
+
+⏺ Går videre med Story 4.1. Leser storyen og resten av styringsdokumentene.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Skill(bmad-build)
+  ⎿  Successfully loaded skill
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg er på grenen story/4-1-set-up-and-try-prognose-from-the-readme fra ren
+  main; Epic 4 mangler kontekstfil, så jeg kompilerer den inline og leser README
+  og kildene Story 4.1 bygger på. · summary
+
+  Listed 2 directories, ran 6 shell commands (ctrl+o to expand)
+
+⏺ Jeg har kartlagt Story 4.1 og skriver nå epic-4-context.md, deretter går jeg
+  videre til planleggingen. · summary
+
+⏺ Write(_bmad-output/implementation-artifacts/epic-4-context.md)
+  ⎿  Wrote 37 lines to
+     _bmad-output/implementation-artifacts/epic-4-context.md
+      1 # Epic 4 Context: Ready for the examiner
+      2 
+      3 <!-- Compiled from planning artifacts. Edit freely. Regenerate wi
+        th compile-epic-context if planning docs change. -->
+      4 
+      5 ## Goal
+      6 
+      7 Let the examiner install Prognose from the README on macOS or Win
+        dows within 15 minutes once the prerequisites are installed, foll
+        ow «Prøv selv», compare the results with the reference spreadshee
+     … +31 lines (~4 KB) (ctrl+o to expand)
+
+  Read 1 file, listed 1 directory, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Web Search("Docker Desktop for Windows system requirements Windows 10 22H2
+            Windows 11 supported versions WSL 2")
+  ⎿  Did 1 search in 6s
+
+⏺ Fetch(https://docs.docker.com/desktop/setup/install/windows-install/)
+  ⎿  Received 24.7KB (200 OK)
+
+⏺ Status: kildene er lest, og jeg har sjekket Dockers Windows-krav mot Dockers
+  dokumentasjon. Før jeg skriver spesifikasjonen trenger jeg tre valg som bare
+  du kan ta.
+
+⏺ User answered Claude's questions:
+  ⎿  · Skal README beskrive en vei uten Docker (egen PostgreSQL 18 og 
+     `DATABASE_URL`)? Sensorveiledningen sier at Docker alene kan sprenge 15–20 
+     minutter, og at README-hull er README-feil. Windows-jobben i CI kjører 
+     allerede oppsettet uten Docker mot en egen PostgreSQL. → Kort del, merket 
+     som støttet av CI (Recommended)
+     · Skal telefontesten i README og AD-13 starte appen på maskinens private 
+     adresse (`runserver --insecure <PROGNOSE_LAN_HOST>:8000`) i stedet for 
+     `0.0.0.0:8000`? Det er det utsatte forslaget fra Story 1.1 (to granskere, 
+     NFR-3), og du godkjente ruten til Story 4.1. Endringen krever en rad i 
+     endringsloggen i arkitekturspinen. → Ja, endre AD-13 (Recommended)
+     · Hvor ligger gruppens godkjente proposal (sensorveiledningens steg 1)? 
+     README skal lenke til den eller si at briefen er grunnlaget. Jeg finner 
+     ingen proposal i repoet. → Briefen er grunnlaget (Recommended)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-4-1-set-up-and-try-prognose-f
+       rom-the-readme.md)
+  ⎿  Wrote 101 lines to _bmad-output/implementation-artifacts/spec-4-1-set-
+     up-and-try-prognose-from-the-readme.md
+       1 ---
+       2 title: 'Story 4.1: Set up and try Prognose from the README'
+       3 type: 'feature'
+       4 created: '2026-12-01'
+       5 baseline_commit: '04387b51c4bd06120640aeb125213b2aa63f3c96'
+       6 status: 'draft'
+       7 route: 'dispatch'
+       8 review_loop_iteration: 0
+       9 context: ['{project-root}/_bmad-output/implementation-artifacts/
+         epic-4-context.md']
+     … +92 lines (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Spesifikasjonen for Story 4.1 er skrevet, og den foreslår en omskriving av
+  README-en i den rekkefølgen DR-1 krever, med en ny test som holder lenker og
+  tabeller i takt med repoet. Jeg venter på at du godkjenner den, og tar gjerne
+  imot endringer før jeg går videre. · summary
+
+⏺ User answered Claude's questions:
+  ⎿  · Godkjenner du spesifikasjonen for Story 4.1 med lengden på ca. 3 500 
+     tokens (avvik fra BMADs 900–1 600, begrunnet over)? → Godkjenn hel og 
+     fortsett (Recommended)
+     · Hvilke handlinger godkjenner du samlet for hele økten (jeg spør ikke på 
+     nytt for disse)? → Commits på story-grenen, Push av story-grenen og åpning 
+     av PR, Midlertidig stoppe den lokale databasen, Godkjenner de tre 
+     skrivebeskyttede review-underagentene. Følg BMADs krav til bygging og 
+     byggekontroll. Unngå å gjenta avviket med inline-bygging fra Story 3.3. 
+     Begrunn eventuelle nødvendige avvik før bygging.
+
+⏺ Update(_bmad-output/implementation-artifacts/spec-4-1-set-up-and-try-prognose-
+        from-the-readme.md)
+  ⎿  Added 1 line, removed 1 line
+      3  type: 'feature'
+      4  created: '2026-12-01'
+      5  baseline_commit: '04387b51c4bd06120640aeb125213b2aa63f3c96'
+      6 -status: 'draft'                                                 
+      6 +status: 'ready-for-dev'                                         
+      7  route: 'dispatch'
+      8  review_loop_iteration: 0
+      9  context: ['{project-root}/_bmad-output/implementation-artifacts/
+         epic-4-context.md']
+  Read 1 file, ran 2 shell commands, wrote 1 memory (ctrl+o to expand)
+
+⏺ Update(_bmad-output/implementation-artifacts/spec-4-1-set-up-and-try-prognose-
+        from-the-readme.md)
+  ⎿  Added 13 lines
+      81  
+      82  ## Implementation Notes
+      83  
+      84 +Planning notes for the build (2026-12-01, main session; the dis
+         +patch stays bare, so everything the build needs is here):      
+      85 +                                                               
+      86 +- **Scope of the build:** the files in Tasks above, plus the th
+         +ree records the measurements feed: write raw numbers (times, ve
+         +rsions, messages, what was reproduced and what not) under «Buil
+         +d measurements» below. The main session writes the QA log, work
+         + log, AI steering log, session log, `issues.md`, `deferred-work
+         +.md`, the status table and the sprint status from your report, 
+         +so do not edit those. No commit, no push, no remote operation; 
+         +the main session commits after reading your diff.              
+      87 +- **Environment:** macOS, zsh. `docker` is not on PATH in this 
+         +shell: run `export PATH="$HOME/.docker/bin:$PATH"` first (the R
+         +EADME's own fix). The working database is the container `g40-ly
+         +amouri-db-1` on 127.0.0.1:15432 with the user's test data: neve
+         +r run `down -v`, `load_seed --reset` or any delete against it. 
+         +The user approved `docker compose stop` of it for the fresh-clo
+         +ne run, and that you start it again with `docker compose up -d 
+         +--wait` afterwards; check that it is healthy at the end.       
+      88 +- **Temp files** go in the scratchpad directory of this session
+         + (`<midlertidig-mappe>/51
+         +451bd2-f6b3-4cf5-808c-2edd811e4e72/scratchpad`), not in `/tmp` 
+         +and not in the repository. Read nothing outside the project exc
+         +ept tool output and the scratchpad.                            
+      89 +- **Fresh-clone run:** `git clone https://github.com/IBE160-202
+         +6/G40-lyamouri.git` of `main` into a scratchpad folder whose na
+         +me is not `G40-lyamouri` (so Compose makes its own project), st
+         +op the working database first, time each of the five README com
+         +mands and the total from the start of `git clone` to a logged-i
+         +n `1001` (log in with `curl` and the CSRF token), then `docker 
+         +compose down -v` in the clone only, delete the clone and restar
+         +t the working database. `main` has the same five commands as th
+         +is branch, and the final run on the pushed branch is the main s
+         +ession's. Record uv, Docker Desktop, Compose and macOS versions
+         + from the tools. The image was already local, so do not claim a
+         + download time: the download figure comes from the QA log (167 
+         +MB, 17 s, 2026-11-17).                                         
+      90 +- **Fixes to reproduce when it is safe:** port 8000 in use (sta
+         +rt something on 8000, then `runserver`), the database not start
+         +ed (with the clone's database stopped: the app's own 503 page a
+         +nd the `migrate` error), port 15432 in use (the clone's start w
+         +hile the working database runs: Compose's message). Docker Desk
+         +top not running cannot be reproduced without quitting it: write
+         + the fix from Docker's documentation and mark it not reproduced
+         + in the measurements.                                          
+      91 +- **Screenshots:** make a separate database on the same server 
+         +(`docker exec g40-lyamouri-db-1 psql -U prognose -d postgres -c
+         + "create database prognose_shots"`), point `DATABASE_URL` at it
+         + for `migrate` and `load_seed`, render the three pages with Dja
+         +ngo's test client logged in as 1001 (login page logged out), in
+         +line the real `app.css` into the saved HTML, and capture with h
+         +eadless Chrome from `/Applications/Google Chrome.app` (`--headl
+         +ess=old --screenshot`, 1366 px wide for the overview and the pr
+         +oduct screen, 820 px for the login page if 1366 leaves it mostl
+         +y empty). The product screen is Strøsand 25 kg (10012). Default
+         + settings. Drop the database afterwards. Keep each PNG small (u
+         +nder 300 KB) and look at each one before you keep it.          
+      92 +- **Tests:** `tests/test_readme.py` follows the style of `tests
+         +/test_ci_workflow.py`. Read the answer key through `reference/a
+         +nswer_key_reader.py`; no expected number is typed into the test
+         +. No assertion of a short string against a whole page, none tha
+         +t depends on the clock or on random tokens. Run `uv run pytest`
+         +, `uv run ruff check`, `uv run ruff format --check` and `uv run
+         + python src/manage.py makemigrations --check` at the end, and r
+         +un the new tests five times.                                   
+      93 +- **README facts to get from the repository, not from memory:**
+         + tested screens and devices from `docs/qa-logg.md`, versions fr
+         +om tool output, product labels from the workbook, E-numbers fro
+         +m `data/README.md`, the links' targets from the file system. Wh
+         +ere a source is missing, say so in the README instead of fillin
+         +g the gap.                                                     
+      94 +                                                               
+      95 +### Build measurements                                         
+      96 +                                                               
+      97  ## Spec Change Log
+      98  
+      99  ## Review Triage Log
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Spesifikasjonen er godkjent og committet (9910011), og byggingen sendes nå til
+  en underagent uten forhåndskontekst. · summary
+
+⏺ Agent(Bygg Story 4.1 fra spesifikasjonen)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Byggeagenten kjører i bakgrunnen. Jeg venter på ferdigmeldingen i stedet for å
+  jobbe i de samme filene.
+
+✻ Sautéed for 5m 34s · done 6:01 PM
+
+› Message from general-purpose
+  Story 4.1 is built and all four checks pass. Nothing is committed or pushed,
+  and I did not touch the QA log, work log, AI steering log, session log,
+  `issues.md`, `deferred-work.md`, the status table or `sprint-status.yaml`.
+
+  **What changed**
+  - `README.md` is rewritten in the order DR-1 gives, in Norwegian:
+    - the top has one sentence, the clone and the five commands, a link to the
+  logins, and the «not published» note with the 2026-11-19 clarification;
+    - after it come purpose with three screenshots and alt text, scope (brief §1
+  and §8, «Avgrensningen er klok» as the teacher's assessment), keys and
+  secrets, prerequisites with versions and measured time, setup, test companies,
+  «Prøv selv», the product tables, tests, tested screens, folders, issue list,
+  limitations and members.
+    - The «Tester» block, the five-command block, the `load_seed` line and the
+  login rows are kept so the existing tests still find them.
+    - I added a bullet on `load_seed --reset` for a company without products,
+  and a «Har du allerede PostgreSQL 18?» part.
+    - The fixes table marks each fix as reproduced or not.
+  - `docs/skjermbilder/` holds `innlogging.png` (820 × 700, 29 KB),
+  `produktoversikt.png` (1366 × 900, 188 KB) and
+  `produktskjerm-strosand-25-kg.png` (1366 × 1100, 274 KB). They come from a
+  separate database, `prognose_shots`, with default settings, made with Chrome
+  120. I looked at each one and the database is dropped.
+  - `.env.example` and the AD-13 line in `ARCHITECTURE-SPINE.md` now give
+  `runserver --insecure <PROGNOSE_LAN_HOST>:8000`. The spine's change log has a
+  new 2026-12-01 row.
+  - `tests/test_readme.py` is new, with 23 tests:
+    - links, anchors, no symlink links, HTTPS only;
+    - the three screenshots (alt text, under 300 KB, nothing else in the
+  folder);
+    - the top block against the spine's command row, and the section order;
+    - the commands and logins, and the versions against `pyproject.toml`,
+  `.python-version` and `compose.yaml`;
+    - the phone-test command in the README, `.env.example` and the spine;
+    - the folder list against the top-level names Git tracks, the no-license
+  claim, and the `issues.md` line format;
+    - the two product tables against the workbook, `data/README.md`, the seed
+  files and the core;
+    - «Prøv selv» steps 1–6 against the workbook and the rendered pages
+  (settings bar, «Denne uken», warnings, calculation line, E8 41,0 → 21,3, 11 →
+  17);
+    - no personal data, local paths or secrets in the README, `.env.example` and
+  the PNGs.
+  - The spec's «Build measurements» section now holds the raw numbers.
+
+  **How I verified**
+  - `uv run pytest`: 1879 passed in 97 s, none skipped (1856 before plus 23
+  new).
+  - `ruff check`, `ruff format --check` and `makemigrations --check` are clean.
+  - `tests/test_readme.py` passed 5 runs in a row.
+  - Four deliberate README mutations each made the matching test fail, and I
+  restored the file.
+  - The working database `g40-lyamouri-db-1` is healthy and its volume is
+  untouched. I stopped it for the clone run and started it again with `docker
+  compose up -d --wait`.
+
+  **Fresh-clone run** (macOS 15.6.1, Apple M1, uv 0.12.13, Docker Desktop
+  4.99.0, Compose v5.7.0, Git 2.39.5, `main` at `04387b5`):
+
+  | Command | Time |
+  |---|---|
+  | `git clone` | 1.27 s |
+  | `docker compose up -d --wait` | 2.91 s |
+  | `uv sync --locked` | 0.90 s |
+  | `migrate` | 2.89 s |
+  | `load_seed` | 0.41 s |
+  | `runserver` to login as 1001 | under 4 s |
+
+  - Wall clock from the start of `git clone` to a logged-in 1001 was 30 s, and
+  the commands alone took 8.4 s.
+  - The Docker image was already local, so no download time is claimed. The 167
+  MB and 17 s figure is the QA log's from 2026-11-17.
+  - uv used an empty cache, so the packages were fetched. Python 3.13.15 was
+  already on the machine, so no Python download is measured.
+  - Installing uv and Docker Desktop, and Docker Desktop's download size, are
+  not measured, and the README says so.
+
+  **Reproduced:**
+  - Port 15432 in use gives `Bind for 127.0.0.1:15432 failed: port is already
+  allocated`.
+  - Port 8000 in use gives `Error: That port is already in use.`; port 8001
+  works.
+  - Database stopped: the app answers 503 with the «Prognose får ikke kontakt
+  med databasen» page, and `migrate` fails with `OperationalError … port 15432
+  failed`.
+  - `DisallowedHost`: see the first finding below.
+  - `docker` not on PATH gives `command not found: docker`.
+  - The new phone-test command works: with the variable set, the LAN address
+  answers 200 and 127.0.0.1 no longer answers. No address is written anywhere.
+
+  **Not reproduced:**
+  - Docker Desktop not running. I only produced a similar message with a wrong
+  `DOCKER_HOST`; the README says so.
+  - The Windows fixes, which come from Docker's page fetched today.
+
+  **Findings and risks for you**
+  - **Corrected README claim:** the old text said a wrong host «viser Django
+  `DisallowedHost`». With debug off the browser shows the Norwegian «Noe gikk
+  galt, og siden kunne ikke vises» page (400); `DisallowedHost` is only in the
+  terminal log. The README now says that.
+  - **Change-log hash left open:** the spine's new row ends with «Story 4.1
+  (build commit; hash added when it is committed)», so you fill the hash in.
+  - **QA log reference not written yet:** the README says the `command not
+  found: docker` message was reproduced «se QA-loggen». That entry does not
+  exist until you write it from the spec's Build measurements.
+  - **`epics.md` not updated:** its line 348 copies AD-13 and still says
+  `0.0.0.0:8000`. I left it because it is outside the spec.
+  - **Windows 10 22H2 claim comes from the spec:** «past Microsoft servicing» is
+  not checked against a Microsoft page. Docker's page matches your spec: Pro,
+  Enterprise or Education only, Home not listed, WSL 2.1.5 or later, 8 GB RAM,
+  virtualization on, and Windows 11 23H2 «or higher».
+  - **Not done here:** the final fresh-clone run on the pushed branch and a
+  GitHub render check of the links and images. A render check of the README,
+  links and images on GitHub is the main session's manual check.
+
+⏺ Byggeagenten er ferdig. Jeg dømmer etter diffen, ikke rapporten, og leser
+  først endringsoversikten og README-en.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Bygg Story 4.1 fra spesifikasjonen" is waiting on its own background
+work · 21m 59s
+
+⏺ README-en ser komplett ut, men jeg verifiserer påstandene mot kildene selv:
+  tabellen over testede skjermer, regelnumrene i produkttabellen, E28 og
+  statusene for ubygde krav.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+› Message from general-purpose
+  Story 4.1 is built and all four checks pass. Nothing is committed or pushed,
+  and I did not touch the QA log, work log, AI steering log, session log,
+  `issues.md`, `deferred-work.md`, the status table or `sprint-status.yaml`.
+
+  **What changed**
+  - `README.md` is rewritten in the order DR-1 gives, in Norwegian:
+    - the top has one sentence, the clone and the five commands, a link to the
+  logins, and the «not published» note with the 2026-11-19 clarification;
+    - after it come purpose with three screenshots and alt text, scope (brief §1
+  and §8, «Avgrensningen er klok» as the teacher's assessment), keys and
+  secrets, prerequisites with versions and measured time, setup, test companies,
+  «Prøv selv», the product tables, tests, tested screens, folders, issue list,
+  limitations and members.
+    - The «Tester» block, the five-command block, the `load_seed` line and the
+  login rows are kept so the existing tests still find them.
+    - I added a bullet on `load_seed --reset` for a company without products,
+  and a «Har du allerede PostgreSQL 18?» part.
+    - The fixes table marks each fix as reproduced or not.
+  - `docs/skjermbilder/` holds `innlogging.png` (820 × 700, 29 KB),
+  `produktoversikt.png` (1366 × 900, 188 KB) and
+  `produktskjerm-strosand-25-kg.png` (1366 × 1100, 274 KB). They come from a
+  separate database, `prognose_shots`, with default settings, made with Chrome
+  120. I looked at each one and the database is dropped.
+  - `.env.example` and the AD-13 line in `ARCHITECTURE-SPINE.md` now give
+  `runserver --insecure <PROGNOSE_LAN_HOST>:8000`. The spine's change log has a
+  new 2026-12-01 row.
+  - `tests/test_readme.py` is new, with 23 tests:
+    - links, anchors, no symlink links, HTTPS only;
+    - the three screenshots (alt text, under 300 KB, nothing else in the
+  folder);
+    - the top block against the spine's command row, and the section order;
+    - the commands and logins, and the versions against `pyproject.toml`,
+  `.python-version` and `compose.yaml`;
+    - the phone-test command in the README, `.env.example` and the spine;
+    - the folder list against the top-level names Git tracks, the no-license
+  claim, and the `issues.md` line format;
+    - the two product tables against the workbook, `data/README.md`, the seed
+  files and the core;
+    - «Prøv selv» steps 1–6 against the workbook and the rendered pages
+  (settings bar, «Denne uken», warnings, calculation line, E8 41,0 → 21,3, 11 →
+  17);
+    - no personal data, local paths or secrets in the README, `.env.example` and
+  the PNGs.
+  - The spec's «Build measurements» section now holds the raw numbers.
+
+  **How I verified**
+  - `uv run pytest`: 1879 passed in 97 s, none skipped (1856 before plus 23
+  new).
+  - `ruff check`, `ruff format --check` and `makemigrations --check` are clean.
+  - `tests/test_readme.py` passed 5 runs in a row.
+  - Four deliberate README mutations each made the matching test fail, and I
+  restored the file.
+  - The working database `g40-lyamouri-db-1` is healthy and its volume is
+  untouched. I stopped it for the clone run and started it again with `docker
+  compose up -d --wait`.
+
+  **Fresh-clone run** (macOS 15.6.1, Apple M1, uv 0.12.13, Docker Desktop
+  4.99.0, Compose v5.7.0, Git 2.39.5, `main` at `04387b5`):
+
+  | Command | Time |
+  |---|---|
+  | `git clone` | 1.27 s |
+  | `docker compose up -d --wait` | 2.91 s |
+  | `uv sync --locked` | 0.90 s |
+  | `migrate` | 2.89 s |
+  | `load_seed` | 0.41 s |
+  | `runserver` to login as 1001 | under 4 s |
+
+  - Wall clock from the start of `git clone` to a logged-in 1001 was 30 s, and
+  the commands alone took 8.4 s.
+  - The Docker image was already local, so no download time is claimed. The 167
+  MB and 17 s figure is the QA log's from 2026-11-17.
+  - uv used an empty cache, so the packages were fetched. Python 3.13.15 was
+  already on the machine, so no Python download is measured.
+  - Installing uv and Docker Desktop, and Docker Desktop's download size, are
+  not measured, and the README says so.
+
+  **Reproduced:**
+  - Port 15432 in use gives `Bind for 127.0.0.1:15432 failed: port is already
+  allocated`.
+  - Port 8000 in use gives `Error: That port is already in use.`; port 8001
+  works.
+  - Database stopped: the app answers 503 with the «Prognose får ikke kontakt
+  med databasen» page, and `migrate` fails with `OperationalError … port 15432
+  failed`.
+  - `DisallowedHost`: see the first finding below.
+  - `docker` not on PATH gives `command not found: docker`.
+  - The new phone-test command works: with the variable set, the LAN address
+  answers 200 and 127.0.0.1 no longer answers. No address is written anywhere.
+
+  **Not reproduced:**
+  - Docker Desktop not running. I only produced a similar message with a wrong
+  `DOCKER_HOST`; the README says so.
+  - The Windows fixes, which come from Docker's page fetched today.
+
+  **Findings and risks for you**
+  - **Corrected README claim:** the old text said a wrong host «viser Django
+  `DisallowedHost`». With debug off the browser shows the Norwegian «Noe gikk
+  galt, og siden kunne ikke vises» page (400); `DisallowedHost` is only in the
+  terminal log. The README now says that.
+  - **Change-log hash left open:** the spine's new row ends with «Story 4.1
+  (build commit; hash added when it is committed)», so you fill the hash in.
+  - **QA log reference not written yet:** the README says the `command not
+  found: docker` message was reproduced «se QA-loggen». That entry does not
+  exist until you write it from the spec's Build measurements.
+  - **`epics.md` not updated:** its line 348 copies AD-13 and still says
+  `0.0.0.0:8000`. I left it because it is outside the spec.
+  - **Windows 10 22H2 claim comes from the spec:** «past Microsoft servicing» is
+  not checked against a Microsoft page. Docker's page matches your spec: Pro,
+  Enterprise or Education only, Home not listed, WSL 2.1.5 or later, 8 GB RAM,
+  virtualization on, and Windows 11 23H2 «or higher».
+  - **Not done here:** the final fresh-clone run on the pushed branch and a
+  GitHub render check of the links and images. A render check of the README,
+  links and images on GitHub is the main session's manual check.
+
+⏺ Agent "Bygg Story 4.1 fra spesifikasjonen" is waiting on its own background
+work · 22m 12s
+
+⏺ Rapporten er duplisert og har ingenting nytt. Jeg fortsetter med å verifisere
+  tabellen over testede skjermer mot QA-loggen og sjekker epics.md som agenten
+  lot stå.
+
+  Searched for 1 pattern, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Status: bygget er verifisert (1879 tester består når docker er i PATH, Ruff og
+  migreringssjekk er rene). Nå kontrollerer jeg personvern og skjermbildene før
+  byggecommiten.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Skjermbildet viser bare syntetiske testdata. Byggecommit:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Byggecommit er 5b8ca3a. Videre til BMAD-steg 4 (review).
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+› Message from general-purpose
+  Story 4.1 is built and all four checks pass. Nothing is committed or pushed,
+  and I did not touch the QA log, work log, AI steering log, session log,
+  `issues.md`, `deferred-work.md`, the status table or `sprint-status.yaml`.
+
+  **What changed**
+  - `README.md` is rewritten in the order DR-1 gives, in Norwegian:
+    - the top has one sentence, the clone and the five commands, a link to the
+  logins, and the «not published» note with the 2026-11-19 clarification;
+    - after it come purpose with three screenshots and alt text, scope (brief §1
+  and §8, «Avgrensningen er klok» as the teacher's assessment), keys and
+  secrets, prerequisites with versions and measured time, setup, test companies,
+  «Prøv selv», the product tables, tests, tested screens, folders, issue list,
+  limitations and members.
+    - The «Tester» block, the five-command block, the `load_seed` line and the
+  login rows are kept so the existing tests still find them.
+    - I added a bullet on `load_seed --reset` for a company without products,
+  and a «Har du allerede PostgreSQL 18?» part.
+    - The fixes table marks each fix as reproduced or not.
+  - `docs/skjermbilder/` holds `innlogging.png` (820 × 700, 29 KB),
+  `produktoversikt.png` (1366 × 900, 188 KB) and
+  `produktskjerm-strosand-25-kg.png` (1366 × 1100, 274 KB). They come from a
+  separate database, `prognose_shots`, with default settings, made with Chrome
+  120. I looked at each one and the database is dropped.
+  - `.env.example` and the AD-13 line in `ARCHITECTURE-SPINE.md` now give
+  `runserver --insecure <PROGNOSE_LAN_HOST>:8000`. The spine's change log has a
+  new 2026-12-01 row.
+  - `tests/test_readme.py` is new, with 23 tests:
+    - links, anchors, no symlink links, HTTPS only;
+    - the three screenshots (alt text, under 300 KB, nothing else in the
+  folder);
+    - the top block against the spine's command row, and the section order;
+    - the commands and logins, and the versions against `pyproject.toml`,
+  `.python-version` and `compose.yaml`;
+    - the phone-test command in the README, `.env.example` and the spine;
+    - the folder list against the top-level names Git tracks, the no-license
+  claim, and the `issues.md` line format;
+    - the two product tables against the workbook, `data/README.md`, the seed
+  files and the core;
+    - «Prøv selv» steps 1–6 against the workbook and the rendered pages
+  (settings bar, «Denne uken», warnings, calculation line, E8 41,0 → 21,3, 11 →
+  17);
+    - no personal data, local paths or secrets in the README, `.env.example` and
+  the PNGs.
+  - The spec's «Build measurements» section now holds the raw numbers.
+
+  **How I verified**
+  - `uv run pytest`: 1879 passed in 97 s, none skipped (1856 before plus 23
+  new).
+  - `ruff check`, `ruff format --check` and `makemigrations --check` are clean.
+  - `tests/test_readme.py` passed 5 runs in a row.
+  - Four deliberate README mutations each made the matching test fail, and I
+  restored the file.
+  - The working database `g40-lyamouri-db-1` is healthy and its volume is
+  untouched. I stopped it for the clone run and started it again with `docker
+  compose up -d --wait`.
+
+  **Fresh-clone run** (macOS 15.6.1, Apple M1, uv 0.12.13, Docker Desktop
+  4.99.0, Compose v5.7.0, Git 2.39.5, `main` at `04387b5`):
+
+  | Command | Time |
+  |---|---|
+  | `git clone` | 1.27 s |
+  | `docker compose up -d --wait` | 2.91 s |
+  | `uv sync --locked` | 0.90 s |
+  | `migrate` | 2.89 s |
+  | `load_seed` | 0.41 s |
+  | `runserver` to login as 1001 | under 4 s |
+
+  - Wall clock from the start of `git clone` to a logged-in 1001 was 30 s, and
+  the commands alone took 8.4 s.
+  - The Docker image was already local, so no download time is claimed. The 167
+  MB and 17 s figure is the QA log's from 2026-11-17.
+  - uv used an empty cache, so the packages were fetched. Python 3.13.15 was
+  already on the machine, so no Python download is measured.
+  - Installing uv and Docker Desktop, and Docker Desktop's download size, are
+  not measured, and the README says so.
+
+  **Reproduced:**
+  - Port 15432 in use gives `Bind for 127.0.0.1:15432 failed: port is already
+  allocated`.
+  - Port 8000 in use gives `Error: That port is already in use.`; port 8001
+  works.
+  - Database stopped: the app answers 503 with the «Prognose får ikke kontakt
+  med databasen» page, and `migrate` fails with `OperationalError … port 15432
+  failed`.
+  - `DisallowedHost`: see the first finding below.
+  - `docker` not on PATH gives `command not found: docker`.
+  - The new phone-test command works: with the variable set, the LAN address
+  answers 200 and 127.0.0.1 no longer answers. No address is written anywhere.
+
+  **Not reproduced:**
+  - Docker Desktop not running. I only produced a similar message with a wrong
+  `DOCKER_HOST`; the README says so.
+  - The Windows fixes, which come from Docker's page fetched today.
+
+  **Findings and risks for you**
+  - **Corrected README claim:** the old text said a wrong host «viser Django
+  `DisallowedHost`». With debug off the browser shows the Norwegian «Noe gikk
+  galt, og siden kunne ikke vises» page (400); `DisallowedHost` is only in the
+  terminal log. The README now says that.
+  - **Change-log hash left open:** the spine's new row ends with «Story 4.1
+  (build commit; hash added when it is committed)», so you fill the hash in.
+  - **QA log reference not written yet:** the README says the `command not
+  found: docker` message was reproduced «se QA-loggen». That entry does not
+  exist until you write it from the spec's Build measurements.
+  - **`epics.md` not updated:** its line 348 copies AD-13 and still says
+  `0.0.0.0:8000`. I left it because it is outside the spec.
+  - **Windows 10 22H2 claim comes from the spec:** «past Microsoft servicing» is
+  not checked against a Microsoft page. Docker's page matches your spec: Pro,
+  Enterprise or Education only, Home not listed, WSL 2.1.5 or later, 8 GB RAM,
+  virtualization on, and Windows 11 23H2 «or higher».
+  - **Not done here:** the final fresh-clone run on the pushed branch and a
+  GitHub render check of the links and images. A render check of the README,
+  links and images on GitHub is the main session's manual check.
+
+⏺ Agent "Bygg Story 4.1 fra spesifikasjonen" is waiting on its own background
+work · 24m 41s
+
+⏺ Samme rapport igjen, ingenting nytt. Starter de tre skrivebeskyttede
+  review-lagene samtidig (kontrollsum før: 4b3b55b9df7339c5).
+
+⏺ 3 background agents launched (↓ to manage)
+   ├ Blind Hunter review Story 4.1
+   ├ Edge Case Hunter review Story 4.1
+   └ Verification Gap review Story 4.1
+
+⏺ De tre review-lagene kjører i bakgrunnen. Jeg venter på alle tre før jeg leser
+  eller triagerer noe.
+
+✻ Cooked for 2m 56s · done 6:26 PM
+
+› Message from general-purpose
+  Story 4.1 is built and all four checks pass. Nothing is committed or pushed,
+  and I did not touch the QA log, work log, AI steering log, session log,
+  `issues.md`, `deferred-work.md`, the status table or `sprint-status.yaml`.
+
+  **What changed**
+  - `README.md` is rewritten in the order DR-1 gives, in Norwegian:
+    - the top has one sentence, the clone and the five commands, a link to the
+  logins, and the «not published» note with the 2026-11-19 clarification;
+    - after it come purpose with three screenshots and alt text, scope (brief §1
+  and §8, «Avgrensningen er klok» as the teacher's assessment), keys and
+  secrets, prerequisites with versions and measured time, setup, test companies,
+  «Prøv selv», the product tables, tests, tested screens, folders, issue list,
+  limitations and members.
+    - The «Tester» block, the five-command block, the `load_seed` line and the
+  login rows are kept so the existing tests still find them.
+    - I added a bullet on `load_seed --reset` for a company without products,
+  and a «Har du allerede PostgreSQL 18?» part.
+    - The fixes table marks each fix as reproduced or not.
+  - `docs/skjermbilder/` holds `innlogging.png` (820 × 700, 29 KB),
+  `produktoversikt.png` (1366 × 900, 188 KB) and
+  `produktskjerm-strosand-25-kg.png` (1366 × 1100, 274 KB). They come from a
+  separate database, `prognose_shots`, with default settings, made with Chrome
+  120. I looked at each one and the database is dropped.
+  - `.env.example` and the AD-13 line in `ARCHITECTURE-SPINE.md` now give
+  `runserver --insecure <PROGNOSE_LAN_HOST>:8000`. The spine's change log has a
+  new 2026-12-01 row.
+  - `tests/test_readme.py` is new, with 23 tests:
+    - links, anchors, no symlink links, HTTPS only;
+    - the three screenshots (alt text, under 300 KB, nothing else in the
+  folder);
+    - the top block against the spine's command row, and the section order;
+    - the commands and logins, and the versions against `pyproject.toml`,
+  `.python-version` and `compose.yaml`;
+    - the phone-test command in the README, `.env.example` and the spine;
+    - the folder list against the top-level names Git tracks, the no-license
+  claim, and the `issues.md` line format;
+    - the two product tables against the workbook, `data/README.md`, the seed
+  files and the core;
+    - «Prøv selv» steps 1–6 against the workbook and the rendered pages
+  (settings bar, «Denne uken», warnings, calculation line, E8 41,0 → 21,3, 11 →
+  17);
+    - no personal data, local paths or secrets in the README, `.env.example` and
+  the PNGs.
+  - The spec's «Build measurements» section now holds the raw numbers.
+
+  **How I verified**
+  - `uv run pytest`: 1879 passed in 97 s, none skipped (1856 before plus 23
+  new).
+  - `ruff check`, `ruff format --check` and `makemigrations --check` are clean.
+  - `tests/test_readme.py` passed 5 runs in a row.
+  - Four deliberate README mutations each made the matching test fail, and I
+  restored the file.
+  - The working database `g40-lyamouri-db-1` is healthy and its volume is
+  untouched. I stopped it for the clone run and started it again with `docker
+  compose up -d --wait`.
+
+  **Fresh-clone run** (macOS 15.6.1, Apple M1, uv 0.12.13, Docker Desktop
+  4.99.0, Compose v5.7.0, Git 2.39.5, `main` at `04387b5`):
+
+  | Command | Time |
+  |---|---|
+  | `git clone` | 1.27 s |
+  | `docker compose up -d --wait` | 2.91 s |
+  | `uv sync --locked` | 0.90 s |
+  | `migrate` | 2.89 s |
+  | `load_seed` | 0.41 s |
+  | `runserver` to login as 1001 | under 4 s |
+
+  - Wall clock from the start of `git clone` to a logged-in 1001 was 30 s, and
+  the commands alone took 8.4 s.
+  - The Docker image was already local, so no download time is claimed. The 167
+  MB and 17 s figure is the QA log's from 2026-11-17.
+  - uv used an empty cache, so the packages were fetched. Python 3.13.15 was
+  already on the machine, so no Python download is measured.
+  - Installing uv and Docker Desktop, and Docker Desktop's download size, are
+  not measured, and the README says so.
+
+  **Reproduced:**
+  - Port 15432 in use gives `Bind for 127.0.0.1:15432 failed: port is already
+  allocated`.
+  - Port 8000 in use gives `Error: That port is already in use.`; port 8001
+  works.
+  - Database stopped: the app answers 503 with the «Prognose får ikke kontakt
+  med databasen» page, and `migrate` fails with `OperationalError … port 15432
+  failed`.
+  - `DisallowedHost`: see the first finding below.
+  - `docker` not on PATH gives `command not found: docker`.
+  - The new phone-test command works: with the variable set, the LAN address
+  answers 200 and 127.0.0.1 no longer answers. No address is written anywhere.
+
+  **Not reproduced:**
+  - Docker Desktop not running. I only produced a similar message with a wrong
+  `DOCKER_HOST`; the README says so.
+  - The Windows fixes, which come from Docker's page fetched today.
+
+  **Findings and risks for you**
+  - **Corrected README claim:** the old text said a wrong host «viser Django
+  `DisallowedHost`». With debug off the browser shows the Norwegian «Noe gikk
+  galt, og siden kunne ikke vises» page (400); `DisallowedHost` is only in the
+  terminal log. The README now says that.
+  - **Change-log hash left open:** the spine's new row ends with «Story 4.1
+  (build commit; hash added when it is committed)», so you fill the hash in.
+  - **QA log reference not written yet:** the README says the `command not
+  found: docker` message was reproduced «se QA-loggen». That entry does not
+  exist until you write it from the spec's Build measurements.
+  - **`epics.md` not updated:** its line 348 copies AD-13 and still says
+  `0.0.0.0:8000`. I left it because it is outside the spec.
+  - **Windows 10 22H2 claim comes from the spec:** «past Microsoft servicing» is
+  not checked against a Microsoft page. Docker's page matches your spec: Pro,
+  Enterprise or Education only, Home not listed, WSL 2.1.5 or later, 8 GB RAM,
+  virtualization on, and Windows 11 23H2 «or higher».
+  - **Not done here:** the final fresh-clone run on the pushed branch and a
+  GitHub render check of the links and images. A render check of the README,
+  links and images on GitHub is the main session's manual check.
+
+⏺ Byggeagenten har sendt samme rapport en fjerde gang, uten nye opplysninger. De
+  tre reviewerne kjører fortsatt. Jeg venter på meldingene deres før triagen.
+
+✻ Cooked for 1s · done 6:26 PM
+
+⏺ Agent "Bygg Story 4.1 fra spesifikasjonen" is waiting on its own background
+work · 25m 0s
+
+› Message from general-purpose
+  Story 4.1 is built and all four checks pass. Nothing is committed or pushed,
+  and I did not touch the QA log, work log, AI steering log, session log,
+  `issues.md`, `deferred-work.md`, the status table or `sprint-status.yaml`.
+
+  **What changed**
+  - `README.md` is rewritten in the order DR-1 gives, in Norwegian:
+    - the top has one sentence, the clone and the five commands, a link to the
+  logins, and the «not published» note with the 2026-11-19 clarification;
+    - after it come purpose with three screenshots and alt text, scope (brief §1
+  and §8, «Avgrensningen er klok» as the teacher's assessment), keys and
+  secrets, prerequisites with versions and measured time, setup, test companies,
+  «Prøv selv», the product tables, tests, tested screens, folders, issue list,
+  limitations and members.
+    - The «Tester» block, the five-command block, the `load_seed` line and the
+  login rows are kept so the existing tests still find them.
+    - I added a bullet on `load_seed --reset` for a company without products,
+  and a «Har du allerede PostgreSQL 18?» part.
+    - The fixes table marks each fix as reproduced or not.
+  - `docs/skjermbilder/` holds `innlogging.png` (820 × 700, 29 KB),
+  `produktoversikt.png` (1366 × 900, 188 KB) and
+  `produktskjerm-strosand-25-kg.png` (1366 × 1100, 274 KB). They come from a
+  separate database, `prognose_shots`, with default settings, made with Chrome
+  120. I looked at each one and the database is dropped.
+  - `.env.example` and the AD-13 line in `ARCHITECTURE-SPINE.md` now give
+  `runserver --insecure <PROGNOSE_LAN_HOST>:8000`. The spine's change log has a
+  new 2026-12-01 row.
+  - `tests/test_readme.py` is new, with 23 tests:
+    - links, anchors, no symlink links, HTTPS only;
+    - the three screenshots (alt text, under 300 KB, nothing else in the
+  folder);
+    - the top block against the spine's command row, and the section order;
+    - the commands and logins, and the versions against `pyproject.toml`,
+  `.python-version` and `compose.yaml`;
+    - the phone-test command in the README, `.env.example` and the spine;
+    - the folder list against the top-level names Git tracks, the no-license
+  claim, and the `issues.md` line format;
+    - the two product tables against the workbook, `data/README.md`, the seed
+  files and the core;
+    - «Prøv selv» steps 1–6 against the workbook and the rendered pages
+  (settings bar, «Denne uken», warnings, calculation line, E8 41,0 → 21,3, 11 →
+  17);
+    - no personal data, local paths or secrets in the README, `.env.example` and
+  the PNGs.
+  - The spec's «Build measurements» section now holds the raw numbers.
+
+  **How I verified**
+  - `uv run pytest`: 1879 passed in 97 s, none skipped (1856 before plus 23
+  new).
+  - `ruff check`, `ruff format --check` and `makemigrations --check` are clean.
+  - `tests/test_readme.py` passed 5 runs in a row.
+  - Four deliberate README mutations each made the matching test fail, and I
+  restored the file.
+  - The working database `g40-lyamouri-db-1` is healthy and its volume is
+  untouched. I stopped it for the clone run and started it again with `docker
+  compose up -d --wait`.
+
+  **Fresh-clone run** (macOS 15.6.1, Apple M1, uv 0.12.13, Docker Desktop
+  4.99.0, Compose v5.7.0, Git 2.39.5, `main` at `04387b5`):
+
+  | Command | Time |
+  |---|---|
+  | `git clone` | 1.27 s |
+  | `docker compose up -d --wait` | 2.91 s |
+  | `uv sync --locked` | 0.90 s |
+  | `migrate` | 2.89 s |
+  | `load_seed` | 0.41 s |
+  | `runserver` to login as 1001 | under 4 s |
+
+  - Wall clock from the start of `git clone` to a logged-in 1001 was 30 s, and
+  the commands alone took 8.4 s.
+  - The Docker image was already local, so no download time is claimed. The 167
+  MB and 17 s figure is the QA log's from 2026-11-17.
+  - uv used an empty cache, so the packages were fetched. Python 3.13.15 was
+  already on the machine, so no Python download is measured.
+  - Installing uv and Docker Desktop, and Docker Desktop's download size, are
+  not measured, and the README says so.
+
+  **Reproduced:**
+  - Port 15432 in use gives `Bind for 127.0.0.1:15432 failed: port is already
+  allocated`.
+  - Port 8000 in use gives `Error: That port is already in use.`; port 8001
+  works.
+  - Database stopped: the app answers 503 with the «Prognose får ikke kontakt
+  med databasen» page, and `migrate` fails with `OperationalError … port 15432
+  failed`.
+  - `DisallowedHost`: see the first finding below.
+  - `docker` not on PATH gives `command not found: docker`.
+  - The new phone-test command works: with the variable set, the LAN address
+  answers 200 and 127.0.0.1 no longer answers. No address is written anywhere.
+
+  **Not reproduced:**
+  - Docker Desktop not running. I only produced a similar message with a wrong
+  `DOCKER_HOST`; the README says so.
+  - The Windows fixes, which come from Docker's page fetched today.
+
+  **Findings and risks for you**
+  - **Corrected README claim:** the old text said a wrong host «viser Django
+  `DisallowedHost`». With debug off the browser shows the Norwegian «Noe gikk
+  galt, og siden kunne ikke vises» page (400); `DisallowedHost` is only in the
+  terminal log. The README now says that.
+  - **Change-log hash left open:** the spine's new row ends with «Story 4.1
+  (build commit; hash added when it is committed)», so you fill the hash in.
+  - **QA log reference not written yet:** the README says the `command not
+  found: docker` message was reproduced «se QA-loggen». That entry does not
+  exist until you write it from the spec's Build measurements.
+  - **`epics.md` not updated:** its line 348 copies AD-13 and still says
+  `0.0.0.0:8000`. I left it because it is outside the spec.
+  - **Windows 10 22H2 claim comes from the spec:** «past Microsoft servicing» is
+  not checked against a Microsoft page. Docker's page matches your spec: Pro,
+  Enterprise or Education only, Home not listed, WSL 2.1.5 or later, 8 GB RAM,
+  virtualization on, and Windows 11 23H2 «or higher».
+  - **Not done here:** the final fresh-clone run on the pushed branch and a
+  GitHub render check of the links and images. A render check of the README,
+  links and images on GitHub is the main session's manual check.
+
+⏺ Byggeagenten har levert samme rapport nok en gang. Den tilfører ingenting, og
+  jeg bruker den ikke videre. Jeg venter fortsatt på de tre reviewerne.
+✻ Sautéed for 1s · done 6:27 PM
+
+⏺ Agent "Bygg Story 4.1 fra spesifikasjonen" is waiting on its own background
+work · 25m 52s
+
+› Message from general-purpose
+  Finding floor: the diff is 116,336 bytes (~116 kB); sqrt(116) ≈ 10.8,
+  floor(10.8+1) = 11, capped at 10, so N = 10. I list 17 findings below.
+
+  - **Local path and username committed in the spec.** `spec-4-1-…md`
+  (Implementation Notes) contains the full scratchpad path
+  `<midlertidig-mappe>/<økt-id>`, and
+  the spec lists "Privacy (NFR-4): no … local paths" as a constraint. The new
+  privacy test scans only `README.md` and `.env.example`, so it cannot catch
+  this. The same applies to `epic-4-context.md`, the spec and other
+  `_bmad-output` files.
+  - **README cites a QA-log entry that the diff does not contain.** The README
+  says the `docker` message was "gjenskapt 1. desember 2026 (se QA-loggen)" and
+  that the tested-screens table "bare viser det QA-loggen fører". The diff has
+  no change to `docs/qa-logg.md`, the status table or the other records. The
+  spec task for these is still `[ ]`, and the acceptance criterion "QA log holds
+  the measured time" is not met in this diff. The README therefore points to
+  evidence that does not exist at this commit.
+  - **Windows support is overstated against what was tested.** The old README
+  said the Docker-free path runs on "Windows Server 2025 x64". The new text
+  drops that and says only "Windows-jobben i GitHub Actions". Meanwhile
+  "Plattformer" says Prognose supports Windows 10 22H2 and Windows 11 23H2.
+  Nothing in the README says the only Windows run is on Windows Server, not
+  Windows 10 or 11. The note about which pull requests trigger that job was also
+  removed.
+  - **The README contradicts itself on Windows 10 22H2.** It lists Windows 10
+  22H2 as supported. A few lines later it says Docker supports Docker Desktop
+  only on versions still in Microsoft servicing, that 22H2 is past that, and
+  that the README "har ikke endret plattformkravet over (forslaget ligger i
+  `issues.md`)". A reader gets "supported" and "not supported" with no verdict.
+  A proposal pending in an internal log should not be mentioned in a user-facing
+  README.
+  - **"Docker lister ikke Windows Home" is unverified and likely incomplete.**
+  The build note says only "Home not listed". Docker's WSL 2 backend documents
+  Home editions. The README excludes Home users with no guidance, based on a
+  single fetch. The statement should be re-checked or softened.
+  - **Setup-time claims are thin and slightly muddled.**
+    - It is one run, on a warm Docker image, with Python already installed. The
+  README's own caveats cover the image and Python, but not that a single run has
+  no variance.
+    - The 30 s wall clock includes tool-call pauses, not a human following the
+  README.
+    - "Kommandoene alene tok 8,4 sekunder" equals the table minus the
+  `runserver` row. The `runserver` row ("under 4 s") has no number, and the 8.4
+  s total includes `git clone`, which is not one of the five commands.
+    - The measured clone was `main`, whose README differs from this branch.
+  - **Screenshots are described as taken "av den ekte appen".** The build notes
+  say the pages were rendered with Django's test client, saved as HTML with
+  inlined CSS and JS, and captured with headless Chrome 120. The script was also
+  moved to the end of `<body>` to make it work. This is not a running server.
+  The caption should say how they were made.
+  - **Screenshots can drift and nothing ties them to the app.** The alt texts
+  hard-code figures ("4 produkter … 31 enheter … 11 … Middels … to varsler"). No
+  test or check ties the PNGs or their alt texts to the current seed or
+  rendering. Only size, PNG magic bytes and a few path strings are tested.
+  - **Large behaviour documentation was deleted from "Logg inn og logg ut" and
+  "Endre innstillinger".** Removed items include:
+    - the "må lagre metoden først" caveat when JavaScript is off;
+    - that a leftover value in an unused field is ignored, not rejected;
+    - `10,0` is read as `10`;
+    - multi-change and "no change" confirmation texts;
+    - the ten-minute session retention;
+    - that the toggle sends its state, not "bytt".
+
+    The spec only promises that text read by tests keeps its meaning. Nothing
+  shows that the removed text was checked against FR or UX requirements, or that
+  it is documented elsewhere.
+  - **The offline-start claim was dropped from the README.** The old text said
+  macOS needs no network after first setup. The new README mentions offline
+  start only under "Ikke testet" for Windows and in the Testede-skjermer list.
+  The positive, tested macOS result is no longer stated.
+  - **"Dette trenger du" has no real minimums for two tools.** Git has "ingen
+  minstekrav satt". uv and Docker Desktop have a "minimum" equal to the single
+  tested version, so these are tested versions, not minimums. DR-1 asks for
+  minimum versions, and the table should mark them as tested-only.
+  - **The problem-fix table is macOS-only but the setup is described as
+  identical on Windows.**
+    - The "Hva du ser" messages are from macOS (the heading says so), yet
+  Windows readers are told the same commands apply.
+    - Windows wording differs, for example for port binding (`forbidden by its
+  access permissions`).
+    - The Docker-not-started row quotes a message produced with a bogus
+  `DOCKER_HOST`, not with Docker Desktop quit, and says so in "Gjenskapt". A
+  reader who sees the real message may not match it.
+  - **The phone-test text contradicts "Appen svarer også bare på 127.0.0.1" in
+  "Nøkler og hemmeligheter".** In the phone test the server binds to the LAN
+  address and no longer answers on 127.0.0.1 (the README says so itself). The
+  phone test also lacks the usual blockers: host firewall prompts, Wi-Fi client
+  isolation and the phone being on the same subnet.
+  - **The unresolved 820 × 820 horizontal-scroll observation is left as a vague
+  note.** The tested-screens table says the overview "kunne forskyves sidelengs
+  … årsaken er ikke bekreftet". It is neither in "Begrensninger" nor linked to
+  an issue. It looks like an open defect parked in a table cell.
+  - **"Hver av dem dekkes av referanseeksempler eller testprodukter (PRD §11)"
+  is an unverified blanket claim.** The list includes ordering of the product
+  list, rounding, and the default values. No test checks coverage for each of
+  these. This conflicts with the spec rule "no claim not read, measured or
+  tested".
+  - **The new tests are coupled and brittle.**
+    - They import other test modules (`from test_settings_bar import bar_of`,
+  `from test_trust_seed import RESULTS`) and the `seeded` fixture.
+    - They regex raw HTML (`<dl class="stats">`, `<li class="warning`), and step
+  2 matches singular "produkt er uten prognose".
+    - `len(expected) == 11` and `len(readme_rows) >= 3` hard-code numbers,
+  although the spec says no expected number is typed. Meanwhile the README's
+  "seks av dem" is not checked, nor are steps 1002/`testbedrift-b` or
+  "varenummer fra 20001".
+    - `--reset` is checked only as a substring of `load_seed.py`.
+    - A failing `section()` raises `IndexError` instead of a clear message.
+  - **The issue-list test and README assume one member's folder.**
+  `.logs/mounia-03/issues.md` is hard-coded in the README and in a test that
+  fails CI if any `- [` line deviates. The README presents it as "gruppens"
+  list. It does not say whether other members keep logs, and a free-form line
+  added by any session breaks the build.
+  - **The scope section admits that the proposal is missing but gives no
+  substitute.** "Gruppens eget forslag til oppgaven ligger ikke i repoet" leaves
+  examiner criterion 2 (scope against the proposal) without a link or summary.
+  The README also publishes a teacher quote ("Avgrensningen er klok.") while
+  noting it is not an approval. The README never says what the proposal said or
+  where it can be obtained.
+  - **The two "AD-13 change" rows carry placeholder hashes and one is
+  misplaced.** Both the spine and `epics.md` say "(build commit; hash added when
+  it is committed)". In `epics.md` the 2026-12-01 row was inserted between the
+  2026-11-21 rows and the 2026-11-23 rows, so the change log is out of
+  chronological order.
+  - **The README has no licence statement beyond "ingen lisensfil".**
+  `epic-4-context.md` DR-2 says the root holds "README, a license and
+  configuration files". The README and spec treat this as optional and give no
+  ownership or reuse terms for a coursework repo. The README also leaves out
+  cleanup after "Prøv selv" and what DB state is needed before running `uv run
+  pytest` (the DB must be running).
+
+  Files reviewed: `<midlertidig-mappe>/514
+  51bd2-f6b3-4cf5-808c-2edd811e4e72/scratchpad/diff-4-1.txt`
+
+⏺ Blind Hunter har levert 17 funn. Jeg holder dem uten triage til Edge Case
+  Hunter og Verification Gap også har meldt.
+
+✻ Churned for 1s · done 6:28 PM
+
+⏺ Agent "Blind Hunter review Story 4.1" finished · 1m 55s
+
+› Message from general-purpose
+  [
+  {"location":"tests/test_readme.py:814-829 (test_the_screenshots_are_small_png_
+  files...)","trigger_condition":"docs/skjermbilder holds an untracked or hidden
+  file such as .DS_Store","guard_snippet":"sorted(p.name for p in
+  folder.iterdir() if not p.name.startswith('.')) == sorted(Path(l).name for _,
+  l in images)","potential_consequence":"Test fails on any Mac after Finder
+  opens the folder, though Git ignores the file."},
+  {"location":"tests/test_readme.py:1147-1166
+  (test_step_2_gives_the_figures_of_denne_uken)","trigger_condition":"Step 2
+  wording uses plural «produkter uten prognose» or the stats count is not
+  1","guard_snippet":"m = re.search(r\"(\\d+) produkt(?:er)? (?:er )?uten
+  prognose\", step(2)); assert m, 'step 2 has no
+  figures'","potential_consequence":"AttributeError on None.groups() instead of
+  a clear failure; test breaks on harmless rewording."},
+  {"location":"tests/test_readme.py:710-712 section(), 1106-1111
+  step()","trigger_condition":"A heading is renamed or the paragraph starting
+  «UJ-1 har» is reworded","guard_snippet":"parts = text.split(f\"\\n##
+  {title}\\n\", 1); assert len(parts) == 2,
+  title","potential_consequence":"IndexError or a last step that swallows the
+  rest of the section, hiding wrong values."},
+  {"location":"tests/test_readme.py:839-848
+  (test_the_top_has_the_commands...)","trigger_condition":"The spine's «|
+  Commands |» row is missing or reworded, or lists fewer than five matching
+  commands","guard_snippet":"row = next((l for l in lines if l.startswith('|
+  Commands |')), None); assert row and len(commands) ==
+  5","potential_consequence":"StopIteration, or [:5] silently compares a
+  truncated list; the README top is not checked."},
+  {"location":"tests/test_readme.py:776-802 (link check) and 772-773
+  readme_links()","trigger_condition":"Link target uses «..», a reference-style
+  link, an autolink, an HTML <img>, or a URL containing
+  «)»","guard_snippet":"path = (README.parent / target).resolve(); assert
+  REPO_ROOT in path.parents or path ==
+  REPO_ROOT","potential_consequence":"Broken or out-of-repo links pass the
+  check; the symlink walk uses the unresolved path."},
+  {"location":"tests/test_readme.py:897-910
+  (test_the_logins_are_the_seed_companies)","trigger_condition":"The logins
+  table loses a «Testbedrift A/B» row, or a cell is wrapped in
+  backticks","guard_snippet":"assert f'Testbedrift {letter}' in rows,
+  letter","potential_consequence":"KeyError instead of a clear failure; a cell
+  like `1001` in backticks fails the string compare."},
+  {"location":"README.md:156-165 (Når noe går
+  galt)","trigger_condition":"Windows user in PowerShell hits Docker not
+  started, or uv/docker missing","guard_snippet":"Add a line saying the Windows
+  messages differ (named pipe error; «The term 'docker' is not recognized») and
+  are not reproduced","potential_consequence":"Windows reader does not recognise
+  the macOS-worded messages and cannot match the fix."},
+  {"location":"README.md:171-181 (Test på en ekte
+  telefon)","trigger_condition":"Windows Defender Firewall or the macOS firewall
+  blocks inbound port 8000 on the LAN address","guard_snippet":"Add a step:
+  allow Python/inbound port 8000 on private networks when prompted, or the phone
+  gets no answer","potential_consequence":"Phone times out with no hint, though
+  the server runs on the right address."},
+  {"location":"README.md:175-181 (phone-test steps) and
+  README.md:89","trigger_condition":"Server runs on the LAN address while the
+  Nøkler section says «Appen svarer også bare på
+  127.0.0.1»","guard_snippet":"Qualify line 89: «bare på 127.0.0.1, unntatt
+  under telefontesten»","potential_consequence":"Two sentences contradict each
+  other during the phone test."},
+  {"location":"README.md:116-131 (Hvor lang tid tar
+  oppsettet?)","trigger_condition":"«kommandoene alene tok 8,4 sekunder» is read
+  against the table, which includes runserver (under 4
+  s)","guard_snippet":"State that 8,4 s is git clone plus the four setup
+  commands, runserver excluded (1,274+2,911+0,898+2,887+0,410 = 8,38
+  s)","potential_consequence":"Reader summing the table gets up to 12,4 s, and
+  the figure does not say what it covers."},
+  {"location":"README.md:221-240 (Prøv selv)","trigger_condition":"Reader stops
+  after step 5 or 6 with unusual weeks off or margin 50 %, then restarts at step
+  1","guard_snippet":"Step 1 already says to reset; add «hvis du avbrøt midt i»
+  to steps 5 and 6","potential_consequence":"Later runs show different numbers
+  and look like a bug; only step 1 covers this."},
+  {"location":"README.md (deleted «Test på en ekte telefon»/settings text, old
+  lines 206-213)","trigger_condition":"Removed contract: no-script fallback for
+  the method/window fields, and the confirmation's ten-minute session
+  life","guard_snippet":"Keep one sentence on both, or confirm tests cover them
+  (the README no longer documents them)","potential_consequence":"Behaviour
+  users see without JavaScript, or after ten minutes, is no longer
+  documented.","kind":"deletion","confidence":"low"},
+  {"location":"README.md (deleted sentence «På macOS trenger Prognose derfor
+  ikke nett etter første oppsett»)","trigger_condition":"The positive
+  offline-start statement was removed; only «bare testet på macOS»
+  remains","guard_snippet":"Restate in Dette trenger du: after the first setup
+  macOS starts without a network (tested, QA log), Windows
+  untested","potential_consequence":"Reader cannot tell that the app runs
+  offline after setup; the tested fact is now only a negative
+  note.","kind":"deletion","confidence":"medium"},
+  {"location":"_bmad-output/planning-artifacts/epics.md:2335-2338 (change-log
+  row)","trigger_condition":"Spec lists only the spine's change log and the new
+  row; the epics.md log is chronological","guard_snippet":"Move the 2026-12-01
+  row after the 2026-11-30 row, or list epics.md under
+  Tasks","potential_consequence":"Row sits among the 2026-11-21 and 2026-11-23
+  rows, so the log order breaks; epics.md edit is not in the spec
+  Tasks.","kind":"claim","confidence":"medium"},
+  {"location":"README.md:114 (macOS note «gjenskapt 1. desember 2026 (se
+  QA-loggen)») and README.md:156","trigger_condition":"Claim: «Each fix is
+  reproduced or marked not reproduced» and «the QA log records the setup
+  run»","guard_snippet":"docs/qa-logg.md has no Story 4.1 entry yet (Tasks line
+  for the QA log is still [ ]); the README cites it
+  anyway","potential_consequence":"Examiner follows the README's QA-log link and
+  finds no record of the run or the reproduced
+  messages.","kind":"claim","confidence":"high"},
+  {"location":"README.md:299 (iPhone 13, iOS 27.0.1 row) and README.md:298 (Mac
+  row «story 3.1 til 3.3»)","trigger_condition":"Claim: tested-screens rows
+  carry the versions the user gave, only what the QA log
+  records","guard_snippet":"QA log line 2156: for story 3.1 the user gave no
+  Safari, macOS or iOS version; iOS 27.0.1 is reported only for 3.3 (line 2355).
+  The row ties 27.0.1 to 3.1 and 3.3, and the Mac row ties 15.6.1/18.6 to 3.1
+  to 3.3","potential_consequence":"Versions are credited to a test that did not
+  report them, so the table overstates what was
+  recorded.","kind":"claim","confidence":"medium"},
+  {"location":"README.md:300 (iPhone 13 row «iOS- og Safari-versjon ikke
+  oppgitt»)","trigger_condition":"Claim: the row states only what the QA log
+  records","guard_snippet":"QA log lines 957 and 1368 record iOS 27.0.1 for the
+  iPhone login and product-page tests; the row says the version was not
+  given","potential_consequence":"Table understates recorded data and disagrees
+  with the log it cites.","kind":"claim","confidence":"low"},
+  {"location":"README.md:110 («forslaget ligger i
+  issues.md»)","trigger_condition":"Claim: the Windows platform proposal is
+  recorded in issues.md","guard_snippet":"issues.md line 107 is an unresolved
+  deferral from 2026-11-22 asking for the proposal; no entry records the
+  proposal or the Docker minimums found in 4.1","potential_consequence":"The
+  README points to a proposal that is not written there yet (pending
+  main-session records)","kind":"claim","confidence":"medium"}
+  ]
+
+⏺ Edge Case Hunter har levert 17 funn. Verification Gap gjenstår, så triagen
+  venter fortsatt.
+
+✻ Crunched for 0s · done 6:28 PM
+
+⏺ Agent "Edge Case Hunter review Story 4.1" finished · 2m 12s
+
+› Message from general-purpose
+  No verification-gap findings were filed. I read the whole diff (1272 lines)
+  and checked it against the repo without running pytest, so the new tests'
+  pass/fail status is unconfirmed.
+
+  The behavioral parts are:
+  - the README rewrite and its claims,
+  - the AD-13 phone-test start command in `.env.example`, the spine, `epics.md`
+  and the README,
+  - the new `tests/test_readme.py`.
+
+  No app code changed. The README's claims about existing behavior are already
+  pinned by tests I read:
+  - **`PROGNOSE_LAN_HOST`:** private-address validation and refusal of `*` are
+  asserted at `tests/test_settings.py:99-148`. The README only restates them.
+  - **E8 switch:** the `Grunnprognose: 41,0 → 21,3` text is asserted at
+  `tests/test_unusual_weeks_switch.py:238` and following.
+  - **FR-21 d:** `Foreslått bestillingsmengde: 11 → 17` is asserted at
+  `tests/test_settings_confirmation.py:137-159` and
+  `tests/test_settings_change_text.py:120-134`.
+  - **Warnings and runserver:** the Strøsand warning texts are asserted at
+  `tests/test_product_screen.py:148-152`. The `runserver` default address is
+  asserted in `tests/test_start_command.py`.
+
+  `tests/test_readme.py` runs in the normal `uv run pytest` path (`testpaths =
+  ["tests"]`, `pythonpath` covers `src`, `reference` and `data`). Every symbol
+  it imports exists, including `RESULTS`, `bar_of`, `settings_texts`,
+  `mockup_overview` and `allowed_hosts`. By static reading, its assertions
+  compare the README to the workbook, the seed files, the core and the rendered
+  pages, not to typed constants. The folder-list test's expected set matches
+  what `git ls-files` shows at the top level, and `README.md` has no
+  non-breaking spaces. The existing README readers (`test_ci_workflow.py`
+  `readme_checks`, and the Windows test's `docker compose up -d --wait` block
+  regex) still match the restructured README.
+
+  ## Other findings
+
+  - In `_bmad-output/planning-artifacts/epics.md`, the new `2026-12-01` AD-13
+  change-log row (about line 2338) sits between the `2026-11-21` D-10 row and
+  the `2026-11-23` rows. The spine's row correctly goes at the end, so the
+  `epics.md` log is now out of date order.
+  - Both new AD-13 change-log rows (spine and `epics.md`) end with "Story 4.1
+  (build commit; hash added when it is committed)". A build commit, `5b8ca3a`,
+  is already on the branch. The placeholder still needs filling.
+  -
+  `test_the_phone_test_starts_the_app_on_the_address_and_not_on_every_interface`
+  checks the README, `.env.example` and the spine's AD-13 block, but not the
+  AD-13 summary in `epics.md`. That text was edited in this diff, and no test I
+  found reads `epics.md`. If it drifts back to `0.0.0.0:8000`, nothing fails.
+  This is static text, so it is a note, not a gap.
+  - The alt texts of the three screenshots in `README.md` repeat figures that
+  `tests/test_readme.py` checks only in the «Prøv selv» steps. They are 4 / 31 /
+  1 / 4 for the overview, and 11, «Middels» and two warnings for Strøsand 25
+  kg. If the seed or defaults change, the steps' tests fail but the alt texts
+  would stay stale. The PNG contents are untestable.
+  - The README states the server then "svarer ikke lenger på 127.0.0.1" when
+  started with the LAN address. Only the build's manual run (spec "Build
+  measurements") backs this, and no automated check exists. That is expected for
+  runtime socket behavior.
+
+⏺ Alle tre lag har rapportert. Først kontrollerer jeg at de ikke endret
+  prosjektet (kontrollsum før: 4b3b55b9df7339c5).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Verification Gap review Story 4.1" finished · 2m 14s
+
+⏺ Checksums match, so the reviewers were read-only. Before triage I'm checking
+  the factual claims: local paths in files, Docker and Windows Home, the QA log
+  versions, the location in epics.md, PRD §11, and what was removed from the
+  README. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Fetch(https://docs.docker.com/desktop/setup/install/windows-install/)
+  ⎿  Received 24.7KB (200 OK)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Triagen er ferdig: bare patcher, avvisninger og falske funn, ingen intent_gap
+  eller bad_spec. Jeg sender patchene til den samme byggeagenten, gruppert per
+  rotårsak med én commit per gruppe, og laster SendMessage nå. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Resuming agent a70cfff
+
+⏺ Patchene er sendt til byggeagenten i ti grupper, med én commit per rotårsak.
+  Jeg rører ikke README, tester eller spesifikasjonen mens den jobber, og venter
+  på meldingen med hashene.
+
+✻ Cooked for 2m 46s · done 6:31 PM
+
+› Message from general-purpose
+  All ten groups are done, one commit each, with no push, amend, rebase or `git
+  add -A`. HEAD is now 878b378 and the working tree is clean. After every group
+  I ran `uv run pytest tests/test_readme.py tests/test_ci_workflow.py
+  tests/test_seed_data.py tests/test_product_list.py -q` and it passed. After
+  the groups that changed `tests/test_readme.py` I also ran `ruff check` and
+  `ruff format --check`, which were clean. I ran nothing wider than that, as you
+  asked.
+
+  | Group | Hash | Files | Test result |
+  |---|---|---|---|
+  | 1 (BH-1) | c2d760a | the spec file (Temp-files bullet now reads «the
+  scratchpad directory of this session (outside the repository)»; no other
+  `/Users` or `/private/tmp` path was in the file), `tests/test_readme.py` (new
+  test over tracked files under `_bmad-output/implementation-artifacts/`, skips
+  without git) | 75 passed |
+  | 2 (BH-9, BH-10, EC-12, EC-13) | 2f857e3 | `README.md` | 75 passed |
+  | 3 (BH-3, BH-4, BH-5, BH-12, EC-7) | 3d897ab | `README.md` | 75 passed |
+  | 4 (BH-6, BH-7, BH-11, BH-15, EC-10) | a2966be | `README.md` | 75 passed |
+  | 5 (BH-13, EC-9) | 3cb2907 | `README.md` | 75 passed |
+  | 6 (BH-14, EC-17) | 2b30b32 | `README.md` | 75 passed |
+  | 7 (BH-8, VG-4) | 9a31982 | `tests/test_readme.py` (new alt-text test, no
+  typed numbers) | 76 passed |
+  | 8 (EC-1) | 9d4673a | `tests/test_readme.py` | 76 passed |
+  | 9 (BH-16) | aaaa7c9 | `README.md` («seks av dem» is now «produktene under
+  viser»), `tests/test_readme.py` | 76 passed |
+  | 10 (BH-19, EC-14) | 878b378 | `ARCHITECTURE-SPINE.md`, `epics.md` | 76
+  passed |
+
+  Details per group:
+  - **Group 2:** I restored (a) the macOS-tested, offline-start and
+  Windows-untested statements in «Dette trenger du», (b) the confirmation
+  variants, the per-setting old/new line, the overview-only-sentence and the
+  ten-minute session wording, (c) the two bullets in full, and (d) the switch's
+  «alltid tilstanden, ikke bytt» and the warning wording. The sentence about the
+  Windows job runner is in group 3's PostgreSQL paragraph, so it is not
+  duplicated.
+  - **Group 3:** the Windows part now has one verdict, with the proposal linked
+  to `issues.md`. The Home sentence follows Docker's page:
+  Pro/Enterprise/Education are listed, and Home runs Linux containers. The
+  Windows Server 2025 job is described in «Har du allerede PostgreSQL 18?», and
+  one sentence about macOS-only messages sits above the fixes table.
+  - **Group 7:** the test reads the figures from the alt texts of
+  `produktoversikt.png` and `produktskjerm-strosand-25-kg.png` and compares them
+  with steps 2 and 3. It checks the overview figures, the quantity, the label
+  and the warning count.
+  - **Group 8:** the folder listing now ignores dot-files. I tested it with a
+  temporary `.DS_Store` and removed it afterwards.
+  - **Group 9:** the test now requires the README's «De første N» to equal the
+  number of workbook products, and requires the second table to be non-empty.
+  - **Group 10:** the AD-13 row now ends `5b8ca3a` (Story 4.1) in both files. In
+  `epics.md` it moved to the end of the table, after the 2026-11-30 row. The
+  spine row was already last, so it was not moved.
+
+  Things for you to check:
+  - **Story 2.9, not 2.7 (group 6):** your instruction said «story 2.7» for the
+  iPhone 13 product pages. The QA log lines (~1368) sit in the section headed
+  «Arbeidsarket … (Story 2.9)», so the new README row says story 2.9, covering
+  products 10012, 10025, 10040, 20005 and 20002. Change it if you meant 2.7.
+  - **Proposal not yet in `issues.md`:** the README now links
+  `.logs/mounia-03/issues.md` for the Windows version proposal and the 820 × 820
+  Safari shift. I did not edit `issues.md`, so the main session must make sure
+  both entries exist there.
+  - **QA log reference still open:** the README's «gjenskapt … se QA-loggen» for
+  `command not found: docker` still points at a QA log entry the main session
+  has to write.
+  - **Unchanged:** the spec's Review Triage Log and every file you told me not
+  to touch.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Agent "Bygg Story 4.1 fra spesifikasjonen" finished · 4m 31s
+
+⏺ Alle ti commits er på plass og suiten er grønn (1881 bestått, Ruff og
+  migreringssjekk rene, README-testene stabile fem ganger). Jeg leser
+  README-endringene selv før jeg fører triagen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Diffen er ferdig, og to av funnene er allerede rettet i README. Nå fører jeg
+  triagen i spesifikasjonen med alle funn, verdikt og commit-hash. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Triageraden min nevner selve sti-prefiksene, og den nye testen ville feilet på
+  det. Jeg omformulerer raden.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Neste: krav- og avvikskontrollen mot sensorveiledningen, som jeg ennå ikke har
+  lest selv i denne økten. Jeg sjekker hvordan tidligere økter hentet ut
+  PDF-teksten.
+
+  Ran 3 shell commands (ctrl+o to expand)
+⏺ Jeg sjekker nå om bmad-code-review-skillen krever flere lag enn de tre i
+  byggeflyten, siden Acceptance Auditor-laget tidligere har manglet der. 
+  · summary
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ bmad-code-review har et fjerde lag, Acceptance Auditor, som byggeflyten
+  mangler. Jeg kjører det nå, skrivebeskyttet, mot hele diffen med
+  reviewrettingene. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent(Acceptance Auditor review Story 4.1)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Acceptance Auditor kjører. Jeg venter på rapporten før jeg skriver krav- og
+  avvikskontrollen, siden den kan endre den.
+
+✻ Baked for 3m 21s · done 6:39 PM
+
+› Message from general-purpose
+  Acceptance audit of Story 4.1 (README at HEAD, `tests/test_readme.py`,
+  `.env.example`, spine and `epics.md` rows, the three screenshots viewed). Most
+  criteria are met. The findings below are all low or low-medium, and none is a
+  blocker.
+
+  **Met, no finding**
+  - **Top of README:** it has the five commands, the login link and the «ikke
+  publisert» note with its reason.
+  - **Section order:** it follows DR-1, and the screenshots have alt text.
+  - **Scope:** the Product Brief links and the teacher's wording are present,
+  and the README calls it the teacher's assessment, not an approval.
+  - **Prerequisites and setup time:** versions are listed and the setup time is
+  measured and dated, with disclosed caveats.
+  - **Fixes table, «Prøv selv» and E8:** the fixes table matches the build
+  measurements, and «Prøv selv» has 8 steps with E8 41,0 → 21,3.
+  - **Test products, tests and issue list:** the product table, the test
+  commands, the folder list and the issue-list section are all present.
+  - **AD-13:** the new phone-test start command is the same in `.env.example`,
+  the README, the spine and `epics.md`, each with a change-log row.
+  - **Changed files:** no app code, template, migration, dependency or workflow
+  files are touched.
+
+  **Findings**
+
+  - **The reason for the narrow scope is only a quote.**
+    - Violates AC 2 («gives the reason with a link to the teacher's feedback …
+  says that it makes a difficult proposal feasible for one person»).
+    - Evidence: README «Avgrensning» quotes only «Avgrensningen er klok.» and
+  the sentence about the assessment.
+    - The feedback file (`tilbakemelding-product-brief.md`, point 1) continues
+  «Det gjør et vanskelig forslag mulig å gjennomføre for én person.»
+    - The README never states that reason. This is a gap if the AC is read
+  strictly. The spec constraint, which asks only for the quote, is met.
+
+  - **The tested-screens table does not name the iPad and Android sizes, and
+  drops 360 px.**
+    - Violates AC (tested screens): «the iPad and Android sizes and 320 px in
+  the browser's responsive view».
+    - Evidence: the README rows give only «320, 390, 820 og 1366 px bredde», and
+  «Android og iPad» appear only under «Ikke testet» as real devices.
+    - The QA log records 820 × 1180 (iPad), 390 × 844 and 360 × 800 (QA log
+  around lines 1187 and 1275).
+    - 360 × 800 is the Android-type size and it is missing. 820 is never tied to
+  the iPad size.
+
+  - **«Databasen er ikke startet» is marked «Ja» for commands that were not
+  run.**
+    - Violates the spec («Each fix is reproduced or marked not reproduced») and
+  the Never rule «no claim that was not … tested».
+    - Evidence: the table row says «`migrate` eller `load_seed` slutter med
+  `connection to server at "127.0.0.1", port 15432 failed`» and «Gjenskapt: Ja».
+    - Build measurements record only the app's 503 page and `migrate`.
+  `load_seed` with the database stopped was not run.
+    - The quoted text is also only a prefix of the measured message.
+
+  - **Step 8 contradicts the table below it.**
+    - Violates the spec's «table … with the E-n of each» and the Never rule on
+  claims that were not tested.
+    - Evidence: step 8 says «Hvert produkt i tabellen under har sitt eksempel i
+  regnearket».
+    - The same «Testproduktene» section says of the second table «Disse har ikke
+  noe eksempel i regnearket», and that table has no E-n column.
+    - The AC asks for a reference example in the product table. The README is
+  honest about the gap, but step 8 overstates it.
+
+  - **The review fixes are not one commit per fix.**
+    - Violates the spec («Each review fix is its own commit … DR-7, steering log
+  56»).
+    - Evidence: `a2966be` bundles BH-6, BH-7, BH-11, BH-15 and EC-10; `3d897ab`
+  bundles BH-3, BH-4, BH-5, BH-12 and EC-7; `2f857e3` bundles BH-9, BH-10, EC-12
+  and EC-13.
+    - The bundled findings have different root causes (time wording, screenshot
+  wording, minimum versions, PRD §11 claim). Triage row 20 says «or group with
+  one root cause», but the spec text is stricter.
+    - Mainly a process and traceability deviation.
+
+  - **The «Personal data» edge-case row covers the screenshots only weakly.**
+    - Violates the I/O matrix row «README, screenshots' text, `.env.example` –
+  No e-mail, local path or secret → test fails».
+    - Evidence: `test_the_screenshots_hold_no_local_path_or_address` greps the
+  raw bytes of the PNG files, which are compressed.
+    - It can only find strings in metadata chunks and cannot see rendered text.
+  I viewed two screenshots and they show no personal data, so this is a weak
+  test, not a defect.
+
+  **README claims that depend on records not yet written (do not count as
+  missing records)**
+  - «Meldingen er gjenskapt 1. desember 2026 (se QA-loggen)» (macOS `docker` not
+  found) needs the QA log entry for the 1 Dec reproductions.
+  - The «Når noe går galt» table's «Gjenskapt: Ja/Nei» column and the setup-time
+  table need the QA log entry holding the fresh-clone run (date, OS, uv, Docker
+  and Compose versions, times). Without it the AC «QA log holds the measured
+  time» fails.
+  - The Windows-version note points to `issues.md`. That proposal already exists
+  (2026-11-22, line 107), so this link is fine.
+
+  Files reviewed:
+  - `<prosjektmappe>/README.md`
+  - `<prosjektmappe>/tests/test_readme.py`
+  - `<prosjektmappe>/.env.example`
+  - `<prosjektmappe>/docs/skjermbilder/`
+
+⏺ Acceptance Auditor ga seks funn. Jeg verifiserer de som avhenger av fakta før
+  jeg triagerer.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Acceptance Auditor review Story 4.1" finished · 1m 55s
+
+⏺ Kontrollsummen er uendret, så Acceptance Auditor var skrivebeskyttet. Fire av
+  funnene er ekte avvik mot akseptkriteriene. Sender dem til byggeagenten i tre
+  grupper.
+  ⎿  Resuming agent a70cfff
+
+⏺ Mens agenten jobber med README, skriver jeg QA-logg-oppføringen. Først leser
+  jeg de fulle målingene fra spesifikasjonen.
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ QA-loggen trenger hashene fra de tre siste rettingene, så jeg venter på
+  byggeagenten før jeg skriver den.
+
+✻ Cogitated for 37s · done 6:41 PM
+
+› Message from general-purpose
+  All three groups are done, one commit each, touching only `README.md`. No
+  push, amend or `git add -A`. HEAD is 8142c25. After each group I ran `uv run
+  pytest tests/test_readme.py tests/test_ci_workflow.py tests/test_seed_data.py
+  tests/test_product_list.py -q`, which gave 76 passed every time. I did not run
+  ruff, since no .py file changed. Your uncommitted edit of the spec file is
+  untouched and not added.
+
+  | Group | Hash | Change |
+  |---|---|---|
+  | A (AA-1) | 7f61f1b | «Avgrensning» now also quotes the teacher's second
+  sentence verbatim: «Det gjør et vanskelig forslag mulig å gjennomføre for én
+  person.» I checked it against `tilbakemelding-product-brief.md`, where it
+  appears once. The text still calls it the teacher's assessment and not an
+  approval. |
+  | B (AA-2) | b995143 | The Chrome 120 row now lists the sizes the QA log
+  records: 1366 × 640 (content of a 1366 × 768 screen), 1180 × 820, 901 × 900,
+  900 × 900, 820 × 1180 (iPad size), 390 × 844 (iPhone 13 size), 360 × 800
+  (Android size) and 320 × 640. It is marked as responsive view, not a real
+  iPad, iPhone or Android phone. I added a Safari-on-Mac responsive-view row for
+  1366 × 768, 820 × 1180, 390 × 844 and 320 × 844 (stories 2.8 and 2.9, from QA
+  log lines ~1286 and ~1363). «Ikke testet» now says no real iPad or Android
+  phone was used and that those two sizes were only measured in the responsive
+  view. |
+  | C (AA-3, AA-4) | 8142c25 | The «Databasen er ikke startet» row now names
+  only `migrate`, with the message as measured: `OperationalError: connection
+  failed: connection to server at "127.0.0.1", port 15432 failed: could not
+  receive data from server: Connection refused`. Its «Gjenskapt» cell says the
+  app's page and `migrate` were reproduced and that `load_seed` was not run in
+  that state. «Prøv selv» step 8 now says «Hvert produkt i den første tabellen
+  under». |
+
+  One thing to check: the QA log never labels 360 × 800 as Android. The Android
+  label comes from the project's own test-size plan (`EXPERIENCE.md` line 306
+  and `epics.md` line 443). The QA log only records that 360 × 800 was measured
+  in headless Chrome, and the README's wording reflects both.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Bygg Story 4.1 fra spesifikasjonen" finished · 1m 20s
+
+⏺ Rettingene er verifisert mot QA-loggen. Fører nå Acceptance Auditor-funnene i
+  triagen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Nå dokumentasjonen. Først verifiserer jeg opplysningen om CI på main (PR #69,
+  04387b5) før jeg lukker det punktet i issues.md.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ CI på main for 04387b5 er grønn (kjøring 46666890361), og PR #69 er flettet.
+  Skriver nå oppdateringene i issues.md og deferred-work.md.
+
+  Searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Skriver nå QA-logg-oppføringen med faktiske resultater.
+
+  Pushed to story/4-1-set-up-and-try-prognose-from-the-readme, read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Pushet. Jeg ser på formatet på BMAD Review-kommentaren i PR #68 for å følge
+  samme mønster.
+
+  Created PR #70, commented on PR #70, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Kommentaren er publisert. Nå kontrollerer jeg at alle permanente lenker svarer
+  og ser på CI.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Alle 20 lenker svarer 200, og CI kjører. Jeg sjekker om port 8000 er opptatt
+  på maskinen, så manuell test 2 ikke stopper på det.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Port 8000 er ledig, og PR #70 er åpnet:
+  https://github.com/IBE160-2026/G40-lyamouri/pull/70. BMAD Review-kommentaren
+  er publisert, og alle 20 permalenker svarer 200. CI (Tests and Ruff) kjører
+  fortsatt.
+
+  Story 4.1 er bygget og gjennomgått, men ikke ferdig. De manuelle testene
+  gjenstår, og jeg har ikke bedt om flettegodkjenning ennå.
+
+  Manuelle tester i én omgang (meld resultatene i chatten, så fører jeg dem i
+  QA-loggen):
+  1. README på GitHub. Åpne README-en på grenen. Sjekk at de tre bildene vises,
+     at tabellene tegnes, og at innholdsfortegnelsens anker og lenkene til
+     filene åpner riktig sted.
+  2. Telefontesten med den nye startkommandoen (AD-13), valgfri.
+     - På Mac: PROGNOSE_LAN_HOST=<Macens private adresse> uv run python 
+       src/manage.py runserver --insecure <samme adresse>:8000.
+     - I Safari på iPhone 13: åpne http://<adressen>:8000/ og logg inn.
+     - Sjekk at http://127.0.0.1:8000/ på Macen ikke lenger svarer.
+     - Stopp serveren etterpå.
+     - Oppgi iOS-, Safari- og macOS-versjon.
+  3. En person som følger bare README, valgfri. Klon grenen til en annen mappe
+     enn repoet, følg README og ta tiden til innlogget. Husk at databasen på
+     port 15432 deles med den du kjører nå.
+
+  Det du bør vite om sporbarheten:
+  - Story 3.4 finnes ikke. Du valgte Story 4.1.
+  - Bygging. Selve byggingen gikk til en underagent uten forhåndskontekst, slik
+    BMAD steg 3 krever, så den inline byggingen fra Story 3.3 ikke gjentas.
+  - Review. Reviewen hadde fire lag. Acceptance Auditor kom i tillegg til de tre
+    du godkjente, fordi et åpent punkt i issues.md krever fire lag, og alle
+    fire var skrivebeskyttede. Resultatet er 35 rader: 23 rettet i 13 commits
+    (byggecommit 5b8ca3a først) og 12 avvist.
+  - bmad-code-review-skillen lot seg ikke rendre (workflow.md mangler). Reviewen
+    ble derfor kjørt som steg 4 i bmad-build pluss Auditor-prompten. Det står
+    som åpent punkt, og du kan avgjøre om fremgangsmåten er godkjent.
+  - Commit per rotårsak. Tre rettingscommits samler flere funn med samme
+    rotårsak. Acceptance Auditor mente de burde vært delt. Jeg vurderte dem som
+    én rotårsak hver og har ikke skrevet om historikken. Du kan avvise den
+    vurderingen.
+  - Klonetid. 30 sekunder fra git clone til innlogget på macOS. Én kjøring,
+    utført av Claude Code, med imaget og Python lagret fra før.
+  - Ikke målt. Installasjon av uv og Docker Desktop, Docker Desktop ikke
+    startet, Windows-meldingene og en person som følger README. README sier det.
+  - Windows-krav. Plattformkravet i spinen er uendret. Forslaget om å sette
+    minimum til Windows 11 23H2 ligger i issues.md, og du avgjør det.
+
+  PR #69-punktet i issues.md er lukket (kontrollert mot GitHub: flettet som
+  04387b5, CI-kjøring 46666890361 grønn). De øvrige uverifiserte punktene er
+  beholdt. Spesifikasjonen står på in-review og sprintstatusen på review. Jeg
+  setter spesifikasjonen til done etter de manuelle testene, grønn CI og din
+  flettegodkjenning.
+✻ Baked for 1h 4m 41s · done 6:49 PM
+
+❯ Manuelle tester for Story 4.1 gjennomført 01.12.2026.-README på GitHub: Alle  
+  tre skjermbildene vises riktig. Kontrollerte tabeller, innholdsfortegnelsens  
+  anker og testede dokumentlenker fungerer.-AD-13: Ny startkommando med privat  
+  IP-adresse fungerer. Innlogging og produktoversikt på fysisk iPhone 13        
+  bestått. Safari på Mac kunne ikke åpne 127.0.0.1:8000, som forventet.         
+  Serveren er stoppet.-iPhone 13: iOS 27.0.1.-Den valgfrie uavhengige           
+  README-testen gjennomføres ikke. Vi aksepterer Claudes gjennomførte           
+  klonetest. Dokumenter forskjellen tydelig.Oppdater QA-loggen og øvrig         
+  dokumentasjon med faktiske resultater. Fortsett full BMAD-prosess og          
+  avslutning i henhold til godkjent startprompt. Unngå gjentakelse av beståtte  
+  tester. Be om flettegodkjenning når CI er grønn og kravkontrollen er          
+  gjennomført.                                                                  
+
+⏺ Resultatene er mottatt. Før jeg fører dem leser jeg Safari-versjonen fra
+  maskinen, siden du bare oppga iOS-versjonen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ CI på PR-en er grønn (Tests and Ruff bestått på 1 min 31 s). Jeg fører først
+  resultatene og forskjellen mellom Claudes klonetest og en uavhengig test i
+  README, så QA-loggen.
+
+  Pushed to story/4-1-set-up-and-try-prognose-from-the-readme, edited PR #70, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Manuelle tester er dokumentert, spesifikasjonen er markert som ferdig, og
+  siste commit 5031cfd er pushet. Jeg venter nå på at CI blir ferdig. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ CI er grønn på siste commit 5031cfd (1881 bestått, Ruff ren), og
+  kravkontrollen er ført i QA-loggen. Jeg ber om flettegodkjenning.
+
+⏺ User answered Claude's questions:
+  ⎿  · Godkjenner du flettingen av PR #70 (Story 4.1) til main med en vanlig 
+     flettecommit («Create a merge commit»)? Alle vilkår er oppfylt: CI er grønn
+     på siste commit `5031cfd` (1881 bestått, Ruff ren), BMAD 
+     Review-kommentaren har 35 funn med beslutning og commit og 20 fungerende 
+     permalenker, de manuelle testene er ført, og spåssifikasjonen er `done`. 
+     Forbehold du allerede har akseptert: SM-2 er bare bekreftet av Claudes 
+     klonetest, ikke av en uavhengig person. → Ja, flett PR #70 (Recommended)
+
+  Merged PR #70 (ctrl+o to expand)
+
+⏺ Flettet som c7fdad9, og lokal main er synkronisert. Jeg venter på CI for main.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ CI på main er grønn (kjøring 46715555008 på c7fdad9, 1881 bestått). Nå
+  avslutningen. Jeg lager dokumentasjonsgrenen og leser sesjonslogg-skillen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Skriver avslutningsdokumentasjonen: QA-logg (PR, CI og fletting), arbeidslogg,
+  KI-logg, sprintstatus, issues.md og sesjonsloggen.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Avslutningsdokumentasjonen er skrevet, men ikke committet. For den maskerte
+  sesjonseksporten må du kjøre eksporten selv, siden jeg ikke kan kjøre /export.
+
+  Kjør dette i prompten:
+
+  /export 4-1-2026-12-01.txt
+
+  Filen havner i prosjektroten. Jeg maskerer stier, brukernavn og ID-er, flytter
+  den til .logs/mounia-03/sessions/4-1-2026-12-01.txt, sletter den umaskerte
+  kopien og committer alt samlet på docs/avslutning-story-4-1. Deretter ber jeg
+  om godkjenning av push, PR og eventuell fletting, og av sletting av den
+  eksterne story-grenen. Eksporten dekker økten fram til du kjører den.
+
+  Status nå:
+  - PR #70 er flettet som c7fdad9, og CI på main er grønn (kjøring 46715555008,
+    1881 bestått).
+  - Lokal main er synkronisert, og den lokale story-grenen er slettet. Den
+    eksterne story-grenen er beholdt.
+  - Spesifikasjon og sprintstatus er done.
+  - Story 4.2 og 3.5 er ikke startet, og /clear er ikke brukt.
+
+✻ Crunched for 6m 48s · done 7:33 PM
