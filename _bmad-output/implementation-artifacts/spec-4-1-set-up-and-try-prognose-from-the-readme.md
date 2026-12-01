@@ -108,6 +108,48 @@ Raw numbers from the build (2026-12-01, macOS 15.6.1 24G90, Apple M1; uv 0.12.13
 
 ## Review Triage Log
 
+Review pass 1, 2026-12-01, on the diff `04387b5..5b8ca3a` (build commit `5b8ca3a`). Three read-only subagents, no skill, no children: Blind Hunter (BH, 20 findings; floor N = 10), Edge Case Hunter (EC, 18 findings) and Verification Gap (VG, no gap findings, 5 other notes). The checksum of all tracked files was `4b3b55b9df7339c5` before and after, and `git status` was unchanged. No finding was `intent_gap` or `bad_spec`, so there was no loopback (`review_loop_iteration` stays 0). Patches went to the build subagent in one message of ten groups, one commit per group; every fix commit follows the build commit. Test result after the fixes: 1881 passed, Ruff clean, `makemigrations --check` clean, `tests/test_readme.py` 5 of 5 runs passed.
+
+Review pass 2, 2026-12-01, on the diff `04387b5..878b378`: Acceptance Auditor (AA, 6 findings; the fourth layer of `bmad-code-review`, which the build flow lacks, run on the user's wish to follow BMAD) with the same read-only rule (checksum `251dbc0d4a06d465` before and after). Rows 30 to 35. Test result after these fixes: see the QA log.
+
+| # | Layer | Finding | Verdict and evidence | Route | Commit |
+|---|---|---|---|---|---|
+| 1 | BH-1 | The spec holds the full scratchpad path with the account name | medium: `git grep` for an absolute home or temp path found one file, this one (NFR-4). The fix edits Implementation Notes only; it is the one finding whose fix edits this spec, accepted because it removes a privacy leak, not because the code differs | patch | `c2d760a` |
+| 2 | BH-2, EC-15, EC-18 | README cites QA log entries and an `issues.md` proposal that do not exist at the build commit | medium at that commit: the records were the last open task; closed by the records commit | patch (records) | records commit (see QA log) |
+| 3 | BH-3 | README no longer says the Windows job runs on Windows Server 2025 | low: the old text had it (`git show 04387b5:README.md`) | patch | `3d897ab` |
+| 4 | BH-4 | README calls Windows 10 22H2 supported and past servicing | low: two statements without a verdict | patch | `3d897ab` |
+| 5 | BH-5 | «Docker lister ikke Windows Home» is thin | low: a second fetch of Docker's page shows the edition lists name Pro, Enterprise and Education while the same page says Home runs Linux containers | patch | `3d897ab` |
+| 6 | BH-6, EC-10 | «8,4 s» does not say what it covers; one run | low: 1,274 + 2,911 + 0,898 + 2,887 + 0,410 = 8,38 s, which is `git clone` plus four commands | patch | `a2966be` |
+| 7 | BH-7 | Screenshots called «tatt av den ekte appen» | low-medium: they are rendered with Django's test client and captured in headless Chrome (build measurements) | patch | `a2966be` |
+| 8 | BH-8, VG-4 | Alt texts hold figures no test ties to the app | medium: stale after a seed change | patch | `9a31982` |
+| 9 | BH-9, EC-12 | The rewrite deleted tested behaviour text (no-script fallback, leftover value, `10,0`, confirmation variants, ten-minute session, «ikke bytt») | medium: present in `04387b5:README.md`, no reason to drop it | patch | `2f857e3` |
+| 10 | BH-10, EC-13 | The macOS offline-start statement was deleted | medium: a tested result (QA log 2026-11-22) dropped | patch | `2f857e3` |
+| 11 | BH-11 | «Minimum» versions equal the tested versions | low: the old README had the same figures | patch | `a2966be` |
+| 12 | BH-12, EC-7 | The fix table has macOS messages while the setup is described for Windows too | low-medium | patch | `3d897ab` |
+| 13 | BH-13, EC-9 | «Appen svarer bare på 127.0.0.1» contradicts the phone test | low: a true contradiction in two README places | patch | `3cb2907` |
+| 14 | BH-14 | The 820 × 820 Safari shift sits only in a table cell | low: it is open in `issues.md` | patch | `2b30b32` |
+| 15 | BH-15 | «Hver av dem dekkes av … (PRD §11)» is a blanket claim | low-medium: PRD §11 lists the rules, it does not show test coverage for each | patch | `a2966be` |
+| 16 | BH-16 (part) | `len(expected) == 11`, `>= 3` and «seks av dem» type numbers the sources give | low: the spec says no expected number typed | patch | `aaaa7c9` |
+| 17 | BH-16 (rest), EC-2, EC-3, EC-4, EC-6 | Coupled imports, regex on HTML, singular wording, `IndexError`, `StopIteration`, `KeyError` instead of a message | false/low: the same imports and HTML reads are the project pattern, and these tests fail loudly on a changed README, which is their purpose | reject | – |
+| 18 | BH-17 | The issue-list test pins one folder and one line format | low: the format is the README's own rule (DR-7), and the README names one member | reject | – |
+| 19 | BH-18 | No substitute for the missing proposal; the teacher's quote is published | false: the user decided on 2026-12-01 that the brief is the basis, and the acceptance criterion asks for the quote | reject | – |
+| 20 | BH-19, VG-1, VG-2, EC-14 | Placeholder hashes in two change logs; the `epics.md` row is out of order | medium: the placeholders were to be filled, and the row sat between 2026-11-21 and 2026-11-23 rows | patch | `878b378` |
+| 21 | BH-20 | No licence terms; no cleanup after «Prøv selv»; DB state for pytest | false: the licence was decided (none; PRD DR-2 limits what may stand in the root), and «Tester» says to start the database first | reject | – |
+| 22 | EC-1 | The screenshot-folder test fails when `.DS_Store` appears | medium: Finder creates it on this user's Mac | patch | `9d4673a` |
+| 23 | EC-5 | The link check misses `..`, reference links, HTML images | low: the README uses none, and adding branches for them is more than a direct correction | reject | – |
+| 24 | EC-8 | Firewall step for the phone test | low: advice the group has not tested; the README adds no untested claim | reject | – |
+| 25 | EC-11 | Stopping «Prøv selv» midway leaves other numbers | low: step 1 already says how to reset | reject | – |
+| 26 | EC-16 | Versions credited to tests that did not report them | false: QA log line 2207 records macOS 15.6.1, Safari 18.6 and iOS 27.0.1 for Story 3.1, and the README row does not name Story 3.2 for iOS | reject | – |
+| 27 | EC-17 | The iPhone row understates what the QA log records | low: iOS 27.0.1 is recorded for Stories 1.8 and 2.9 (lines 957 and 1368; the section of line 1368 is Story 2.9, not 2.7) | patch | `2b30b32` |
+| 28 | VG-3 | The `epics.md` AD-13 summary is read by no test | low: static text in one place | reject | – |
+| 29 | VG-5 | «Svarer ikke lenger på 127.0.0.1» has no automated check | low: runtime socket behaviour, measured by hand in the build (curl, both addresses) | reject | – |
+| 30 | AA-1 | The reason for the narrow scope is only a quote («Avgrensningen er klok.») | medium: acceptance criterion 2 asks for the reason in the teacher's own words, and the feedback file continues «Det gjør et vanskelig forslag mulig å gjennomføre for én person.» | patch | `7f61f1b` |
+| 31 | AA-2 | The tested-screens table names neither the iPad nor the Android size | medium: the criterion asks for them; the QA log records 820 × 1180, 390 × 844, 360 × 800 and 320 × 640 (lines 1187, 1275). The «Android» label for 360 × 800 comes from the project's own test-size plan (`EXPERIENCE.md`, `epics.md`), not from the QA log | patch | `b995143` |
+| 32 | AA-3 | «Databasen er ikke startet» is marked reproduced for `load_seed`, which was not run | low-medium: build measurements hold only the app's 503 page and `migrate` | patch | `8142c25` |
+| 33 | AA-4 | Step 8 says every product in the table below has a workbook example; the second table has none | low: the README contradicts itself | patch | `8142c25` |
+| 34 | AA-5 | Several fix commits bundle findings, so they are not «one commit per fix» | false as a deviation, judged: each bundle has one root cause (README wording stronger than the evidence; Windows statements; content deleted by the rewrite), the project rule and the user's instruction allow one commit for one root cause, and history is not rewritten. Reported to the user as a judgment call | reject | – |
+| 35 | AA-6 | The PNG privacy test greps compressed bytes and cannot see rendered text | low: text in an image cannot be tested without OCR; the three screenshots were looked at by hand (build and main session) and show only synthetic data | reject | – |
+
 ## Design Notes
 
 - **Spec length:** about 3 400 tokens, above the 1 600 limit, as with Stories 3.1 to 3.3. The goal is one (the README); the length is the 12 README parts of DR-1 and the sources each part is checked against. Splitting the README across stories would leave a README that fails the guidelines in between.

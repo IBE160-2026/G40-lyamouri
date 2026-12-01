@@ -2475,3 +2475,81 @@ Målrettet kontroll: de fem berørte testene feilet med filtiden `1773718481` f�
 ## 2026-12-01 – Pull request #68, CI og fletting av story 3.3 (DR-7, DR-9)
 
 Brukeren godkjente push, PR og BMAD Review-kommentar ved sjekkpunkt 1, og godkjente flettingen etter grønn CI. PR #68 ble åpnet med en BMAD Review-kommentar der hvert av de 19 radene har beslutning og commit; de permanente lenkene (sju) ble kontrollert mot den publiserte kommentaren: seks svarte 200 med en gang og én (`docs/ki-styringslogg.md`) ga et midlertidig 503 fra GitHub og svarte 200 ved ny kontroll. **CI på PR-en:** «Tests and Ruff» bestått (kjøring 46662102433, 1856 bestått; én mer enn lokalt fordi Docker-testen kjører i CI) og «Setup on Windows without Docker» bestått (kjøring 46662102015). PR-en var `CLEAN` og kunne flettes uten konflikter, og ble flettet med `gh pr merge --merge`: flettecommit `aac9509790087ecb7a95bf29b161ff2f2c051824`, foreldre `c191023` og `ee32a45`. **CI på `main`:** kjøring 46663272562 på `aac9509` er bestått (1856 bestått). Lokal `main` er synkronisert (`git pull --ff-only`). Spesifikasjonen og sprintstatusen for story 3.3 står på `done`. Resultatet gjelder de samme testene som før flettingen; ingen tester ble kjørt på nytt lokalt etter den. **Gjenstår etter flettingen:** sesjonseksporten av økta (`/export`, maskert) og avslutningsloggene i en dokumentasjons-PR; fokus etter omlastingen og VoiceOver (story 4.2 og 4.4); kontrolltesten for forskyvningen ved 820 × 820 i Safari (story 4.4). Story 3.4 finnes ikke (Epic 3 har tre stories), og `/clear` er ikke brukt.
+
+## 2026-12-01 – Story 4.1: README for sensor, oppsettstid, skjermbilder og review (DR-1, DR-2, DR-4, DR-7, DR-9, DR-10; SM-2; NFR-1, NFR-3, NFR-4, NFR-6; AD-13)
+
+**Hvorfor.** Story 4.1 er README-en sensoren følger. Brukeren ba om Story 3.4, som ikke finnes (Epic 3 har tre stories), og valgte Story 4.1 i stedet. Spesifikasjonen er `spec-4-1-set-up-and-try-prognose-from-the-readme.md` (ca. 3 500 tokens, godkjent hel av brukeren). Bygget gjorde en underagent uten forhåndskontekst fra spesifikasjonen alene (BMAD-steg 3); hovedøkta verifiserte diffen selv.
+
+**Oppsett for klonetesten.** Claude Code (byggeagenten) kjørte testen 1. desember 2026, ingen person. macOS 15.6.1 (24G90) på Apple M1, uv 0.12.13, Docker Desktop 4.99.0 med Docker 29.9.3 og Compose v5.7.0, Git 2.39.5. `git clone` av `main` (`04387b5`) til en mappe med et annet navn enn repoet, så Compose lagde sitt eget prosjekt; den lokale databasen ble stoppet med `docker compose stop` mens testen gikk og startet igjen etterpå (frisk, volumet urørt). Imaget `postgres:18.7` og Python 3.13.15 lå på maskinen fra før. uv fikk en tom pakkebuffer og hentet pakkene. Klonen, bufferen og klonens volum ble slettet.
+
+| Steg | Tid (sekunder) |
+|---|---|
+| `git clone` | 1,274 |
+| `docker compose up -d --wait` | 2,911 |
+| `uv sync --locked` | 0,898 |
+| `migrate` | 2,887 |
+| `load_seed` | 0,410 («Lagde .secret_key …», «Lastet 2 bedrifter med 62 produkter og 5016 salgsuker.») |
+| `runserver --insecure` til første svar | under 4 |
+| Innlogging som 1001 med `curl` og CSRF-token | POST `/` ga 302 til `/produkter/`, så 200 «Produktoversikt – Prognose» |
+| Fra start av `git clone` til innlogget (klokketid) | 30 |
+
+`git clone` pluss de fire kommandoene før `runserver` tok 8,38 s; resten av de 30 s var pausene mellom verktøykallene. **Ikke målt:** nedlasting av PostgreSQL-imaget (167 MB og 17 s ved målingen 17. november 2026, ikke gjentatt), tiden for å installere uv og Docker Desktop og størrelsen på Docker Desktop-nedlastingen, nedlasting av Python, og en person som følger README. Én kjøring på én maskin. Kjøringen på den pushede grenen er ført i oppføringen om pull requesten.
+
+**Feilene README peker på.** Meldingene er fra macOS.
+
+| Feil | Gjenskapt | Melding |
+|---|---|---|
+| Port 15432 i bruk | ja (en kopi av `compose.yaml` mens den lokale databasen kjørte) | `Bind for 127.0.0.1:15432 failed: port is already allocated` |
+| Port 8000 i bruk | ja | `Error: That port is already in use.`, avslutningskode 1; `runserver --insecure 8001` svarer 200 |
+| Databasen stoppet | ja for appen og for `migrate`; **ikke** for `load_seed` | appen svarer 503 med «Prognose får ikke kontakt med databasen»; `migrate`: `OperationalError: connection failed: connection to server at "127.0.0.1", port 15432 failed: could not receive data from server: Connection refused`; siden svarer 200 igjen etter `docker compose up -d --wait` |
+| `DisallowedHost` | ja (`Host: 192.168.1.20:8000`, feilsøking av) | nettleseren viser den norske siden «Noe gikk galt, og siden kunne ikke vises» (400), og bare terminalen viser `DisallowedHost: Invalid HTTP_HOST header` |
+| `docker` finnes ikke i PATH | ja | `zsh:1: command not found: docker` |
+| Docker Desktop ikke startet | **nei** | en lignende melding ble laget med en feil `DOCKER_HOST` (`failed to connect to the docker API at unix:///nonexistent/docker.sock; …`), ikke med Docker Desktop avsluttet; README sier det |
+| Windows-rettingene (WSL, virtualisering) | **nei** | fra Dockers side (hentet 1. desember 2026); ingen Windows x64-PC |
+
+**Telefontesten (AD-13).** Med `PROGNOSE_LAN_HOST` satt til maskinens private adresse og `runserver --insecure <samme adresse>:8000` svarte `http://<adressen>:8000/` med 200, og `http://127.0.0.1:8000/` fikk ikke svar. Ingen adresse står i noen fil. Ikke prøvd på den ekte iPhone 13 (se «Uverifisert»).
+
+**Skjermbilder.** En egen database `prognose_shots` på samme server (slettet etterpå; den vanlige databasen urørt), `migrate` og `load_seed` med `DATABASE_URL`, sidene tegnet med Djangos testklient (innlogging uten økt, oversikten og 10012 innlogget som 1001) med stilarket og scriptet satt inn i HTML-en, og tatt i Chrome 120 uten vindu: `innlogging.png` 820 × 700 (29 151 byte), `produktoversikt.png` 1366 × 900 (188 426 byte) og `produktskjerm-strosand-25-kg.png` 1366 × 1100 (274 111 byte). Byggeagenten og hovedøkta så på bildene: bare «Testbedrift A» og seed-produktene, ingen personopplysninger. README sier hvordan de er laget, siden de ikke er tatt fra en kjørende server i en nettleser. Første forsøk viste «Lagre» fordi scriptet kjørte før siden fantes; scriptet ble flyttet til slutten av `<body>`.
+
+**Automatiske tester.** 1856 bestått før (CI på `main`, kjøring 46666890361); 1881 bestått etter, ingen hoppet over når `docker` er i PATH (jeg kjørte én gang uten `docker` i PATH, og testen av `compose.yaml` ble da hoppet over, som README sier). `tests/test_readme.py` har 25 tester: lenker og anker, HTTPS, bildene, toppen og rekkefølgen, kommandoene, innloggingene, versjonene, telefonkommandoen, mappelisten, lisensen, formatet i `issues.md`, begge produkttabellene mot regnearket, seed-filene og kjernen, «Prøv selv» mot regnearket og de tegnede sidene, og personopplysninger og lokale stier. Ingen forventet tall er skrevet i testen. Byggeagenten kjørte fire bevisste README-mutasjoner, og hver ga en feilende test. Ruff, `ruff format --check` og `makemigrations --check` er rene. Testene i `tests/test_readme.py` ble kjørt fem ganger på rad, alle bestått, og igjen etter reviewrettingene.
+
+**Review (BMAD, DR-7).** Tre skrivebeskyttede `general-purpose`-underagenter etter steg 4 i `bmad-build` (Blind Hunter 20 funn, Edge Case Hunter 18 funn, Verification Gap ingen funn og fem andre merknader) og et fjerde lag, Acceptance Auditor (6 funn), med prompten fra `bmad-code-review`. Kontrollsummen av alle sporede filer var lik før og etter (`4b3b55b9df7339c5` og `251dbc0d4a06d465`), og `git status` uendret. 35 rader i Review Triage Log i spesifikasjonen: 23 rettet i 13 commits (byggecommit `5b8ca3a` først, så `c2d760a`, `2f857e3`, `3d897ab`, `a2966be`, `3cb2907`, `2b30b32`, `9a31982`, `9d4673a`, `aaaa7c9`, `878b378`, `7f61f1b`, `b995143`, `8142c25`) og 12 avvist (fire av dem falske). Ingen intent_gap eller bad_spec, så ingen runde tilbake. Rettelsene gjorde byggeagenten, den samme som bygde (BMAD-steg 4), og hovedøkta leste diffene og kjørte hele suiten.
+
+**Feil i KI-generert tekst og kode funnet (DR-9).**
+
+| Feil | Funnet av | Rettelse |
+|---|---|---|
+| Gamle README sa at feil vert «viser Django `DisallowedHost`», men nettleseren viser en norsk feilside (400), og `DisallowedHost` står bare i terminalloggen | målingen under bygget | README sier det slik |
+| Omskrivingen slettet dokumentasjon som var sann og testet (uten-skript-veien, `10,0`, bekreftelsene, ti minutter, «ikke bytt», oppstart uten nett på macOS) | Blind Hunter og Edge Case Hunter | tatt tilbake, `2f857e3` |
+| README påsto mer enn det var målt eller testet: «tatt av den ekte appen», «8,4 s» uten forklaring, «minste» versjoner som var testede versjoner, «hver av dem dekkes av …», `load_seed` som gjenskapt uten å være kjørt, trinn 8 om eksempler som ikke fantes | Blind Hunter og Acceptance Auditor | `a2966be`, `8142c25` |
+| Windows-teksten sa «støttet» og «forbi oppdateringsperioden» uten dom, nevnte ikke Windows Server-løperen og så bort fra at Home er uklart | Blind Hunter | `3d897ab` |
+| Spesifikasjonen hadde hele stien til midlertidig mappe med kontonavnet (NFR-4) | Blind Hunter | `c2d760a`, og en test over alle sporede spesifikasjoner |
+| Testen av skjermbildemappa feilet når `.DS_Store` dukket opp | Edge Case Hunter | `9d4673a` |
+| README lot avgrensningen stå som bare et sitat og nevnte ikke iPad- og Android-størrelsene fra QA-loggen | Acceptance Auditor | `7f61f1b`, `b995143` |
+
+**Krav- og avvikskontroll (før PR).**
+
+| Kilde | Krav | Status |
+|---|---|---|
+| Sensorveiledningen, kriterium 6 (README) | beskrivelse og skjermbilde, forutsetninger med versjoner, eksakte kommandoer, `.env.example`, testbrukere og testkommandoer, mappeoversikt og lenker, tilpasset README | oppfylt; **ikke** oppfylt: total oppsettstid på en ren maskin og Windows med Docker Desktop (begge sagt i README) |
+| Sensorveiledningen, kriterium 1 | sporbar plan–kode, commits, grener, PR, sporbar KI-bruk | byggecommit før rettingene, 13 rettingscommits med hash i triagen, KI-styringslogg #60, arbeidslogg, QA-logg og sesjonslogg; PR med BMAD Review-kommentar kommer |
+| Sensorveiledningen, kriterium 2 | det utelatte er beskrevet og begrunnet | README har avgrensningen, begrunnelsen med lærerens ord, begrensningene og de ubygde bør-ha-kravene |
+| Sensorveiledningen, kriterium 7 | ingen hemmeligheter, ingen løse filer i rota, ingen store binærfiler | tre PNG-filer på til sammen 0,5 MB i `docs/skjermbilder/`; skanning av diffen mot lokale stier, brukernavn, e-post, nøkler og IP-adresser ga ingen treff utenom eksempeladressen `192.168.1.20` i telefonteksten (et eksempel) |
+| Lærerens tilbakemelding på briefen | avgrensningen kalles «klok» | README siterer begge setningene og kaller det lærerens vurdering, ikke en godkjenning |
+| Lærerens tilbakemelding på PRD-en | ærlig scope, kjente begrensninger | begrensningene (trend, R-8, gruppens egne regler, ikke bygd) står i README; punktet om kutt-linje, FR-17b og SM-10 hører til andre stories |
+| BMAD | steg 1 til 5, én retting per commit, bygg før rettinger | fulgt; avvikene under |
+
+**Avvik og hvordan de er håndtert.**
+1. *Spesifikasjonen er over BMADs 1 600 tokens.* Beholdt hel etter brukerens godkjenning ved sjekkpunkt 1, med begrunnelse (ett mål, tolv README-deler).
+2. *`bmad-code-review`-skillen lot seg ikke rendre* («render entry is missing: …/workflow.md»). Reviewen ble kjørt etter steg 4 i `bmad-build` med tre lag, pluss Acceptance Auditor med prompten fra skillens `customize.toml`. Ført i `issues.md`; ikke løst.
+3. *Én retting per commit:* byggeagenten samlet funn i commits per rotårsak (for eksempel alle utsagn i README som gikk lenger enn målingen). Acceptance Auditor mente tre av commitene burde vært delt; jeg vurderte dem som én rotårsak hver, og historikken er ikke skrevet om. Brukeren kan avvise vurderingen.
+4. *Funnet BH-1 rettet en fil som er denne spesifikasjonen,* selv om BMAD sier at et funn som krever endring av spesifikasjonen avvises. Beholdt som unntak fordi det fjerner en personvernlekkasje (NFR-4), og bare Implementation Notes er endret.
+5. *`epics.md` og spinen er endret* (AD-13) med rader i endringsloggene; brukeren godkjente endringen. Hashen i radene er `5b8ca3a`.
+6. *Spesifikasjonen står på `in-review` og sprintstatusen på `review`* til de manuelle testene er ført og flettingen er godkjent.
+7. *Story 3.4 finnes ikke*; brukeren valgte Story 4.1.
+
+**Ustabile testmønstre.** De nye testene leser sider gjennom elementet som holder en verdi, ikke ved å søke etter korte tall i hele sider; det eneste kallet som henter en hel side (`client.get(path).content`) går inn i en funksjon som plukker ut elementer. Ingen test bruker klokka eller tilfeldige tall. CSRF-tokenet og filtiden i `?v=…` er ikke i noen sammenligning. Fem kjøringer på rad av `tests/test_readme.py` var stabile.
+
+**Personvern og sikkerhet.** Skanning av diffen og av README, `.env.example` og bildenes bytes etter lokale stier, kontonavn, e-postadresser, private IP-adresser og hemmeligheter: ingen treff utenom eksempeladressen i telefonteksten. Skjermbildene viser bare testdata. Ingen app-kode, avhengighet eller workflow er endret. Telefontesten lytter nå bare på adressen som testes og ikke på alle nettverkskort (AD-13). Den lokale databasen og dens volum ble ikke slettet eller endret.
+
+**Uverifisert.** (1) README, bildene og lenkene slik GitHub viser dem. (2) Telefontesten med den nye startkommandoen på den ekte iPhone 13. (3) En person som følger bare README og tar tiden (SM-2). (4) Docker Desktop ikke startet, og meldingene på Windows. (5) Tiden for å installere uv og Docker Desktop. (6) At Windows 10 22H2 er forbi Microsofts oppdateringsperiode er ikke kontrollert mot en Microsoft-side. (7) Windows med Docker Desktop. Punkt 1 til 3 gjøres av brukeren i én runde etter at pull requesten er åpnet; resultatet føres i en egen oppføring.

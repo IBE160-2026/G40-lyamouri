@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-19-2026 20:56
-last_updated: 12-01-2026 18:00
+last_updated: 12-01-2026 19:00
 project: G40-lyamouri
 project_key: NOKEY
 tracking_system: file-system
@@ -68,7 +68,7 @@ development_status:
   epic-3-retrospective: optional
 
   epic-4: in-progress
-  4-1-set-up-and-try-prognose-from-the-readme: in-progress
+  4-1-set-up-and-try-prognose-from-the-readme: review
   4-2-check-the-confidence-label-with-real-readers-and-review-the: backlog
   4-3-make-the-process-traceable-for-the-examiner: backlog
   4-4-check-the-final-commit-before-submission: backlog

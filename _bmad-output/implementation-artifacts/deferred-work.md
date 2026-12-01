@@ -8,6 +8,7 @@
   summary: Consider amending AD-13 so that the phone test starts the app with `runserver --insecure <PROGNOSE_LAN_HOST>:8000` instead of `0.0.0.0:8000`, which `.env.example` now documents.
   evidence: Review pass 1 of Story 1.1 (BH-8, EC-13): `0.0.0.0` listens on every network interface, and `ALLOWED_HOSTS` checks only the Host header, which any client can set, so it is not access control; binding to the private address limits the app to the network being tested (NFR-3). The command comes from AD-13, so changing it needs the user's approval and a row in the spine's change log.
   - Routed 2026-11-30: **Story 4.1** (README and the phone test: DR-1, NFR-3, AD-13); the user approved the route on 2026-11-30; the amendment itself still needs a row in the spine's change log when it is made.
+  - Resolved 2026-12-01 in Story 4.1: the user approved the amendment; the phone test starts `runserver --insecure <PROGNOSE_LAN_HOST>:8000` in the README, `.env.example` and AD-13, with rows in the change logs of the spine and `epics.md` (build commit `5b8ca3a`). The server then answers on the private address and not on 127.0.0.1 (measured by hand with `curl`).
 
 ## Deferred from: code review of spec-1-1-start-prognose-locally-from-a-fresh-clone.md (2026-11-21)
 
@@ -53,6 +54,7 @@
 
 - The empty state of the product list says «Ingen data er lastet inn. Kjør uv run python src/manage.py load_seed som står i README.» for a company without products (BH-1). Message Catalogue row «No products» and the criterion fix the sentence and name the README's load command, but `load_seed` stops with a message on a database that is not empty, and a company without products is a row in a database that is not empty, so the command cannot help that user (`--reset` deletes all data and asks for a confirmation). Nothing in the app creates such a company today, so it is not reachable yet. Decide with the next change to the catalogue whether the sentence should name `--reset` or the README's section on a database that is not empty.
   - Routed 2026-11-30: **Story 4.1** (README explains `load_seed` and `--reset`: DR-1, DR-4); the Message Catalogue row changes then only if the user wants it.
+  - Resolved 2026-12-01 in Story 4.1: the README names `load_seed --reset` for a company without products; the Message Catalogue is unchanged because the user did not ask for it.
 
 ## Deferred from: code review of spec-2-10-show-the-sales-history-and-the-forecast-in-a-chart-also-as-text.md (2026-11-28)
 
@@ -98,3 +100,17 @@
   summary: Decide where focus and scroll position go after the unusual-weeks switch has sent its change and the page has reloaded, and whether the switch's accessible name («Uvanlige uker tas med.») may stay as it is.
   evidence: Review Triage Log rows 1 and 9 (Blind Hunter, Edge Case Hunter): after a toggle `app.js` submits the form and the page reloads at the top with the confirmation, so keyboard focus is on `<body>` and the reader must find the switch again (WCAG 2.2 SC 2.4.3 and 3.2.2); the name is the state sentence and can contradict the checked state between the toggle and the reload, or before «Lagre» without a script. A fragment in `next` would scroll the confirmation out of view and `return_path` drops fragments (AD-10), so the fix is a design choice (for example moving focus to the confirmation or back to the switch with a script, or a static name), not a patch. The user's manual test of 2026-12-01 passed the toggle and Space, saw the page at the top after the reload and did not verify where focus is. Not verified with a screen reader (NFR-11).
   - Routed 2026-12-01: **Story 4.2** (the manual NFR-11 checklist with VoiceOver and the keyboard; the switch's reload is one of its states) and **Story 4.4** (the final check). Requirements: NFR-11, UX-DR25, WCAG 2.2 SC 2.4.3, 3.2.2 and 4.1.3.
+
+## Deferred from: code review of spec-4-1-set-up-and-try-prognose-from-the-readme.md (2026-12-01)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-set-up-and-try-prognose-from-the-readme.md`
+  summary: Reproduce the message for Docker Desktop not started, and see the Windows messages that the README's «Når noe går galt» table points to, or keep them marked not reproduced in the final README.
+  evidence: Build measurements and Review Triage Log rows 12 and 24: only a similar message with a wrong `DOCKER_HOST` was produced, because reproducing the real one means quitting Docker Desktop, and no Windows x64 PC with Docker Desktop is available (D-3). The README says so. Routed 2026-12-01: **Story 4.4** (the setup run on the final commit; DR-1, SM-2).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-set-up-and-try-prognose-from-the-readme.md`
+  summary: Measure the whole setup time on a clean machine, including the installation of uv and Docker Desktop and Docker Desktop's download size, or keep the README's statement that it was not measured.
+  evidence: The README gives only the measured time from `git clone` to a logged-in test company (30 s on macOS, one run, image and Python already local). The sensorveiledning gives 15 to 20 minutes for a clean machine. Routed 2026-12-01: **Story 4.4** (SM-2, D-3); a clean machine is not available, so the statement «not measured» may stay.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-set-up-and-try-prognose-from-the-readme.md`
+  summary: Decide the Windows minimum versions: Docker's page lists Windows 10 22H2 and Windows 11 23H2 but supports only versions in Microsoft's servicing; the README advises Windows 11 and the spine's platform row is unchanged.
+  evidence: Review Triage Log rows 3 to 5. A change of the platform requirement needs the user's approval and a row in the spine's change log; the proposal (minimum Windows 11 23H2 on x64) is recorded in `issues.md`. Routed 2026-12-01: the user's decision, and **Story 4.4** records the final state in the status table.
