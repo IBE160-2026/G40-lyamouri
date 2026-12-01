@@ -1170,7 +1170,10 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * Brukeren meldte alle gjennomgåtte manuelle tester bestått på Mac (macOS 15.6.1, Safari 18.6) og en fysisk iPhone 13. Mobiltilgang ga først `DisallowedHost`; løst med `PROGNOSE_LAN_HOST` ved oppstart, uten kodeendring. Startverdiene for testen med fire endringer, iOS-versjonen, FR-25 ved 1366 × 768 i Safari og «bare setningen fra oversikten» er ikke meldt og står som uverifisert for hånd i QA-loggen.
 * Claude sammenholdt resultatene med testplanen og akseptkriteriene, kontrollerte mot BMAD, PRD-tilbakemeldingen og sensorveiledningen (kriterium 1 til 7 som berøres), og førte avvik og utsettelser i QA-loggen. De nye testene ble kjørt fem ganger på rad (stabile), og skanningen etter delstrenger mot hele sider ga ingen treff.
 * README, statustabell (FR-21 og FR-25), meldingskatalogen (to rader og endringslogg), spesifikasjonen, `deferred-work.md`, `issues.md`, QA-loggen og KI-styringsloggen (#58) er oppdatert.
-* Gjenstår: dokumentasjonscommit, push, PR med BMAD Review-kommentar, grønn CI, fletting etter brukerens godkjenning, CI på `main`, sesjonseksport og avslutningslogger, og synkronisering av lokal `main`. Story 3.3 er ikke startet, og `/clear` er ikke brukt.
+* Brukeren godkjente dokumentasjonscommit, push og PR. PR #66 ble åpnet med en BMAD Review-kommentar der alle 23 funn har beslutning og commit; de 11 permalenkene ble kontrollert mot den publiserte kommentaren (alle svarte 200). CI på PR-en var grønn (1807 bestått, Windows-oppsettet bestod).
+* Brukeren godkjente flettingen; PR #66 er flettet som `766402c`, og CI på `main` (kjøring 46639885693) er grønn med 1807 bestått. Lokal `main` er synkronisert.
+* Sesjonseksport: brukeren kjørte `/export 3-2-2026-12-01.txt`; Claude maskerte stien til prosjektet og brukernavnet (2 linjer endret, null treff i skanningen etterpå), slettet den umaskerte kopien i prosjektroten og la den maskerte i `.logs/mounia-03/sessions/3-2-2026-12-01.txt`. Eksporten dekker økta fram til eksporten.
+* Avslutning: sesjonsloggen (`961-…`), `issues.md` (punktet om én commit per retting lukket, tre nye punkter), QA-loggen, KI-styringsloggen og denne loggen føres i en dokumentasjons-PR sammen med den maskerte sesjonseksporten. Story 3.3 er ikke startet, og `/clear` er ikke brukt.
 
 ## 4. Videre dokumentasjon
 
