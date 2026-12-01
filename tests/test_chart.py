@@ -192,9 +192,21 @@ def test_a_three_digit_value_at_the_right_edge_never_covers_the_last_point():
     ]
 
 
+def test_the_labels_at_the_right_edge_keep_a_clear_gap_from_the_last_forecast_dot():
+    """FR-25, NFR-11, UX-DR26 (finish review of Story 4.2, finding 2): the label of the
+    gridline that the last forecast dot lies on stood 1,5 px from the dot; for labels of two,
+    three and four digits the gap is at least TICK_CLEARANCE, 8 px."""
+    for units in (10, 100, 1000):
+        geometry = geometry_of(result_of_units([units] * 8))
+        last = geometry.forecast.line[-1]
+        dot_right = last.x + chart.DOT_RADIUS
+        for left, _, _, _ in tick_boxes_at_the_right_edge(geometry):
+            assert left - dot_right >= chart.TICK_CLEARANCE - 1e-9, units
+
+
 def test_the_right_margin_grows_only_for_labels_of_three_digits_or_more():
     """FR-25, UX-DR26: nothing else in the chart changes. A chart with two-digit labels keeps
-    the margin of 24, and a chart with three or four digits widens only the right margin, so
+    the margin AREA_RIGHT, and a chart with three or four digits widens only the right margin, so
     the weeks stand where they stood and the area ends at the width."""
     two = geometry_of(result_of_units([10 + n % 3 for n in range(104)]))
     three = geometry_of(result_of_units([100 + n % 3 for n in range(104)]))

@@ -35,9 +35,11 @@ PLOT_LEFT = 56
 # the newest weeks; its labels end this far from the edge.
 RIGHT_TICK_GAP = 4
 # The labels at the right edge keep at least this far from the last point, a dot of this radius
-# (the template draws it with r="4.5"), so a label of three digits or more never covers it.
+# (the template draws it with r="4.5"), so a label of three digits or more never covers it. The
+# clearance was 1,5 px and the label of two digits stood against the last dot; 8 px (finish review
+# of Story 4.2) leaves a clear gap.
 DOT_RADIUS = 4.5
-TICK_CLEARANCE = 1.5
+TICK_CLEARANCE = 8
 FIRST_X = 64
 MIN_WIDTH = 840
 # FR-25, UX-DR26: the weeks are never closer than this, so the dots of neighbouring weeks stay
@@ -48,7 +50,7 @@ MIN_STEP = 12
 MAX_STEP = 120
 FORECAST_STEP = 58
 AREA_GAP = 29
-AREA_RIGHT = 24
+AREA_RIGHT = 32
 # The week labels: at least this far apart, and a label is about this wide per character.
 LABEL_PITCH = 28
 CHAR_WIDTH = 7
