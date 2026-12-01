@@ -1,0 +1,114 @@
+---
+title: 'Story 4.1: Set up and try Prognose from the README'
+type: 'feature'
+created: '2026-12-01'
+baseline_commit: '04387b51c4bd06120640aeb125213b2aa63f3c96'
+status: 'in-progress'
+route: 'dispatch'
+review_loop_iteration: 0
+context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** The README explains the local start, the logins, the settings and the tests, but not what Prognose is for, what it leaves out and why, how long the setup takes, what can go wrong, how to try it (UJ-1), which products show which rule, which screens were tested, what the folders and `issues.md` are, or what the limitations are. It has no screenshots. The examiner guidelines (criteria 1, 2 and 6) and the PRD (DR-1, DR-2, DR-4, DR-7, DR-9, DR-10, SM-2) require all of this, and a README gap is a README defect.
+
+**Approach:** Rewrite the README in the order DR-1 gives: start commands, logins and «not published» at the top, then purpose with three screenshots, scope, keys and secrets, prerequisites with the measured time, setup with fixes, «Prøv selv», the test product table, tests, tested screens, folders and documents, issue list, limitations. Every claim is taken from a source or measured in this story, and a new test (`tests/test_readme.py`) keeps links, commands, logins, the product table and the folder list in step with the repository.
+
+## Boundaries & Constraints
+
+**Always:**
+- Sources read 2026-12-01: epics.md Story 4.1 and Epic 4, `epic-4-context.md`, PRD (DR-1, DR-2, DR-4, DR-9, DR-10, SM-2, NFR-1 to NFR-3, FR-7, R-8, §11), the architecture spine (AD-13, AD-14, Platforms), EXPERIENCE.md (UJ-1), the Product Brief and the teacher's feedback on it, `avklaring-publisering-2026-11-19.md`, `sensorveiledning` findings in the QA log (2026-11-30), `issues.md`, `deferred-work.md`, Docker's Windows requirements page (fetched 2026-12-01). Not verified: the teacher's feedback on the brief exists only as the file in the repository; the examiner guidelines are the PDF in `docs/`, not re-read word for word here.
+- The README is Norwegian; this spec and the code comments are English. Existing README text that tests read (the five commands, the «Tester» block, the passwords, the `load_seed` sentence of the empty product list) keeps its meaning.
+- Top of the README, right under the title: what the app is in one sentence, the five commands from the clone to a logged-in company (or a link to them), a link to the logins, and that version 1 is not published because the teacher's clarification of 2026-11-19 says the app may run locally (D-1, DR-10).
+- Purpose and scope: what Prognose does and for whom; three screenshots (login page, product overview, product screen of Strøsand 25 kg) made from the real app with the seed data and the default settings, in `docs/skjermbilder/`, with alt text; no recording (optional, not made). Scope: only module 4.1 «Prognoser og Demand Management» of «KI-støttet MRP II»; bills of materials, production planning, other modules and supplier integrations are out; link to `brief.md` §1 and §8, and the teacher's own words «Avgrensningen er klok» from `tilbakemelding-product-brief.md`, called the teacher's assessment, not an approval. Proposal: the README says the Product Brief is the basis, because the group's proposal is not in the repository (decided 2026-12-01).
+- Prerequisites: Git, uv and Docker Desktop with the minimum and the tested version of each (uv 0.12.13, Docker Desktop 4.99.0 with Compose v5.7.0, read from this machine), uv installs Python 3.13 and Compose runs PostgreSQL 18.7; platforms as the spine says; Windows adds WSL 2.1.5 or later, 8 GB RAM, hardware virtualization and the editions Docker names (Pro, Enterprise, Education), with the fix when Docker Desktop does not start. The README notes that Docker supports only Windows versions in Microsoft's servicing, and that Windows 10 22H2 is past it; the spine's platform row is not changed here (a proposal in `issues.md`, the user decides).
+- Setup time: measured from a fresh `git clone` on macOS 15.6.1 (Apple M1) and written with its date. Time to install uv and Docker Desktop and Docker Desktop's download size were not measured (Story 1.3); the README says so. The first start downloads the PostgreSQL image (167 MB, 17 s when measured 2026-11-17) and needs a network. The 15-minute target is stated as «once the prerequisites are installed». Windows with Docker Desktop is untested (D-3); the README and the QA log say so.
+- Setup section: install links, the commands (same in Terminal and PowerShell), start and stop of the app and the database (`docker compose stop`, `down`, `down -v`), how the secret is created, fixes for Docker not started, port 15432 in use, port 8000 in use, `DisallowedHost`. A short part «Har du allerede PostgreSQL 18?» sets `DATABASE_URL` and says that path is tested only by the Windows job in GitHub Actions (decided 2026-12-01). Each fix is reproduced or marked not reproduced.
+- Test companies: both logins in one table, the generator and load commands, `--reset` and what it resets (settings and adjustments). «Nøkler og hemmeligheter» comes before the setup and says no API key, paid service or account, every `.env.example` variable optional, `.secret_key` made by `load_seed` and ignored by Git, database without password on 127.0.0.1, the optional language model needs no key.
+- «Prøv selv» has 5 to 10 steps that follow UJ-1; step 1 checks the settings bar against the defaults and says how to set them back; the E8 product (10025) shows «Grunnprognose: 41,0 → 21,3» when unusual weeks are switched off. A table lists the test products with the rule, warning or confidence label and the E-n of each, taken from the workbook and `data/README.md`. Each value is checked by the new test against the answer key or the rendered page.
+- Tests section: the three commands, the expected result, the CI link. Tested screens: only what the QA log records, each marked real device or responsive view, with the OS and browser versions it gives; untested things are listed as untested. The phone test is an optional step for a private network.
+- Phone test (AD-13, user approved 2026-12-01): start with `runserver --insecure <PROGNOSE_LAN_HOST>:8000`, not `0.0.0.0`; `.env.example`, the README and AD-13 say the same, and the spine's change log gets a row (reason, hash). The `DisallowedHost` explanation stays.
+- Folders and documents: every top-level directory and file (`_bmad`, `_bmad-output`, `.claude`, `.github`, `.impeccable`, `.logs`, `data`, `docs`, `reference`, `src`, `tests`, `compose.yaml`, `pyproject.toml`, `uv.lock`, `.env.example`, `CLAUDE.md`, `.python-version`, `.gitattributes`, `.gitignore`) has a line; links to the PRD, spine, `epics.md`, the logs, the AI steering log, the QA log and the status table. `docs/DESIGN.md` is a symbolic link, so the README links the real path under `_bmad-output/`. The repository has no license file; the README says so (the root rule limits what may stand there, it does not require a license).
+- Issue list: a section links `.logs/mounia-03/issues.md` and explains the line format, the link to the session log, `[x]` with date and fix, never deleting lines, and that defects in AI-generated code or text are also in the QA log; GitHub Issues is not used because the guidelines accept issues or an equivalent.
+- Limitations: the trend lag (weeks 2 and 3 equal week 1, FR-7), R-8's assumptions, the project-defined rules (PRD §11), the Should items not built so far (FR-9 seasonal adjustment and the rest of Epics 5 to 8 stay unbuilt until built; Story 4.4 lists them finally), and the untested platforms.
+- The QA log records the setup run: date, OS, uv and Docker versions, times per command, and the checks of the README (links, commands, fixes). Each review fix is its own commit after the build commit (DR-7, AI steering log 56). No test asserts a short substring against a whole page or depends on the clock (AI steering log 57, 59).
+- Included from `issues.md` and `deferred-work.md`: the AD-13 amendment; README explains `load_seed` and `--reset` for a company without products (the Message Catalogue sentence is not changed); the table of test products; the real `DESIGN.md` link; Windows version proposal recorded; the open point on PR #69 is closed with `04387b5` and green CI on `main` (1856 passed).
+
+**Never:**
+- No change to the app code, the core, the templates, the migrations, the dependencies or the workflows. No claim that was not read, measured or tested; no invented timing, size or version. No recording, no license file, no GitHub Issues. No platform change in the spine. No `docker compose down -v`, `load_seed --reset` or other deletion on the working database: screenshots and the setup run use a separate database or a fresh clone.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----------|--------------|---------------------------|----------------|
+| Fresh clone | The five README commands on macOS | Logged in as 1001 within 15 minutes, time written with date | Not run = not claimed |
+| Docker not started | `docker compose up -d --wait` | README names the message and the fix (start Docker Desktop, then the command again) | Marked not reproduced if not run |
+| Port in use | 15432 or 8000 taken | README gives the message and the fix | Reproduced for 8000 |
+| README link | Any relative link or anchor | Resolves to a file or heading in the repository | Test fails |
+| Product table | A row's product, label or E-n | Matches the workbook and the seed files | Test fails |
+| Personal data | README, screenshots' text, `.env.example` | No e-mail, local path or secret | Test fails |
+| Existing tests | Commands, passwords, `load_seed` sentence | Still found by their tests | Test fails |
+
+</frozen-after-approval>
+
+## Code Map
+
+- `README.md` -- the whole story; existing blocks read by `tests/test_ci_workflow.py` («Tester» code block, Windows commands), `tests/test_seed_data.py` (passwords), `tests/test_product_list.py` (the `load_seed` command)
+- `.env.example` -- phone-test start command (AD-13)
+- `_bmad-output/planning-artifacts/architecture/architecture-G40-lyamouri-2026-11-17/ARCHITECTURE-SPINE.md` -- AD-13 line 169 and the change log (row after 2026-11-23)
+- `data/README.md` -- product tables the README links; `reference/reference-examples.xlsx` sheet `products`, read by `reference/answer_key_reader.py`
+- `docs/statustabell.md` -- DR-10 row says 4.1 puts it in the README
+- `docs/qa-logg.md`, `docs/arbeidslogg.md`, `docs/ki-styringslogg.md`, `.logs/mounia-03/issues.md`, `deferred-work.md`, `sprint-status.yaml` -- records
+- `.github/workflows/windows-setup.yml` -- the `DATABASE_URL` path without Docker; not changed
+
+## Tasks & Acceptance
+
+**Execution:**
+- [ ] `docs/skjermbilder/` -- three PNG screenshots from a separate database, with headless Chrome -- DR-1
+- [ ] `README.md` -- rewrite in DR-1 order with the content above -- DR-1, DR-2, DR-4, DR-10, SM-2, NFR-1, NFR-3
+- [ ] `.env.example`, ARCHITECTURE-SPINE.md -- AD-13 start command and change log row -- approved deferred point
+- [ ] `tests/test_readme.py` -- links and anchors, folder list, product table against the workbook, «Prøv selv» values, no personal data or local paths, phone-test command -- DR-1, DR-2, NFR-2, NFR-4
+- [ ] `docs/qa-logg.md` and the other records -- setup run, README checks, deviations, review triage -- DR-9
+
+**Acceptance Criteria:**
+- Given the README, when it is opened, then the top has the commands, the login link and «not published» with its reason, and the sections of DR-1 follow in the order above.
+- Given a fresh clone on macOS, when only the README is followed, then a test company is logged in within 15 minutes and the QA log holds the measured time, versions and date.
+- Given the README links, when `tests/test_readme.py` runs, then every link, anchor, folder and product row resolves.
+- Given the whole story, when it ends, then no unmeasured or untested thing is stated as measured or tested.
+
+## Implementation Notes
+
+Planning notes for the build (2026-12-01, main session; the dispatch stays bare, so everything the build needs is here):
+
+- **Scope of the build:** the files in Tasks above, plus the three records the measurements feed: write raw numbers (times, versions, messages, what was reproduced and what not) under «Build measurements» below. The main session writes the QA log, work log, AI steering log, session log, `issues.md`, `deferred-work.md`, the status table and the sprint status from your report, so do not edit those. No commit, no push, no remote operation; the main session commits after reading your diff.
+- **Environment:** macOS, zsh. `docker` is not on PATH in this shell: run `export PATH="$HOME/.docker/bin:$PATH"` first (the README's own fix). The working database is the container `g40-lyamouri-db-1` on 127.0.0.1:15432 with the user's test data: never run `down -v`, `load_seed --reset` or any delete against it. The user approved `docker compose stop` of it for the fresh-clone run, and that you start it again with `docker compose up -d --wait` afterwards; check that it is healthy at the end.
+- **Temp files** go in the scratchpad directory of this session (`/private/tmp/claude-501/-Users-mouniaflesche-G40-lyamouri/51451bd2-f6b3-4cf5-808c-2edd811e4e72/scratchpad`), not in `/tmp` and not in the repository. Read nothing outside the project except tool output and the scratchpad.
+- **Fresh-clone run:** `git clone https://github.com/IBE160-2026/G40-lyamouri.git` of `main` into a scratchpad folder whose name is not `G40-lyamouri` (so Compose makes its own project), stop the working database first, time each of the five README commands and the total from the start of `git clone` to a logged-in `1001` (log in with `curl` and the CSRF token), then `docker compose down -v` in the clone only, delete the clone and restart the working database. `main` has the same five commands as this branch, and the final run on the pushed branch is the main session's. Record uv, Docker Desktop, Compose and macOS versions from the tools. The image was already local, so do not claim a download time: the download figure comes from the QA log (167 MB, 17 s, 2026-11-17).
+- **Fixes to reproduce when it is safe:** port 8000 in use (start something on 8000, then `runserver`), the database not started (with the clone's database stopped: the app's own 503 page and the `migrate` error), port 15432 in use (the clone's start while the working database runs: Compose's message). Docker Desktop not running cannot be reproduced without quitting it: write the fix from Docker's documentation and mark it not reproduced in the measurements.
+- **Screenshots:** make a separate database on the same server (`docker exec g40-lyamouri-db-1 psql -U prognose -d postgres -c "create database prognose_shots"`), point `DATABASE_URL` at it for `migrate` and `load_seed`, render the three pages with Django's test client logged in as 1001 (login page logged out), inline the real `app.css` into the saved HTML, and capture with headless Chrome from `/Applications/Google Chrome.app` (`--headless=old --screenshot`, 1366 px wide for the overview and the product screen, 820 px for the login page if 1366 leaves it mostly empty). The product screen is Strøsand 25 kg (10012). Default settings. Drop the database afterwards. Keep each PNG small (under 300 KB) and look at each one before you keep it.
+- **Tests:** `tests/test_readme.py` follows the style of `tests/test_ci_workflow.py`. Read the answer key through `reference/answer_key_reader.py`; no expected number is typed into the test. No assertion of a short string against a whole page, none that depends on the clock or on random tokens. Run `uv run pytest`, `uv run ruff check`, `uv run ruff format --check` and `uv run python src/manage.py makemigrations --check` at the end, and run the new tests five times.
+- **README facts to get from the repository, not from memory:** tested screens and devices from `docs/qa-logg.md`, versions from tool output, product labels from the workbook, E-numbers from `data/README.md`, the links' targets from the file system. Where a source is missing, say so in the README instead of filling the gap.
+
+### Build measurements
+
+## Spec Change Log
+
+## Review Triage Log
+
+## Design Notes
+
+- **Spec length:** about 3 400 tokens, above the 1 600 limit, as with Stories 3.1 to 3.3. The goal is one (the README); the length is the 12 README parts of DR-1 and the sources each part is checked against. Splitting the README across stories would leave a README that fails the guidelines in between.
+- **Defaults taken without asking:** no recording; no license file (the PRD limits what may stand in the root); the Message Catalogue sentence for a company without products stays; Windows minimum versions are a proposal only.
+
+## Verification
+
+**Commands:**
+- `uv run pytest` -- expected: all pass, none skipped
+- `uv run ruff check` and `uv run ruff format --check` -- expected: clean
+- `uv run python src/manage.py makemigrations --check` -- expected: no changes
+
+**Manual checks:**
+- The README rendered on GitHub (links, images); the fresh-clone run on macOS; the screenshots contain no personal data.
