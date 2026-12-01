@@ -561,6 +561,40 @@ def test_step_2_gives_the_figures_of_denne_uken(pages):
     )
 
 
+def test_the_alt_texts_of_the_screenshots_give_the_figures_of_steps_2_and_3():
+    """DR-1: the figures in the alt texts of the overview and the product screen are the
+    figures that steps 2 and 3 state, which the tests above check against the rendered pages."""
+    alts = {
+        Path(link).name: alt
+        for alt, link in re.findall(r"!\[([^\]]*)\]\(([^)\s]+)\)", TEXT)
+    }
+    overview = re.search(
+        r"(\d+) produkter bør bestilles snart, (\d+) enheter foreslått, "
+        r"(\d+) produkt uten prognose og (\d+) produkter med varsel",
+        alts["produktoversikt.png"],
+    ).groups()
+    stated = re.search(
+        r"(\d+) produkter bør bestilles snart, (\d+) enheter er foreslått, "
+        r"(\d+) produkt er uten prognose og (\d+) produkter har varsel",
+        step(2),
+    ).groups()
+    product = alts["produktskjerm-strosand-25-kg.png"]
+
+    assert overview == stated
+    assert (
+        re.search(r"bestillingsmengde (\d+)", product)[1]
+        == (re.search(r"bestillingsmengde (\d+)", step(3))[1])
+    )
+    assert (
+        re.search(r"tillitsmerket (\w+)", product)[1]
+        == (re.search(r"tillitsmerket «(\w+)»", step(3))[1])
+    )
+    assert (
+        re.search(r"med (\w+) varsler", product)[1]
+        == (re.search(r"og (\w+) varsler", step(3))[1])
+    )
+
+
 def test_step_3_names_the_warnings_the_label_and_the_quantity_of_the_product_screen(
     pages,
 ):
