@@ -1,0 +1,12 @@
+{# The confirmation of a settings change at the top of the product area (FR-21, UX-DR37): the sentence and one line per affected value, shown once. Every text comes ready from explanation/settings_change.py and is only placed here (AD-4). It is a status message: role="status", not an alert, because nothing went wrong. #}
+{% if confirmation %}
+<div class="confirmation" role="status">
+  <p>{{ confirmation.sentence }}</p>
+  {% if confirmation.lines %}
+  <ul>
+    {% for line in confirmation.lines %}<li>{{ line }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endif %}

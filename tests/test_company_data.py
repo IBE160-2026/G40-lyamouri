@@ -191,3 +191,29 @@ def test_the_number_of_queries_does_not_depend_on_the_number_of_products(
         add_product(company, f"{10000 + number}", units, stock=number)
 
     assert queries_of(company_data.load_company_data, company) == 4
+
+
+def test_a_result_can_be_calculated_again_with_other_settings_from_the_weeks_that_were_read(
+    company,
+):
+    """FR-21, AD-2: `result_with` gives the core's result for the same weeks and stock with
+    other settings, so the confirmation compares the same data before and after; the
+    loader holds each product's weeks for it and runs no other query."""
+    add_product(company, "10001", (12, 15, 11, 14, 13, 16, 12, 15), stock=5)
+    Product.objects.create(
+        company=company, product_number="10002", name="Uten uker", stock_on_hand=3
+    )
+    data = company_data.load_company_data(company)
+    other = ForecastSettings(window=4, safety_margin=50)
+
+    with CaptureQueriesContext(connection) as queries:
+        again = company_data.result_with(data, "10001", other)
+        empty = company_data.result_with(data, "10002", other)
+
+    assert len(queries) == 0
+    assert again == core.forecast_product(
+        weeks_of((12, 15, 11, 14, 13, 16, 12, 15)), 5, other
+    )
+    assert empty == core.forecast_product([], 3, other)
+    assert data.weeks["10001"] == tuple(weeks_of((12, 15, 11, 14, 13, 16, 12, 15)))
+    assert data.weeks["10002"] == ()

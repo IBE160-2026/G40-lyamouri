@@ -84,3 +84,10 @@
   summary: Tell a screen reader that a field on Innstillinger was enabled or disabled when the method changes, and give a refused form an error summary with links and focus for the radio groups too.
   evidence: The script changes `disabled`, the note and `aria-describedby` without a live region, and only the first refused number field gets `autofocus`; whether VoiceOver needs more is decided by the user's manual check (NFR-11), which is not done yet.
   - Routed 2026-11-30: **Story 4.2** (the manual NFR-11 checklist on the Must build, with VoiceOver; UX-DR45 states) and **Story 4.4** (the final check). Requirements: NFR-11, WCAG 2.2 SC 4.1.3 and 3.3.1, UX-DR38. Not mandatory for Story 3.1, which gives the first refused number field focus and `role="alert"` as the criteria ask.
+
+## Deferred from: code review of spec-3-2-confirm-a-settings-change-with-the-old-and-the-new-value.md (2026-11-30)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-2-confirm-a-settings-change-with-the-old-and-the-new-value.md`
+  summary: Check in VoiceOver whether the settings confirmation is read when a page opens with it, and whether the confirmation's list is still a list with `list-style: none`; add a live region that `app.js` fills, or `role="list"`, only if VoiceOver needs it.
+  evidence: Review Triage Log rows 13 and 14 (Blind Hunter): a `role="status"` block that is already in the HTML on load is often not announced, and `list-style: none` can drop the list semantics in Safari (the same pattern is in `.warnings` and `.key`). Not verified, because no screen reader was run; Design Note 7 of the spec keeps it outside Story 3.2 (NFR-11, WCAG 2.2 SC 4.1.3 and 1.3.1, UX-DR37).
+  - Routed 2026-11-30: **Story 4.2** (the manual NFR-11 checklist with VoiceOver; the confirmation is one of its states) and **Story 4.4** (the final check).

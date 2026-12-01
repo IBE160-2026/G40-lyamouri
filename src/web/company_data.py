@@ -21,13 +21,16 @@ from web import queries
 class CompanyData:
     """What a page needs of a company: its products, the result of each by product number,
     the overview of the results, the settings in use and the latest data week as an ISO
-    year and week, or None when the company has no sales week (AD-8)."""
+    year and week, or None when the company has no sales week (AD-8). `weeks` holds the
+    sales weeks of each product by product number, so that a result can be calculated again
+    with other settings (`result_with`) without another query."""
 
     product_list: tuple
     results: dict
     overview: object
     settings: ForecastSettings
     latest_week: tuple[int, int] | None
+    weeks: dict
 
 
 @dataclass(frozen=True)
@@ -66,9 +69,12 @@ def load_company_data(company):
             queries.sales_weeks_for_company(company), key=itemgetter(0)
         )
     }
+    weeks_by_number = {
+        product.product_number: weeks.get(product.id, ()) for product in products
+    }
     results = {
         product.product_number: forecast_product(
-            weeks.get(product.id, ()), product.stock_on_hand, settings
+            weeks_by_number[product.product_number], product.stock_on_hand, settings
         )
         for product in products
     }
@@ -79,7 +85,16 @@ def load_company_data(company):
         overview=build_overview(results, {}),
         settings=settings,
         latest_week=queries.latest_data_week(company),
+        weeks=weeks_by_number,
     )
+
+
+def result_with(data, product_number, settings):
+    """The result of one product of `data` calculated with other settings: the product's
+    weeks and stock are those that were read, so the confirmation of a settings change
+    compares the same data before and after (FR-21, AD-2). Nothing is stored."""
+    product = next(p for p in data.product_list if p.product_number == product_number)
+    return forecast_product(data.weeks[product_number], product.stock_on_hand, settings)
 
 
 def load_header_data(company):
