@@ -1156,6 +1156,22 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * Brukeren godkjente rutene (AD-13 til story 4.1 og tidsavbruddet i databasen til story 4.4) og ba om å rette den eldre ustabile testen og søke etter samme mønster. Claude telte påstander med et AST-søk og kjørte hele suiten med verste-tilfelle-oppsett (fast tekst i CSRF-tokenet og i filtiden i `?v=…`). Det viste at to eldre tester (`test_isolation.py`, 4 varianter, og en 404-test i `test_product_screen.py`) feiler når filtiden inneholder lagertallene; de er rettet i `bf02f54` med en felles hjelper, og `131395a` er en liten tilsvarende retting. En tidligere påstand om linje 852 i `test_product_screen.py` var feil og er rettet i QA-loggen. Målrettet kontroll: de fem testene feilet før og består etter; vanlig kjøring 1702 bestått.
 * Ikke gjort: historikken er ikke omskrevet, `/clear` er ikke brukt, story 3.2 er ikke startet.
 
+### 30. november 2026 – Story 3.2: bekreftelsen etter en innstillingsendring (spesifikasjon, bygging og review)
+
+* Brukeren ba Claude gjennomføre story 3.2 fra oppdatert `main` med hele BMAD-prosessen: les styringsdokumentene, lærerfeedbacken og den originale sensorveiledningen først, lag spesifikasjonen, bygg, kjør BMAD Code Review med én commit per retting, og dokumenter alt fortløpende uten å konstruere resultater.
+* `main` var ren og lik `origin/main` (`5629d36`); grenen `story/3-2-confirm-a-settings-change-with-the-old-and-the-new-value` ble laget derfra. Sensorveiledningen ble lest med PDFKit (`pdftoppm` mangler). Lærerens tilbakemelding på briefen finnes ikke som fil og er uverifisert; PRD-tilbakemeldingen ble lest.
+* Spesifikasjonen (ca. 2 700 tokens) ble godkjent hel av brukeren, med seks valg i Design Notes. Bygget ble gjort uten underagenter (bare reviewen bruker dem): kjernen `describe_settings_change`, ordlyden, notatet i økta (bare innstillingene før lagringen, aldri et resultat), malen og stilen. 1797 tester bestått etter bygget; 15 av 15 mutasjoner fanget; layout målt i hodeløs Chrome (FR-25: alt innenfor 643 px ved 1366 × 768 med den lengste bekreftelsen).
+* Brukeren godkjente samlet byggecommit, én commit per reviewretting og dokumentasjonscommits, og push og PR (ikke fletting). Byggecommiten er `8acea7d`.
+* BMAD Code Review med tre skrivebeskyttede underagenter ga 23 rader i triagen: 7 rettet i seks commits (`62046e3`, `abb01a4`, `4846756`, `fe2a9ca`, `f7f2f66`, `ab6fae0`), 6 falske, 8 avvist og 2 utsatt (VoiceOver og listesemantikk, til story 4.2 og 4.4). Ett av funnene (notat skrevet før lagring) viste seg å være falskt i praksis, fordi Django ikke lagrer økta ved en 500-feil; det er ført slik, ikke som en rettet feil.
+* Ikke gjort ennå: manuelle tester, push, PR og fletting.
+
+### 1. desember 2026 – Manuelle tester av story 3.2 og krav- og avvikskontroll
+
+* Brukeren meldte alle gjennomgåtte manuelle tester bestått på Mac (macOS 15.6.1, Safari 18.6) og en fysisk iPhone 13. Mobiltilgang ga først `DisallowedHost`; løst med `PROGNOSE_LAN_HOST` ved oppstart, uten kodeendring. Startverdiene for testen med fire endringer, iOS-versjonen, FR-25 ved 1366 × 768 i Safari og «bare setningen fra oversikten» er ikke meldt og står som uverifisert for hånd i QA-loggen.
+* Claude sammenholdt resultatene med testplanen og akseptkriteriene, kontrollerte mot BMAD, PRD-tilbakemeldingen og sensorveiledningen (kriterium 1 til 7 som berøres), og førte avvik og utsettelser i QA-loggen. De nye testene ble kjørt fem ganger på rad (stabile), og skanningen etter delstrenger mot hele sider ga ingen treff.
+* README, statustabell (FR-21 og FR-25), meldingskatalogen (to rader og endringslogg), spesifikasjonen, `deferred-work.md`, `issues.md`, QA-loggen og KI-styringsloggen (#58) er oppdatert.
+* Gjenstår: dokumentasjonscommit, push, PR med BMAD Review-kommentar, grønn CI, fletting etter brukerens godkjenning, CI på `main`, sesjonseksport og avslutningslogger, og synkronisering av lokal `main`. Story 3.3 er ikke startet, og `/clear` er ikke brukt.
+
 ## 4. Videre dokumentasjon
 
 Nye arbeidsøkter skal føres inn med dato. Hver oppføring skal beskrive hva som faktisk ble gjort, hvilke beslutninger som ble tatt, og hva som gjenstår. Arbeid skal ikke føres som fullført før det er kontrollert.
