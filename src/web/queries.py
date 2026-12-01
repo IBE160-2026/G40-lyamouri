@@ -55,3 +55,12 @@ def save_settings(company, method, unusual_weeks_included, **numbers):
         **{name: value for name, value in numbers.items() if value is not None},
     }
     CompanySettings.objects.update_or_create(company=company, defaults=values)
+
+
+def save_unusual_weeks(company, included):
+    """Save only the company's setting «Uvanlige uker», from the switch below the chart
+    (FR-21, AD-7). The other settings keep their saved values, and a company without a row
+    gets one with the FR-20 defaults."""
+    CompanySettings.objects.update_or_create(
+        company=company, defaults={"unusual_weeks_included": included}
+    )

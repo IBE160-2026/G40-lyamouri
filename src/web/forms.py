@@ -65,6 +65,30 @@ def clean_setting(name, text):
     return result
 
 
+def clean_unusual_choice(value):
+    """Whether the unusual weeks are included, from the choice a form sent, or a
+    ValidationError for anything else. Innstillinger and the switch below the chart share
+    it, so that both accept the same two choices and nothing else (FR-20, FR-21, AD-9)."""
+    if value not in (texts.INCLUDED, texts.EXCLUDED):
+        raise ValidationError(texts.UNKNOWN_CHOICE)
+    return value == texts.INCLUDED
+
+
+class UnusualWeeksForm(forms.Form):
+    """The switch below the chart (FR-21, UX-DR25, AD-10).
+
+    It sends the state it wants, `included` or `excluded`, and never «change»: a hidden field
+    before the checkbox gives `excluded` when the box is clear, and the box gives `included`
+    when it is checked, the last value of the name winning. A repeated submit therefore sets
+    the same state (NFR-10). A missing or unknown choice is refused and saves nothing.
+    """
+
+    unusual_weeks = forms.Field(required=False)
+
+    def clean_unusual_weeks(self):
+        return clean_unusual_choice(self.cleaned_data["unusual_weeks"])
+
+
 class SettingsForm(forms.Form):
     """Innstillinger (FR-20, FR-22, AD-9, AD-10).
 
@@ -90,10 +114,7 @@ class SettingsForm(forms.Form):
         return value
 
     def clean_unusual_weeks(self):
-        value = self.cleaned_data["unusual_weeks"]
-        if value not in (texts.INCLUDED, texts.EXCLUDED):
-            raise ValidationError(texts.UNKNOWN_CHOICE)
-        return value == texts.INCLUDED
+        return clean_unusual_choice(self.cleaned_data["unusual_weeks"])
 
     def _clean_number(self, name):
         """The value of a number field, or None when it was not sent or its method is not
