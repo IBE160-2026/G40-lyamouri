@@ -29,7 +29,7 @@ Prognose er for innkjøpsansvarlig i en liten bedrift som skal bestemme hva som 
 
 Prognose sier også når en prognose ikke bør stoles på. Utsolgte uker holdes utenfor, uvanlig høyt salg varsles, og hvert produkt har et tillitsmerke («lav», «middels» eller «høy») med en forklaring. Tallene kommer fra faste regler som du kan regne etter for hånd, og hvert produkt får en forklaring på norsk bygd av maler. Ingen språkmodell lager tallene.
 
-Skjermbildene er tatt av den ekte appen med testdataene og standardinnstillingene.
+Skjermbildene er appens egne sider, tegnet med Djangos testklient mot en egen database med testdataene og standardinnstillingene, med det ekte stilarket og scriptet, og tatt med Chrome uten vindu. De er ikke tatt fra en kjørende server i en nettleser.
 
 ![Innloggingssiden med feltene Kundenummer og Passord og knappen Logg inn.](docs/skjermbilder/innlogging.png)
 
@@ -62,7 +62,7 @@ Gruppens eget forslag til oppgaven ligger ikke i repoet. Product Brief er derfor
 | Docker Desktop | 4.99.0 ([nedlasting](https://www.docker.com/products/docker-desktop/)) | 4.99.0 med Compose v5.7.0 | må være startet. Gratis for personlig bruk og utdanning. Versjon 4.99.0 krever macOS 14 eller nyere |
 | PostgreSQL 18 | 18 | 18.7 | kommer fra `compose.yaml` som en Docker-image, så du installerer den ikke selv |
 
-Docker Desktop er ikke testet med eldre versjoner enn 4.99.0.
+De «minste» versjonene er de testede: uv og Docker Desktop er ikke testet med eldre versjoner enn 0.12.13 og 4.99.0. Git har ikke noe oppgitt minstekrav og er bare testet med 2.39.5.
 
 **Plattformer.** Prognose støtter macOS på Apple silicon eller Intel, og Windows 10 22H2 eller Windows 11 23H2 på x64. Windows på ARM støttes ikke i versjon 1, fordi databasedriveren psycopg ikke har en ferdig pakke for det.
 
@@ -90,7 +90,7 @@ Hele oppsettet er testet på macOS med Apple M1, også oppstart uten nett med Do
 | `load_seed` | 0,4 s |
 | `runserver --insecure` til innlogging som 1001 | under 4 s |
 
-Fra start av `git clone` til innlogget som 1001 gikk det 30 sekunder, og kommandoene alene tok til sammen 8,4 sekunder. Resten var pausene mellom kommandoene. Målingen har tre forbehold:
+Fra start av `git clone` til innlogget som 1001 gikk det 30 sekunder, og 8,4 sekunder av det er `git clone` pluss de fire kommandoene før `runserver` (1,3 + 2,9 + 0,9 + 2,9 + 0,4), uten `runserver`. Resten var pausene mellom kommandoene. Det er én kjøring på én maskin, målt på `main`, der kommandoene er de samme som i denne README. Målingen har tre forbehold:
 
 - Docker-imaget lå på maskinen fra før. Første gang laster Docker ned PostgreSQL-imaget, og det trenger nett. Nedlastingen (167 MB) tok 17 sekunder da den ble målt 17. november 2026, så tiden avhenger av nettet ditt.
 - uv brukte en tom pakkebuffer, så pakkene ble hentet fra nettet. Python 3.13 lå på maskinen fra før, så nedlasting av Python er ikke målt.
@@ -305,7 +305,7 @@ Gruppen bruker ikke GitHub Issues. Åpne punkter og avvik føres i [`.logs/mouni
 
 - **Trenden henger etter.** Begge metodene ser ikke trend, så et produkt med jevn trend får en prognose som ligger etter (E28). Uten sesongjustering er prognosen for uke 2 og 3 lik uke 1 (FR-7), og produktsiden sier det.
 - **Bestillingsforslaget er enkelt.** Det er en forenklet ukentlig bestilling opp til et nivå (R-8). Regelen antar ukentlig gjennomgang, ingen leveringstid, ingen bestillinger på vei og lager som eneste beholdning. Sikkerhetsmarginen er en tommelfingerregel som ikke tar hensyn til hvor mye salget svinger.
-- **Noen regler er gruppens egne.** De er ikke hentet fra en kilde: å hoppe over uker som ikke brukes i beregningen, minst 3 gyldige uker for en prognose, scenarioene som fast prosent og sikkerhetsmarginen som prosent, avrundingen, regelen for uvanlige uker og nytt nivå, rekkefølgen i listen, grensene for tillitsmerket (12 gyldige uker for «middels», 104 ukers historikk med minst 100 gyldige for «høy») og standardverdiene. Hver av dem dekkes av referanseeksempler eller testprodukter (PRD §11).
+- **Noen regler er gruppens egne.** De er ikke hentet fra en kilde: å hoppe over uker som ikke brukes i beregningen, minst 3 gyldige uker for en prognose, scenarioene som fast prosent og sikkerhetsmarginen som prosent, avrundingen, regelen for uvanlige uker og nytt nivå, rekkefølgen i listen, grensene for tillitsmerket (12 gyldige uker for «middels», 104 ukers historikk med minst 100 gyldige for «høy») og standardverdiene. PRD §11 lister dem med grunnene.
 - **Bør-ha og kan-ha som ikke er bygd.** Sesongjustering (FR-9) og varsel om sesongmønster (FR-36), epic 5, bestillingsmengde per scenario og merknad om overlager (FR-13, FR-14), justering av bestillingsmengder og samlet bestillingsoversikt (FR-29, FR-30), epic 6, varseltekst for nytt nivå (FR-17b), den valgfrie lokale språkmodellen (FR-28), epic 7, og epic 8. Det som ikke er bygd når versjon 1 leveres, står med grunn i [statustabellen](docs/statustabell.md). Story 4.4 lister dem til slutt.
 - **Ikke publisert.** Appen kjører bare lokalt (se øverst).
 - **Plattformer som ikke er testet.** Windows med Docker Desktop, oppstart uten nett på Windows, og nettlesere og enheter som ikke står i [Testede skjermer og nettlesere](#testede-skjermer-og-nettlesere). Windows på ARM støttes ikke.
