@@ -19,8 +19,8 @@ Brukeren ba om Story 4.2 fra oppdatert `main` med full BMAD-prosess: lese styrin
 
 ### Åpne punkter
 - SM-10 med to personer utenfor gruppen 3.–4. desember 2026 er ikke kjørt. Ingen PR og ingen `done` før den er bestått.
-- Uverifisert fra den manuelle runden: første Tab til skip-lenken i Safari, bekreftelsens fokusramme, VoiceOver på metodestatusen og hele feilmeldingen, varsellisten og leserekkefølgen, at `87905e2` leses riktig, VoiceOver på iPhone, forskyvningen ved 320 px.
+- Uverifisert fra den manuelle runden: første Tab til skip-lenken i Safari, VoiceOver på metodestatusen og hele feilmeldingen, varsellisten og leserekkefølgen, at `87905e2` leses riktig i av-tilstand (på-tilstand bekreftet), VoiceOver på iPhone, forskyvningen ved 320 px.
 - Shift+Tab-avviket beholdes etter brukerens beslutning (ikke et kravbrudd; begrensning for story 4.4). Det manglende rullehintet i diagrammet er en kjent avveining (story 4.4).
 - Refleksjonsrapporten (del 2, 30 %) mangler veiledning i repoet.
-- Én målrettet VoiceOver-retest av bryteren (`87905e2`) er forberedt i QA-loggen; testserveren på `127.0.0.1:8042` mot en frisk `prognose_s42` kjører til resultatet er meldt, og stoppes og slettes da. Telefonserveren er stoppet av brukeren.
+- VoiceOver-retesten av bryteren (`87905e2`) er gjort på 10038 (ikke 10025 som planlagt): navnet leses én gang i på-tilstand, bekreftelsen leses automatisk og fokusrammen er synlig; **av-tilstand er ikke entydig dokumentert** og står åpent. Testserveren er stoppet og `prognose_s42` slettet; arbeidsdatabasen er urørt. Telefonserveren er stoppet av brukeren.
 - Etter SM-10: PR med BMAD Review-kommentar, grønn CI, separat fletteapprobasjon, sesjonseksport og avslutning.
