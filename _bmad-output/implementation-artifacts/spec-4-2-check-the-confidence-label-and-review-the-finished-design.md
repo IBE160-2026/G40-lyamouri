@@ -3,7 +3,7 @@ title: 'Story 4.2: Check the confidence label with real readers and review the f
 type: 'feature'
 created: '2026-12-01'
 baseline_commit: 'e2e46b87d3bac6101b5fbe6ca9108923edfdacb9'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
