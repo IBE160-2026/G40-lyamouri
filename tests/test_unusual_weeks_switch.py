@@ -203,9 +203,9 @@ def test_the_switch_has_a_static_name_and_is_described_by_the_rest(company_a):
         assert texts.name == form_texts.UNUSUAL_LABEL == "Uvanlige uker"
         assert texts.name != texts.state
         assert texts.name in found["text"]
-        assert (
-            'aria-describedby="switch-state switch-action switch-scope"' in found["box"]
-        )
+        assert 'aria-describedby="switch-action switch-scope"' in found["box"]
+        # The state sentence is shown, but not part of the description (it begins with the name).
+        assert "switch-state" not in found["box"]
         for name in ("switch-state", "switch-action", "switch-scope"):
             assert f'id="{name}"' in found["form"]
         assert re.search(

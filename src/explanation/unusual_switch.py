@@ -25,7 +25,8 @@ class SwitchTexts(NamedTuple):
 
 # The accessible name of the switch (NFR-11, WCAG 2.2 SC 4.1.2 and 2.5.3): the same in both
 # states and contained in the visible text, so it cannot contradict the checked state. The
-# state sentence, the action and the scope describe the switch instead.
+# action and the scope describe the switch. The state sentence is only shown: it begins with
+# the name, so as a description it made VoiceOver say «Uvanlige uker» twice.
 NAME = form.UNUSUAL_LABEL
 STATE_INCLUDED = f"{form.UNUSUAL_LABEL} tas med."
 ACTION_INCLUDED = "Slå av for å holde dem utenfor."

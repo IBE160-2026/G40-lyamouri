@@ -447,13 +447,14 @@ def test_the_lists_that_have_no_markers_say_that_they_are_lists(pages):
 
 
 @pytest.mark.parametrize("included", [True, False])
-def test_the_switch_has_a_static_name_and_the_state_as_its_description(
+def test_the_switch_has_a_static_name_and_the_action_and_scope_as_its_description(
     clients, included
 ):
     """NFR-11, UX-DR25, FR-21, WCAG 2.2 SC 2.5.3 and 4.1.2 (Story 4.2): the switch is a
     checkbox with `role="switch"` whose name is «Uvanlige uker» in both states, contained
-    in the visible text, and which never equals the state sentence; the state sentence, the
-    action and the scope are its description, and the checked state is the native one."""
+    in the visible text, and which never equals the state sentence; the action and the scope
+    are its description, which does not repeat the name (VoiceOver said «Uvanlige uker»
+    twice when the state sentence was part of it), and the checked state is the native one."""
     by_key, companies = clients
     CompanySettings.objects.update_or_create(
         company=companies["A"], defaults={"unusual_weeks_included": included}
@@ -469,7 +470,9 @@ def test_the_switch_has_a_static_name_and_the_state_as_its_description(
     assert "aria-labelledby" not in switch
     assert switch["aria-label"] != texts.state
     described = [page.texts[token] for token in switch["aria-describedby"].split()]
-    assert described == [texts.state, texts.action, texts.scope]
+    assert described == [texts.action, texts.scope]
+    assert not any(switch["aria-label"] in text for text in described)
+    assert page.texts["switch-state"] == texts.state, "the sentence stays on screen"
     assert texts.scope == SCOPE
     (label,) = page.tagged("label", **{"class": "switch"})
     assert switch["aria-label"] in label[1]
