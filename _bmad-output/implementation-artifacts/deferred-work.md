@@ -114,3 +114,17 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-set-up-and-try-prognose-from-the-readme.md`
   summary: Decide the Windows minimum versions: Docker's page lists Windows 10 22H2 and Windows 11 23H2 but supports only versions in Microsoft's servicing; the README advises Windows 11 and the spine's platform row is unchanged.
   evidence: Review Triage Log rows 3 to 5. A change of the platform requirement needs the user's approval and a row in the spine's change log; the proposal (minimum Windows 11 23H2 on x64) is recorded in `issues.md`. Routed 2026-12-01: the user's decision, and **Story 4.4** records the final state in the status table.
+
+## Deferred from: code review of spec-4-2-check-the-confidence-label-and-review-the-finished-design.md (2026-12-02)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md`
+  summary: Check in VoiceOver whether the match count of the search («3 produkter passer søket.») is spoken on every keystroke and is too chatty; add a debounce or announce only when the region settles if it is.
+  evidence: Review Triage Log row 11 (Blind Hunter), `maybe-false`: the region is a polite `role="status"`, and whether VoiceOver speaks «s», «st», «str» in turn is unknown (would be `medium` for a screen-reader user). It is in the manual round of Story 4.2 (NFR-11, WCAG 2.2 SC 4.1.3). Open until the user reports.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md`
+  summary: Check in VoiceOver whether the switch's description repeats its name («Uvanlige uker», then «Uvanlige uker tas med. …») in a way that bothers; drop the state sentence from the description if it does.
+  evidence: Review Triage Log row 15 (Blind Hunter), `maybe-false`; harmless at worst, decided by the VoiceOver round of Story 4.2 (NFR-11, SC 4.1.2).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md`
+  summary: After a saved settings change, focus is on the confirmation inside `main`, and the product list comes before `main` in the HTML, so Shift+Tab from the confirmation goes back through the list (last product first) and not to the header.
+  evidence: Measured in headless Chrome in the build of Story 4.2 (Review Triage Log row 5). The HTML and Tab order are fixed by UX-DR7, so it is a known trade-off, not a patch. The manual round checks how it feels with the keyboard and VoiceOver; if it is a problem, the fix is a design decision (a skip link or the confirmation first in the DOM) and needs the user's approval (SC 2.4.3).
