@@ -2721,7 +2721,7 @@ Brukeren satte startinnstillingene tilbake. **Ikke meldt:** om 3 px-rammen rundt
 
 **Status.** Ikke kjørt. Ingen resultat er ført eller antydet.
 
-**Sluttkjøring av testene i denne økten.** Etter rettingen av bryterens beskrivelse (`87905e2`) kjørte hovedøkta hele suiten: **1913 bestått og 1 hoppet over** (testen av `compose.yaml`, fordi `docker` ikke var i PATH i skallet; i CI hoppes den ikke over). Ruff, `ruff format --check` og `makemigrations --check` er rene. Byggeagenten meldte 1914 bestått etter reviewrettingene; hovedøktas kjøring ga 1913. Diffen fra `c7af1e2` til `87905e2` fjerner ingen test (én test er bare omdøpt), så forskjellen på én test er **ikke forklart** og ikke undersøkt videre; hovedøktas tall er det som gjelder, og CI-kjøringen på PR-en skal vise antallet. Ingen andre tester er kjørt på nytt etter den manuelle runden.
+**Sluttkjøring av testene i denne økten.** Etter rettingen av bryterens beskrivelse (`87905e2`) kjørte hovedøkta hele suiten: **1913 bestått og 1 hoppet over** (testen av `compose.yaml`, fordi `docker` ikke var i PATH i skallet; i CI hoppes den ikke over). Ruff, `ruff format --check` og `makemigrations --check` er rene. Byggeagenten meldte 1914 bestått etter reviewrettingene; hovedøktas kjøring ga 1913. Forskjellen er forklart i oppføringen under («Shift+Tab beholdes, forskjellen på 1913 og 1914 tester …»): 1914 tester samles inn, og byggeagentens skall hadde `docker` i PATH, så testen av `compose.yaml` ble ikke hoppet over. Ingen andre tester er kjørt på nytt etter den manuelle runden.
 
 ## 2026-12-02 – Story 4.2: Shift+Tab beholdes, forskjellen på 1913 og 1914 tester og forberedelse av VoiceOver-retesten (NFR-11; DR-9)
 
