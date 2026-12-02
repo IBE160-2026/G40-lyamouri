@@ -2739,3 +2739,21 @@ Brukeren satte startinnstillingene tilbake. **Ikke meldt:** om 3 px-rammen rundt
 3. Slå bryteren av med VO+mellomrom. **Forventet:** bekreftelsen leses automatisk («Innstillingen er endret: uvanlige uker holdes nå utenfor.», så «Grunnprognose: 41,0 → 21,3» …). Flytt til bryteren igjen. **Forventet:** «Uvanlige uker», bryter, av, beskrivelsen «Slå på for å ta dem med. …». **Meld:** teksten og om navnet sies én gang.
 4. Slå den på igjen og sett innstillingene tilbake. **Meld i samme rapport** (samme handling, ingen ekstra test): om en blå ramme rundt bekreftelsen var synlig etter at siden åpnet, og hvordan VoiceOver sa tilstanden.
 Beståttkriterium: navnet sies én gang i begge tilstander, tilstanden (på/av) leses, og bekreftelsen leses automatisk. Resultatet føres uten å antydes på forhånd.
+
+## 2026-12-02 – Story 4.2: VoiceOver-retest av bryteren etter rettingen `87905e2` (NFR-11; DR-9)
+
+**Oppsett.** Brukeren kjørte den målrettede retesten 2. desember 2026 på Mac i Safari med VoiceOver mot testserveren `127.0.0.1:8042` (frisk `prognose_s42`). **Avvik fra planen:** brukeren testet produkt **10038**, ikke 10025 som planen sa; bryteren er den samme på alle produktsider, så retesten gjelder bryteren og ikke et bestemt produkt, men 10038 er ikke gått gjennom for hånd tidligere i denne storyen. Safari 18.6 og macOS 15.6.1 er uendret (lest fra systemet tidligere samme dag; ikke meldt på nytt).
+
+**Resultat meldt av brukeren.**
+
+| Punkt | Resultat | Merknad |
+|---|---|---|
+| Navnet i på-tilstand | Bestått: «Uvanlige uker» leses **bare én gang** | Rettingen virker for denne tilstanden |
+| Navnet i av-tilstand | **Opplesingen er bekreftet, men ikke entydig dokumentert** | Ikke ført som bestått. Det er ikke meldt om navnet ble sagt én eller to ganger i av-tilstand, og heller ikke hva beskrivelsen sa |
+| Bekreftelsen etter at bryteren ble slått | Bestått: leses automatisk | |
+| Fokusramme rundt bekreftelsen | Bestått: en blå fokusramme er synlig (Safari 18.6) | Lukker det uverifiserte punktet om rammen |
+| Tilbakestilling | Bryteren er satt tilbake til «tas med» | |
+
+**Ikke meldt:** den eksakte teksten VoiceOver leste for beskrivelsen i begge tilstander («Slå av for å holde dem utenfor …» / «Slå på for å ta dem med …»), og om «på» og «av» ble sagt. Rettingen `87905e2` er derfor **verifisert for på-tilstand og for den automatiske opplesingen av bekreftelsen, men ikke entydig for av-tilstand**; punktet står åpent i `issues.md` for de gjenstående VoiceOver-punktene (story 4.2 og 4.4). Ingen andre tester er gjentatt.
+
+**Oppryddingen.** Testserveren på port 8042 er stoppet (ingen `runserver`-prosess, porten svarer ikke), og databasen `prognose_s42` er slettet med `drop database`. Arbeidsdatabasen `prognose` er urørt (62 produkter), og serverne er avsluttet. Telefonserveren ble stoppet av brukeren. Ingen adresse er skrevet i noen fil.
