@@ -160,6 +160,16 @@ def clients(seeded):
     return result, companies
 
 
+TEMPLATE = re.compile(r"<template.*?</template>", re.DOTALL)
+
+
+def raw_count(html, pattern):
+    """How many times a regular expression matches the HTML of a page outside its
+    `template` elements: a count made without the parser of the tests, so a test can check
+    that the parser saw every element that the HTML holds."""
+    return len(re.findall(pattern, TEMPLATE.sub("", html)))
+
+
 def read(client, path):
     response = client.get(path)
     assert response.status_code == 200, path
@@ -228,7 +238,15 @@ def test_every_page_kind_is_read(pages):
 
     assert kinds == {"login", "overview", "product", "settings", "error"}
     assert len(names) == len(set(names))
-    assert len(pages) >= 25
+    # The pages that `every_page` has to build, counted from what it is given.
+    expected = (
+        1  # the login page
+        + 5 * len(COMPANIES)  # the overview three ways, Innstillinger two ways
+        + sum(len(numbers) for numbers in PRODUCTS.values())
+        + 3  # the two saved pages and the not-found page
+        + len([name for name in PAGES if "login" not in name])
+    )
+    assert len(pages) == expected
 
 
 def test_every_page_is_norwegian_has_one_h1_and_a_title(pages):
@@ -260,7 +278,16 @@ def test_every_field_has_a_label(pages):
                 or attrs.get("aria-labelledby")
             )
             assert labelled, (name, tag, attrs)
-    assert fields >= 40
+    # The parser saw every field that the HTML holds (an input of another type than the
+    # ones that need no label, a select or a textarea).
+    assert fields == sum(
+        raw_count(html, r"<(?:select|textarea)\b")
+        + raw_count(
+            html,
+            rf'<input\b(?![^>]*\btype="(?:{"|".join(sorted(NO_LABEL))})")',
+        )
+        for _, html, _ in pages
+    )
 
 
 def test_every_aria_reference_names_an_element_of_the_page(pages):
@@ -276,7 +303,14 @@ def test_every_aria_reference_names_an_element_of_the_page(pages):
                     assert token in page.ids, (name, tag, attribute, token)
             if "skip-link" in attrs.get("class", "").split():
                 assert attrs["href"].removeprefix("#") in page.ids, name
-    assert references >= 100
+    assert references == sum(
+        len(value.split())
+        for _, html, _ in pages
+        for value in re.findall(
+            r'aria-(?:labelledby|describedby|controls)="([^"]*)"',
+            TEMPLATE.sub("", html),
+        )
+    )
 
 
 def test_ids_are_unique_on_every_page(pages):
@@ -305,7 +339,15 @@ def test_every_link_and_button_has_a_name(pages):
                 assert text or attrs.get("aria-label"), (name, tag, attrs)
             if tag == "input" and attrs.get("type") in {"submit", "button"}:
                 assert attrs.get("value"), (name, attrs)
-    assert named >= 100
+    assert named == sum(
+        1
+        for _, html, _ in pages
+        for tag, attrs in re.findall(
+            r"<(a|button|summary)\b([^>]*)>", TEMPLATE.sub("", html)
+        )
+        if not re.search(r"\bhidden\b", attrs)
+        and (tag != "a" or " href=" in f" {attrs}")
+    )
 
 
 def test_no_page_has_a_positive_tabindex(pages):
@@ -323,7 +365,7 @@ def test_the_skip_link_is_first_on_the_overview_and_the_product_screen(pages):
     link, and it leads to the `main` of the page."""
     checked = 0
     for name, html, kind in pages:
-        if kind not in {"overview", "product"} or "search none" in name:
+        if kind not in {"overview", "product"}:
             continue
         page = Page(html)
         tag, attrs = page.first_focusable()
@@ -334,7 +376,12 @@ def test_the_skip_link_is_first_on_the_overview_and_the_product_screen(pages):
         assert [t for t, a, _ in page.elements if a.get("id") == target] == ["main"], (
             name
         )
-    assert checked == 11
+    assert checked == len(
+        [1 for _, _, kind in pages if kind in {"overview", "product"}]
+    )
+    assert checked == sum(
+        raw_count(html, r'<a class="skip-link"') for _, html, _ in pages
+    )
 
 
 def test_the_status_and_alert_roles_are_where_the_design_puts_them(pages):
@@ -366,8 +413,14 @@ def test_the_status_and_alert_roles_are_where_the_design_puts_them(pages):
         if kind == "settings":
             (region,) = page.having("div", "data-method-status")
             assert region[0]["role"] == "status" and region[1] == "", name
-    assert confirmations == 2
-    assert alerts >= 4
+    assert confirmations == sum(
+        raw_count(html, r'<div class="confirmation"') for _, html, _ in pages
+    )
+    assert confirmations == len([1 for name, _, _ in pages if "saved" in name])
+    assert alerts == sum(
+        raw_count(html, r'class="error-message"') for _, html, _ in pages
+    )
+    assert alerts > 0
 
 
 def test_the_lists_that_have_no_markers_say_that_they_are_lists(pages):

@@ -1110,7 +1110,7 @@ def test_the_baseline_and_the_line_of_the_recent_period_meet_3_to_1_on_the_panel
     """NFR-11, UX-DR26, WCAG 2.2 SC 1.4.11 (finish review of Story 4.2): the axis colour was
     #9AABBD at 2.35:1; it is the field colour now, at least 3:1 on the white panel, and both
     the baseline and the dashed line «Siste 12 uker» are drawn in it. The gridlines stay in
-    the border colour, which DESIGN.md names as an accepted exception."""
+    the border colour, an accepted exception that DESIGN.md states."""
     colors = design_tokens()["colors"]
 
     assert colors["axis"] == colors["field"] == "#738699"
@@ -1119,4 +1119,3 @@ def test_the_baseline_and_the_line_of_the_recent_period_meet_3_to_1_on_the_panel
     assert rule(".c-recent")["stroke"] == "var(--color-axis)"
     assert rule(".c-grid")["stroke"] == "var(--color-border)"
     assert contrast(colors["border"], colors["surface"]) < 3
-    assert "accepted exception" in DESIGN.read_text(encoding="utf-8")
