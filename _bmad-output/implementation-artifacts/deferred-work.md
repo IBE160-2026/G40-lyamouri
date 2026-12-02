@@ -128,3 +128,10 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md`
   summary: After a saved settings change, focus is on the confirmation inside `main`, and the product list comes before `main` in the HTML, so Shift+Tab from the confirmation goes back through the list (last product first) and not to the header.
   evidence: Measured in headless Chrome in the build of Story 4.2 (Review Triage Log row 5). The HTML and Tab order are fixed by UX-DR7, so it is a known trade-off, not a patch. The manual round checks how it feels with the keyboard and VoiceOver; if it is a problem, the fix is a design decision (a skip link or the confirmation first in the DOM) and needs the user's approval (SC 2.4.3).
+
+## Updates 2026-12-02 (Story 4.2, manual round)
+
+- The match-count announcement entry above is resolved: VoiceOver read the result once after the typing ended (user's report B8, 2026-12-02); no debounce was needed.
+- The switch-description entry above is confirmed and fixed: VoiceOver said «Uvanlige uker» twice in both states (B7); the description is now the action and the scope only, `87905e2`. A VoiceOver retest of the fix is not done (`issues.md`).
+- The Shift+Tab entry above is confirmed by the user (A4: focus went to «Isskrape» and the page scrolled up). It stays open as a known trade-off for Story 4.4's status table; a fix is a design decision.
+- Earlier entries routed to Story 4.2: the match count («3 produkter») is built and heard; the confirmation is read automatically after a save and after the switch (B6), and focus moves to it, which resolves the Story 3.2 and Story 3.3 entries on the confirmation and on focus after the reload; the Innstillinger entry is partly resolved (the status region for a changed method is built and works for the eye, A5; its automatic reading and the whole error message are not verified).

@@ -256,12 +256,16 @@ Tabellen viser bare det [QA-loggen](docs/qa-logg.md) fører. Hver rad er merket 
 | Safari på Mac ved 320, 390 og 820 px bredde | responsiv visning, ikke enhet | bryteren er lesbar. Ved 820 × 820 kunne oversikten forskyves sidelengs. Ingen horisontal overflyt er målt, og årsaken er ikke bekreftet |
 | Chrome 120 uten vindu, ved 1366 × 640 (innholdet på en skjerm på 1366 × 768), 1180 × 820, 901 × 900, 900 × 900, 820 × 1180 (iPad-størrelsen), 390 × 844 (iPhone 13-størrelsen), 360 × 800 (Android-størrelsen) og 320 × 640 | responsiv visning, ikke en ekte iPad, iPhone eller Android-telefon | utseende og mål på sidene (story 2.8 til 3.3) |
 | Safari på Mac i responsiv visning ved 1366 × 768, 820 × 1180, 390 × 844 og 320 × 844 | responsiv visning, ikke enhet | oversikten og produktlisten (story 2.8) og arbeidsarket til produkt 10012 (story 2.9) |
+| Mac, macOS 15.6.1, Safari 18.6, med VoiceOver | ekte nettleser | story 4.2 (2. desember 2026): søk med antall treff, bekreftelsen og bryteren (VoiceOver leser bekreftelsen, bryterens navn og tilstand, søkeresultatet og diagrammet; tabellen under diagrammet kan åpnes og leses), Innstillinger med metodebytte og avvist verdi, fokus etter lagring |
+| Safari på Mac i responsiv visning ved 320 × 800, 360 × 800, 390 × 844, 820 × 1180 og 1180 × 820 | responsiv visning, ikke enhet | story 4.2: ingen vedvarende layoutproblemer; ved 320 px ble en midlertidig sidelengs forskyvning sett, og årsaken er ikke bekreftet |
+| iPhone 13, iOS 27.0.1 (ikke kontrollert på nytt 2. desember 2026), Safari over lokalnettet | ekte enhet | story 4.2: innlogging, søk, oversikt, 10012, 10025 og 10040, bryteren og bekreftelsen, fokusramme, desimaltastatur uten synlig zoom, diagrammet som ruller i egen ramme |
+| Chrome 120 uten vindu, ved 320 × 640, 360 × 800, 390 × 844, 820 × 1180, 1180 × 820 og 1366 × 768 | responsiv visning, ikke enhet | story 4.2: måling av sidelengs rulling, berøringsmål, felttekst, diagramtekster, kontrast og FR-25 (se [QA-loggen](docs/qa-logg.md)) |
 
 **Ikke testet:**
 
 - Windows med Docker Desktop, og alle nettlesere på Windows.
 - Chrome, Edge og Firefox som ekte nettlesere. Ingen ekte iPad og ingen ekte Android-telefon er brukt: de to størrelsene over er bare målt i responsiv visning.
-- Skjermleser: bare søkeresultatet er hørt i VoiceOver. Hele leserekkefølgen er ikke hørt.
+- Skjermleser: VoiceOver på Mac er prøvd for søkeresultatet, bekreftelsen, bryteren, diagrammet og tabellen (story 4.2). Ikke hørt: den automatiske opplesingen av metodestatusen og hele feilmeldingen på Innstillinger, varsellisten som liste og hele leserekkefølgen. VoiceOver på iPhone er ikke prøvd. Sjekken med to personer utenfor gruppen av tillitsmerket (SM-10) er ikke gjennomført ennå.
 - Oppstart uten nett er bare testet på macOS (se [QA-loggen](docs/qa-logg.md)). Den er ikke testet på Windows.
 - Testene av testdataene på Windows. Windows-jobben i GitHub Actions kjører `uv sync --locked`, `migrate`, `load_seed` og `runserver`, men ikke `pytest`.
 
@@ -313,6 +317,7 @@ Gruppen bruker ikke GitHub Issues. Åpne punkter og avvik føres i [`.logs/mouni
 - **Sidelengs forskyvning i Safari.** Ved 820 × 820 i Safaris responsive visning kunne oversikten forskyves sidelengs. Ingen horisontal overflyt er målt, og årsaken er ikke bekreftet. Punktet er ført i [`.logs/mounia-03/issues.md`](.logs/mounia-03/issues.md).
 - **Ikke publisert.** Appen kjører bare lokalt (se øverst).
 - **Plattformer som ikke er testet.** Windows med Docker Desktop, oppstart uten nett på Windows, og nettlesere og enheter som ikke står i [Testede skjermer og nettlesere](#testede-skjermer-og-nettlesere). Windows på ARM støttes ikke.
+- **Tastaturet etter en lagring.** Etter en lagret endring får bekreftelsen fokus, men produktlisten står før hovedområdet i HTML-en, så Shift+Tab derfra går bakover gjennom listen. Diagrammet gir ikke noe synlig hint om at rammen kan rulles sidelengs. Begge er kjente avveininger (se [QA-loggen](docs/qa-logg.md)).
 - **Én bruker per maskin.** Databasen har ikke passord (se [Nøkler og hemmeligheter](#nøkler-og-hemmeligheter)).
 
 ## Medlemmer

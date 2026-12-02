@@ -146,7 +146,17 @@ Headless Chrome 120.0.6099.234 (old headless mode; the new mode crashes in the s
 Radio groups on Innstillinger: no error summary (a browser never sends a refused radio value); recorded as not built.
 
 
+### Manual tests (2026-12-02, user)
+
+Safari 18.6 on macOS 15.6.1 (versions read from the system, unchanged), VoiceOver, the responsive view and the real iPhone 13 (iOS 27.0.1 from 2026-12-01, not rechecked). Passed: search with 3, 1 and no match and an empty field (A2); FR-25 at 1366 × 768 and the chart with its table (A3); the switch with Tab and Space, and focus on the confirmation after a save (A4); Innstillinger with a method change, the status of the fields, 150 % refused and focus on the field (A5); VoiceOver reads the confirmation after a save and after the switch (B6), the switch's name, description and state (B7, with the defect below), the result of the search once after typing (B8), the invalid value and its range (B9), and identifies the chart and reads its table (B10); five responsive sizes without a lasting layout problem (C); the iPhone 13: login, search, overview, 10012, 10025, 10040, switch, confirmation, focus ring, decimal keyboard without visible zoom, the chart scrolling in its frame and opening at the newest weeks (D); states: 10040 no forecast and «Lav», 10025 with unusual weeks left out (41,0 → 21,3), 10004 level shift, failed login and not found (E).
+
+Defects: **B7** VoiceOver said «Uvanlige uker» twice (name and the start of the description): fixed in `87905e2` (the description is the action and the scope). **A4** Shift+Tab from the confirmation goes to the list («Isskrape») and the page scrolls up: the measured behaviour from the build; a known trade-off (the Design Notes sentence below is wrong and is left as it stands). Not verified: the first Tab to the skip link in Safari (A1), whether the confirmation's focus ring was seen, VoiceOver on the automatic reading of the method status and the whole error message (B9), the warning list as a list and the full reading order (B10), the cause of a temporary sideways shift at 320 px, VoiceOver on the iPhone, and the Safari and iOS versions of the iPhone. SM-10 is not run.
+
+Decisions made in the main session: «Last product reviewed» is UX-DR23 (Should, FR-29, Story 6.2) and not a gap while FR-29 is not built; the finish review's scroll-hint finding is not fixed (the user's decision); the gridlines are an accepted contrast exception and the triangles' overlap is recorded; DESIGN.md changed on the user's approval of the axis colour (`e6f5177`).
+
 ## Spec Change Log
+
+- 2026-12-02, triggered by the user's VoiceOver test (B7): approach (b) of the frozen block says the state sentence, the action and the scope stay as the switch's description, and VoiceOver then says the name twice. Amended outside the frozen block: the description is the action and the scope only and the state sentence stays visible; commit `87905e2`. Known-bad state avoided: the name repeated by its description. KEEP: the static name «Uvanlige uker» and the native checked state. Recorded as a deviation from the frozen text with the user's report as the reason; the frozen block is not edited.
 
 ## Review Triage Log
 
