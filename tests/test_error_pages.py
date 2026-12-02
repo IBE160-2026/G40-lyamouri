@@ -19,7 +19,7 @@ from django.core.exceptions import PermissionDenied
 from django.db import InterfaceError, OperationalError
 from django.test import Client
 from django.urls import path
-from pytest_django.asserts import assertContains, assertNotContains
+from pytest_django.asserts import assertContains, assertNotContains, assertTemplateUsed
 
 from prognose.urls import urlpatterns as app_urlpatterns
 from web.models import Company
@@ -208,6 +208,34 @@ def test_the_expired_form_page_sends_the_reader_to_the_overview_not_to_a_reload(
         response, LINK.format("Til produktoversikten"), html=True, status_code=403
     )
     assertNotContains(response, "Last siden på nytt", status_code=403)
+
+
+@pytest.mark.django_db
+def test_the_expired_form_page_leads_to_the_login_page_when_the_reader_is_logged_out():
+    """AD-12, NFR-10, UX-DR13, UX-DR41, FR-1 (Story 4.2, I/O row «Expired form, logged out»):
+    the 403 page has the link «Til produktoversikten», and a reader who has been logged out
+    since (the session ended, or «Logg ut» in another tab) and follows it ends on the login
+    page, not on a page with data. A POST that arrives with no login at all is sent to the
+    login page before the security check, so it never gets the 403 page (Story 1.8); the
+    page is made while the reader is still logged in."""
+    client = Client(enforce_csrf_checks=True)
+    client.force_login(Company.objects.create_user("1", "x", name="Bedrift"))
+
+    response = client.post("/logg-ut/")
+
+    assert_error_page(response, 403, "Expired form")
+    assertContains(
+        response, LINK.format("Til produktoversikten"), html=True, status_code=403
+    )
+    link = re.search(
+        r'<a class="standalone-link" href="([^"]+)">', response.content.decode()
+    )[1]
+    client.logout()
+    followed = client.get(link, follow=True)
+    assert followed.status_code == 200
+    assert followed.redirect_chain, "the overview sends a visitor without a login away"
+    assertTemplateUsed(followed, "web/login.html")
+    assertNotContains(followed, "Bedrift")
 
 
 def test_other_403_shows_the_server_error_page():
