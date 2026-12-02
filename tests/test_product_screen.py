@@ -1207,3 +1207,42 @@ def test_the_chart_is_built_from_each_companys_own_product(two_companies):
     assert name_a != name_b
     assert name_a in page_a and name_b not in page_a
     assert name_b in page_b and name_a not in page_b
+
+
+def right_edge_labels(html):
+    """(class, text) of every text of the chart at its right edge, from the rendered HTML."""
+    plot = chart_html(html).split("</svg>")[0]
+    width = float(re.search(r'viewBox="0 0 ([\d.]+) ', plot)[1])
+    return [
+        (css, text)
+        for css, x, text in re.findall(
+            r'<text class="(c-label[^"]*)" x="([\d.]+)"[^>]*>([^<]+)</text>', plot
+        )
+        if float(x) == width - chart.RIGHT_TICK_GAP
+    ]
+
+
+def test_the_halo_of_the_labels_at_the_right_edge_follows_the_ground_they_stand_on(
+    seed_pages, db
+):
+    """NFR-11, UX-DR26 (BMAD Code Review of Story 4.2: EC-1, EC-7, BH-10): the value labels at
+    the right edge have the tinted halo (`c-label-area`) only where the forecast area reaches
+    them: a long history with a forecast, yes; a short history with a forecast, whose chart
+    keeps the minimum width so the area ends before the edge, and a product without a
+    forecast, no. «Enheter per uke» at the right edge is above the area and never has it."""
+    long = right_edge_labels(seed_pages("A", "10012"))
+    without = right_edge_labels(seed_pages("A", "10040"))
+    company = Company.objects.create(customer_number="9500", name="Kort")
+    add_product(company, "50001", [10, 12, 11])
+    client = Client()
+    client.force_login(company)
+    short_page = client.get("/produkter/50001/").content.decode()
+    short = right_edge_labels(short_page)
+
+    short_chart = chart_html(short_page).split("</svg>")[0]
+    assert 'class="c-area"' in short_chart, "the short history has a forecast"
+    for labels, on_area in ((long, True), (short, False), (without, False)):
+        values = [css for css, text in labels if text != "Enheter per uke"]
+        assert len(values) >= 4
+        assert set(values) == {"c-label c-label-area" if on_area else "c-label"}
+        assert [css for css, text in labels if text == "Enheter per uke"] == ["c-label"]

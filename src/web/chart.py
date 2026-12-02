@@ -164,6 +164,17 @@ class ChartGeometry:
     recent_x: float | None
     forecast: ForecastGeometry | None
 
+    @property
+    def edge_labels_on_area(self):
+        """Whether the value labels at the right edge stand on the tint of the forecast area
+        (so their halo is the tint) and not on the panel: only with a forecast, and only when
+        the area reaches the labels. A short history keeps the minimum width, so the area
+        ends before the edge and the labels stand on white. «Enheter per uke» at the right
+        edge is above the area and always stands on white."""
+        return self.forecast is not None and (
+            self.right_tick_x <= self.forecast.area_right
+        )
+
 
 def coordinate(value):
     """A position as an attribute value: «12.5», never «12,5»."""

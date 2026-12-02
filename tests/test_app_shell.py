@@ -1089,16 +1089,6 @@ def test_the_texts_of_the_chart_have_a_halo_in_the_colour_they_stand_on():
         assert halo["paint-order"] == "stroke"
         assert halo["stroke"] == ground
         assert halo["stroke-width"] == "3px"
-    template = (REPO_ROOT / "src/web/templates/web/_chart.html").read_text(
-        encoding="utf-8"
-    )
-    # Both texts at the right edge stand on the tint when there is a forecast.
-    assert (
-        template.count(
-            'c-label{% if region %} c-label-area{% endif %}" x="{{ chart.right_tick_x'
-        )
-        == 2
-    )
 
 
 def contrast(foreground, background):
