@@ -80,3 +80,20 @@ Følge lærerens opprinnelige krav om å forklare hvorfor produktet har merket �
 - Etter runden: `done`, PR med BMAD Review-kommentar, grønn CI, separat flettegodkjenning, sesjonseksport og avslutning. Testserveren og `prognose_s42` står til kontrollene er ferdige.
 - Dokumenterte begrensninger for story 4.4 og refleksjonsrapportens veiledning (del 2) er uendret åpne.
 
+## 2026-12-03 kl. 19:30 — Mounia-03 (fortsettelse 3)
+
+### Oppgave
+Føre den siste manuelle kontrollen, godkjenningen av SM-10 og at de valgfrie retestene ikke gjøres, gjøre endelig krav- og avvikskontroll, rydde testmiljøet og fortsette avslutningen av story 4.2 etter BMAD. Be om godkjenning før push, PR og fletting.
+
+### Plan
+- Føre resultatene, kontrollere kravene en siste gang, stoppe serveren og slette testdatabasen, sette spesifikasjonen til `done` før flettingen og be om godkjenning av push og PR.
+
+### Resultat
+- 320 px i Safari: midlertidig bevegelse mot høyre som går tilbake av seg selv, også uten historikk; ingen vedvarende forskyvning; årsaken er ikke bekreftet (dokumentert begrensning). SM-10 er godkjent av brukeren som bestått etter den presiserte vurderingen; runde 2 hadde nye personer med egne ord uten å lese høyt; den opprinnelige, strengere vurderingen er beholdt (2 av 4). Valgfrie retester er ikke gjort og står som uverifisert.
+- Endelig krav- og avvikskontroll står i QA-loggen. Testserveren er stoppet og `prognose_s42` slettet; arbeidsdatabasen er urørt (62 produkter). Spesifikasjonen er `done`; sprintstatusen står på `review` til etter flettingen. Ingen kode er endret etter `22328f0`. Ingen push og ingen PR ennå.
+
+### Åpne punkter
+- Brukerens godkjenning av push og PR (og senere fletting etter grønn CI).
+- Valgfrie uverifiserte punkter og dokumentert begrensning for story 4.4 (blant annet den elastiske bevegelsen ved 320 px, Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden «gyldige uker»); refleksjonsrapportens veiledning (del 2).
+- Etter flettingen: CI på `main`, status og logger, maskert sesjonseksport og avslutningsdokumentasjon samlet, sprintstatus `done`, opprydding av grener, og avslutnings-PR med godkjenning.
+
