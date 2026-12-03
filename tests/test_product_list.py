@@ -344,9 +344,9 @@ def test_the_trust_panel_keeps_the_reason_that_the_card_leaves_out():
     still the catalogue's, so only the list leaves it out."""
     result = core.forecast_product([Week(10, False)] * 2, 0, ForecastSettings())
 
-    assert (
-        trust_words.confidence_reason(result)
-        == "Lav: ingen prognose, færre enn 3 gyldige uker."
+    assert trust_words.confidence_reason(result) == (
+        "Lav: ingen prognose, fordi produktet har for få gyldige salgsuker "
+        f"({len(result.valid_weeks)} av minst {core.MINIMUM_VALID_WEEKS})."
     )
     assert trust_words.card_reason(result) is None
 
@@ -491,3 +491,19 @@ def test_the_label_and_the_reason_are_separated_in_the_text_of_a_card(page_a):
     assert "Middels Nytt nivå de siste 12 ukene" in " ".join(
         re.sub(r"<[^>]+>", "", inner).split()
     )
+
+
+def test_a_compact_row_keeps_each_fact_on_one_line():
+    """FR-24, NFR-6, UX-DR7, UX-DR17 (finish review of Story 4.2, finding 5): the facts of a
+    row in «Øvrige produkter» are four spans that do not wrap inside themselves, so the line
+    breaks between facts and «Ukeprognose uke 1: 9,3» never splits at a narrow width; the
+    text of the row is as before."""
+    from test_app_shell import rule
+
+    assert rule(".prow .fact") == {"white-space": "nowrap"}
+    template = (
+        Path(__file__).resolve().parents[1] / "src/web/templates/web/_product_list.html"
+    ).read_text(encoding="utf-8")
+    facts = re.search(r'<span class="facts">(.*?)</span></span>', template)[1]
+    assert facts.count('<span class="fact">') == 4
+    assert "Ukeprognose uke 1: {{" in facts

@@ -232,12 +232,13 @@ def test_header_is_navy_and_wraps_instead_of_being_cut_off():
 
 def test_touch_screens_get_44_pixel_targets_and_16_pixel_fields():
     """NFR-6, UX-DR7, UX-DR14: on a touch screen, buttons, fields, selects, text
-    areas, the unusual-weeks switch (Story 3.3), stand-alone links, the links of the product list and the links of the app header are at least
-    44 × 44 px, and fields use 16 px text."""
+    areas, the unusual-weeks switch (Story 3.3), stand-alone links, the links of the product
+    list, the links of the app header and the summary of the table below the chart (Story
+    4.2, measured at 37 px) are at least 44 × 44 px, and fields use 16 px text."""
     targets = (
         'button, input:not([type="radio"], [type="checkbox"]), select, textarea, '
         ".standalone-link, .button-secondary, .choice, .switch, .pcard, .prow, "
-        ".header-nav a"
+        ".header-nav a, summary"
     )
 
     assert rule(targets, TOUCH) == {"min-width": "44px", "min-height": "44px"}
@@ -359,8 +360,9 @@ def test_the_group_headings_are_flush_below_the_search_and_set_apart_only_betwee
 def test_touch_screens_hide_the_keyboard_hint_and_give_the_new_links_44_pixel_targets():
     """NFR-6, UX-DR7, UX-DR36 (Story 2.11): a touch screen has no keyboard to use the hint
     with, so it is hidden; the previous and next links, the link of no match, the link of
-    step 2 and the button of the review are at least 44 × 44 px."""
-    targets = ".neighbours a, .no-match a, .path a, .start-link"
+    step 2, the button of the review and the skip link (Story 4.2, measured at 38,5 px) are
+    at least 44 × 44 px."""
+    targets = ".neighbours a, .no-match a, .path a, .start-link, .skip-link"
 
     assert rule(".keys", TOUCH) == {"display": "none"}
     assert rule(targets, TOUCH) == {
@@ -696,13 +698,34 @@ function build(options) {
       members.filter((member) => !(selector.includes(":not([hidden])") && member.hidden)),
   });
   const groups = [group(links.slice(0, 2)), group(links.slice(2))];
+  // The region holds what the server put in it: nothing, the message for no match, or the
+  // count of matches (statusPrefilled "none" or "count:3"). A written fragment is what a
+  // template's clone is: the match count's is a fragment whose first element is the sentence.
+  const element = (attributes, text) => ({
+    sentence: text,
+    textContent: text,
+    getAttribute: (name) => (name in attributes ? attributes[name] : null),
+    setAttribute(name, value) { attributes[name] = value; },
+  });
+  const prefilled = options.statusPrefilled;
   const status = {
-    // A page that the server filtered to nothing has already put the message in the region.
-    firstElementChild: options.statusPrefilled ? { sentence: "Ingen produkter passer søket." } : null,
+    firstElementChild:
+      prefilled === "none" || prefilled === true
+        ? element({}, "Ingen produkter passer søket.")
+        : prefilled
+          ? element({ "data-count": prefilled.split(":")[1] }, "tre")
+          : null,
     writes: 0,
-    replaceChildren(node) { this.firstElementChild = node || null; this.writes += 1; },
+    replaceChildren(node) {
+      this.firstElementChild = node ? node.firstElementChild || node : null;
+      this.writes += 1;
+    },
   };
-  const template = { content: { cloneNode: () => ({ sentence: "Ingen produkter passer søket." }) } };
+  const template = { content: { cloneNode: () => element({}, "Ingen produkter passer søket.") } };
+  const matchTemplate = {
+    dataset: { singular: "1 produkt passer søket.", plural: "{count} produkter passer søket." },
+    content: { cloneNode: () => ({ firstElementChild: element({}, "") }) },
+  };
   const listeners = {};
   const windowListeners = {};
   const field = {
@@ -714,7 +737,11 @@ function build(options) {
     scrollTop: 0,
     querySelectorAll: (selector) => (selector === ".group" ? groups : links),
     querySelector: (selector) =>
-      ({ "[data-search-status]": status, "template[data-no-match]": template })[selector] || null,
+      ({
+        "[data-search-status]": status,
+        "template[data-no-match]": template,
+        "template[data-match-count]": matchTemplate,
+      })[selector] || null,
     addEventListener: (name, fn) => { listeners["list:" + name] = fn; },
   };
   document.querySelector = (selector) =>
@@ -749,7 +776,8 @@ function build(options) {
 const state = (page) => ({
   links: page.links.map((l) => l.hidden),
   groups: page.groups.map((g) => g.hidden),
-  noMatch: page.status.firstElementChild !== null,
+  noMatch: page.status.firstElementChild !== null && page.status.firstElementChild.getAttribute("data-count") === null,
+  said: page.status.firstElementChild === null ? "" : page.status.firstElementChild.textContent,
   statusNeverHidden: page.status.hidden === undefined,
 });
 
@@ -763,6 +791,9 @@ page.type("  hammer "); out.trimmed = state(page);
 page.type("h100"); out.numberCase = state(page);
 page.type("zzz"); out.none = state(page);
 page.type(""); out.cleared = state(page);
+page.type("100"); out.several = state(page);
+page.type("s"); out.two = state(page);
+page.type("   "); out.blanks = state(page);
 
 // A page that the server filtered (the other products are in the page, hidden): the text can
 // be changed to bring back products the search had hidden.
@@ -775,6 +806,14 @@ out.serverNoMatch = state(page);
 out.writesAtLoad = page.status.writes;
 page.type("isskr"); out.serverNoMatchThenMatch = state(page);
 page.type("zzzz"); page.type("zzzzz"); out.writes = page.status.writes;
+
+// A page that the server filtered with three matches has already said so, so the script
+// writes nothing at load, nothing for the same count again, and the new count when it changes.
+page = build({ field: "100", statusPrefilled: "count:3" });
+out.serverCount = state(page);
+out.serverCountWritesAtLoad = page.status.writes;
+page.type("100"); page.type("100 "); out.serverCountSame = page.status.writes;
+page.type("s"); out.serverCountChanged = [page.status.writes, page.status.firstElementChild.textContent];
 
 page = build({});
 page.document.activeElement = page.field;
@@ -836,15 +875,26 @@ def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll
         "links": [False] * 3,
         "groups": [False] * 2,
         "noMatch": False,
+        "said": "",
         "statusNeverHidden": True,
     }
     assert seen["start"] == everything
+    # With matches the status region says how many products match (Story 4.2, NFR-11): the
+    # singular and the plural come from the server's templates, with the number in the plural.
     assert seen["name"] == {
         "links": [False, True, True],
         "groups": [False, True],
         "noMatch": False,
+        "said": "1 produkt passer søket.",
         "statusNeverHidden": True,
     }
+    assert seen["several"]["said"] == "3 produkter passer søket."
+    assert seen["two"]["said"] == "2 produkter passer søket."
+    assert seen["blanks"] == everything
+    assert seen["serverCount"]["said"] == "tre"
+    assert seen["serverCountWritesAtLoad"] == 0
+    assert seen["serverCountSame"] == 0
+    assert seen["serverCountChanged"] == [1, "2 produkter passer søket."]
     assert seen["upperCase"]["links"] == [True, False, True]
     assert seen["number"]["links"] == [True, False, True]
     assert seen["trimmed"]["links"] == [True, True, False]
@@ -856,6 +906,7 @@ def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll
         "links": [True] * 3,
         "groups": [True, True],
         "noMatch": True,
+        "said": "Ingen produkter passer søket.",
         "statusNeverHidden": True,
     }
     assert seen["cleared"] == everything
@@ -966,3 +1017,105 @@ def test_the_script_hides_the_button_and_sends_the_switch_when_it_is_toggled():
     assert seen["noButton"] == [False, False]
     assert seen["noBox"] == [False, False]
     assert seen["noForm"] == [False, False]
+
+
+# Runs the real app.js against a minimal document that has a confirmation or not.
+CONFIRMATION_DRIVER = """
+const vm = require("vm");
+const fs = require("fs");
+const source = fs.readFileSync(process.argv[1], "utf8");
+
+function run(hasConfirmation) {
+  const calls = [];
+  const confirmation = {
+    setAttribute: (name, value) => calls.push(["set", name, value]),
+    focus: () => calls.push(["focus"]),
+  };
+  const document = {
+    querySelectorAll: () => [],
+    querySelector: (selector) => (selector === ".confirmation" && hasConfirmation ? confirmation : null),
+  };
+  vm.runInNewContext(source, { window: { addEventListener() {}, location: { reload() {} } }, document });
+  return calls;
+}
+console.log(JSON.stringify({ shown: run(true), none: run(false) }));
+"""
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"),
+    reason="node is not installed (a CI run fails instead of skipping)",
+)
+def test_the_script_moves_focus_to_the_confirmation_and_only_then():
+    """NFR-11, FR-21, UX-DR37, WCAG 2.2 SC 2.4.3 and 4.1.3 (Story 4.2): a page with the
+    confirmation gets it focusable by script (tabindex -1, never a tab stop) and focused,
+    once and in that order; a page without it, such as a reload that shows it no more, is
+    left alone."""
+    result = subprocess.run(
+        ["node", "-e", CONFIRMATION_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["shown"] == [["set", "tabindex", "-1"], ["focus"]]
+    assert seen["none"] == []
+
+
+def test_the_confirmation_is_not_focusable_without_the_script():
+    """NFR-11, AD-11 (Story 4.2): the markup of the confirmation has no tabindex, so without
+    the script nothing moves and it is not a tab stop; the script is what makes it focusable
+    (the ring is drawn by a rule of its own)."""
+    template = REPO_ROOT / "src/web/templates/web/_confirmation.html"
+
+    assert "tabindex" not in template.read_text(encoding="utf-8")
+    assert rule(".confirmation:focus") == {
+        "outline": "3px solid var(--color-blue)",
+        "outline-offset": "2px",
+    }
+
+
+def test_the_texts_of_the_chart_have_a_halo_in_the_colour_they_stand_on():
+    """NFR-11, NFR-7, UX-DR26 (finish review of Story 4.2): a gridline, the baseline or the
+    sales line must not run through a label, so every chart text is painted over a halo of
+    the ground (the panel, or the tint of the forecast area for the labels at the right edge
+    and the captions), and the halo is painted under the glyph, which keeps its size."""
+    for selector, ground in (
+        (".c-label, .c-flabel, .c-value", "var(--color-surface)"),
+        (".c-label-area, .c-region, .c-cap", "var(--color-turquoise-tint)"),
+    ):
+        halo = rule(selector)
+        assert halo["paint-order"] == "stroke"
+        assert halo["stroke"] == ground
+        assert halo["stroke-width"] == "3px"
+
+
+def contrast(foreground, background):
+    """The WCAG 2.2 contrast ratio of two #RRGGBB colours."""
+
+    def luminance(color):
+        channels = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (
+            value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+            for value in channels
+        )
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    light, dark = sorted((luminance(foreground), luminance(background)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
+def test_the_baseline_and_the_line_of_the_recent_period_meet_3_to_1_on_the_panel():
+    """NFR-11, UX-DR26, WCAG 2.2 SC 1.4.11 (finish review of Story 4.2): the axis colour was
+    #9AABBD at 2.35:1; it is the field colour now, at least 3:1 on the white panel, and both
+    the baseline and the dashed line «Siste 12 uker» are drawn in it. The gridlines stay in
+    the border colour, an accepted exception that DESIGN.md states."""
+    colors = design_tokens()["colors"]
+
+    assert colors["axis"] == colors["field"] == "#738699"
+    assert contrast(colors["axis"], colors["surface"]) >= 3
+    assert rule(".c-base")["stroke"] == "var(--color-axis)"
+    assert rule(".c-recent")["stroke"] == "var(--color-axis)"
+    assert rule(".c-grid")["stroke"] == "var(--color-border)"
+    assert contrast(colors["border"], colors["surface"]) < 3

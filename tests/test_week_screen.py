@@ -18,7 +18,7 @@ from django.test.utils import CaptureQueriesContext
 from test_company_data import add_product
 from test_product_list import groups_of, page, plain
 
-from explanation import week
+from explanation import product_list, week
 from web import company_data
 from web.models import Company
 from web.search import MAX_LENGTH
@@ -116,7 +116,7 @@ def test_the_overview_has_denne_uken_with_the_mockups_title_line_and_steps(seede
     assert plain(re.search(r'<p class="lead">(.*?)</p>', html)[1]) == plain(
         re.search(r'<p class="lead">(.*?)</p>', mockup)[1]
     )
-    path = week_part(html).split('<ol class="path">')[1].split("</ol>")[0]
+    path = week_part(html).split('<ol class="path" role="list">')[1].split("</ol>")[0]
     steps = re.findall(
         r"<li( class=\"now\" aria-current=\"step\")?>(.*?)</li>", path, re.DOTALL
     )
@@ -525,24 +525,116 @@ def test_a_search_without_a_match_says_so_and_links_to_all_products(seeded_a, pa
     assert '<h1 id="t-week">Denne uken</h1>' in html
 
 
-def test_the_status_region_is_always_in_the_page_never_hidden_and_empty_when_something_matches(
+def test_the_status_region_is_always_in_the_page_never_hidden_and_empty_when_nothing_is_searched(
     seeded_a,
 ):
     """UX-DR19, UX-DR44, WCAG 4.1.3 (code review): the region of the message stays in the
     page and is never `hidden`, because a hidden live region may not be announced when it
-    returns; it is empty while something matches or nothing is searched, and a template
-    holds the sentence and the link for the script, which has no wording of its own."""
+    returns; it is empty while nothing is searched, and a template holds the sentence and
+    the link for the script, which has no wording of its own. Story 4.2 adds the count of
+    matches, which stands in the same region while a search has a match."""
     company, everything = seeded_a
 
     for html in (everything, page(company, "/produkter/?sok=iss")):
-        assert (
-            '<div class="search-status" role="status" data-search-status></div>' in html
-        )
         assert "hidden" not in re.search(r"<div class=\"search-status\"[^>]*>", html)[0]
         assert (
             '<template data-no-match><p class="no-match">Ingen produkter passer søket. '
             '<a href="/produkter/">Vis alle produkter</a></p></template>' in html
         )
+    assert (
+        '<div class="search-status" role="status" data-search-status></div>'
+        in everything
+    )
+
+
+def matching(company, text):
+    """The products of the company whose number or name contains the text, by the rule of
+    the specification and not by the code under test: without regard to case."""
+    return [
+        product
+        for product in company_data.load_company_data(company).product_list
+        if text.casefold() in product.product_number.casefold()
+        or text.casefold() in product.name.casefold()
+    ]
+
+
+def status_region(html):
+    """The inner HTML of the status region of the search."""
+    return re.search(
+        r'<div class="search-status" role="status" data-search-status>(.*?)</div>', html
+    )[1]
+
+
+def test_a_search_with_matches_says_how_many_products_match_in_the_status_region(
+    seeded_a,
+):
+    """FR-24, UX-DR19, NFR-11, WCAG 4.1.3 (Story 4.2): while the search holds text and
+    some products match, the status region says «[3] produkter passer søket.», with the
+    number of the products that match, and the server renders it for `?sok=`."""
+    company, _ = seeded_a
+    expected = len(matching(company, "str"))
+    assert expected == 3
+
+    html = page(company, "/produkter/?sok=str")
+
+    assert status_region(html) == (
+        f'<p class="match-count" data-count="{expected}">'
+        f"{expected} produkter passer søket.</p>"
+    )
+    assert expected == len(re.findall(r'<a class="p(?:card|row)[^>]*>', html)) - len(
+        re.findall(r'<a class="p(?:card|row)[^>]*hidden', html)
+    )
+
+
+def test_a_search_with_one_match_uses_the_singular(seeded_a):
+    """FR-24, UX-DR19, NFR-11 (Story 4.2): «1 produkt passer søket.» for one match."""
+    company, _ = seeded_a
+    assert len(matching(company, "10012")) == 1
+
+    html = page(company, "/produkter/?sok=10012")
+
+    assert status_region(html) == (
+        '<p class="match-count" data-count="1">1 produkt passer søket.</p>'
+    )
+
+
+@pytest.mark.parametrize(
+    "path", ["/produkter/", "/produkter/?sok=%20%20", "/produkter/?sok="]
+)
+def test_an_empty_search_leaves_the_status_region_empty(seeded_a, path):
+    """UX-DR19 (Story 4.2): an empty search, and one of only blanks, says nothing."""
+    company, _ = seeded_a
+
+    assert status_region(page(company, path)) == ""
+
+
+def test_a_search_without_a_match_gives_no_count(seeded_a):
+    """UX-DR19 (Story 4.2): with no match the region holds the no-match sentence and its
+    link, and no count."""
+    company, _ = seeded_a
+
+    html = status_region(page(company, "/produkter/?sok=zzzz"))
+
+    assert "Ingen produkter passer søket." in html
+    assert "passer søket" in html and "match-count" not in html
+
+
+def test_the_script_gets_the_sentences_of_the_count_from_the_server(seeded_a):
+    """AD-4, UX-DR19 (Story 4.2): the template for the script holds the singular as it
+    stands and the plural as a pattern with one token; the script holds no wording of its
+    own and the same token as the server."""
+    _, everything = seeded_a
+    script = app_js()
+
+    assert (
+        '<template data-match-count data-singular="1 produkt passer søket." '
+        'data-plural="{count} produkter passer søket."><p class="match-count"></p>'
+        "</template>" in everything
+    )
+    assert f'COUNT_TOKEN = "{product_list.COUNT_TOKEN}"' in script
+    assert "passer søket" not in script
+    assert product_list.match_count(3) == "3 produkter passer søket."
+    assert product_list.match_count(1) == "1 produkt passer søket."
 
 
 def test_a_search_keeps_every_product_in_the_page_and_hides_the_ones_that_do_not_match(
@@ -709,7 +801,12 @@ def test_a_visitor_without_a_login_goes_to_the_login_page_from_the_search(client
 
 
 # The hooks of Innstillinger, which the overview and the product screen do not have.
-SETTINGS_HOOKS = {"data-settings-form", "data-method-choice", "data-used-by"}
+SETTINGS_HOOKS = {
+    "data-settings-form",
+    "data-method-choice",
+    "data-used-by",
+    "data-method-status",
+}
 # The hooks of the unusual-weeks switch, which only the product screen has (Story 3.3).
 SWITCH_HOOKS = {"data-unusual-switch", "data-switch-box", "data-switch-save"}
 

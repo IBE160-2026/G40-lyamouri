@@ -12,7 +12,7 @@
   --color-muted: #4A5B6E;
   --color-border: #D4DEE8;
   --color-field: #738699;
-  --color-axis: #9AABBD;
+  --color-axis: #738699;
   --color-header: #0E2236;
   --color-on-header: #FFFFFF;
   --color-header-meta: #BFCDDB;
@@ -369,6 +369,13 @@ input[type="search"] {
   color: var(--color-blue-ink);
 }
 
+/* app.js moves focus to the confirmation after a saved change (NFR-11, WCAG 2.2 SC 2.4.3), so
+   the ring is shown whatever the browser decides about focus set by a script. */
+.confirmation:focus {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
 .confirmation p,
 .confirmation ul {
   margin: 0;
@@ -393,6 +400,19 @@ input[type="search"] {
   max-width: 880px;
   margin: 0 auto;
   padding: var(--space-2) var(--space-4) var(--space-8);
+}
+
+/* Text for a screen reader only: a status region that repeats what the page already shows
+   (the fields that a change of method switches on Innstillinger). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* The skip link «Gå til produktet» is the first focusable element and shows when it has focus (UX-DR44). */
@@ -736,6 +756,14 @@ input[type="search"] {
   margin: 0 var(--space-1) var(--space-3);
 }
 
+/* How many products match a search (UX-DR19): a short line under the field, in the status region. */
+.match-count {
+  margin: 0 var(--space-1) var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+}
+
 .keys {
   margin: var(--space-4) var(--space-1) 0;
   color: var(--color-muted);
@@ -912,6 +940,12 @@ kbd {
 .prow .facts {
   color: var(--color-muted);
   font-size: var(--font-meta-size);
+}
+
+/* A line of facts in a compact row breaks between the facts, never inside one: «Ukeprognose
+   uke 1: 9,3» stays on one line (finish review of Story 4.2, DESIGN.md). */
+.prow .fact {
+  white-space: nowrap;
 }
 
 .qty {
@@ -1229,6 +1263,10 @@ kbd {
 .c-flabel,
 .c-value {
   font-size: var(--font-chart-label-size);
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .c-label {
@@ -1250,12 +1288,26 @@ kbd {
   font-size: var(--font-chart-caption-size);
 }
 
+/* A halo in the colour of the ground keeps a gridline, the baseline or the sales line from
+   running through a text (finish review of Story 4.2, NFR-11). The labels, the week labels
+   and the units are haloed in the colour of the panel (in the rule above); the labels at the
+   right edge and the captions stand on the tint of the forecast area. The halo is painted
+   first, so the glyph keeps its size. */
+.c-label-area,
+.c-region,
+.c-cap {
+  paint-order: stroke;
+  stroke: var(--color-turquoise-tint);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
 .c-cap-normal {
   font-weight: var(--font-subsection-title-weight);
 }
 
 .c-recent {
-  stroke: var(--color-border);
+  stroke: var(--color-axis);
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }
@@ -1680,7 +1732,8 @@ kbd {
   .switch,
   .pcard,
   .prow,
-  .header-nav a {
+  .header-nav a,
+  summary {
     min-width: 44px;
     min-height: 44px;
   }
@@ -1697,12 +1750,15 @@ kbd {
     justify-content: center;
   }
 
-  /* The links that Story 2.11 adds, and the keyboard hint, which has no keyboard to
-     serve here (UX-DR36). */
+  /* The links that Story 2.11 adds, the skip link (Story 4.2: 38.5 px high when measured in
+     headless Chrome), and the keyboard hint, which has no keyboard to serve here (UX-DR36).
+     The summary of the table below the chart was 37 px high in the same measurement and is
+     in the list above. */
   .neighbours a,
   .no-match a,
   .path a,
-  .start-link {
+  .start-link,
+  .skip-link {
     display: inline-flex;
     align-items: center;
     min-width: 44px;

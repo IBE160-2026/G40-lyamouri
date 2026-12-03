@@ -746,6 +746,11 @@ const vm = require("vm");
 const fs = require("fs");
 const source = fs.readFileSync(process.argv[1], "utf8");
 
+const LABELS = {
+  window: { label: "Vindu", hint: "2–12 uker", note: "Ikke i bruk med eksponentiell glatting." },
+  smoothing_factor: { label: "Glattingsfaktor", hint: "0,1–0,9", note: "Ikke i bruk med glidende gjennomsnitt." },
+};
+
 function build(options) {
   const listeners = {};
   const choice = (value, checked) => ({
@@ -758,14 +763,20 @@ function build(options) {
   const field = (usedBy, name) => {
     const input = { disabled: usedBy !== options.method, dataset: { describedby: name + "-range" }, attributes: {},
       setAttribute(attribute, value) { this.attributes[attribute] = value; } };
-    const note = { hidden: usedBy === options.method, id: name + "-unused" };
+    const note = { hidden: usedBy === options.method, id: name + "-unused", textContent: LABELS[name].note };
+    const label = { textContent: LABELS[name].label };
+    const hint = { textContent: LABELS[name].hint };
     return { dataset: { usedBy }, input, note,
-      querySelector: (selector) => (selector === "input" ? input : selector === ".field-unused" ? note : null) };
+      querySelector: (selector) =>
+        ({ "input": input, "label": label, ".field-unused": note,
+           ".field-hint:not(.field-unused)": hint })[selector] || null };
   };
   const fields = [field("moving_average", "window"), field("exponential_smoothing", "smoothing_factor")];
+  const status = { textContent: "", writes: 0 };
   const form = {
     querySelectorAll: (selector) =>
       selector === "[data-method-choice]" ? choices : selector === "[data-used-by]" ? fields : [],
+    querySelector: (selector) => (selector === "[data-method-status]" && !options.noStatus ? status : null),
   };
   const document = {
     querySelectorAll: () => [],
@@ -790,7 +801,7 @@ function build(options) {
     noteHidden: f.note.hidden,
     describedby: f.input.attributes["aria-describedby"],
   }));
-  return { choose, restore, state };
+  return { choose, restore, state, status };
 }
 
 const out = {};
@@ -802,6 +813,13 @@ page = build({ method: "exponential_smoothing" });
 out.startExponential = page.state();
 page = build({ method: "moving_average" });
 page.restore("exponential_smoothing"); out.restored = page.state();
+out.restoredStatus = page.status.textContent;
+page = build({ method: "moving_average" });
+out.statusAtLoad = page.status.textContent;
+page.choose("exponential_smoothing"); out.statusToExponential = page.status.textContent;
+page.choose("moving_average"); out.statusBack = page.status.textContent;
+page = build({ method: "moving_average", noStatus: true });
+page.choose("exponential_smoothing"); out.noStatusRegion = page.state();
 console.log(JSON.stringify(out));
 """
 
@@ -849,6 +867,18 @@ def test_the_script_enables_the_setting_the_chosen_method_uses_before_saving():
     assert seen["startExponential"] == exponential
     # A browser that restores the checked choice when the page is shown again, with no change event.
     assert seen["restored"] == exponential
+    # Story 4.2, NFR-11: the status region is empty at load and after a restore, and says
+    # which two fields a change of method switches, from the page's own labels, hints and
+    # notes; a page without the region still switches the fields.
+    assert seen["statusAtLoad"] == ""
+    assert seen["restoredStatus"] == ""
+    assert seen["statusToExponential"] == (
+        "Vindu: Ikke i bruk med eksponentiell glatting. Glattingsfaktor: 0,1–0,9."
+    )
+    assert seen["statusBack"] == (
+        "Vindu: 2–12 uker. Glattingsfaktor: Ikke i bruk med glidende gjennomsnitt."
+    )
+    assert seen["noStatusRegion"] == exponential
 
 
 @pytest.mark.parametrize("address", ["http://[", "https://x.example/", "//x.example/"])
@@ -928,6 +958,25 @@ def test_the_script_finds_what_it_needs_inside_each_method_field(company):
         assert f'data-describedby="{name}-range"' in block
         assert f'<p class="field-hint field-unused" id="{name}-unused"' in block
         assert block.count("<input") == 1
+        # Story 4.2: the label and the first hint that are not the note, which the script
+        # reads for the status region of a change of method.
+        assert re.search(rf'<label for="id_{name}">[^<]+</label>', block)
+        assert block.index(f'<p class="field-hint" id="{name}-range">') < block.index(
+            f'<p class="field-hint field-unused" id="{name}-unused"'
+        )
+
+
+def test_innstillinger_has_a_status_region_that_is_empty_when_the_page_loads(company):
+    """NFR-11, WCAG 2.2 SC 4.1.3 (Story 4.2): the region that the script fills when the
+    method changes is in the page from the start, with role="status", empty, out of sight
+    and not `hidden` (a hidden live region may not be announced), and the page holds no
+    wording for it."""
+    html = logged_in(company).get(URL).content.decode()
+
+    assert (
+        '<div class="visually-hidden" role="status" data-method-status></div>' in html
+    )
+    assert html.count("data-method-status") == 1
 
 
 def test_the_bar_and_the_header_on_the_settings_page_show_the_saved_settings(

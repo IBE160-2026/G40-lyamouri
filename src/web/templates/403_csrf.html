@@ -1,8 +1,7 @@
 {% extends "web/error.html" %}
-{# Expired form: a failed CSRF check (AD-12). Any other 403 gets 403.html. #}
+{# Expired form: a failed CSRF check (AD-12). A reload after a POST sends the old form again, so the page does not tell the reader to reload: it gives the link «Til produktoversikten» of the error panel (Story 4.2). Any other 403 gets 403.html. #}
 {% block title %}Skjemaet er utløpt – Prognose{% endblock %}
 {% block heading %}Skjemaet er utløpt{% endblock %}
 {% block text %}
-      <p>Last siden på nytt og prøv igjen.</p>
+      <p>Gå til produktoversikten og prøv igjen.</p>
 {% endblock %}
-{% block link %}{% endblock %}

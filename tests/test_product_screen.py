@@ -24,8 +24,9 @@ from test_company_data import add_product
 from test_error_pages import assert_error_page
 from test_explanation import catalogue_example
 
+from forecasting import forecast as core
 from forecasting import trust
-from web import chart, views
+from web import chart, company_data, views
 from web.models import Company, CompanySettings, Product
 
 TAGS_ONLY = re.compile(r"<[^>]+>")
@@ -227,8 +228,8 @@ def test_a_product_without_a_forecast_says_that_the_user_decides(seed_pages):
         (
             ["warning", "warning-data"],
             (
-                "Produktet har 2 gyldige uker. Prognose regner ut en prognose når "
-                "produktet har minst 3 gyldige uker."
+                "Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 for "
+                "å lage en prognose."
             ),
         )
     ]
@@ -894,7 +895,9 @@ def test_the_chart_panel_stands_between_the_decision_and_the_worksheet(seed_page
 
 def legend_words(markup):
     """The words of the legend, item by item."""
-    legend = re.search(r'<ul class="legend">(.*?)</ul>', markup, re.DOTALL)[1]
+    legend = re.search(
+        r'<ul class="legend"(?: role="list")?>(.*?)</ul>', markup, re.DOTALL
+    )[1]
     return [squash(item) for item in re.findall(r"<li>(.*?)</li>", legend, re.DOTALL)]
 
 
@@ -963,14 +966,14 @@ def test_the_value_axis_is_repeated_at_the_right_edge_of_the_picture(seed_pages)
     width = float(re.search(r'viewBox="0 0 ([\d.]+) ', plot)[1])
 
     ticks = re.findall(
-        r'<text class="c-label" x="([\d.]+)" y="[\d.]+" dy="4" text-anchor="end">(\d+)</text>',
+        r'<text class="c-label(?: c-label-area)?" x="([\d.]+)" y="[\d.]+" dy="4" text-anchor="end">(\d+)</text>',
         plot,
     )
     left = [text for x, text in ticks if float(x) == 46.0]
     right = [text for x, text in ticks if float(x) == width - chart.RIGHT_TICK_GAP]
     assert left == right == ["0", "10", "20", "30", "40"]
     units = re.findall(
-        r'<text class="c-label" x="([\d.]+)" y="18\.0"[^>]*>Enheter per uke</text>',
+        r'<text class="c-label(?: c-label-area)?" x="([\d.]+)" y="18\.0"[^>]*>Enheter per uke</text>',
         plot,
     )
     assert [float(x) for x in units] == [8.0, width - chart.RIGHT_TICK_GAP]
@@ -1049,7 +1052,9 @@ def test_a_product_without_a_forecast_shows_the_weeks_and_no_forecast_region(
 def test_the_legend_icons_keep_their_own_sizes(seed_pages):
     """UX-DR26: 14 px markers and 24 px for the lines and the band, fixed by attributes."""
     page = chart_html(seed_pages("A", "10012"))
-    legend = re.search(r'<ul class="legend">(.*?)</ul>', page, re.DOTALL)[1]
+    legend = re.search(
+        r'<ul class="legend"(?: role="list")?>(.*?)</ul>', page, re.DOTALL
+    )[1]
 
     assert re.findall(
         r'<svg class="legend-icon" width="(\d+)" height="(\d+)"', legend
@@ -1203,3 +1208,67 @@ def test_the_chart_is_built_from_each_companys_own_product(two_companies):
     assert name_a != name_b
     assert name_a in page_a and name_b not in page_a
     assert name_b in page_b and name_a not in page_b
+
+
+def right_edge_labels(html):
+    """(class, text) of every text of the chart at its right edge, from the rendered HTML."""
+    plot = chart_html(html).split("</svg>")[0]
+    width = float(re.search(r'viewBox="0 0 ([\d.]+) ', plot)[1])
+    return [
+        (css, text)
+        for css, x, text in re.findall(
+            r'<text class="(c-label[^"]*)" x="([\d.]+)"[^>]*>([^<]+)</text>', plot
+        )
+        if float(x) == width - chart.RIGHT_TICK_GAP
+    ]
+
+
+def test_the_halo_of_the_labels_at_the_right_edge_follows_the_ground_they_stand_on(
+    seed_pages, db
+):
+    """NFR-11, UX-DR26 (BMAD Code Review of Story 4.2: EC-1, EC-7, BH-10): the value labels at
+    the right edge have the tinted halo (`c-label-area`) only where the forecast area reaches
+    them: a long history with a forecast, yes; a short history with a forecast, whose chart
+    keeps the minimum width so the area ends before the edge, and a product without a
+    forecast, no. «Enheter per uke» at the right edge is above the area and never has it."""
+    long = right_edge_labels(seed_pages("A", "10012"))
+    without = right_edge_labels(seed_pages("A", "10040"))
+    company = Company.objects.create(customer_number="9500", name="Kort")
+    add_product(company, "50001", [10, 12, 11])
+    client = Client()
+    client.force_login(company)
+    short_page = client.get("/produkter/50001/").content.decode()
+    short = right_edge_labels(short_page)
+
+    short_chart = chart_html(short_page).split("</svg>")[0]
+    assert 'class="c-area"' in short_chart, "the short history has a forecast"
+    for labels, on_area in ((long, True), (short, False), (without, False)):
+        values = [css for css, text in labels if text != "Enheter per uke"]
+        assert len(values) >= 4
+        assert set(values) == {"c-label c-label-area" if on_area else "c-label"}
+        assert [css for css, text in labels if text == "Enheter per uke"] == ["c-label"]
+
+
+def test_the_trust_panel_of_a_product_with_two_valid_weeks_names_the_valid_sales_weeks(
+    seed_pages,
+):
+    """FR-19, FR-25, UX-DR24, UX-DR45, SM-10 (round 1, 2026-12-03): the trust panel of
+    Snøskuffe aluminium says why the label is «Lav»: no forecast, because the product has too
+    few valid sales weeks (its count of the minimum), and the warning row repeats the count;
+    the numbers are those of the core's result for the seed product."""
+    html = seed_pages("A", "10040")
+    panel = text_of(
+        html, r'<section class="panel" aria-labelledby="t-trust">(.*?)</section>'
+    )
+    result = company_data.load_company_data(
+        Company.objects.get(customer_number="1001")
+    ).results["10040"]
+    valid = len(result.valid_weeks)
+
+    assert valid < core.MINIMUM_VALID_WEEKS
+    assert (
+        "Lav: ingen prognose, fordi produktet har for få gyldige salgsuker "
+        f"({valid} av minst {core.MINIMUM_VALID_WEEKS})." in panel
+    )
+    assert f"Produktet har bare {valid} gyldige salgsuker." in panel
+    assert "færre enn 3 gyldige uker" not in panel

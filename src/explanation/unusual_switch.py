@@ -20,8 +20,14 @@ class SwitchTexts(NamedTuple):
     action: str
     scope: str
     save: str
+    name: str
 
 
+# The accessible name of the switch (NFR-11, WCAG 2.2 SC 4.1.2 and 2.5.3): the same in both
+# states and contained in the visible text, so it cannot contradict the checked state. The
+# action and the scope describe the switch. The state sentence is only shown: it begins with
+# the name, so as a description it made VoiceOver say «Uvanlige uker» twice.
+NAME = form.UNUSUAL_LABEL
 STATE_INCLUDED = f"{form.UNUSUAL_LABEL} tas med."
 ACTION_INCLUDED = "Slå av for å holde dem utenfor."
 STATE_EXCLUDED = f"{form.UNUSUAL_LABEL} holdes utenfor."
@@ -35,4 +41,4 @@ def switch_texts(included):
         state, action = STATE_INCLUDED, ACTION_INCLUDED
     else:
         state, action = STATE_EXCLUDED, ACTION_EXCLUDED
-    return SwitchTexts(state, action, settings_bar.SCOPE_NOTE, form.SAVE)
+    return SwitchTexts(state, action, settings_bar.SCOPE_NOTE, form.SAVE, NAME)

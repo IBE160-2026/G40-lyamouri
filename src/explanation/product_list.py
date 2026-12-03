@@ -27,6 +27,22 @@ def _products(count):
     return f"{display.whole_number(count)} {'produkt' if count == 1 else 'produkter'}"
 
 
+# FR-24, UX-DR19, NFR-11: what the status region of the search says while the search holds
+# text and at least one product matches. `app.js` holds no Norwegian text, so the server
+# gives it the plural as a pattern with this token, and the singular as it stands.
+COUNT_TOKEN = "{count}"
+MATCH_SINGULAR = "1 produkt passer søket."
+MATCH_PLURAL = f"{COUNT_TOKEN} produkter passer søket."
+
+
+def match_count(count):
+    """«3 produkter passer søket.» or «1 produkt passer søket.»: the number of products
+    that match a search."""
+    if count == 1:
+        return MATCH_SINGULAR
+    return MATCH_PLURAL.replace(COUNT_TOKEN, display.whole_number(count))
+
+
 def product_count(count):
     """The count beside the heading «Produktoversikt»: «30 produkter»."""
     return _products(count)

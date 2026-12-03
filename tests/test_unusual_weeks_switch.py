@@ -186,16 +186,31 @@ def test_without_the_script_the_button_lagre_is_there_and_not_hidden(company_a):
     assert ">Lagre<" in found["button"]
 
 
-def test_the_switch_names_itself_and_is_described_by_the_rest(company_a):
-    """NFR-11: the name of the switch is its state, and what switching does and the scope
-    sentence describe it; the track is decoration and is hidden from a screen reader."""
-    found = switch_of(read(logged_in(company_a), DEMO_URL))
+def test_the_switch_has_a_static_name_and_is_described_by_the_rest(company_a):
+    """NFR-11, WCAG 2.2 SC 4.1.2 and 2.5.3 (Story 4.2): the name of the switch is the static
+    label «Uvanlige uker», the same in both states and contained in the visible text, so it
+    cannot contradict the checked state; the state sentence, what switching does and the
+    scope sentence describe it; the track is decoration and is hidden from a screen reader."""
+    client = logged_in(company_a)
 
-    assert 'aria-labelledby="switch-state"' in found["box"]
-    assert 'aria-describedby="switch-action switch-scope"' in found["box"]
-    for name in ("switch-state", "switch-action", "switch-scope"):
-        assert f'id="{name}"' in found["form"]
-    assert re.search(r'<span class="switch-track" aria-hidden="true">', found["form"])
+    for included in (True, False):
+        set_settings(company_a, unusual_weeks_included=included)
+        found = switch_of(read(client, DEMO_URL))
+        texts = switch_texts.switch_texts(included)
+
+        assert 'aria-label="Uvanlige uker"' in found["box"]
+        assert "aria-labelledby" not in found["box"]
+        assert texts.name == form_texts.UNUSUAL_LABEL == "Uvanlige uker"
+        assert texts.name != texts.state
+        assert texts.name in found["text"]
+        assert 'aria-describedby="switch-action switch-scope"' in found["box"]
+        # The state sentence is shown, but not part of the description (it begins with the name).
+        assert "switch-state" not in found["box"]
+        for name in ("switch-state", "switch-action", "switch-scope"):
+            assert f'id="{name}"' in found["form"]
+        assert re.search(
+            r'<span class="switch-track" aria-hidden="true">', found["form"]
+        )
 
 
 def test_the_switch_is_also_there_for_a_product_without_sales_weeks(db):

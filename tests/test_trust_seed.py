@@ -86,7 +86,8 @@ def test_a_product_is_low_because_it_has_too_few_valid_weeks_for_the_sm_10_check
     assert result.confidence_label == trust.LAV
     assert result.confidence_condition == core.TOO_FEW_VALID_WEEKS
     assert words.confidence_reason(result).startswith(
-        "Lav: ingen prognose, færre enn 3 gyldige uker."
+        "Lav: ingen prognose, fordi produktet har for få gyldige salgsuker "
+        f"({len(result.valid_weeks)} av minst {core.MINIMUM_VALID_WEEKS})."
     )
     assert words.list_text(result) == "Ingen prognose: færre enn 3 gyldige uker"
 

@@ -3,7 +3,7 @@
 <div class="confirmation" role="status">
   <p>{{ confirmation.sentence }}</p>
   {% if confirmation.lines %}
-  <ul>
+  <ul role="list">
     {% for line in confirmation.lines %}<li>{{ line }}</li>
     {% endfor %}
   </ul>

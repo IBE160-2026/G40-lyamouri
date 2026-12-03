@@ -7,9 +7,10 @@
   <label for="sok">{{ search_texts.label }}</label>
   <input id="sok" type="search" name="sok" value="{{ search }}" maxlength="{{ search_max }}" placeholder="{{ search_texts.placeholder }}" autocomplete="off" data-product-search>
 </form>
-{# The message for no match (UX-DR19, WCAG 4.1.3): a status region that is always in the page and never hidden, so a screen reader announces what the script puts in it. The server fills it for a search without a match; the script copies the template into it and empties it. #}
-<div class="search-status" role="status" data-search-status>{% if no_match %}{% include "web/_no_match.html" %}{% endif %}</div>
+{# The message for no match (UX-DR19, WCAG 4.1.3): a status region that is always in the page and never hidden, so a screen reader announces what the script puts in it. The server fills it for a search without a match, and for a search with a match it says how many products match; the script copies a template into it, with the pattern of the sentence from the server, and empties it. #}
+<div class="search-status" role="status" data-search-status>{% if no_match %}{% include "web/_no_match.html" %}{% elif match_text %}{% include "web/_match_count.html" %}{% endif %}</div>
 <template data-no-match>{% include "web/_no_match.html" %}</template>
+<template data-match-count data-singular="{{ search_texts.match_singular }}" data-plural="{{ search_texts.match_plural }}"><p class="match-count"></p></template>
 {% endif %}
 {% for group in groups %}
 <section class="group" aria-labelledby="g-{{ group.key }}"{% if group.hidden %} hidden{% endif %}>
@@ -34,7 +35,7 @@
     <a class="prow" href="{% url 'product' item.product.product_number %}"{% if item.selected %} aria-current="page"{% endif %}{% if item.hidden %} hidden{% endif %}>
       <span class="nm">{{ item.product.name }}</span>
       <span class="qty"><small>Foreslått</small> <b>{{ item.result.suggested_order_quantity|suggested_quantity }}</b></span>
-      <span class="facts">Varenr. {{ item.product.product_number }} · Lager {{ item.product.stock_on_hand|whole_number }} · Ukeprognose uke 1: {{ item.result.week_forecasts.0|one_decimal }} · Uker dekning {{ item.result.weeks_of_cover|weeks_of_cover }}</span>
+      <span class="facts"><span class="fact">Varenr. {{ item.product.product_number }} ·</span> <span class="fact">Lager {{ item.product.stock_on_hand|whole_number }} ·</span> <span class="fact">Ukeprognose uke 1: {{ item.result.week_forecasts.0|one_decimal }} ·</span> <span class="fact">Uker dekning {{ item.result.weeks_of_cover|weeks_of_cover }}</span></span>
       <span class="trust">{% include "web/_trust_label.html" with label=item.label %}{% if item.reason %}<span class="why">{{ item.reason }}</span>{% endif %}</span>
     </a>
     {% endfor %}

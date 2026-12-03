@@ -2584,3 +2584,434 @@ Brukeren godtok dette 1. desember 2026 i stedet for den valgfrie uavhengige test
 ## 2026-12-01 – Pull request #70, CI og fletting av story 4.1 (DR-7, DR-9)
 
 Brukeren godkjente push og PR (ikke fletting) ved sjekkpunkt 1, og godkjente flettingen etter grønn CI og ferdig kravkontroll. PR #70 ble åpnet med en BMAD Review-kommentar der alle 35 funn har beslutning og commit; de 20 permanente lenkene i den publiserte kommentaren ble kontrollert og svarte alle 200. CI på PR-en: kjøring 46707435086 på `c409328` og kjøring 46714841383 på `5031cfd` (siste commit på grenen), begge grønne med 1881 tester og Ruff. PR #70 er flettet med en flettecommit, `c7fdad9`, og CI på `main` (kjøring 46715555008 på `c7fdad9`) er grønn med 1881 bestått. Lokal `main` er synkronisert, og den lokale story-grenen er slettet etter at den var flettet. Den eksterne story-grenen er beholdt til brukeren har godkjent sletting. Spesifikasjonen var satt til `done` før flettingen (da kravkontrollen, den manuelle testen og CI var grønne), og sprintstatusen til `done` etter flettingen.
+
+## 2026-12-02 – Story 4.2: tilgjengelighet, tekster, måling, designgjennomgang, review og manuell runde (SM-10, FR-19, FR-25; NFR-4, NFR-6, NFR-7, NFR-11; UX-DR7, UX-DR45; DR-9)
+
+**Status.** Bygget, målt, gransket og manuelt testet. **SM-10 var ikke kjørt da denne oppføringen ble skrevet** (kjørt 3. desember 2026, runde 1: 1 av 2 bestått, ikke bestått; se oppføringen under), og storyen var derfor ikke `done`: spesifikasjonen står på `in-review` og sprintstatusen på `review`. Ingen PR er åpnet.
+
+**Hva som er gjort.** Spesifikasjonen ([spec-4-2](../_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md)) ble godkjent av brukeren 1. desember 2026 (ca. 4 000 tokens mot BMADs 1 600; begrunnelse: ett mål, men fire akseptkriterier og ni utsatte punkter som verifiserer hverandre). Én `general-purpose`-underagent bygde (BMAD-steg 3). Byggecommit `daf654a`; rettingene fra designgjennomgangen `7184b53`, `d3a3443`, `e6f5177` og `af6f866`; rettingene fra BMAD Code Review `a01aaec`, `7957afc`, `70c0a62` og `c7af1e2`; rettingen etter den manuelle runden `87905e2`. Dokumentasjonscommits: `f7530e8`, `6b584f8`, `343ea59`, `36d27f2`, `316d561` og `3f8692f`.
+
+**Kodeendringene (alle testet).**
+
+| Endring | Krav |
+|---|---|
+| Fokus flyttes til bekreftelsen (`tabindex="-1"`, `.focus()`) etter en lagret endring og etter bryteren; uten script flyttes ingenting | NFR-11, WCAG 2.2 SC 2.4.3 og 4.1.3 |
+| Bryteren har det statiske navnet «Uvanlige uker» (`aria-label`); tilstanden, handlingen og omfanget er beskrivelsen | NFR-11, SC 2.5.3 og 4.1.2 |
+| Innstillinger har en tom `role="status"`-region som `app.js` fyller ved metodebytte med sidens egne etiketter, hint og merknader | NFR-11, SC 4.1.3 |
+| `role="list"` på de fem listene med `list-style: none` | NFR-11, SC 1.3.1 |
+| «Skjemaet er utløpt. Gå til produktoversikten og prøv igjen.» med lenken «Til produktoversikten» (brukerens ordlyd fra 1. desember) | NFR-10, AD-12 |
+| «3 produkter passer søket.» / «1 produkt passer søket.» i søkets statusregion, fra serveren for `?sok=` og fra en mal for skriptet (brukerens ordlyd fra 1. desember) | UX-DR19, NFR-11 |
+| Berøringsmål: skip-lenken (38,5 px) og «Tabell med alle ukene i grafen» (37 px) ble 44 px | NFR-6, UX-DR7 |
+| Diagrammet: halo rundt tekstene, avstand fra høyre akse til siste punkt, grunnlinjen og «Siste 12 uker» i feltfargen `#738699` (3,75:1), faktalinjene i de kompakte radene brytes mellom fakta | NFR-6, NFR-7, UX-DR26, UX-DR27 |
+
+Meldingskatalogen og endringsloggene i `EXPERIENCE.md` og `epics.md` har radene for de to tekstene; `DESIGN.md` er endret med brukerens godkjenning (se avviket under) og har en rad i endringsloggen til UX-en.
+
+**Automatiske tester.** 1880 bestått og 1 hoppet over på `main` før storyen (`docker` var ikke i PATH i skallet, så testen av `compose.yaml` ble hoppet over). Etter bygget 1907 bestått (kjørt av hovedøkta), etter rettingene fra designgjennomgangen 1912 og etter rettingene fra reviewen 1914 (begge meldt av byggeagenten; sluttkjøringen står nederst i denne oppføringen). Ruff, `ruff format --check` og `makemigrations --check` er rene. Nytt: `tests/test_accessibility.py` (språk `nb`, én `h1`, tittel, etikett for hvert felt, mål for hver `aria-labelledby` og `aria-describedby`, unike id-er, navn på lenker og knapper, ingen positiv `tabindex`, skip-lenken først, status- og alarmroller, listeroller, bryterens navn og beskrivelse og diagrammets tekstalternativ, for begge testbedriftene), og utvidelser i `test_app_shell.py` (Node kjører den ekte `app.js`: fokus, antall treff og berøringsmål), `test_settings_page.py`, `test_unusual_weeks_switch.py`, `test_week_screen.py`, `test_product_screen.py`, `test_chart.py`, `test_product_list.py` og `test_error_pages.py`. Byggeagenten kontrollerte at testene feiler når `role="list"` eller bryterens navn fjernes.
+
+**UX-DR45: hvilken test dekker hvilken tilstand.** Tabellen står i spesifikasjonen under «Build measurements». Av de 22 tilstandene har 17 en eksisterende test og én ny test (antall treff i søket er ny tilstand); «Last product reviewed» og fire Should-tilstander (sesongjustering på, sesongmønster ikke brukt, justert mengde, språkmodell på) er **ikke bygd** (Should; UX-DR23 og FR-29 er i epic 6). Ingen mangel: knappen «Tilbake til produktoversikten» hører til story 6.2.
+
+**Måling i hodeløs Chrome 120** (DevTools-protokollen, utenfor repoet, egen database `prognose_s42` som er slettet, arbeidsdatabasen er urørt; gammel hodeløs modus, fordi den nye krasjer i sandkassen; berøringsemulering ga `(pointer: coarse)`). Størrelser: 320 × 640, 360 × 800, 390 × 844, 820 × 1180, 1180 × 820 og 1366 × 768; innloggingen, oversikten, 10040, 10012, 10025, Innstillinger (også avvist), en adresse som ikke finnes og utløpt skjema, pluss en gjennomgang av alle 62 produktsider ved 320, 390 og 1366. **Ikke Safari, ikke WebKit og ikke en ekte enhet.**
+
+| Kontroll | Resultat |
+|---|---|
+| Sidelengs rulling og avkutting | 0 overløp på hver side og størrelse; bare `div.chartwrap` og `div.tablewrap` ruller, inne i egne rammer |
+| Kolonner | én kolonne til og med 820 px med produktet først; to kolonner ved 1180 og 1366 |
+| Berøringsmål og felttekst | før rettingen to typer under 44 px (se tabellen over); etter: ingen under 44 px, ingen felt under 16 px |
+| Diagramtekster | 12 og 13 px |
+| FR-25 ved 1366 × 768 | bestillingsmengde, tillitsmerke og varsler slutter før 450 px, diagrammets overskrift før 510 px, alt over 768 px |
+| Tekstkontrast | ingen par under WCAG AA på noen side; lavest 5,19:1 («brukt»), 5,33:1 («Høy») og 5,55:1 («Lav», «utsolgt», feilikonet) |
+| Grafikkontrast mot panelet (krav 3:1) | salgslinje 16,14; prognose 5,68; markørene 6,57 til 16,14; grunnlinje 2,35 og «Siste 12 uker» 1,36 (begge rettet til 3,75); rutenettet 1,36 (godkjent unntak, se under); feltkanter 3,75 (3,49 på søkefeltet) |
+| Tilgjengelighetstreet | bryter: rolle `switch`, navn «Uvanlige uker»; bekreftelse: `status`, høflig, fokuserbar og fokusert; diagram: `image` med tittel og sammendrag (Chrome gjentar sammendraget i navnet) |
+| Tastatur (1366 × 768) | etter bryteren og etter en lagring med Enter har bekreftelsen fokus (3 px blå ramme); etter omlasting er det ingen bekreftelse og fokus står på `body` |
+| Målt på nytt etter rettingene (390, 820, 1366 og siden 320, 360 og 1180) | overløp 0, avkutting 0, berøringsmål under 44 px 0, 100 faktaspenn på oversikten uten linjeskift (bredeste 160,4 px) |
+
+**Impeccable finish review** (skrivebeskyttet `impeccable-finish-reviewer`, disposition `fix`; skjermbildene lå utenfor repoet; kontrollene som gjelder en comp-styrt bygging (tilstandsfil, comp-matrise, differanserapporter) er ikke aktuelle). Fem funn og tre utsatte punkter fra før, alle med avgjørelse:
+
+| Funn | Avgjørelse |
+|---|---|
+| Salgslinjen krysser verdietiketten «50» | Rettet: halo, `7184b53` |
+| Etikettene ved høyre akse kolliderer med grunnlinjen og rutenettet, og «40» ligger 10 px fra siste punkt | Rettet: halo og avstand, `7184b53` og `d3a3443` |
+| Scenariotekstene ligger på rutenettet | Rettet: halo, `7184b53` |
+| Ingenting viser at diagramrammen kan rulles, og den åpner med et avkuttet tegn ved 390 og 820 | **Ikke rettet, brukerens beslutning 1. desember 2026:** rammen er et navngitt, tastaturfokuserbart område som åpner ved prognosen, og verdiene står i tabellen; et nytt visuelt hint er et designvalg utenfor `DESIGN.md`. Mulig oppfølging i et eget designarbeid. Åpent punkt i `issues.md` |
+| Kompakte rader brytes midt i et faktum («Ukeprognose uke / 1: 9,3») ved 390 px | Rettet: `af6f866` |
+| Grunnlinjen 2,35:1 og «Siste 12 uker» 1,36:1 mot 3:1 | Rettet med brukerens godkjenning: `axis` er `#738699`, `e6f5177` |
+| Rutenettet 1,36:1 | **Godkjent unntak**, ført i `DESIGN.md`: linjene er dekor, og hver verdi står også som etikett og i tabellen (WCAG 1.4.11 gjelder grafikk som trengs for å forstå innholdet) |
+| To nabotrekanter for uvanlige uker overlapper med 8 px ved 12 px mellom ukene | **Ført, ikke rettet:** markørene skilles fortsatt på form og tall, og en retting endrer den godkjente trekanten på 20 px; åpent punkt |
+
+**Avvik fra spesifikasjonen (godkjent av brukeren i økta).** Spesifikasjonens «Never» sier at `DESIGN.md` ikke endres, og AC 3 sier at den er uendret. Brukeren valgte 1. desember 2026 «Bytt til feltfargen #738699», og `DESIGN.md` er endret på den virkelige stien (token, setningen som feilaktig sa at aksen holdt 3:1, og rutenettunntaket), ikke gjennom lenken `docs/DESIGN.md` (som er uendret), med en rad i endringsloggen i `EXPERIENCE.md`. Det frosne avsnittet er ikke omskrevet; avviket står her og i Review Triage Log (rad 1). Samme gjelder at endringen av bryterens navn berører en tekst i bryterraden i Meldingskatalogen.
+
+**BMAD Code Review.** Fire skrivebeskyttede lag (Blind Hunter 14, Edge Case Hunter 7, Verification Gap 1 og en merknad, Acceptance Auditor 7) gjennom `bmad-code-review` via Skill-verktøyet. Kontrollsummen av alle sporede filer var lik før og etter (`ff3fee552fb7cbeb`). 24 rader i Review Triage Log: 7 rettet i 4 commits (`a01aaec`, `7957afc`, `70c0a62`, `c7af1e2`), 1 verifisert uten funn (ingen commit), 2 utsatt (til den manuelle runden; det tredje punktet i `deferred-work.md`, Shift+Tab, er et avvist funn som er ført som begrensning; `deferred-work.md`), 14 avvist (seks falske, åtte lave eller på grunn av regelen om at en retting av selve spesifikasjonen avvises). Ingen `intent_gap` eller `bad_spec`. Hovedøktas kontroll av funn 13 var feil (jeg påstod at `match_count` var død kode; byggeagenten viste at malen leser den), og raden er ført som `false`.
+
+**Manuell runde 2. desember 2026 (brukeren meldte i chatten).** macOS 15.6.1 bekreftet av brukeren og lest av Claude fra systemet; Safari 18.6 er **lest av Claude** fra `Safari.app` og er ikke meldt av brukeren; iOS-versjonen på iPhonen og Safari-versjonen der er **ikke kontrollert på nytt** (bekreftet 1. desember 2026: iOS 27.0.1). Testserver: `127.0.0.1:8042` mot `prognose_s42` (slettet etterpå); telefonen brukte en egen server på det private nettet, som brukeren stopper.
+
+| Punkt | Resultat | Merknad |
+|---|---|---|
+| A1 Første Tab til «Gå til Denne uken» | **Ikke sikkert verifisert** | Safari hopper over lenker med Tab hvis innstillingen «Trykk på Tab for å utheve hvert element» er av; ikke sjekket |
+| A2 Søk «str», «10012», «zzz», tomt | Bestått | |
+| A3 FR-25 ved 1366 × 768, diagram og tabell | Bestått | |
+| A4 Bryteren med Tab og mellomrom | Bestått funksjonelt | Etter lagring var det ingen fokusramme på bryteren (fokus står på bekreftelsen; om bekreftelsens ramme var synlig er **ikke meldt**). **Shift+Tab flyttet fokus til «Isskrape», og siden rullet oppover** (se under) |
+| A5 Innstillinger: metodebytte, feltstatus, 150 %, fokus på feilfeltet | Bestått | |
+| B6 VoiceOver: bekreftelsen | Bestått: leses automatisk etter lagring og etter bryteren | |
+| B7 VoiceOver: bryteren | Navn, beskrivelse og av/på leses riktig, men **«Uvanlige uker» sies to ganger** i begge tilstander | **Feil, rettet:** `87905e2` |
+| B8 VoiceOver: søkeresultatet | Bestått: leses én gang etter ferdig inntasting | Lukker funnet om opplesing for hvert tegn |
+| B9 VoiceOver: Innstillinger | Ugyldige data og gyldig verdiområde leses. **Automatisk opplesing av metodestatus og hele feilmeldingen er ikke verifisert** | Åpent |
+| B10 VoiceOver: diagram, tabell, varsler | Diagrammet identifiseres, tabellen åpnes og leses. **Varsellistens struktur («liste, 2 elementer») og full leserekkefølge er ikke verifisert** | Åpent |
+| C Responsiv visning: 320 × 800, 360 × 800, 390 × 844, 820 × 1180, 1180 × 820 | Ingen vedvarende layoutproblemer. **Midlertidig sidelengs forskyvning ved 320 px**, mulig elastisk rulling i Safari | Årsaken er **ikke verifisert**; samme mønster som 29. november og 1. desember (se oppføringen om story 3.3); målingen i Chrome ga 0 overløp |
+| D Ekte iPhone 13 | Bestått: innlogging, søk, oversikt, produktsider (10040 i søk, 10012, 10025); bryter og bekreftelse; tydelig fokusramme; numerisk tastatur med komma; ingen synlig automatisk zoom; diagrammet ruller i egen ramme og åpner ved nyeste uker | VoiceOver på iPhone er **ikke gjort** (valgfritt) |
+| E UX-DR45 sett for hånd | 10040 uten prognose og «Lav»; 10025 holdt utenfor (41,0 → 21,3); 10004 nytt nivå; feil innlogging; 404 | Resten av tilstandene er bare dekket av de automatiske testene |
+
+Brukeren satte startinnstillingene tilbake. **Ikke meldt:** om 3 px-rammen rundt bekreftelsen var synlig, tiden for iPhone-testen, adressen (ingen adresse er skrevet i noen fil) og om «Tabell med alle ukene i grafen» ble åpnet på iPhone.
+
+**Shift+Tab etter en lagring (A4).** Bekreftet av målingen i Chrome og av brukerens test: produktlisten står før `main` i HTML-en (UX-DR7 fastsetter rekkefølgen), så Shift+Tab fra bekreftelsen går bakover gjennom listen, og siden ruller opp. Det er en kjent avveining, ikke en retting i denne storyen; en løsning (skip-lenke til menyen eller bekreftelsen først i DOM) er et designvalg som trenger brukerens godkjenning (WCAG 2.2 SC 2.4.3). Ført i `deferred-work.md`, `issues.md` og i listen over begrensninger som story 4.4 tar inn i statustabellen. Setningen i spesifikasjonens Design Notes om «én Shift+Tab til toppen» er feil og står urettet (en retting av spesifikasjonen avvises av BMAD); målingen og denne oppføringen gjelder.
+
+**Feil i KI-generert kode og tekst funnet (DR-9).**
+
+| Feil | Funnet av | Rettelse |
+|---|---|---|
+| Skip-lenken (38,5 px) og «Tabell med alle ukene i grafen» (37 px) var under 44 px på berøringsskjerm på alle produktsider | målingen med berøringsemulering | `daf654a` |
+| Halo i tonet farge på alle etiketter ved høyre kant, også der de står på hvitt | Edge Case Hunter, Blind Hunter og Verification Gap | `a01aaec` |
+| Endringsloggen i `EXPERIENCE.md` påsto halo og marg i `DESIGN.md` som ikke stod der, og kroppen manglet de nye atferdene | Blind Hunter og Acceptance Auditor | `c7af1e2` |
+| Tester med faste tall (11 sider, 25 sider) og en påstand om ordlyden i `DESIGN.md` | Verification Gap og Acceptance Auditor | `7957afc` |
+| «Utløpt skjema, utlogget» var i matrisen uten test, og en utlogget POST når aldri 403-siden (302 først) | Acceptance Auditor | `70c0a62` (testen følger lenken som utlogget) |
+| Bryterens beskrivelse gjentok navnet («Uvanlige uker» to ganger) | brukerens VoiceOver-test | `87905e2` |
+| Spesifikasjonens Design Notes påsto at én Shift+Tab nådde toppen | byggeagentens måling, bekreftet av brukerens test | ikke rettet i spesifikasjonen (BMAD-regel); dokumentert her |
+| Hovedøktas triage påsto at `match_count` var død kode | byggeagenten | ingen endring (funnet er `false`) |
+| Hovedøkta skrev feil sti til diffen i prompten til Verification Gap | laget selv, som rettet stien | ingen følge |
+
+**Ustabile testmønstre.** De nye testene leser sider gjennom parseren eller elementer, ikke gjennom korte delstrenger mot hele sider (`tests/page_text.py`); ingen bruker klokka eller tilfeldige tall. Testene med faste tall er byttet ut (`7957afc`). Node-testene av `app.js` er ikke hoppet over når `CI` er satt (regelen fra story 2.10). Testene i filene som er endret kjørte fem ganger på rad (246 tester, alle bestått).
+
+**Personvern og sikkerhet.** Skanning av alle 1 449 tilføyde linjer i `main...HEAD` etter lokale stier, kontonavn, e-postadresser, private IP-adresser, passord, nøkler og «secret»: ingen treff. Målingene og skjermbildene ligger utenfor repoet. Telefonserverens adresse er ikke skrevet noe sted. Ingen avhengighet, migrasjon eller workflow er endret.
+
+**Sensorveiledningen og læreren: hva som er sjekket.** Del 1-PDF-en er lest i sin helhet 2. desember 2026 (7 sider; SHA-256 ikke beregnet på nytt). **Delen som teller 30 % av samlet karakter er refleksjonsrapporten (del 2)**: del 1 sier at «delkarakteren for del 1 inngår deretter med 70 % i den samlede karakteren, sammen med refleksjonsrapporten (30 %)», og at «refleksjonen over prosessen vurderes i del 2» (side 3 og 7). **Navn og krav utover dette er ikke verifisert:** den overordnede sensorveiledningen og veiledningen for del 2 ligger ikke i repoet og er ikke lest, så lengde, format, innleveringssted og tidspunkt er ukjente. Merk at «30 %» også er vekten til kriterium 1 (Prosess og KI-styring) innenfor del 1; det er et annet tall. Planlagt plassering i leveransen er ikke fastsatt i noe dokument i repoet. Oppfølgingen er ført som åpent punkt i `issues.md` (hent veiledningen for del 2 fra brukeren, og avgjør hvor rapporten hører hjemme og om story 4.3 skal samle prosessmaterialet den trenger); **ingenting er bygd for den i story 4.2**. Dette endrer ikke omfanget til 4.2.
+
+| Kilde | Krav | Status |
+|---|---|---|
+| Sensorveiledningen, kriterium 4 (design og brukeropplevelse) | konsistent uttrykk, tilgjengelighet (kontrast, tastatur, skjemaetiketter), skjermstørrelser, spor av designarbeid | målt og testet; VoiceOver delvis verifisert (se tabellen over); ikke verifisert: varsellisten, metodestatusen og hele leserekkefølgen |
+| Sensorveiledningen, kriterium 3 (kvalitetssikring) | systematisk og dokumentert, konkrete feil som ble funnet og rettet | tabellen over, 24 rader i Review Triage Log, KI-styringsloggen |
+| Sensorveiledningen, kriterium 1 (prosess) | sporbar KI-bruk, jevne små commits | byggecommit først, så én commit per rotårsak; 20 commits på grenen; KI-styringsloggen |
+| PRD SM-10 og lærerens tilbakemelding | to personer utenfor gruppen forklarer «lav» | **ikke kjørt** (protokollen under) |
+| BMAD | spesifikasjon med sjekkpunkt, bygging av underagent, review med fire lag, én commit per retting | fulgt; avvikene under |
+
+**Avvik og hvordan de er håndtert.**
+1. *Spesifikasjonen er over 1 600 tokens* (ca. 4 000): beholdt etter brukerens godkjenning ved sjekkpunkt 1.
+2. *`workflow.md` mangler i `bmad-code-review` (avvik fra story 4.1): avklart, ikke en feil i skillen.* `bmad-code-review`, `bmad-review`, `bmad-walkthrough`, `bmad-sprint-planning` og `bmad-qa-generate-e2e-tests` har ingen `workflow.md`; deres `SKILL.md` inneholder arbeidsflyten og laster `steps/` selv. Bare `bmad-build` og `bmad-build-auto` rendres med `_bmad/scripts/render_skill.py`. HALT-meldingen i story 4.1 kom fordi renderen ble kjørt for hånd mot en skill som ikke ber om det; jeg gjenskapte den 2. desember 2026 med samme kommando. Skillen lastet uten feil via Skill-verktøyet, og reviewen i denne storyen kjørte etter dens egne steg 1 til 4 (ikke en omvei over `bmad-build`). Punktet i `issues.md` er lukket.
+3. *BMAD sier at story settes til `done` etter reviewen* når alt er løst; den står på `in-review` fordi SM-10 og den manuelle verifiseringen ikke er ferdig (brukerens krav).
+4. *Byggeagenten committet selv rettingene* (jeg ba om det, med brukerens godkjenning av alle commits i review-fasen); i story 4.1 committet hovedøkta etter å ha lest diffen. Hovedøkta leste byggediffen, og kjørte hele suiten etter byggingen.
+5. *`DESIGN.md` er endret* (se avviket over).
+6. *Design Notes er feil om Shift+Tab* og er ikke rettet (se over).
+
+**Uverifisert etter denne runden.** (1) SM-10. (2) Første Tab til skip-lenken i Safari (A1). (3) Om bekreftelsens fokusramme er synlig i Safari. (4) VoiceOver: metodestatusen og hele feilmeldingen på Innstillinger (B9); varsellisten som liste og leserekkefølgen på oversikten og produktsiden (B10); at rettingen av bryterens beskrivelse leses riktig. (5) Årsaken til den midlertidige forskyvningen ved 320 px i Safari. (6) VoiceOver på iPhone. (7) Safari- og iOS-versjonen på iPhonen. (8) Utløpt skjema i en ekte nettleser (bare testet med testklienten og fanget i Chrome). (9) Kontrasten og målene er målt i Chrome, ikke i Safari eller på en skjerm.
+
+### Protokoll for SM-10 (3. og 4. desember 2026)
+
+**Hvem og hva.** To personer utenfor gruppen som ikke har lest README, produkttekstene eller dette dokumentet. Produktet er varenr. 10040 «Snøskuffe aluminium» i Testbedrift A (innlogget som `1001`, standardinnstillingene), produktsiden vist på Macen i Safari eller på iPhonen. Siden viser «Lav» og «Ingen foreslått bestillingsmengde» med forklaringen (R-16, FR-19, FR-25). Det er forventet at begge sier at produktet har for få uker med salg til å lage en prognose (færre enn 3 gyldige uker), uten å lese teksten høyt.
+
+**Før hver person.** Start serveren mot en frisk testdatabase (ikke arbeidsdatabasen), logg inn som `1001`, åpne produktet og skjul innstillingene som ikke hører til. Sjekk at innstillingslinjen viser standardverdiene.
+
+**Gjennomføring (nøytrale ord, ikke avvike).**
+1. «Dette er en side i et program som foreslår hva en butikk bør bestille. Du trenger ikke kunne noe om temaet. Se på siden så lenge du vil.»
+2. «Det står et merke ved produktnavnet. Hva betyr merket for dette produktet, og hvorfor har det fått det?» Si ingenting annet, og ikke pek på en tekst. Be personen **ikke** lese forklaringen høyt: «Si det med dine egne ord.»
+3. Ikke hint, ikke korriger og ikke svar på spørsmål om hva som er riktig før personen har svart. Noter bare det personen sier, med egne ord, uten navn.
+
+**Vurdering.** Bestått for personen hvis svaret navner betingelsen som avgjorde merket: **ingen prognose fordi produktet har færre enn 3 gyldige uker** (for få uker med salg). Svar som bare gjentar «lav» eller «ikke så sikker» uten grunnen består ikke. SM-10 er bestått når begge består. Én person som ikke består, gjør sjekken ikke bestått.
+
+**Føring (NFR-4, DR-9).** I QA-loggen: dato, hvilken enhet og nettleser, antall personer, bestått eller ikke per person, og ett avsnitt om hva de sa med egne ord, **uten navn og uten noe som identifiserer dem**.
+
+**Hvis sjekken ikke består.** Gruppen skriver om begrunnelsestekstene: ny rad i Meldingskatalogen («Confidence label reason», «Insufficient data, few weeks») og en rad i endringsloggen til UX-en; `explanation/` følger tekstene, testene oppdateres, og sjekken gjentas 4. desember 2026 med to personer (de samme eller nye). Resultatet av begge runder føres.
+
+**Status.** Ikke kjørt da protokollen ble skrevet (2. desember 2026). **Kjørt 3. desember 2026: runde 1 ga 1 av 2 bestått og SM-10 er ikke bestått, se oppføringen om SM-10.**
+
+**Sluttkjøring av testene i denne økten.** Etter rettingen av bryterens beskrivelse (`87905e2`) kjørte hovedøkta hele suiten: **1913 bestått og 1 hoppet over** (testen av `compose.yaml`, fordi `docker` ikke var i PATH i skallet; i CI hoppes den ikke over). Ruff, `ruff format --check` og `makemigrations --check` er rene. Byggeagenten meldte 1914 bestått etter reviewrettingene; hovedøktas kjøring ga 1913. Forskjellen er forklart i oppføringen under («Shift+Tab beholdes, forskjellen på 1913 og 1914 tester …»): 1914 tester samles inn, og byggeagentens skall hadde `docker` i PATH, så testen av `compose.yaml` ble ikke hoppet over. Ingen andre tester er kjørt på nytt etter den manuelle runden.
+
+## 2026-12-02 – Story 4.2: Shift+Tab beholdes, forskjellen på 1913 og 1914 tester og forberedelse av VoiceOver-retesten (NFR-11; DR-9)
+
+**Shift+Tab etter en lagring: beslutning og vurdering.** Brukeren bestemte 2. desember 2026 å beholde dagens løsning (fokus på bekreftelsen i `main`) dersom den oppfyller de obligatoriske tilgjengelighetskravene. Vurdering mot kildene, gjort på det som er målt og meldt (ikke en full WCAG-revisjon):
+- **NFR-11** («hver funksjon virker med tastaturet alene, med synlig fokus»): oppfylt for dette punktet. Bekreftelsen har fokus med en 3 px blå ramme (målt i Chrome; om rammen var synlig i Safari er ikke meldt), Tab går videre fra den, og Shift+Tab når listen med synlig fokus (brukerens test A4: fokus til «Isskrape»). Overskriften og menyen nås med flere Shift+Tab, og skip-lenken «Gå til Denne uken» / «Gå til produktet» er første fokuserbare element etter omlasting.
+- **EXPERIENCE.md, Interaction Primitives og UX-DR7:** Tab følger rekkefølgen på siden (topptekst, innstillingslinje, liste, produkt), også i én kolonne; Shift+Tab fra produktområdet går dermed bakover til listen. Løsningen bryter ingen av reglene; en annen rekkefølge ville brutt UX-DR7.
+- **WCAG 2.2 SC 2.4.3 (fokusrekkefølge):** rekkefølgen følger DOM-en og bevarer meningen, og den er forutsigbar. Det jeg skrev tidligere i denne storyen om «et SC 2.4.3-problem» var for sterkt: det er en ulempe (omvei bakover og en rulling opp), ikke et brudd som er påvist. SC 2.4.1 (omgå blokker) er dekket av skip-lenken.
+- **Begrensning for story 4.4** (føres i statustabellen og README, som allerede nevner den): «Etter en lagret endring får bekreftelsen fokus, og Shift+Tab derfra går bakover gjennom produktlisten (siden ruller opp), fordi listen står før hovedområdet i HTML-en (UX-DR7). Ingen krav er brutt; en annen løsning (skip-lenke til menyen eller bekreftelsen først i DOM) er et designvalg som krever godkjenning.» Verifisert i Chrome og Safari på Mac (A4); ikke hørt med VoiceOver.
+
+**Forskjellen mellom 1913 og 1914 tester: forklart.** `uv run pytest --collect-only` samler **1914** tester. Hovedøktas kjøring ga 1913 bestått og 1 hoppet over, fordi `docker` ikke var i PATH i skallet, så testen av `compose.yaml` ble hoppet over. Byggeagentens skall hadde `docker` i PATH, så alle 1914 ble kjørt og bestått. Kontroll: `tests/test_compose.py` gir 1 bestått og 1 hoppet over uten `docker` i PATH og 2 bestått med. Ingen test er fjernet eller mistet; den tidligere setningen om at byggeagenten byttet ut én test er feil og rettes her. I CI er `docker` i PATH, så CI skal vise 1914 bestått.
+
+**VoiceOver-retesten av bryteren (forberedt, ikke gjort).** Én målrettet kontroll av rettingen `87905e2`; ingenting annet gjentas. Testserver: `127.0.0.1:8042` mot en frisk `prognose_s42` (seed-data, standardinnstillinger, arbeidsdatabasen er urørt); Claude stopper den og sletter databasen når resultatet er meldt.
+1. Åpne `http://127.0.0.1:8042/`, logg inn som `1001` / `testbedrift-a`, åpne 10025 (Impregnert planke) og rull til bryteren under diagrammet. VoiceOver på (Cmd+F5).
+2. Flytt VoiceOver-markøren til bryteren (VO+piltaster eller Tab). **Forventet:** «Uvanlige uker», rolle bryter, status på, og beskrivelsen «Slå av for å holde dem utenfor. Endringen gjelder alle produkter i bedriften.». **Meld:** hva som faktisk leses opp og om «Uvanlige uker» nå sies bare én gang.
+3. Slå bryteren av med VO+mellomrom. **Forventet:** bekreftelsen leses automatisk («Innstillingen er endret: uvanlige uker holdes nå utenfor.», så «Grunnprognose: 41,0 → 21,3» …). Flytt til bryteren igjen. **Forventet:** «Uvanlige uker», bryter, av, beskrivelsen «Slå på for å ta dem med. …». **Meld:** teksten og om navnet sies én gang.
+4. Slå den på igjen og sett innstillingene tilbake. **Meld i samme rapport** (samme handling, ingen ekstra test): om en blå ramme rundt bekreftelsen var synlig etter at siden åpnet, og hvordan VoiceOver sa tilstanden.
+Beståttkriterium: navnet sies én gang i begge tilstander, tilstanden (på/av) leses, og bekreftelsen leses automatisk. Resultatet føres uten å antydes på forhånd.
+
+## 2026-12-02 – Story 4.2: VoiceOver-retest av bryteren etter rettingen `87905e2` (NFR-11; DR-9)
+
+**Oppsett.** Brukeren kjørte den målrettede retesten 2. desember 2026 på Mac i Safari med VoiceOver mot testserveren `127.0.0.1:8042` (frisk `prognose_s42`). **Avvik fra planen:** brukeren testet produkt **10038**, ikke 10025 som planen sa; bryteren er den samme på alle produktsider, så retesten gjelder bryteren og ikke et bestemt produkt, men 10038 er ikke gått gjennom for hånd tidligere i denne storyen. Safari 18.6 og macOS 15.6.1 er uendret (lest fra systemet tidligere samme dag; ikke meldt på nytt).
+
+**Resultat meldt av brukeren.**
+
+| Punkt | Resultat | Merknad |
+|---|---|---|
+| Navnet i på-tilstand | Bestått: «Uvanlige uker» leses **bare én gang** | Rettingen virker for denne tilstanden |
+| Navnet i av-tilstand | **Opplesingen er bekreftet, men ikke entydig dokumentert** | Ikke ført som bestått. Det er ikke meldt om navnet ble sagt én eller to ganger i av-tilstand, og heller ikke hva beskrivelsen sa |
+| Bekreftelsen etter at bryteren ble slått | Bestått: leses automatisk | |
+| Fokusramme rundt bekreftelsen | Bestått: en blå fokusramme er synlig (Safari 18.6) | Lukker det uverifiserte punktet om rammen |
+| Tilbakestilling | Bryteren er satt tilbake til «tas med» | |
+
+**Ikke meldt:** den eksakte teksten VoiceOver leste for beskrivelsen i begge tilstander («Slå av for å holde dem utenfor …» / «Slå på for å ta dem med …»), og om «på» og «av» ble sagt. Rettingen `87905e2` er derfor **verifisert for på-tilstand og for den automatiske opplesingen av bekreftelsen, men ikke entydig for av-tilstand**; punktet står åpent i `issues.md` for de gjenstående VoiceOver-punktene (story 4.2 og 4.4). Ingen andre tester er gjentatt.
+
+**Oppryddingen.** Testserveren på port 8042 er stoppet (ingen `runserver`-prosess, porten svarer ikke), og databasen `prognose_s42` er slettet med `drop database`. Arbeidsdatabasen `prognose` er urørt (62 produkter), og serverne er avsluttet. Telefonserveren ble stoppet av brukeren. Ingen adresse er skrevet i noen fil.
+
+## 2026-12-03 – SM-10, runde 1: to personer utenfor gruppen forklarer «Lav» på 10040: 1 av 2 bestått, SM-10 ikke bestått (SM-10, FR-19, FR-25; NFR-4; DR-9)
+
+**Oppsett.** Brukeren gjennomførte SM-10 3. desember 2026 med **to personer utenfor prosjektgruppen**, én og én, på en MacBook Air i Safari, produkt 10040 «Snøskuffe aluminium» i Testbedrift A og standardinnstillingene, etter protokollen over. Testserveren var `127.0.0.1:8042` mot en frisk `prognose_s42` (arbeidsdatabasen urørt). Før testen kontrollerte Claude med `curl` at innstillingslinjen viste standardverdiene og at siden viser «Lav: ingen prognose, færre enn 3 gyldige uker.», «Produktet har 2 gyldige uker. …» og «Ingen foreslått bestillingsmengde». macOS 15.6.1 og Safari 18.6 er **lest av Claude** fra maskinen 3. desember 2026 og er ikke meldt av brukeren. Brukeren meldte at begge personene fikk de nøytrale replikkene fra protokollen.
+
+**Svarene, ordrett slik brukeren meldte dem (uten navn og uten noe som identifiserer personene).**
+
+| Person | Svar | Vurdering mot kriteriet |
+|---|---|---|
+| 1 | «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» | **Bestått** |
+| 2 | «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» | **Ikke bestått** (se under) |
+
+**Vurdering mot det opprinnelige kriteriet (rettet etter brukerens instruksjon 3. desember 2026).** Kriteriet i PRD SM-10 og i protokollen er at begge navner betingelsen som avgjorde merket: «ingen prognose fordi produktet har færre enn 3 gyldige uker (for få uker med salg)». Et svar som bare gjentar «lav» eller «ikke så sikker» uten grunnen består ikke.
+- **Person 1 består.** «ikke nok data de siste uker» navner for få uker med data, og «ingen forslag til mengde» navner at det ikke finnes noen prognose.
+- **Person 2 består ikke.** «ikke grunnlag data til å vite hvor mye skal de bestille» sier at det mangler data, men navner ikke at produktet har for få gyldige salgsuker (ingen uker, ingen antall, ingen tidsdimensjon). «Ikke grunnlag data» skiller ikke «for få uker» fra «ingen data i det hele tatt», og betingelsen i R-16 er nettopp for få gyldige uker. Svaret gir en grunn, men ikke den som avgjorde merket.
+- **Min første vurdering var for lempelig.** I første versjon av denne oppføringen (commit `82d9471`) førte jeg person 2 som «bestått med forbehold» fordi svaret treffer sidens tekst i grove trekk. Brukeren korrigerte det samme dag mot det opprinnelige kriteriet, som ikke er endret. Det er et tilfelle for KI-styringsloggen (#62).
+
+**Resultat: runde 1 er 1 av 2 bestått, og SM-10 er ikke bestått.** Protokollen sier da at gruppen skriver om begrunnelsestekstene (rad i Meldingskatalogen for «Confidence label reason» og «Insufficient data, few weeks», og en rad i UX-endringsloggen), at `explanation/` følger tekstene, at testene oppdateres og at sjekken gjentas 4. desember 2026 med to personer (de samme eller nye). Det er gjort eller planlagt i oppføringen om runde 2 (se under og `issues.md`).
+
+**Begrensninger ved sjekken (ikke skjult).**
+- To personer, og det er brukeren (et gruppemedlem) som ledet testen og noterte svarene; ingen lydopptak, og svarene er gjengitt av brukeren, ikke hørt av Claude.
+- **Ikke meldt:** at personene ikke hadde lest README eller begrunnelsestekstene (protokollens forutsetning; brukeren sa «utenfor prosjektgruppen»), at ingen fikk hint, hvor lenge hver person så på siden, om de rullet ned til «Forklaring» nederst, og hvilken enhet og nettleser som ble brukt utover «MacBook Air, Safari».
+- Årsaken står på siden flere steder (tillitspanelet, kortet i listen og «Forklaring»); sjekken måler dermed om personen forstår og kan gjengi den synlige teksten med egne ord, slik protokollen og PRD SM-10 er formulert, ikke om de finner den.
+- To personer gir ikke en statistisk slutning; SM-10 er en kvalitativ sjekk (PRD SM-10).
+
+**Status.** Spesifikasjonen står på `in-review` og sprintstatusen på `review`; story 4.2 kan ikke settes til `done` og ingen PR åpnes før en ny runde er bestått. Ordrette svar og begrensningene over gjelder runde 1 uendret.
+
+## 2026-12-03 – SM-10 etter runde 1: ny begrunnelse, målinger, klassifisering av de gjenstående punktene og én kort manuell runde 4. desember (SM-10, FR-19, FR-25; NFR-6, NFR-11; UX-DR45; DR-9)
+
+**Ny ordlyd etter protokollen (brukerens valg A, 3. desember 2026).** Byggecommit `22328f0` (hash i UX-endringsloggen: `b7182e5`). Begrunnelsen for «Lav» uten prognose er «Lav: ingen prognose, fordi produktet har for få gyldige salgsuker (2 av minst 3).», og varselet er «Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 for å lage en prognose.» (med én: «bare 1 gyldig salgsuke»; med ingen: «0 gyldige salgsuker» uten «bare»). Tallene er produktets gyldige uker og kjernens minimum (`MINIMUM_VALID_WEEKS`). Rad i Meldingskatalogen («Confidence label reason» og «Insufficient data, few weeks»), Flow 3, «Mockup differences» (mockupen viser fortsatt de gamle setningene, og spinen gjelder) og en rad i UX-endringsloggen. **Uendret etter avtale:** listeteksten «Ingen prognose: færre enn 3 gyldige uker» (PRD FR-24-eksempel), avsnittet «Forklaring», vindusvariantene, tegnforklaringen og de andre Lav-, Middels- og Høy-tekstene. **Kjent inkonsistens:** på siden til 10040 sier tillitspanelet nå «gyldige salgsuker», mens «Forklaring» og listekortet fortsatt sier «gyldige uker»; føres som begrensning, og brukeren kan velge å samkjøre tekstene etter SM-10. Alle andre dokumenter som siterer de gamle setningene er historikk (loggene, spesifikasjonen for story 2.12, mockupene).
+
+**Automatiske tester.** 1915 bestått, ingen hoppet over (med `docker` i PATH; 1915 tester samles inn), Ruff, `ruff format --check` og `makemigrations --check` er rene; kjørt av hovedøkta etter byggingen. Nytt: 2, 1 og 0 gyldige uker for begrunnelsen og varselet (tallene leses fra kjernens resultat), at tillitspanelet til 10040 viser den nye begrunnelsen og det nye varselet (leser elementet, ikke hele siden), og at «gyldige salgsuker» og begge tallene står i begrunnelsen. E29-testene av merkene er uendret og grønne. Avsnittet «Forklaring» beholder sin setning gjennom en egen funksjon (`tests/test_explanation.py` er uendret).
+
+**Målinger i hodeløs Chrome 120 etter endringen** (egen database og port, slettet; arbeidsdatabasen og testserveren urørt; gammel hodeløs modus; **et tilgjengelighetstre er ikke tale**).
+
+| Kontroll | Resultat |
+|---|---|
+| FR-25 ved 1366 × 768 med den lengre begrunnelsen | 10040: bestillingsmengde 270–318, merke 270–299, begrunnelse 311–356 (2 linjer), siste varsel 368–426, tillitspanelet slutter 447, diagramoverskriften 480–506; alt over 768. 10012: tillitspanelet slutter 448 |
+| Begrunnelsens linjer | 1 linje ved 820 × 1180, 2 ved 390 × 844, 3 på 10040 ved 320 × 640 |
+| Sidelengs rulling, utenfor skjermen, avkutting | 0 på alle åtte kombinasjoner; og 0 av 11 sider (oversikten og ti produktsider) ved 320 × 640 |
+| Bryteren (10025 og 10038) | på: rolle bryter, navn «Uvanlige uker», beskrivelse «Slå av for å holde dem utenfor. Endringen gjelder alle produkter i bedriften.», avkrysset; av: beskrivelse «Slå på for å ta dem med. Endringen gjelder alle produkter i bedriften.», ikke avkrysset; etter Mellomrom er fokus på bekreftelsen (`role="status"`, høflig, 3 px blå ramme); etter vanlig omlasting ingen bekreftelse og fokus på `body` |
+| Lister i tilgjengelighetstreet | alle har rolle `list`: varsler (2 elementer på 10012, 1 på 10040), tegnforklaringen (6), ukestien (2), nøkkelen (3), bekreftelsens liste (1 etter en lagring) |
+| Rekkefølge | landemerker: banner, «Hovedmeny», «Produkter», liste, søk, status, gruppene, `main` med `h1`, `h2`, `h3`; skip-lenken er første Tab-stopp på oversikten og på produktsidene; på Innstillinger: «Produktoversikt», «Logg ut», radiogruppen, Vindu, Scenarioprosent, Sikkerhetsmargin, radiogruppen for uvanlige uker, «Lagre», «Avbryt» |
+| Innstillinger | piltast på radioknappen gir statusen «Vindu: Ikke i bruk med eksponentiell glatting. Glattingsfaktor: 0,1–0,9.»; 150 gir én `role="alert"` med «Sikkerhetsmargin må være mellom 0 og 100 %. Den forrige verdien er beholdt.», feltet har `aria-invalid` og `aria-describedby` til varselet og har fokus |
+
+**Ikke målt** (kan ikke måles i Chrome): hva VoiceOver sier høyt og i hvilken rekkefølge, om statusregionen og varselet leses opp, Safaris eget tre, den ekte iPhonen, en Shift+Tab-gjennomgang og om en leser finner «Lav»-forklaringen klar (SM-10 er en menneskelig test).
+
+### Klassifisering av de gjenstående uverifiserte punktene
+
+Kildene: akseptkriteriene i storyen (epics.md, story 4.2), PRD (SM-10, NFR-6, NFR-7, NFR-11), BMAD (sjekklisten er obligatorisk; en retting hver rotårsak), sensorveiledningen (kriterium 4: lesbar kontrast, tastaturnavigasjon, alternativtekst, skjemaetiketter og skjermstørrelser; **skjermleser er ikke nevnt**) og lærerens tilbakemelding (SM-10 er knyttet til PRD-ens tese i sprintplanen). Akseptkriteriet for NFR-11 lister «keyboard only, visible focus, labels, contrast, `lang="nb"` og diagrammets tekstalternativ»; VoiceOver står der ikke, men er lagt inn som oppfølging av de utsatte punktene.
+
+| Punkt | Type | Status og begrunnelse |
+|---|---|---|
+| SM-10, begge består | **Obligatorisk** (AC 1, PRD SM-10, læreren) | Runde 1: 1 av 2. Ny ordlyd bygd og testet. **Runde 2 4. desember** |
+| Ingen sidelengs rulling fra 320 px (NFR-6) | **Obligatorisk** | Målt 0 overløp i Chrome på alle sider og størrelser, også etter ny tekst, og bestått i Safari/iPhone-testene. Den midlertidige forskyvningen ved 320 px i Safari er sett igjen og er ikke forklart: **én kort kontroll** (under). Står ellers som dokumentert begrensning |
+| Tastatur alene, synlig fokus, etiketter, kontrast, språk, diagrammets alternativ (NFR-11) | **Obligatorisk** | Verifisert: automatiske tester, Chrome-målinger og brukerens tastaturtester i Safari (A2–A5). Bekreftelsens fokusramme er sett i Safari |
+| UX-DR45, hver tilstand | **Obligatorisk** | Alle tilstander har en test (tabellen i spesifikasjonen) og fem er sett for hånd; Should-tilstandene er ikke bygd |
+| NFR-7 (markører som skilles på form) | **Obligatorisk** | Verifisert: tester, tegnforklaringen og brukerens sjekk av diagrammet |
+| Første Tab til skip-lenken i Safari (A1) | **Valgfri** | Skip-lenken er første fokuserbare element (parsertest) og første Tab-stopp i Chrome på alle sider. Safari hopper over lenker med Tab hvis innstillingen «Trykk på Tab for å utheve hvert element» er av; kontrolleres med Option+Tab på 1 minutt |
+| VoiceOver: navnet i av-tilstand, metodestatus, hele feilmeldingen, varsellisten som liste, leserekkefølge | **Valgfri** (ikke i akseptkriteriene eller sensorveiledningen) | Semantikken er verifisert i Chrome-treet (se over); selve opplesingen kan bare høres. Kontrolleres i den korte runden hvis det er tid; avvik føres som begrensning |
+| VoiceOver på iPhone 13, og Safari- og iOS-versjonen der | **Valgfri** | Ikke gjort; føres som ikke testet i README |
+| Shift+Tab etter en lagring | **Dokumentert begrensning** (beslutning 2. desember) | Story 4.4 tar den inn i statustabellen |
+| Ingen rullehint på diagrammet; rutenettets kontrast; nabotrekantene | **Dokumentert begrensning** (beslutninger 1. desember) | Story 4.4 |
+| «Forklaring» og listekortet sier «gyldige uker» mens tillitspanelet sier «gyldige salgsuker» | **Dokumentert begrensning** (valgt omfang for ordlyd A) | Samkjøring krever en ny godkjenning etter SM-10; story 4.4 |
+| Refleksjonsrapporten (del 2, 30 %) | **Uverifisert kilde**, utenfor story 4.2 | Veiledningen mangler i repoet; åpent punkt |
+
+**Rettelser i denne runden.** Én rotårsak (begrunnelsen og varselet), én commit (`22328f0`). Ingen andre rettelser var nødvendige: de obligatoriske punktene er verifisert eller er en dokumentert begrensning. Ingen beståtte tester er gjentatt utenom den fulle suiten etter ordlydsendringen.
+
+### Én kort manuell runde 4. desember 2026 (brukeren)
+
+Serveren `http://127.0.0.1:8042/` kjører den nye koden mot en testdatabase med standardinnstillinger (kontrollert 3. desember; arbeidsdatabasen er urørt). Rekkefølgen er satt opp så alt kan gjøres på én sittende, ca. 15 minutter.
+1. **SM-10, runde 2 (obligatorisk).** To personer utenfor gruppen, én og én, på MacBook Air i Safari, produkt 10040 og standardinnstillingene, de samme nøytrale replikkene som i runde 1 (ikke gi dem svarene fra runde 1). Bruk gjerne nye personer. Kriteriet er uendret: begge må navne at produktet har for få gyldige salgsuker (ingen prognose fordi færre enn 3 gyldige uker). Meld ordrett svar, uten navn.
+2. **320 px i Safari (obligatorisk kontroll, 2 minutter).** Åpne `http://127.0.0.1:8042/produkter/` som første side i en ny fane uten historikk, i responsiv designmodus ved 320 bredde, og prøv å dra siden sidelengs. Gjør det samme etter at du har gått innlogging → oversikt → produkt. Meld om siden beveger seg og i hvilken retning, og om den går tilbake av seg selv.
+3. **Skip-lenken i Safari (valgfritt, 1 minutt).** Trykk Option+Tab på oversikten: er «Gå til Denne uken» første stopp med synlig ramme?
+4. **VoiceOver (valgfritt, 5 minutter).** På 10025: navnet i av-tilstand (sies «Uvanlige uker» én gang?). På Innstillinger: leses statusen når metoden byttes, og leses hele feilmeldingen for 150? På 10012: leses varslene som liste («liste, 2 elementer»), og er leserekkefølgen riktig?
+Ingenting som ikke er meldt, føres som verifisert.
+
+## 2026-12-03 – Undersøkelse: er vår SM-10-protokoll strengere enn lærerens krav? (SM-10; DR-5, DR-9)
+
+**Bakgrunn.** Brukeren vurderer at begge testpersonene i runde 1 har forstått hovedbudskapet, og at formålet er å teste brukerforståelse og ikke evnen til å gjengi en bestemt formulering. Undersøkelsen er et tillegg: alle ordrette svar og alle tidligere vurderinger (inkludert «bestått med forbehold» i `82d9471`, korreksjonen til «1 av 2» i `d0da618` og SM-10 som «ikke bestått») står uendret, og verken kode, tester eller suksesskriterier er endret. Bare **runde 1** er gjennomført (to personer 3. desember 2026); runde 2 den 4. desember er ikke kjørt, så det finnes ikke resultater fra en andre runde.
+
+**Hva hver kilde faktisk krever.**
+
+| Kilde | Hva den sier om SM-10 |
+|---|---|
+| Sensorveiledningen, del 1 (7 sider; søkt på nytt 3. desember 2026 etter «SM-10», «testperson», «brukertest», «tillit», «tillitsmerke» og «forståelse»: 0 treff) | **Ingenting om SM-10, brukertest eller forståelse av et tillitsmerke.** Nærmeste: kriterium 4 («brukeren forstår hva som kan gjøres og hva som skjer», «forståelige tilbakemeldinger, feilmeldinger og tomtilstander»), uten terskel. SM-10 er altså ikke et krav i veiledningen. **Ikke lest:** den overordnede veiledningen og veiledningen for del 2 |
+| Lærerens tilbakemelding på PRD-en, punkt 4.5 (alvorlighet lav) | SM-ene måler ikke «at brukeren faktisk forstår tillitsmerket, som er tesen». Forslag: «SM-10: to personer utenfor gruppen får se produktsiden og kan **forklare hvorfor** ett produkt har tillitsmerket "lav"». Et forslag med «for eksempel», uten krav om at en bestemt betingelse nevnes og uten terskel |
+| PRD SM-10 (gruppens tekst, `47a8857`, kilde oppgitt som lærerens punkt 4.5) | «each explains in their own words, **without reading the reason aloud**, why it has that label. The check passes when both **name the condition that decided the label (R-16)**.» Setningen om å navne betingelsen står ikke i lærerens tekst; i avstemmingen er første utkast gjengitt som «kan forklare med egne ord hvorfor det har merket», og når setningen kom inn er ikke sporet i denne undersøkelsen |
+| R-16 i PRD-en | Første betingelse: «The product has **no forecast**, or fewer than 12 valid weeks: lav.» For 10040 er betingelsen som avgjorde merket altså «ingen prognose» (E29 e: «the no-forecast condition is checked first»); «færre enn 3 gyldige uker» er grunnen til at det ikke finnes noen prognose (R-6). Begrunnelsesteksten nevner begge |
+| EXPERIENCE.md, Flow 3 | Eksempelsvar: «it has too few weeks of sales to make a forecast», og «he names the deciding condition». Feilsituasjonen er: «if Jonas **cannot explain** the label» |
+| Vår protokoll (QA-loggen, skrevet av Claude 2. desember) | Bestått hvis svaret navner «ingen prognose fordi produktet har **færre enn 3 gyldige uker (for få uker med salg)**»; svar som bare gjentar «lav» eller «ikke så sikker» består ikke. **Parentesen og kravet om uker er protokollens egen presisering** (hentet fra Flow 3-eksempelet), ikke fra PRD-en eller læreren |
+
+**De to personene mot tre lesninger av kravet.**
+
+| | Lærerens ordlyd: kan forklare hvorfor «lav» | PRD bokstavelig: navner betingelsen som avgjorde (R-16: ingen prognose) | Vår protokoll: også for få gyldige salgsuker |
+|---|---|---|---|
+| Person 1: «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» | Ja | Ja | Ja |
+| Person 2: «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» | Ja | Ja (kan ikke si hvor mye som skal bestilles, altså ingen prognose; nevner ikke grunnen, uker) | **Nei** (nevner ikke uker) |
+
+**Forståelsen av hovedbudskapet.** Begge svarene viser at personen har forstått kjernen i tesen: «lav» betyr at det ikke finnes nok data til å gi et forslag til bestilling, og derfor bør tallet ikke brukes uten videre. Svarene er egne ord og ikke en gjengivelse av sidens tekst.
+
+**Konklusjon (det som kan fastslås).**
+1. **Protokollen er strengere enn lærerens krav**, og etter min lesning også strengere enn PRD-ens bokstavelige tekst («navner betingelsen som avgjorde merket (R-16)», der første betingelse for et produkt uten prognose er «ingen prognose»). Det ekstra kravet om «for få gyldige salgsuker» kom fra protokollens egen presisering (og fra Flow 3-eksempelet) og ble forsterket av korreksjonen 3. desember. Under lærerens ordlyd og PRD-ens bokstavelige lesning består begge personene; «1 av 2» gjelder bare under protokollens lesning.
+2. **Sensorveiledningen stiller ikke noe krav til SM-10.** Den vurderer ikke om testpersoner kan gjengi en betingelse; den ser bare etter spor av designarbeid og forståelige tilbakemeldinger. SM-10 er et gruppesatt mål (PRD §8) med lærerens forslag som utgangspunkt.
+3. **Det som ikke er avklart,** og som eieren av kravet (brukeren) må avgjøre: om «betingelsen som avgjorde merket» betyr «ingen prognose» (bokstavelig R-16), «for få gyldige uker» (protokollen og Flow 3) eller «en forklaring med egne ord av hvorfor» (lærerens ordlyd). Det er en uklarhet i PRD-ens SM-10, ikke et nytt krav.
+
+**Forbehold som skal stå i loggen uansett valg.**
+- Hvis lesningen endres etter at resultatet er kjent, må det føres som en **presisering med dato og grunn**, ikke som en stille endring, og begge vurderingene (under protokollen: 1 av 2; under den nye lesningen: 2 av 2) skal stå ved siden av hverandre. Ellers ser det ut som at kriteriet er flyttet etter resultatet.
+- Den nye ordlyden («for få gyldige salgsuker (2 av minst 3)») er uansett en forbedring av begrunnelsen: person 2 sa ikke noe om uker, så «gyldige uker» kom ikke tydelig nok fram. Den står ved lag og endres ikke her.
+- Runde 2 4. desember er billig tilleggsbevis (15 minutter). Hvis den kjøres, må kriteriet **avgjøres på forhånd** og føres før svarene kommer.
+
+**Avklaring som trengs fra brukeren før noe endres.** (1) Hvilken lesning skal gjelde for SM-10: protokollens (for få gyldige salgsuker), PRD-ens bokstavelige («ingen prognose») eller lærerens («forklare hvorfor»)? (2) Hvis ikke protokollens: skal PRD-ens SM-10, epic-akseptkriteriet og protokollen få en presisering (krever godkjenning, rad i endringsloggene), og skal runde 1 da føres som 2 av 2 under den presiserte lesningen, med dagens vurdering stående ved siden av? (3) Skal runde 2 kjøres uansett?
+
+## 2026-12-03 – SM-10: runde 2, alle fire svar og begge vurderingene side om side, presiseringen og samlet krav- og avvikskontroll (SM-10, FR-19, FR-25; NFR-4, NFR-6, NFR-11; UX-DR7, UX-DR45; DR-5, DR-7, DR-9)
+
+### Runde 2 og alle fire svar (ordrett og anonymt)
+
+**Runde 2** ble gjennomført av brukeren **3. desember 2026** (og ikke 4. desember, som planen sa) på en MacBook Air i Safari, produkt 10040 «Snøskuffe aluminium», med den forbedrede begrunnelsesteksten (`22328f0`; testserveren kjørte den nye koden). **Ikke meldt:** om de to personene var de samme som i runde 1 eller nye, hvilke replikker som ble brukt (planen sa de samme som i runde 1), om svarene ble sagt eller skrevet, om noen leste siden høyt, og Safari-versjonen (18.6 og macOS 15.6.1 er lest av Claude fra maskinen 3. desember).
+
+| Runde | Person | Svar |
+|---|---|---|
+| 1 | 1 | «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» |
+| 1 | 2 | «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» |
+| 2 | 1 | «Lav: har ikke nok informasjon, gi ikke informasjon til hvor mye må bestille.» |
+| 2 | 2 | «Lav: produkt Har bare 2gyldige salguker, prognose trenger minst 3.» |
+
+### Begge vurderingene side om side (ingen er overskrevet)
+
+**Lesning A: den opprinnelige protokollen** (skrevet 2. desember; krever at svaret navner «ingen prognose fordi produktet har færre enn 3 gyldige uker (for få uker med salg)»). **Lesning B: den presiserte** (lærerens opprinnelige krav, punkt 4.5: kan forklare hvorfor produktet har merket «lav»; svaret viser at merket følger av dataene, for eksempel for lite data til en prognose og dermed ingen bestillingsmengde; ikke nødvendig å bruke begrunnelsens ordlyd eller antall uker; kriteriet i PRD, epics og Flow 3 etter presiseringen).
+
+| Svar | Lesning A (opprinnelig) | Lesning B (presisert) | Merknad |
+|---|---|---|---|
+| Runde 1, person 1 | Bestått | Bestått | navner for lite data og at det ikke finnes noe bestillingsforslag |
+| Runde 1, person 2 | **Ikke bestått** (vurderingen 3. desember, `d0da618`) | **Bestått** | forklarer at det ikke finnes noe grunnlag til å si hvor mye som skal bestilles; nevner ikke uker |
+| Runde 2, person 1 | **Ikke bestått** | **Bestått** | «ikke nok informasjon» og at den ikke gir noe mengdeforslag; nevner ikke uker |
+| Runde 2, person 2 | Bestått, med forbehold | Bestått, med forbehold | navner for få uker (2 av minst 3), men svaret ligner varselet på siden («Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 for å lage en prognose.») nesten ordrett; **ikke meldt** om personen leste teksten høyt, og kriteriet krever egne ord |
+
+**Resultat per runde og samlet.**
+
+| | Lesning A | Lesning B |
+|---|---|---|
+| Runde 1 | 1 av 2: **ikke bestått** (uendret) | 2 av 2: bestått |
+| Runde 2 | 1 av 2: **ikke bestått** | 2 av 2: bestått, med forbehold om person 2 |
+| SM-10 samlet | **Ikke bestått** under den opprinnelige lesningen (to runder, 2 av 4 svar) | **Bestått** under den presiserte lesningen (4 av 4 svar), med forbeholdene under |
+
+Den opprinnelige vurderingen («1 av 2», `d0da618`) og den første, for lempelige («bestått med forbehold», `82d9471`) står i historikken og er ikke slettet. Under lesning A er det eneste svaret som navner både for lite data og uker **runde 1, person 1 og runde 2, person 2**; under lesning B består alle fire fordi hver forklarer at merket følger av at det mangler data til å gi et bestillingsforslag.
+
+**Forbehold som gjelder uansett.** (1) To runder med to personer er en kvalitativ sjekk, ikke et utvalg. (2) Testen ble ledet av et gruppemedlem, og svarene er gjengitt av brukeren; Claude har ikke hørt dem, og det finnes ikke opptak. (3) Begge svarene i runde 2 begynner med «Lav:», slik begrunnelsen på siden gjør, og person 2 i runde 2 ligner sidens tekst nesten ordrett; det er mulig at begrunnelsesteksten gjorde det lettere å svare, som den skal, men også mulig at den ble gjengitt. Det kan ikke avgjøres uten at brukeren melder hvordan personene svarte. (4) Det er ikke meldt om runde 2 hadde andre personer enn runde 1; er det de samme, har de sett siden før. (5) Runde 2 ble tatt med den forbedrede teksten etter at runde 1 viste at «gyldige uker» ikke kom tydelig nok fram; forbedringen er beholdt (`22328f0`).
+
+### Presiseringen av kravet (dokumentert)
+
+- **Dato:** 3. desember 2026. **Gjort etter at resultatene fra runde 1 og runde 2 var kjent.** Det betyr at kriteriet er presisert med kunnskap om svarene, og det er derfor ført åpent: begge vurderingene står side om side over, og endringsloggene i PRD (§12), `epics.md` og `EXPERIENCE.md` sier det samme.
+- **Hva som er presisert:** PRD SM-10 og SM-10-linjen i inventaret i `epics.md`, det første akseptkriteriet i story 4.2 og Flow 3 i `EXPERIENCE.md`: «navner betingelsen som avgjorde merket (R-16)» er byttet med «kan forklare hvorfor produktet har merket, og forklaringen viser at merket følger av dataene (for eksempel for lite data til en prognose, R-16 trinn 1), uten å måtte bruke begrunnelsens ordlyd eller antall uker». «Med egne ord», «uten å lese begrunnelsen høyt» og at et svar som bare gjentar «lav» eller «usikker» ikke består, er uendret.
+- **Begrunnelse:** lærerens opprinnelige krav er punkt 4.5 i tilbakemeldingen på PRD-en: «to personer utenfor gruppen … kan forklare hvorfor ett produkt har tillitsmerket "lav"», for å måle det som er tesen, at brukeren forstår tillitsmerket. Gruppens egen setning om å navne betingelsen var strengere enn det og tvetydig: første betingelse i R-16 er «ingen prognose», mens protokollen leste den som «for få gyldige uker». Brukeren godkjente presiseringen 3. desember 2026 på vilkår av at den er i samsvar med lærerens opprinnelige krav; jeg vurderer at den er det (hvorfor-forklaring, ingen bestemt ordlyd), og at det stemmer med at tesen er forståelse og ikke gjengivelse. **Merk:** brukeren viste til «den originale sensorveiledningen»; del 1 av den (7 sider) inneholder **ingenting** om SM-10, brukertest eller forståelse av et tillitsmerke (søkt 3. desember: 0 treff). Kravets opprinnelse er lærerens tilbakemelding på PRD-en (punkt 4.5), ikke sensorveiledningen; den overordnede veiledningen og del 2 er ikke lest.
+- **Kravreferanser:** PRD SM-10 og §12 (`3589d73`), FR-19, FR-25, R-16, NFR-4 (ingen navn), DR-5 (endringsloggene), DR-9 (QA-loggen); `epics.md` story 4.2 og inventaret; UX Flow 3. Meldingskatalogen og testene er ikke endret av presiseringen.
+- **Den opprinnelige protokollen** (2. desember) står uendret over i QA-loggen og er ikke skrevet om. For alle vurderinger etter presiseringen gjelder den **presiserte protokollen** under.
+
+### Presisert protokoll (gjelder fra 3. desember 2026; erstatter bare vurderingsregelen)
+
+Oppsett, replikkene og føringen er uendret (se protokollen over). **Vurdering:** bestått for en person hvis hen kan forklare hvorfor produktet har merket «lav» med egne ord, og forklaringen viser at merket følger av dataene (for eksempel «for lite data til å lage en prognose», «det kan ikke si hvor mye jeg skal bestille», «for få uker med salg»). Det er ikke nødvendig å bruke ordlyden «gyldige uker» eller å nevne tallet 3. Bestått gjelder ikke hvis svaret bare gjentar «lav» eller «usikker» uten grunn, hvis personen leser begrunnelsen høyt eller gjengir den ordrett uten å forklare, eller hvis forklaringen er feil (for eksempel at produktet selger dårlig). SM-10 er bestått når begge personene består. Når et svar ligner sidens tekst nesten ordrett, føres det med forbehold og spørsmålet om personen leste høyt.
+
+### Samlet krav- og avvikskontroll for story 4.2
+
+**Akseptkriteriene (epics.md, story 4.2).**
+
+| Akseptkriterium | Status |
+|---|---|
+| 1. SM-10: to personer forklarer «lav» på 10040; QA-loggen har dato og resultat uten navn | Kjørt to ganger. **Bestått under den presiserte lesningen**, ikke bestått under den opprinnelige; begge ført; forbehold over |
+| 2. Mislykket SM-10: begrunnelsestekstene skrives om (rad i Meldingskatalogen og i UX-endringsloggen), `explanation/` følger, sjekken gjentas | Gjort: ny ordlyd godkjent av brukeren, `22328f0`, rader i kataloget og endringsloggen, tester, og sjekken gjentatt (runde 2). Ordlyden beholdes |
+| 3. Impeccable finish review mot `docs/DESIGN.md`; funn rettet eller ført; 390 × 844 og 820 × 1180 kontrollert; ingen Impeccable-kommando skriver `DESIGN.md` gjennom lenken | Gjort: fem funn og tre utsatte punkter, hvert rettet eller ført med begrunnelse; størrelsene målt; `DESIGN.md` er endret på den virkelige stien med brukerens godkjenning og lenken er uendret |
+| 4. Manuell sjekkliste: NFR-6 ved UX-DR7-størrelsene, NFR-7, NFR-11, hver tilstand i UX-DR45; QA-loggen har dato, OS, nettleser, størrelse, ekte enhet eller responsiv visning, resultat; feil rettet eller ført | Gjort for alt unntatt **én obligatorisk kontroll: forskyvningen ved 320 px i Safari** (nedenfor). Feil: B7 rettet (`87905e2`); Shift+Tab, rullehint, rutenettets kontrast og nabotrekantene er dokumenterte begrensninger |
+
+**BMAD.**
+
+| Krav | Status |
+|---|---|
+| Spesifikasjon med sjekkpunkt, lengdeavvik begrunnet og godkjent | Ja (ca. 4 000 tokens mot 1 600, godkjent) |
+| Bygging av underagent (steg 3), byggecommit først | Ja: `daf654a`; leste diffen og kjørte suiten selv |
+| Faktisk BMAD Code Review med fire lag, triage og én commit per rotårsak | Ja: 24 rader, 7 rettet i fire commits (1 til verifisert uten funn, 2 utsatt, 14 avvist); `workflow.md`-avviket avklart |
+| Statusoverganger | `in-progress` → `in-review` / `review`; **`done` settes først etter den korte runden under, rett før flettingen** |
+| Avvik dokumentert | Se tabellen under |
+
+**Lærerens tilbakemelding.**
+
+| Krav | Status |
+|---|---|
+| 4.5 / SM-10: forklare hvorfor «lav» | Oppfylt under lærerens ordlyd (4 av 4 svar), med forbehold (runde 2, person 2); presisering ført |
+| Commit-kriteriet: byggecommit først, deretter én commit per reviewrettelse, gruppert bare ved felles rotårsak | Fulgt: `daf654a`, så `7184b53`, `d3a3443`, `e6f5177`, `af6f866`, `a01aaec`, `7957afc`, `70c0a62`, `c7af1e2`, `87905e2`, `22328f0`. To commits samler funn med felles rotårsak og er begrunnet i triagen (`7957afc`: tester med faste tall og en tekstpåstand; `c7af1e2`: endringsloggen og kroppen i EXPERIENCE.md) |
+| Ærlig om begrensninger | Dokumentert i README, statustabellen og her |
+
+**Sensorveiledningen, del 1.**
+
+| Kriterium | Status |
+|---|---|
+| 1 Prosess og KI-styring | Sporbar vei: spesifikasjon, byggecommit, rettinger med hash, Review Triage Log, KI-styringsloggen (tilfelle 61 til 63), QA-logg og sesjonslogg |
+| 3 Kvalitetssikring og testing | 1915 tester, nye tilgjengelighetstester, målinger, review og feil som ble funnet og rettet (tabellene over) |
+| 4 Design og brukeropplevelse | Kontrast, tastatur, etiketter, alternativtekst og skjermstørrelser er målt og testet; designgjennomgang gjort; forståelse av tillitsmerket sjekket (SM-10); **skjermleser er ikke nevnt i veiledningen** |
+| 6 README og kjørbarhet | README er oppdatert med testede skjermer og begrensninger |
+| 7 Ryddighet | Ingen hemmeligheter eller lokale stier i diffen (skannet); ingen løse filer; ingen kode, avhengighet eller workflow utover storyen |
+
+**Avvik og hvordan de er håndtert.** (1) Spesifikasjonen er over 1 600 tokens: godkjent. (2) `DESIGN.md` endret mot «Never» i spesifikasjonen: brukerens godkjenning 1. desember, ført. (3) Bryterens beskrivelse endret mot den frosne teksten (B7): ført i Spec Change Log. (4) Spesifikasjonens Design Notes er feil om Shift+Tab og er ikke rettet (BMAD-regel); faktaene står i QA-loggen. (5) Byggeagenten committet rettingene selv (brukerens godkjenning). (6) SM-10 er presisert etter at resultatene var kjent: åpent ført (over). (7) Runde 2 ble tatt 3. desember og ikke 4. desember. (8) BMAD sier `done` etter reviewen; her etter den korte runden. (9) Min første SM-10-vurdering var for lempelig, og den neste for streng i forhold til lærerens krav: KI-styringstilfelle 62 og 63.
+
+**Dokumenterte begrensninger for story 4.4 (ikke mangler i 4.2).** Shift+Tab etter en lagring (bekreftelsen får fokus og Shift+Tab går bakover gjennom listen); ingen synlig rullehint på diagrammet; rutenettets kontrast (1,36:1, godkjent unntak); nabotrekantene som overlapper med 8 px; «Forklaring» og listekortet sier «gyldige uker» mens tillitspanelet sier «gyldige salgsuker»; VoiceOver er ikke hørt på alt (valgfritt); iPhone-versjonene. **Uverifisert kilde:** refleksjonsrapportens veiledning (del 2).
+
+### Den ene korte manuelle runden som gjenstår (brukeren; testserveren står)
+
+SM-10 trenger ingen ny runde. Det som gjenstår, er den obligatoriske kontrollen og to valgfrie punkter, samlet på ca. 10 minutter:
+1. **320 px i Safari (obligatorisk NFR-6-kontroll, 2 minutter).** Åpne `http://127.0.0.1:8042/produkter/` som første side i en ny fane uten historikk, i responsiv designmodus ved 320 bredde, og prøv å dra siden sidelengs. Gjør det samme etter innlogging → oversikt → produkt. Meld om siden beveger seg, i hvilken retning, og om den går tilbake av seg selv. Chrome måler 0 overløp på alle sider ved 320 px.
+2. **Skip-lenken i Safari (valgfritt, 1 minutt).** Option+Tab på oversikten: er «Gå til Denne uken» første stopp med synlig ramme?
+3. **VoiceOver (valgfritt, 5 minutter).** Navnet på bryteren i av-tilstand (10025), statusen ved metodebytte og hele feilmeldingen for 150 på Innstillinger, varsellisten på 10012 som liste, og leserekkefølgen.
+4. **Meld også (spørsmålene fra SM-10, ett svar):** var personene i runde 2 de samme som i runde 1, og leste noen siden høyt?
+Ingenting som ikke er meldt, føres som verifisert. Etter runden og etter at jeg har ført den: `done`, PR med BMAD Review-kommentar, grønn CI og separat flettegodkjenning.
+
+## 2026-12-03 – Story 4.2: siste manuelle kontroll, SM-10 godkjent, endelig krav- og avvikskontroll og opprydding (SM-10, FR-19, FR-25; NFR-4, NFR-6, NFR-11; UX-DR7, UX-DR45; DR-5, DR-7, DR-9)
+
+**Siste manuelle kontroll (brukeren, 3. desember 2026).** Safari 18.6 på macOS 15.6.1 (lest av Claude fra maskinen; ikke meldt av brukeren), responsiv designmodus ved **320 × 800 px** (responsiv visning, ikke en ekte enhet).
+
+| Kontroll | Resultat |
+|---|---|
+| 320 px, `/produkter/` åpnet som første side i en ny fane uten historikk | Siden beveger seg **midlertidig mot høyre** og går **automatisk tilbake når styreflaten slippes**. Ingen vedvarende sidelengs forskyvning |
+| 320 px, etter innlogging → oversikt → produkt | Samme: midlertidig forskyvning mot høyre, går tilbake av seg selv; ingen vedvarende forskyvning |
+| Vurdering | Tyder på **elastisk rulling** i Safari, men **årsaken er ikke endelig bekreftet** (ingen test skiller den fra en annen årsak). NFR-6 krever ingen sidelengs rulling fra 320 px; målt overløp er 0 i Chrome på alle sider og størrelser (inkludert oversikten og ti produktsider ved 320 px), og det finnes ingen vedvarende forskyvning i Safari. Jeg vurderer NFR-6 som oppfylt for dette punktet og fører den midlertidige bevegelsen som **dokumentert begrensning med uforklart årsak**, ikke som løst |
+
+Den forrige observasjonen (2. desember og tidligere stories) er dermed bekreftet som midlertidig, og at det skjer også uten historikk i fanen svekker forklaringen om Safaris tilbake-sveip (3. desember: en ny fane uten historikk ga samme bevegelse); den er derfor ikke lenger den mest sannsynlige forklaringen, og ingen forklaring er bekreftet.
+
+**SM-10, runde 2: svar fra brukeren på spørsmålene fra forrige oppføring.** Begge personene i runde 2 var **nye** (ikke de samme som i runde 1), og begge svarte **med egne ord uten å lese teksten høyt**. Dermed er forbeholdet jeg førte for runde 2, person 2 (svaret ligner varselet på siden nesten ordrett) besvart av brukeren: ikke lest høyt, egne ord. Forbeholdet står i historikken; den nye opplysningen er meldt av brukeren og ikke hørt av Claude.
+
+**Brukerens godkjenning (3. desember 2026): SM-10 er bestått etter den dokumenterte, presiserte vurderingen basert på lærerens krav.** Resultatene etter den **opprinnelige, strengere protokollen er beholdt** og står uendret i oppføringen over: runde 1 1 av 2 og runde 2 1 av 2 (person 1 uten uker; person 2 bestått), altså ikke bestått etter den opprinnelige lesningen. Endelig status for SM-10: **bestått etter den presiserte lesningen (4 av 4 svar, med nye personer i runde 2 og egne ord); ikke bestått etter den opprinnelige protokollens strengere lesning (2 av 4).** Presiseringen er gjort etter at resultatene var kjent og er ført åpent i PRD §12, `epics.md`, `EXPERIENCE.md` og over.
+
+**De valgfrie punktene** (skip-lenken i Safari med Option+Tab, VoiceOver på bryterens av-tilstand, metodestatusen, hele feilmeldingen, varsellisten og leserekkefølgen, VoiceOver på iPhone, Safari- og iOS-versjonen på iPhonen) er **ikke gjennomført** etter brukerens beslutning og står som **uverifisert** i `issues.md`, README og her.
+
+### Endelig krav- og avvikskontroll
+
+**Akseptkriteriene (story 4.2).**
+
+| Akseptkriterium | Status |
+|---|---|
+| 1. SM-10: to personer forklarer «lav» på 10040; dato og resultat uten navn | **Oppfylt** etter den presiserte lesningen (godkjent av brukeren); ikke oppfylt etter den opprinnelige, og begge er ført |
+| 2. Mislykket sjekk: tekstene skrives om, kataloget og endringsloggen, `explanation/`, sjekken gjentas | **Oppfylt** (`22328f0`; runde 2 med nye personer) |
+| 3. Finish review mot `docs/DESIGN.md`; funn rettet eller ført; 390 × 844 og 820 × 1180; ingen kommando skriver `DESIGN.md` gjennom lenken | **Oppfylt** |
+| 4. Manuell sjekkliste: NFR-6, NFR-7, NFR-11, hver tilstand i UX-DR45; QA-loggen har dato, OS, nettleser, størrelse, enhet eller responsiv visning og resultat; feil rettet eller ført | **Oppfylt**: alle obligatoriske kontroller er gjort; 320 px-kontrollen er ført; B7 rettet; resten er dokumenterte begrensninger eller valgfrie og uverifiserte punkter |
+
+**Obligatoriske krav, valgfrie tester og dokumenterte begrensninger (endelig).**
+
+| Type | Punkter | Status |
+|---|---|---|
+| Obligatorisk (verifisert) | SM-10; NFR-6 (målt og testet, Safari/iPhone, 320 px-kontrollen); NFR-7; NFR-11 (tastatur, fokus, etiketter, kontrast, språk, alternativtekst); UX-DR45 (hver tilstand har en test, fem er sett for hånd); DR-9 | Oppfylt |
+| Valgfrie, ikke gjennomført, **uverifisert** | Skip-lenken i Safari; VoiceOver på bryterens av-tilstand, metodestatus, hele feilmeldingen, varsellisten og leserekkefølgen; VoiceOver på iPhone; Safari- og iOS-versjonen på iPhonen | Åpne i `issues.md`; Chrome-treet viser riktig semantikk, men et tre er ikke tale |
+| Dokumenterte begrensninger (story 4.4) | Shift+Tab etter en lagring; ingen rullehint på diagrammet; rutenettets kontrast (1,36:1); nabotrekantene som overlapper med 8 px; «gyldige uker» og «gyldige salgsuker» på samme side; **den midlertidige elastiske forskyvningen ved 320 px i Safari med uforklart årsak** | Føres i statustabellen og README i story 4.4 |
+| Uverifisert kilde utenfor 4.2 | Refleksjonsrapportens veiledning (del 2, 30 %) og den overordnede veiledningen | Åpent punkt |
+
+**BMAD.** Spesifikasjon godkjent ved sjekkpunkt 1 (lengdeavvik begrunnet); bygging av underagent (steg 3) med byggecommit først; BMAD Code Review gjennom `bmad-code-review` med fire skrivebeskyttede lag, triage og én commit per rotårsak (24 rader: 7 rettet i fire commits, 1 verifisert uten funn, 2 utsatt, 14 avvist); rettinger fra designgjennomgangen, den manuelle runden og SM-10 hver i egen commit; commit-hashene står i Review Triage Log, endringsloggene og her. Spesifikasjonen settes til `done` før flettingen (alle obligatoriske krav er oppfylt), og sprintstatusen til `done` etter flettingen, som i story 4.1. Ingen ukommitterte endringer.
+
+**Lærerens tilbakemelding og sensorveiledningen.** Som i oppføringen om kravkontrollen tidligere 3. desember, uendret, med den ene forskjellen at SM-10 nå er oppfylt etter lærerens opprinnelige krav (punkt 4.5), og at sensorveiledningen del 1 ikke nevner SM-10.
+
+**Avvik (endelig liste).** (1) Spesifikasjonen over 1 600 tokens: godkjent. (2) `DESIGN.md` endret mot «Never»: brukerens godkjenning 1. desember, ført. (3) Bryterens beskrivelse endret mot den frosne teksten: Spec Change Log. (4) Design Notes feil om Shift+Tab, ikke rettet (BMAD-regel); faktaene her. (5) Byggeagenten committet rettingene selv, med godkjenning. (6) **SM-10 presisert etter at resultatene var kjent**, godkjent på vilkår, ført åpent med begge vurderingene. (7) Runde 2 tatt 3. desember og ikke 4. desember, med nye personer. (8) KI-styringstilfelle 61 til 63 (rettinger fra VoiceOver, for lempelig og så for streng SM-10-vurdering, protokoll strengere enn læreren). (9) Én utilsiktet `git stash`, gjenopprettet uten tap. (10) Valgfrie retester ikke gjentatt; ført som uverifisert.
+
+**Opprydding.** Testserveren på port 8042 er stoppet (ingen `runserver`-prosess, porten svarer ikke), og `prognose_s42` er slettet med `drop database`. Arbeidsdatabasen `prognose` er urørt (62 produkter). Ingen kode, test eller avhengighet er endret etter `22328f0`, hvor hele suiten ga 1915 bestått med `docker` i PATH; testene som leser PRD, epics og EXPERIENCE (349) er kjørt på nytt etter presiseringen og bestod. Ingen beståtte tester er gjentatt utover det.

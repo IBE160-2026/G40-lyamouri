@@ -100,11 +100,13 @@ def list_context(data, selected=None, search=""):
     of the open product screen. `search` marks the products whose number or name does not
     contain it as hidden, in their groups and their order, so that `app.js` always filters
     the company's whole list; a group with no match is hidden too. The group summaries and
-    the count still describe the whole company, like the week figures (Story 2.11)."""
+    the count still describe the whole company, like the week figures (Story 2.11). A search
+    with at least one match also gives the number of matches and its sentence for the status
+    region (UX-DR19)."""
     overview = data.overview
     products = {product.product_number: product for product in data.product_list}
     groups = []
-    any_found = False
+    found_count = 0
     for key, numbers in (
         (product_list.ORDER_SOON, overview.order_soon),
         (product_list.WITHOUT_FORECAST, overview.without_forecast),
@@ -117,7 +119,7 @@ def list_context(data, selected=None, search=""):
             for number in numbers
             if product_search.matches(search, number, products[number].name)
         }
-        any_found = any_found or bool(found)
+        found_count += len(found)
         groups.append(
             {
                 "key": key,
@@ -147,13 +149,19 @@ def list_context(data, selected=None, search=""):
         "no_data": product_list.NO_DATA,
         "has_products": bool(products),
         "search": search,
-        "no_match": bool(search) and bool(products) and not any_found,
+        "no_match": bool(search) and bool(products) and found_count == 0,
+        "match_count": found_count if search and found_count else None,
+        "match_text": (
+            product_list.match_count(found_count) if search and found_count else ""
+        ),
         "search_max": product_search.MAX_LENGTH,
         "search_texts": {
             "label": week.SEARCH_LABEL,
             "placeholder": week.SEARCH_PLACEHOLDER,
             "no_match": week.NO_MATCH,
             "show_all": week.SHOW_ALL,
+            "match_singular": product_list.MATCH_SINGULAR,
+            "match_plural": product_list.MATCH_PLURAL,
             "hint_arrows": week.HINT_ARROWS,
             "hint_enter": week.HINT_ENTER,
         },
@@ -253,6 +261,7 @@ def unusual_switch_context(request, settings):
             "action": texts.action,
             "scope": texts.scope,
             "save": texts.save,
+            "name": texts.name,
             "next": request.get_full_path(),
             "value_included": settings_texts.INCLUDED,
             "value_excluded": settings_texts.EXCLUDED,

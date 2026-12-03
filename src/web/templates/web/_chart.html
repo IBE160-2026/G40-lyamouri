@@ -19,7 +19,7 @@
       {% for tick in chart.ticks %}
       <line class="c-grid" x1="{{ chart.frame.left|coord }}" y1="{{ tick.y|coord }}" x2="{{ chart.width|coord }}" y2="{{ tick.y|coord }}"/>
       <text class="c-label" x="{{ chart.frame.tick_x|coord }}" y="{{ tick.y|coord }}" dy="4" text-anchor="end">{{ tick.text }}</text>
-      <text class="c-label" x="{{ chart.right_tick_x|coord }}" y="{{ tick.y|coord }}" dy="4" text-anchor="end">{{ tick.text }}</text>
+      <text class="c-label{% if chart.edge_labels_on_area %} c-label-area{% endif %}" x="{{ chart.right_tick_x|coord }}" y="{{ tick.y|coord }}" dy="4" text-anchor="end">{{ tick.text }}</text>
       {% endfor %}
       <line class="c-base" x1="{{ chart.frame.left|coord }}" y1="{{ chart.baseline|coord }}" x2="{{ chart.width|coord }}" y2="{{ chart.baseline|coord }}"/>
       <text class="c-label" x="{{ chart.frame.title_x|coord }}" y="{{ chart.frame.title_y|coord }}">Enheter per uke</text>
@@ -61,7 +61,7 @@
       {% endwith %}
     </svg>
   </div>
-  <ul class="legend">
+  <ul class="legend" role="list">
     {% for item in chart_text.legend %}
     <li>{% if item.kind == "sold" %}<svg class="legend-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle class="c-dot" cx="7" cy="7" r="4.5"/></svg>
       {% elif item.kind == "out" %}<svg class="legend-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="m-out" x="2" y="2" width="10" height="10"/></svg>

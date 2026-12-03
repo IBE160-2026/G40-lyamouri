@@ -308,7 +308,7 @@ All NFRs, AI guardrails and delivery requirements are Must (PRD §8.1), except D
 - **SM-7 Rule coverage.** Every warning and every confidence label, including «høy», is triggered by at least one test product (FR-17b and FR-36 once built).
 - **SM-8 Traceable process.** Decisions and AI use are documented, the AI steering log has at least five cases linked to commits or pull requests, every story was merged through a reviewed pull request, and the status table traces every FR to its stories and tests.
 - **SM-9 Published version works (not in version 1).** Removed with DR-10 on 2026-11-19 (D-1); SM-2 and SM-3 check the local version.
-- **SM-10 Confidence label understood.** Two people outside the group see the product screen of a test product labeled «lav», and each explains, without reading the reason aloud, why it has that label. It passes when both name the deciding condition (R-16). It is checked by hand when the Must scope passes SM-3 and recorded in the QA log.
+- **SM-10 Confidence label understood.** Two people outside the group see the product screen of a test product labeled «lav», and each explains, without reading the reason aloud, why it has that label. It passes when both can explain why: the explanation shows that the label follows from the data (for example too little data for a forecast, R-16 step 1), without having to use the wording of the reason or the number of weeks *(clarified 2026-12-03, PRD §12)*. It is checked by hand when the Must scope passes SM-3 and recorded in the QA log.
 - **Counter-metrics.** SM-C1: no accuracy gains through models that cannot be checked by hand. SM-C2: no Should or Could item starts before the Must scope passes SM-1 and SM-3. SM-C3: warnings are never weakened to get more «høy» labels.
 
 ### Additional Requirements
@@ -883,7 +883,7 @@ So that a stopped database or a wrong address tells me what to do next.
 
 **Given** a failed CSRF check
 **When** a form is submitted
-**Then** the response is 403 with the «Expired form» text, «Skjemaet er utløpt. Last siden på nytt og prøv igjen.»
+**Then** the response is 403 with the «Expired form» text, «Skjemaet er utløpt. Gå til produktoversikten og prøv igjen.», and the link «Til produktoversikten»
 **And** any other 403, and any 400, 405 or 500, shows the «Server error» text with the link «Til produktoversikten», never the expired-form text; every error page is in Norwegian, and tests cover a failed CSRF check, another 403 and a 405 separately (AD-12)
 
 **Given** the run modes
@@ -1813,7 +1813,7 @@ So that the label is understood and the screens work as designed while there is 
 
 **Given** a test product labeled «lav», such as «Snøskuffe aluminium»
 **When** two people outside the group see its product screen and explain in their own words, without reading the reason aloud, why it has that label
-**Then** the check passes when both name the deciding condition (R-16, SM-10)
+**Then** the check passes when both can explain why the product has that label, showing that it follows from the data (for example too little data for a forecast, R-16 step 1), without having to use the wording of the reason or the number of weeks (R-16, SM-10; clarified 2026-12-03 after the first two rounds)
 **And** the QA log records the date and the result, without the people's names (NFR-4, DR-9)
 
 **Given** a failed SM-10 check
@@ -2339,3 +2339,5 @@ This document was approved by the user and set to `final` on 2026-11-18. Every l
 | 2026-11-23 | AD-11 (summary): `app.js` may also reload a page that the browser restores from its back/forward cache, so that Back after «Logg ut» does not show a company's page. No story or feature added. | The manual test in Safari on 2026-11-23 (Story 1.8) and the user's decision of the same day (the spine change log of the same date). | `a078c90` (Story 1.8) |
 | 2026-11-30 | Story 3.2 gets a criterion that makes step 3 of the routine for code review (one commit per fix) a requirement: the build is committed first and each fix, or group with one root cause, is its own commit, named in the Review Triage Log and the pull request comment, with one approval asked at the start of the review. No story or feature added. | The review of Story 3.1's traceability on 2026-11-30 found, with `git log` over every story pull request, that Stories 1.7 to 2.9, 2.12 and 3.1 each have a single code commit, so step 3 had not been followed (AI steering log, entry 56). | the documentation pull request of 2026-11-30 (learning point) |
 | 2026-12-01 | AD-13 summary (phone test): the app starts with `runserver --insecure <PROGNOSE_LAN_HOST>:8000` instead of `0.0.0.0:8000`. No story or feature added. | The user approved the change to AD-13 on 2026-12-01 in Story 4.1 (the deferred point from the review of Story 1.1); the spine's change log has the same row. | `5b8ca3a` (Story 4.1) |
+| 2026-12-01 | Story 1.4: the «Expired form» text is «Skjemaet er utløpt. Gå til produktoversikten og prøv igjen.» with the link «Til produktoversikten» (was «… Last siden på nytt og prøv igjen.»). No story or feature added. | Story 4.2: a reload after a POST sends the old form again, so the old text misled; the user approved the wording in principle on 2026-12-01 (the UX change log has the same row). | `daf654a` (Story 4.2) |
+| 2026-12-03 | Story 4.2 and the SM-10 inventory line: the pass condition is that both people can explain why the product has the label «lav», showing that it follows from the data, and no longer that both name the deciding condition (R-16). No story or feature added. **Made after the results of the first and the second round were known.** | The teacher's feedback on the PRD, point 4.5 (the original requirement: «kan forklare hvorfor ett produkt har tillitsmerket "lav"»); the clarification of SM-10 in PRD §12 of the same date; the user's approval of 2026-12-03 on condition that it agrees with the teacher's original requirement. | `3589d73` |

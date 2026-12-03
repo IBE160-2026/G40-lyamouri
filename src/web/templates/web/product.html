@@ -31,7 +31,7 @@
           <p class="trust-label">{% include "web/_trust_label.html" with large=True %}</p>
           <p>{{ reason }}</p>
           {% if warnings %}
-          <ul class="warnings">
+          <ul class="warnings" role="list">
             {% for warning in warnings %}
             <li class="warning warning-{{ warning.kind }}">
               <svg class="icon icon-{{ warning.shape }}" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">{% if warning.shape == "square-outline" %}<rect x="2" y="2" width="12" height="12"/>{% elif warning.shape == "triangle" %}<path d="M8 1.5 15 14.5H1z"/>{% else %}<circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.5M8 11v1.5"/>{% endif %}</svg>

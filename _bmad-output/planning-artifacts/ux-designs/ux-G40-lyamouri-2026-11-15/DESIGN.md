@@ -16,7 +16,7 @@ colors:
   muted: '#4A5B6E'
   border: '#D4DEE8'
   field: '#738699'
-  axis: '#9AABBD'
+  axis: '#738699'
   header: '#0E2236'
   on-header: '#FFFFFF'
   header-meta: '#BFCDDB'
@@ -347,7 +347,7 @@ Each color has one job. Contrast is measured with the WCAG 2.2 formula; every te
 - **Green (`#15703F` on `#E2F3E8`)** means trust and completion: the «høy» label, completed steps and completed progress segments. It is never used for buttons or warnings.
 - **Amber (`#7A4B00` on `#FFF1D6`)** marks unusual demand: «middels», unusual weeks, level shifts and seasonal patterns.
 - **Red (`#B42318` on `#FDE7E4`)** marks data that cannot be trusted: «lav», stockout weeks, old data, missing forecasts and errors.
-- **Border (`#D4DEE8`), field (`#738699`) and axis (`#9AABBD`)** are hairlines, form-field and switch-off borders (3:1 or more against white), and the chart's baseline.
+- **Border (`#D4DEE8`)** is the hairline: panel and row rules and the chart's gridlines. At 1.36:1 against white it does not meet 3:1; the gridlines are an accepted exception because every value they mark is also written as a label and as a table. **Field (`#738699`)** is the form-field and switch-off border, and **axis (`#738699`, the same value)** is the chart's baseline and the dashed line «Siste 12 uker»; both are 3.8:1 against white (3:1 or more, WCAG 1.4.11). Axis was `#9AABBD` (2.35:1) before Story 4.2.
 
 | Pair | Ratio | Where |
 |---|---|---|
@@ -360,7 +360,7 @@ Each color has one job. Contrast is measured with the WCAG 2.2 formula; every te
 | green on green-tint | 5.3:1 | «høy» |
 | amber on amber-tint | 6.6:1 | «middels», «uvanlig» |
 | red on red-tint / surface | 5.6:1 / 6.6:1 | «lav», «utsolgt», errors |
-| field on surface | 3.8:1 | field borders, switch off (non-text, 3:1) |
+| field / axis on surface | 3.8:1 | field borders, switch off, the chart's baseline and the «Siste 12 uker» line (non-text, 3:1) |
 
 Light mode only. Dark mode is not designed, and the PRD does not require it.
 
@@ -443,8 +443,8 @@ Visual specs. Behavior is in EXPERIENCE.md (Component Patterns). Names match acr
   - Level-shift weeks: a 14 px ink diamond.
   - Forecast: the three forecast weeks sit on a `turquoise-tint` area labeled «De neste tre ukene» (13 px ink), with a 3 px turquoise line and dots, joined to the last sales week by a 2 px dashed turquoise line.
   - Scenarios: the band in `band` with 1.5 px dashed turquoise edges, and the captions «Optimistisk», «Normal» (bold) and «Pessimistisk» with values in `{typography.chart-caption}` ink.
-  - Recent period: a dashed `border` line where the last 12 weeks begin, labeled «Siste 12 uker» in chart-label muted.
-  - Axes: gridlines in `border`, baseline in `axis`, labels in `{typography.chart-label}` muted, and the forecast week numbers in turquoise 700. The value labels and «Enheter per uke» are repeated at the right edge, 4 px from it, so the scale is in view when the frame opens at the newest weeks; the right margin grows only when the labels have three digits or more, so they never cover the last point.
+  - Recent period: a dashed `axis` line where the last 12 weeks begin, labeled «Siste 12 uker» in chart-label muted.
+  - Axes: gridlines in `border` (an accepted exception to 3:1, see Colors), baseline in `axis`, labels in `{typography.chart-label}` muted, and the forecast week numbers in turquoise 700. The value labels and «Enheter per uke» are repeated at the right edge, 4 px from it, so the scale is in view when the frame opens at the newest weeks; the right margin grows only when the labels have three digits or more, so they never cover the last point.
   - Legend: 13 px ink items, each with its 14 px marker (24 px for lines and the band).
 - **Calculation worksheet** — a panel titled «Slik er tallene regnet ut» with subsections in `{typography.subsection-title}`: «Salgshistorikk, siste 12 uker», «Prognoseutregning», «Ukeprognoser og scenarioer» and «Utregning av bestillingsmengde». Tables: 14 px, a header row in 13 px muted with a 1 px ink rule below, hairlines between rows, numbers right-aligned, first column left-aligned. In the scenario table the normal row is bold and its order quantity is blue.
 - **Calculation line** — a `sunken` box, `{rounded.sm}`, 8 px × 10 px, in `{typography.formula}`. «Tallene er avrundet for visning.» sits on its own line inside the box in 13 px muted system UI. The FR-12 sentence about the safety margin follows below the box in meta muted. On a narrow screen the line wraps between terms, never inside a number or between a number and its unit.
