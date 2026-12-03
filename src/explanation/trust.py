@@ -87,12 +87,28 @@ def _old_data_text(result):
     )
 
 
-def _insufficient_data_text(result):
+def _insufficient_data_text(result, for_explanation=False):
+    """The warning of insufficient data. With too few valid weeks it names the valid sales
+    weeks of the product and the minimum, so a reader of the trust panel sees what decides
+    «Lav» (SM-10, round 1). «Forklaring» keeps its own, older sentence for the same fact
+    (`for_explanation`), which the user did not ask to change."""
     if result.no_forecast_reason == TOO_FEW_VALID_WEEKS:
-        valid = _count(len(result.valid_weeks), "gyldig uke", "gyldige uker")
+        count = len(result.valid_weeks)
+        if for_explanation:
+            valid = _count(count, "gyldig uke", "gyldige uker")
+            return (
+                f"Produktet har {valid}. Prognose regner ut en prognose når produktet har "
+                f"minst {_number(MINIMUM_VALID_WEEKS)} gyldige uker."
+            )
+        if count == 0:
+            held = f"Produktet har {_number(count)} gyldige salgsuker."
+        elif count == 1:
+            held = f"Produktet har bare {_number(count)} gyldig salgsuke."
+        else:
+            held = f"Produktet har bare {_number(count)} gyldige salgsuker."
         return (
-            f"Produktet har {valid}. Prognose regner ut en prognose når produktet har "
-            f"minst {_number(MINIMUM_VALID_WEEKS)} gyldige uker."
+            f"{held} Prognose trenger minst {_number(MINIMUM_VALID_WEEKS)} for å lage "
+            "en prognose."
         )
     if result.no_forecast_reason == TOO_FEW_CALCULATION_WEEKS:
         window = _number(result.settings.window)
@@ -101,6 +117,12 @@ def _insufficient_data_text(result):
             f"beregningen. Produktet har {_number(len(result.calculation_weeks))}."
         )
     raise ValueError(f"no insufficient-data text for {result.no_forecast_reason!r}")
+
+
+def explanation_insufficient_data_text(result):
+    """The sentence of insufficient data as «Forklaring» places it (explanation.py): the
+    older wording for too few valid weeks, the warning's own for the other case."""
+    return _insufficient_data_text(result, for_explanation=True)
 
 
 def warning_texts(result, iso_year, iso_week):
@@ -168,7 +190,10 @@ def _condition_phrase(result, warning_phrases):
     """The deciding condition of R-16 as a phrase."""
     condition = result.confidence_condition
     if condition == TOO_FEW_VALID_WEEKS:
-        return f"ingen prognose, færre enn {_number(MINIMUM_VALID_WEEKS)} gyldige uker"
+        return (
+            "ingen prognose, fordi produktet har for få gyldige salgsuker "
+            f"({_number(len(result.valid_weeks))} av minst {_number(MINIMUM_VALID_WEEKS)})"
+        )
     if condition == TOO_FEW_CALCULATION_WEEKS:
         return "ingen prognose, færre uker enn vinduet"
     if condition == trust.FEWER_THAN_12_VALID_WEEKS:

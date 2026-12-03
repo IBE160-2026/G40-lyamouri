@@ -24,9 +24,15 @@ CATALOGUE = (
     / "_bmad-output/planning-artifacts/ux-designs/ux-G40-lyamouri-2026-11-15"
     / "EXPERIENCE.md"
 )
+# SM-10 round 1 (2026-12-03): the warning and the reason name the valid sales weeks and the
+# minimum; the numbers are the product's valid weeks (2 for E11 a) and the core's minimum.
 FEW_WEEKS_WARNING = (
-    "Produktet har 2 gyldige uker. Prognose regner ut en prognose når produktet har "
-    "minst 3 gyldige uker."
+    f"Produktet har bare 2 gyldige salgsuker. Prognose trenger minst "
+    f"{core.MINIMUM_VALID_WEEKS} for å lage en prognose."
+)
+FEW_WEEKS_REASON = (
+    "ingen prognose, fordi produktet har for få gyldige salgsuker "
+    f"(2 av minst {core.MINIMUM_VALID_WEEKS})"
 )
 WINDOW_WARNING = (
     "Glidende gjennomsnitt over 12 uker trenger 12 uker brukt i beregningen. "
@@ -198,24 +204,39 @@ def test_too_few_valid_weeks_has_a_list_text_a_warning_and_a_reason():
             FEW_WEEKS_WARNING,
         ),
     ]
+    assert len(result.valid_weeks) == 2
     assert words.confidence_reason(result) == (
-        "Lav: ingen prognose, færre enn 3 gyldige uker. "
-        "1 utsolgt uke de siste 12 ukene."
+        f"Lav: {FEW_WEEKS_REASON}. 1 utsolgt uke de siste 12 ukene."
     )
 
 
 @pytest.mark.parametrize(
-    ("valid", "count"),
-    [(0, "0 gyldige uker"), (1, "1 gyldig uke"), (2, "2 gyldige uker")],
+    ("valid", "held"),
+    [
+        (0, "0 gyldige salgsuker"),
+        (1, "bare 1 gyldig salgsuke"),
+        (2, "bare 2 gyldige salgsuker"),
+    ],
 )
-def test_the_number_of_valid_weeks_has_its_singular_and_plural(valid, count):
-    """FR-8: «Produktet har [1] gyldig uke.»"""
+def test_the_number_of_valid_weeks_has_its_singular_and_plural(valid, held):
+    """FR-8, FR-19, UX-DR45, SM-10: «Produktet har bare [1] gyldig salgsuke.», «bare [2]
+    gyldige salgsuker» and, with none, «0 gyldige salgsuker» without «bare»; the number is
+    the product's valid weeks, read from the result, and the reason names the same number
+    and the core's minimum."""
     result = forecast([Week(5, False)] * valid)
+    minimum = core.MINIMUM_VALID_WEEKS
 
-    assert f"Produktet har {count}. " in texts(result)[0][1]
-    assert words.confidence_reason(result) == (
-        "Lav: ingen prognose, færre enn 3 gyldige uker."
+    assert len(result.valid_weeks) == valid
+    assert texts(result)[0][1] == (
+        f"Produktet har {held}. Prognose trenger minst {minimum} for å lage en prognose."
     )
+    reason = words.confidence_reason(result)
+    assert reason == (
+        "Lav: ingen prognose, fordi produktet har for få gyldige salgsuker "
+        f"({valid} av minst {minimum})."
+    )
+    assert "gyldige salgsuker" in reason
+    assert str(valid) in reason and str(minimum) in reason
 
 
 def test_the_window_case_names_the_window_the_weeks_used_and_the_reason_of_e29_e():
@@ -368,10 +389,7 @@ def test_the_catalogue_has_the_singular_and_marks_the_old_data_phrase_as_a_guard
     )
 
     assert (
-        "«Produktet har [1] gyldig uke. Prognose regner ut en prognose når" in catalogue
+        "«Produktet har bare [1] gyldig salgsuke. Prognose trenger minst" in catalogue
     )
-    assert (
-        "Produktet har 1 gyldig uke. Prognose regner ut en prognose når"
-        in (texts(one)[0][1])
-    )
+    assert texts(one)[0][1].startswith("Produktet har bare 1 gyldig salgsuke. Prognose")
     assert old_data_alone in catalogue

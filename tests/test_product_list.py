@@ -344,9 +344,9 @@ def test_the_trust_panel_keeps_the_reason_that_the_card_leaves_out():
     still the catalogue's, so only the list leaves it out."""
     result = core.forecast_product([Week(10, False)] * 2, 0, ForecastSettings())
 
-    assert (
-        trust_words.confidence_reason(result)
-        == "Lav: ingen prognose, færre enn 3 gyldige uker."
+    assert trust_words.confidence_reason(result) == (
+        "Lav: ingen prognose, fordi produktet har for få gyldige salgsuker "
+        f"({len(result.valid_weeks)} av minst {core.MINIMUM_VALID_WEEKS})."
     )
     assert trust_words.card_reason(result) is None
 

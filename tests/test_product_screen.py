@@ -24,8 +24,9 @@ from test_company_data import add_product
 from test_error_pages import assert_error_page
 from test_explanation import catalogue_example
 
+from forecasting import forecast as core
 from forecasting import trust
-from web import chart, views
+from web import chart, company_data, views
 from web.models import Company, CompanySettings, Product
 
 TAGS_ONLY = re.compile(r"<[^>]+>")
@@ -227,8 +228,8 @@ def test_a_product_without_a_forecast_says_that_the_user_decides(seed_pages):
         (
             ["warning", "warning-data"],
             (
-                "Produktet har 2 gyldige uker. Prognose regner ut en prognose når "
-                "produktet har minst 3 gyldige uker."
+                "Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 for "
+                "å lage en prognose."
             ),
         )
     ]
@@ -1246,3 +1247,28 @@ def test_the_halo_of_the_labels_at_the_right_edge_follows_the_ground_they_stand_
         assert len(values) >= 4
         assert set(values) == {"c-label c-label-area" if on_area else "c-label"}
         assert [css for css, text in labels if text == "Enheter per uke"] == ["c-label"]
+
+
+def test_the_trust_panel_of_a_product_with_two_valid_weeks_names_the_valid_sales_weeks(
+    seed_pages,
+):
+    """FR-19, FR-25, UX-DR24, UX-DR45, SM-10 (round 1, 2026-12-03): the trust panel of
+    Snøskuffe aluminium says why the label is «Lav»: no forecast, because the product has too
+    few valid sales weeks (its count of the minimum), and the warning row repeats the count;
+    the numbers are those of the core's result for the seed product."""
+    html = seed_pages("A", "10040")
+    panel = text_of(
+        html, r'<section class="panel" aria-labelledby="t-trust">(.*?)</section>'
+    )
+    result = company_data.load_company_data(
+        Company.objects.get(customer_number="1001")
+    ).results["10040"]
+    valid = len(result.valid_weeks)
+
+    assert valid < core.MINIMUM_VALID_WEEKS
+    assert (
+        "Lav: ingen prognose, fordi produktet har for få gyldige salgsuker "
+        f"({valid} av minst {core.MINIMUM_VALID_WEEKS})." in panel
+    )
+    assert f"Produktet har bare {valid} gyldige salgsuker." in panel
+    assert "færre enn 3 gyldige uker" not in panel

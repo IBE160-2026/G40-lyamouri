@@ -169,7 +169,11 @@ def explanation_values(result, iso_year, iso_week):
         for warning in trust_texts.warning_texts(result, iso_year, iso_week)
     }
     if trust.INSUFFICIENT_DATA in warnings:
-        values["insufficient_data_warning"] = warnings[trust.INSUFFICIENT_DATA]
+        # «Forklaring» keeps its own sentence for too few valid weeks (SM-10 round 1 changed
+        # the warning of the trust panel and the reason only).
+        values["insufficient_data_warning"] = (
+            trust_texts.explanation_insufficient_data_text(result)
+        )
     if trust.OLD_DATA in warnings:
         values["old_data_warning"] = warnings[trust.OLD_DATA]
         values["weeks_since_valid"] = display.whole_number(
