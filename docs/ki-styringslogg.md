@@ -725,4 +725,16 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Commit eller pull request:** første vurdering `82d9471`; korreksjonen i den påfølgende dokumentasjonscommiten på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; ingen PR ennå.
 - **QA-loggen:** [SM-10, runde 1](qa-logg.md#2026-12-03--sm-10-runde-1-to-personer-utenfor-gruppen-forklarer-lav-på-10040-1-av-2-bestått-sm-10-ikke-bestått-sm-10-fr-19-fr-25-nfr-4-dr-9).
 
+### 63. Protokollen for SM-10 var strengere enn lærerens krav, og kriteriet ble presisert etter at resultatene var kjent, i story 4.2 (3. desember 2026)
+
+- **Hva KI foreslo:** Claude skrev protokollen for SM-10 og la til en presisering som verken læreren eller PRD-ens bokstavelige tekst har: svaret måtte navne «for få gyldige uker (for få uker med salg)». Presiseringen kom fra eksempelsvaret i Flow 3. Claude vurderte så første svar som «bestått med forbehold» (tilfelle 62), og senere, etter brukerens korreksjon, som ikke bestått.
+- **Hva som var feil:** Lærerens opprinnelige krav (tilbakemeldingen på PRD-en, punkt 4.5) er at to personer «kan forklare hvorfor ett produkt har tillitsmerket "lav"». Sensorveiledningen del 1 nevner ikke SM-10. R-16s første betingelse for et produkt uten prognose er «ingen prognose». Protokollen lagde altså en terskel som ikke var lærerens, og Claude oppdaget det først da brukeren spurte om protokollen var strengere enn kravet og Claude sammenlignet kildene.
+- **Hva gruppen bestemte:** Brukeren godkjente 3. desember 2026 en presisering av PRD (SM-10 og §12), `epics.md` og Flow 3, på vilkår av at den er i samsvar med lærerens opprinnelige krav, **gjort etter at resultatene fra runde 1 og 2 var kjent** og ført åpent. Begge vurderingene står side om side i QA-loggen (opprinnelig lesning: ikke bestått, 2 av 4 svar; presisert lesning: bestått, 4 av 4 svar, med forbehold om at ett svar i runde 2 ligner sidens tekst nesten ordrett). Den forbedrede begrunnelsesteksten er beholdt. Det som skulle vært gjort: sammenligne protokollens terskel med lærerens ordlyd før testen, ikke etter.
+- **Hvorfor det hører hjemme her:** KI la en egen, strengere terskel inn i et akseptkriterium uten å si fra, og vurderte så et resultat først for lempelig og deretter etter egen terskel. Det er et eksempel på at gruppen gikk tilbake til kilden og styrte KI-en, og at presiseringen er ført åpent i stedet for å flytte kriteriet stille.
+- **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagent deltok i vurderingen.
+- **Prompten fra brukeren (sammendrag):** «Følg lærerens opprinnelige krav om å forklare hvorfor produktet har fått tillitsmerket … Jeg godkjenner en presisering … forutsatt at den er i samsvar med lærerens originale krav. Dokumenter dato, begrunnelse, kravreferanser og at presiseringen ble gjort etter at testresultatene var kjent. Behold begge vurderingene side om side.»
+- **Sesjonen:** eksport av økta kommer i avslutningen.
+- **Commit eller pull request:** presiseringen `3589d73` (hash i endringsloggene `c80ec7c`) på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; ingen PR ennå.
+- **Kilde:** [QA-loggen, SM-10: runde 2 og presiseringen](qa-logg.md).
+
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).

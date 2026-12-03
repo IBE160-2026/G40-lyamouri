@@ -2869,3 +2869,103 @@ Ingenting som ikke er meldt, føres som verifisert.
 - Runde 2 4. desember er billig tilleggsbevis (15 minutter). Hvis den kjøres, må kriteriet **avgjøres på forhånd** og føres før svarene kommer.
 
 **Avklaring som trengs fra brukeren før noe endres.** (1) Hvilken lesning skal gjelde for SM-10: protokollens (for få gyldige salgsuker), PRD-ens bokstavelige («ingen prognose») eller lærerens («forklare hvorfor»)? (2) Hvis ikke protokollens: skal PRD-ens SM-10, epic-akseptkriteriet og protokollen få en presisering (krever godkjenning, rad i endringsloggene), og skal runde 1 da føres som 2 av 2 under den presiserte lesningen, med dagens vurdering stående ved siden av? (3) Skal runde 2 kjøres uansett?
+
+## 2026-12-03 – SM-10: runde 2, alle fire svar og begge vurderingene side om side, presiseringen og samlet krav- og avvikskontroll (SM-10, FR-19, FR-25; NFR-4, NFR-6, NFR-11; UX-DR7, UX-DR45; DR-5, DR-7, DR-9)
+
+### Runde 2 og alle fire svar (ordrett og anonymt)
+
+**Runde 2** ble gjennomført av brukeren **3. desember 2026** (og ikke 4. desember, som planen sa) på en MacBook Air i Safari, produkt 10040 «Snøskuffe aluminium», med den forbedrede begrunnelsesteksten (`22328f0`; testserveren kjørte den nye koden). **Ikke meldt:** om de to personene var de samme som i runde 1 eller nye, hvilke replikker som ble brukt (planen sa de samme som i runde 1), om svarene ble sagt eller skrevet, om noen leste siden høyt, og Safari-versjonen (18.6 og macOS 15.6.1 er lest av Claude fra maskinen 3. desember).
+
+| Runde | Person | Svar |
+|---|---|---|
+| 1 | 1 | «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» |
+| 1 | 2 | «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» |
+| 2 | 1 | «Lav: har ikke nok informasjon, gi ikke informasjon til hvor mye må bestille.» |
+| 2 | 2 | «Lav: produkt Har bare 2gyldige salguker, prognose trenger minst 3.» |
+
+### Begge vurderingene side om side (ingen er overskrevet)
+
+**Lesning A: den opprinnelige protokollen** (skrevet 2. desember; krever at svaret navner «ingen prognose fordi produktet har færre enn 3 gyldige uker (for få uker med salg)»). **Lesning B: den presiserte** (lærerens opprinnelige krav, punkt 4.5: kan forklare hvorfor produktet har merket «lav»; svaret viser at merket følger av dataene, for eksempel for lite data til en prognose og dermed ingen bestillingsmengde; ikke nødvendig å bruke begrunnelsens ordlyd eller antall uker; kriteriet i PRD, epics og Flow 3 etter presiseringen).
+
+| Svar | Lesning A (opprinnelig) | Lesning B (presisert) | Merknad |
+|---|---|---|---|
+| Runde 1, person 1 | Bestått | Bestått | navner for lite data og at det ikke finnes noe bestillingsforslag |
+| Runde 1, person 2 | **Ikke bestått** (vurderingen 3. desember, `d0da618`) | **Bestått** | forklarer at det ikke finnes noe grunnlag til å si hvor mye som skal bestilles; nevner ikke uker |
+| Runde 2, person 1 | **Ikke bestått** | **Bestått** | «ikke nok informasjon» og at den ikke gir noe mengdeforslag; nevner ikke uker |
+| Runde 2, person 2 | Bestått, med forbehold | Bestått, med forbehold | navner for få uker (2 av minst 3), men svaret ligner varselet på siden («Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 for å lage en prognose.») nesten ordrett; **ikke meldt** om personen leste teksten høyt, og kriteriet krever egne ord |
+
+**Resultat per runde og samlet.**
+
+| | Lesning A | Lesning B |
+|---|---|---|
+| Runde 1 | 1 av 2: **ikke bestått** (uendret) | 2 av 2: bestått |
+| Runde 2 | 1 av 2: **ikke bestått** | 2 av 2: bestått, med forbehold om person 2 |
+| SM-10 samlet | **Ikke bestått** under den opprinnelige lesningen (to runder, 2 av 4 svar) | **Bestått** under den presiserte lesningen (4 av 4 svar), med forbeholdene under |
+
+Den opprinnelige vurderingen («1 av 2», `d0da618`) og den første, for lempelige («bestått med forbehold», `82d9471`) står i historikken og er ikke slettet. Under lesning A er det eneste svaret som navner både for lite data og uker **runde 1, person 1 og runde 2, person 2**; under lesning B består alle fire fordi hver forklarer at merket følger av at det mangler data til å gi et bestillingsforslag.
+
+**Forbehold som gjelder uansett.** (1) To runder med to personer er en kvalitativ sjekk, ikke et utvalg. (2) Testen ble ledet av et gruppemedlem, og svarene er gjengitt av brukeren; Claude har ikke hørt dem, og det finnes ikke opptak. (3) Begge svarene i runde 2 begynner med «Lav:», slik begrunnelsen på siden gjør, og person 2 i runde 2 ligner sidens tekst nesten ordrett; det er mulig at begrunnelsesteksten gjorde det lettere å svare, som den skal, men også mulig at den ble gjengitt. Det kan ikke avgjøres uten at brukeren melder hvordan personene svarte. (4) Det er ikke meldt om runde 2 hadde andre personer enn runde 1; er det de samme, har de sett siden før. (5) Runde 2 ble tatt med den forbedrede teksten etter at runde 1 viste at «gyldige uker» ikke kom tydelig nok fram; forbedringen er beholdt (`22328f0`).
+
+### Presiseringen av kravet (dokumentert)
+
+- **Dato:** 3. desember 2026. **Gjort etter at resultatene fra runde 1 og runde 2 var kjent.** Det betyr at kriteriet er presisert med kunnskap om svarene, og det er derfor ført åpent: begge vurderingene står side om side over, og endringsloggene i PRD (§12), `epics.md` og `EXPERIENCE.md` sier det samme.
+- **Hva som er presisert:** PRD SM-10 og SM-10-linjen i inventaret i `epics.md`, det første akseptkriteriet i story 4.2 og Flow 3 i `EXPERIENCE.md`: «navner betingelsen som avgjorde merket (R-16)» er byttet med «kan forklare hvorfor produktet har merket, og forklaringen viser at merket følger av dataene (for eksempel for lite data til en prognose, R-16 trinn 1), uten å måtte bruke begrunnelsens ordlyd eller antall uker». «Med egne ord», «uten å lese begrunnelsen høyt» og at et svar som bare gjentar «lav» eller «usikker» ikke består, er uendret.
+- **Begrunnelse:** lærerens opprinnelige krav er punkt 4.5 i tilbakemeldingen på PRD-en: «to personer utenfor gruppen … kan forklare hvorfor ett produkt har tillitsmerket "lav"», for å måle det som er tesen, at brukeren forstår tillitsmerket. Gruppens egen setning om å navne betingelsen var strengere enn det og tvetydig: første betingelse i R-16 er «ingen prognose», mens protokollen leste den som «for få gyldige uker». Brukeren godkjente presiseringen 3. desember 2026 på vilkår av at den er i samsvar med lærerens opprinnelige krav; jeg vurderer at den er det (hvorfor-forklaring, ingen bestemt ordlyd), og at det stemmer med at tesen er forståelse og ikke gjengivelse. **Merk:** brukeren viste til «den originale sensorveiledningen»; del 1 av den (7 sider) inneholder **ingenting** om SM-10, brukertest eller forståelse av et tillitsmerke (søkt 3. desember: 0 treff). Kravets opprinnelse er lærerens tilbakemelding på PRD-en (punkt 4.5), ikke sensorveiledningen; den overordnede veiledningen og del 2 er ikke lest.
+- **Kravreferanser:** PRD SM-10 og §12 (`3589d73`), FR-19, FR-25, R-16, NFR-4 (ingen navn), DR-5 (endringsloggene), DR-9 (QA-loggen); `epics.md` story 4.2 og inventaret; UX Flow 3. Meldingskatalogen og testene er ikke endret av presiseringen.
+- **Den opprinnelige protokollen** (2. desember) står uendret over i QA-loggen og er ikke skrevet om. For alle vurderinger etter presiseringen gjelder den **presiserte protokollen** under.
+
+### Presisert protokoll (gjelder fra 3. desember 2026; erstatter bare vurderingsregelen)
+
+Oppsett, replikkene og føringen er uendret (se protokollen over). **Vurdering:** bestått for en person hvis hen kan forklare hvorfor produktet har merket «lav» med egne ord, og forklaringen viser at merket følger av dataene (for eksempel «for lite data til å lage en prognose», «det kan ikke si hvor mye jeg skal bestille», «for få uker med salg»). Det er ikke nødvendig å bruke ordlyden «gyldige uker» eller å nevne tallet 3. Bestått gjelder ikke hvis svaret bare gjentar «lav» eller «usikker» uten grunn, hvis personen leser begrunnelsen høyt eller gjengir den ordrett uten å forklare, eller hvis forklaringen er feil (for eksempel at produktet selger dårlig). SM-10 er bestått når begge personene består. Når et svar ligner sidens tekst nesten ordrett, føres det med forbehold og spørsmålet om personen leste høyt.
+
+### Samlet krav- og avvikskontroll for story 4.2
+
+**Akseptkriteriene (epics.md, story 4.2).**
+
+| Akseptkriterium | Status |
+|---|---|
+| 1. SM-10: to personer forklarer «lav» på 10040; QA-loggen har dato og resultat uten navn | Kjørt to ganger. **Bestått under den presiserte lesningen**, ikke bestått under den opprinnelige; begge ført; forbehold over |
+| 2. Mislykket SM-10: begrunnelsestekstene skrives om (rad i Meldingskatalogen og i UX-endringsloggen), `explanation/` følger, sjekken gjentas | Gjort: ny ordlyd godkjent av brukeren, `22328f0`, rader i kataloget og endringsloggen, tester, og sjekken gjentatt (runde 2). Ordlyden beholdes |
+| 3. Impeccable finish review mot `docs/DESIGN.md`; funn rettet eller ført; 390 × 844 og 820 × 1180 kontrollert; ingen Impeccable-kommando skriver `DESIGN.md` gjennom lenken | Gjort: fem funn og tre utsatte punkter, hvert rettet eller ført med begrunnelse; størrelsene målt; `DESIGN.md` er endret på den virkelige stien med brukerens godkjenning og lenken er uendret |
+| 4. Manuell sjekkliste: NFR-6 ved UX-DR7-størrelsene, NFR-7, NFR-11, hver tilstand i UX-DR45; QA-loggen har dato, OS, nettleser, størrelse, ekte enhet eller responsiv visning, resultat; feil rettet eller ført | Gjort for alt unntatt **én obligatorisk kontroll: forskyvningen ved 320 px i Safari** (nedenfor). Feil: B7 rettet (`87905e2`); Shift+Tab, rullehint, rutenettets kontrast og nabotrekantene er dokumenterte begrensninger |
+
+**BMAD.**
+
+| Krav | Status |
+|---|---|
+| Spesifikasjon med sjekkpunkt, lengdeavvik begrunnet og godkjent | Ja (ca. 4 000 tokens mot 1 600, godkjent) |
+| Bygging av underagent (steg 3), byggecommit først | Ja: `daf654a`; leste diffen og kjørte suiten selv |
+| Faktisk BMAD Code Review med fire lag, triage og én commit per rotårsak | Ja: 24 rader, 6 rettet i fire commits; `workflow.md`-avviket avklart |
+| Statusoverganger | `in-progress` → `in-review` / `review`; **`done` settes først etter den korte runden under, rett før flettingen** |
+| Avvik dokumentert | Se tabellen under |
+
+**Lærerens tilbakemelding.**
+
+| Krav | Status |
+|---|---|
+| 4.5 / SM-10: forklare hvorfor «lav» | Oppfylt under lærerens ordlyd (4 av 4 svar), med forbehold (runde 2, person 2); presisering ført |
+| Commit-kriteriet: byggecommit først, deretter én commit per reviewrettelse, gruppert bare ved felles rotårsak | Fulgt: `daf654a`, så `7184b53`, `d3a3443`, `e6f5177`, `af6f866`, `a01aaec`, `7957afc`, `70c0a62`, `c7af1e2`, `87905e2`, `22328f0`. To commits samler funn med felles rotårsak og er begrunnet i triagen (`7957afc`: tester med faste tall og en tekstpåstand; `c7af1e2`: endringsloggen og kroppen i EXPERIENCE.md) |
+| Ærlig om begrensninger | Dokumentert i README, statustabellen og her |
+
+**Sensorveiledningen, del 1.**
+
+| Kriterium | Status |
+|---|---|
+| 1 Prosess og KI-styring | Sporbar vei: spesifikasjon, byggecommit, rettinger med hash, Review Triage Log, KI-styringsloggen (tilfelle 61 til 63), QA-logg og sesjonslogg |
+| 3 Kvalitetssikring og testing | 1915 tester, nye tilgjengelighetstester, målinger, review og feil som ble funnet og rettet (tabellene over) |
+| 4 Design og brukeropplevelse | Kontrast, tastatur, etiketter, alternativtekst og skjermstørrelser er målt og testet; designgjennomgang gjort; forståelse av tillitsmerket sjekket (SM-10); **skjermleser er ikke nevnt i veiledningen** |
+| 6 README og kjørbarhet | README er oppdatert med testede skjermer og begrensninger |
+| 7 Ryddighet | Ingen hemmeligheter eller lokale stier i diffen (skannet); ingen løse filer; ingen kode, avhengighet eller workflow utover storyen |
+
+**Avvik og hvordan de er håndtert.** (1) Spesifikasjonen er over 1 600 tokens: godkjent. (2) `DESIGN.md` endret mot «Never» i spesifikasjonen: brukerens godkjenning 1. desember, ført. (3) Bryterens beskrivelse endret mot den frosne teksten (B7): ført i Spec Change Log. (4) Spesifikasjonens Design Notes er feil om Shift+Tab og er ikke rettet (BMAD-regel); faktaene står i QA-loggen. (5) Byggeagenten committet rettingene selv (brukerens godkjenning). (6) SM-10 er presisert etter at resultatene var kjent: åpent ført (over). (7) Runde 2 ble tatt 3. desember og ikke 4. desember. (8) BMAD sier `done` etter reviewen; her etter den korte runden. (9) Min første SM-10-vurdering var for lempelig, og den neste for streng i forhold til lærerens krav: KI-styringstilfelle 62 og 63.
+
+**Dokumenterte begrensninger for story 4.4 (ikke mangler i 4.2).** Shift+Tab etter en lagring (bekreftelsen får fokus og Shift+Tab går bakover gjennom listen); ingen synlig rullehint på diagrammet; rutenettets kontrast (1,36:1, godkjent unntak); nabotrekantene som overlapper med 8 px; «Forklaring» og listekortet sier «gyldige uker» mens tillitspanelet sier «gyldige salgsuker»; VoiceOver er ikke hørt på alt (valgfritt); iPhone-versjonene. **Uverifisert kilde:** refleksjonsrapportens veiledning (del 2).
+
+### Den ene korte manuelle runden som gjenstår (brukeren; testserveren står)
+
+SM-10 trenger ingen ny runde. Det som gjenstår, er den obligatoriske kontrollen og to valgfrie punkter, samlet på ca. 10 minutter:
+1. **320 px i Safari (obligatorisk NFR-6-kontroll, 2 minutter).** Åpne `http://127.0.0.1:8042/produkter/` som første side i en ny fane uten historikk, i responsiv designmodus ved 320 bredde, og prøv å dra siden sidelengs. Gjør det samme etter innlogging → oversikt → produkt. Meld om siden beveger seg, i hvilken retning, og om den går tilbake av seg selv. Chrome måler 0 overløp på alle sider ved 320 px.
+2. **Skip-lenken i Safari (valgfritt, 1 minutt).** Option+Tab på oversikten: er «Gå til Denne uken» første stopp med synlig ramme?
+3. **VoiceOver (valgfritt, 5 minutter).** Navnet på bryteren i av-tilstand (10025), statusen ved metodebytte og hele feilmeldingen for 150 på Innstillinger, varsellisten på 10012 som liste, og leserekkefølgen.
+4. **Meld også (spørsmålene fra SM-10, ett svar):** var personene i runde 2 de samme som i runde 1, og leste noen siden høyt?
+Ingenting som ikke er meldt, føres som verifisert. Etter runden og etter at jeg har ført den: `done`, PR med BMAD Review-kommentar, grønn CI og separat flettegodkjenning.
