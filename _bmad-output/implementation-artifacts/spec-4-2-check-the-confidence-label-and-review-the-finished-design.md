@@ -3,7 +3,7 @@ title: 'Story 4.2: Check the confidence label with real readers and review the f
 type: 'feature'
 created: '2026-12-01'
 baseline_commit: 'e2e46b87d3bac6101b5fbe6ca9108923edfdacb9'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
@@ -201,7 +201,11 @@ Decisions made in the main session: «Last product reviewed» is UX-DR23 (Should
 
 Two people outside the group, one at a time, MacBook Air, Safari, product 10040, default settings, neutral replicas. Person 1: «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» Person 2: «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» Person 1 passes the criterion (R-16: no forecast because of too few valid weeks); **person 2 does not** (names missing data and no basis for an amount, not too few valid weeks). Round 1 is 1 of 2 and SM-10 is not passed; the main session's first judgment («pass with reservation») was withdrawn on the user's correction. The protocol is followed: the reason texts are rewritten, the tests follow, and the check is repeated on 2026-12-04. Limits and the full judgment are in the QA log.
 
-SM-10 round 2 (2026-12-03, user, MacBook Air, Safari, 10040, the improved text): person 1 «Lav: har ikke nok informasjon, gi ikke informasjon til hvor mye må bestille.»; person 2 «Lav: produkt Har bare 2gyldige salguker, prognose trenger minst 3.» Under the original protocol reading (must name too few valid weeks) rounds 1 and 2 are each 1 of 2, not passed; under the reading clarified on 2026-12-03 to the teacher's original requirement (point 4.5: explain why «lav»; PRD §12, `3589d73`), made after the results were known, all four answers pass, the second answer of round 2 with a caveat (it resembles the warning text almost verbatim). Both assessments stand side by side in the QA log; the improved reason text is kept.
+SM-10 round 2 (2026-12-03, user, MacBook Air, Safari, 10040, the improved text): person 1 «Lav: har ikke nok informasjon, gi ikke informasjon til hvor mye må bestille.»; person 2 «Lav: produkt Har bare 2gyldige salguker, prognose trenger minst 3.» Under the original protocol reading (must name too few valid weeks) rounds 1 and 2 are each 1 of 2, not passed; under the reading clarified on 2026-12-03 to the teacher's original requirement (point 4.5: explain why «lav»; PRD §12, `3589d73`), made after the results were known, all four answers pass, the second answer of round 2 with a caveat (it resembles the warning text almost verbatim). Both assessments stand side by side in the QA log; the improved reason text is kept. The user reported afterwards (2026-12-03) that both round-2 persons were new and answered in their own words without reading the text aloud, and approved SM-10 as passed under the clarified assessment, keeping the original stricter result (2 of 4).
+
+### Last manual check (2026-12-03, user)
+
+Safari 18.6 in the responsive view at 320 × 800: in a new tab without history and after login → overview → product, the page moves briefly to the right and returns by itself when the pointer is released; no lasting sideways shift. Indicates elastic scrolling in Safari; the cause is not confirmed. Optional retests (skip link in Safari, VoiceOver on the switch's off state, the method status, the whole error message, the warning list and the reading order, VoiceOver on the iPhone) were not run and stay unverified.
 
 ## Spec Change Log
 

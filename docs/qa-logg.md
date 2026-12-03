@@ -2969,3 +2969,49 @@ SM-10 trenger ingen ny runde. Det som gjenstår, er den obligatoriske kontrollen
 3. **VoiceOver (valgfritt, 5 minutter).** Navnet på bryteren i av-tilstand (10025), statusen ved metodebytte og hele feilmeldingen for 150 på Innstillinger, varsellisten på 10012 som liste, og leserekkefølgen.
 4. **Meld også (spørsmålene fra SM-10, ett svar):** var personene i runde 2 de samme som i runde 1, og leste noen siden høyt?
 Ingenting som ikke er meldt, føres som verifisert. Etter runden og etter at jeg har ført den: `done`, PR med BMAD Review-kommentar, grønn CI og separat flettegodkjenning.
+
+## 2026-12-03 – Story 4.2: siste manuelle kontroll, SM-10 godkjent, endelig krav- og avvikskontroll og opprydding (SM-10, FR-19, FR-25; NFR-4, NFR-6, NFR-11; UX-DR7, UX-DR45; DR-5, DR-7, DR-9)
+
+**Siste manuelle kontroll (brukeren, 3. desember 2026).** Safari 18.6 på macOS 15.6.1 (lest av Claude fra maskinen; ikke meldt av brukeren), responsiv designmodus ved **320 × 800 px** (responsiv visning, ikke en ekte enhet).
+
+| Kontroll | Resultat |
+|---|---|
+| 320 px, `/produkter/` åpnet som første side i en ny fane uten historikk | Siden beveger seg **midlertidig mot høyre** og går **automatisk tilbake når styreflaten slippes**. Ingen vedvarende sidelengs forskyvning |
+| 320 px, etter innlogging → oversikt → produkt | Samme: midlertidig forskyvning mot høyre, går tilbake av seg selv; ingen vedvarende forskyvning |
+| Vurdering | Tyder på **elastisk rulling** i Safari, men **årsaken er ikke endelig bekreftet** (ingen test skiller den fra en annen årsak). NFR-6 krever ingen sidelengs rulling fra 320 px; målt overløp er 0 i Chrome på alle sider og størrelser (inkludert oversikten og ti produktsider ved 320 px), og det finnes ingen vedvarende forskyvning i Safari. Jeg vurderer NFR-6 som oppfylt for dette punktet og fører den midlertidige bevegelsen som **dokumentert begrensning med uforklart årsak**, ikke som løst |
+
+Den forrige observasjonen (2. desember og tidligere stories) er dermed bekreftet som midlertidig, og at det skjer også uten historikk i fanen svekker forklaringen om Safaris tilbake-sveip (3. desember: en ny fane uten historikk ga samme bevegelse); den er derfor ikke lenger den mest sannsynlige forklaringen, og ingen forklaring er bekreftet.
+
+**SM-10, runde 2: svar fra brukeren på spørsmålene fra forrige oppføring.** Begge personene i runde 2 var **nye** (ikke de samme som i runde 1), og begge svarte **med egne ord uten å lese teksten høyt**. Dermed er forbeholdet jeg førte for runde 2, person 2 (svaret ligner varselet på siden nesten ordrett) besvart av brukeren: ikke lest høyt, egne ord. Forbeholdet står i historikken; den nye opplysningen er meldt av brukeren og ikke hørt av Claude.
+
+**Brukerens godkjenning (3. desember 2026): SM-10 er bestått etter den dokumenterte, presiserte vurderingen basert på lærerens krav.** Resultatene etter den **opprinnelige, strengere protokollen er beholdt** og står uendret i oppføringen over: runde 1 1 av 2 og runde 2 1 av 2 (person 1 uten uker; person 2 bestått), altså ikke bestått etter den opprinnelige lesningen. Endelig status for SM-10: **bestått etter den presiserte lesningen (4 av 4 svar, med nye personer i runde 2 og egne ord); ikke bestått etter den opprinnelige protokollens strengere lesning (2 av 4).** Presiseringen er gjort etter at resultatene var kjent og er ført åpent i PRD §12, `epics.md`, `EXPERIENCE.md` og over.
+
+**De valgfrie punktene** (skip-lenken i Safari med Option+Tab, VoiceOver på bryterens av-tilstand, metodestatusen, hele feilmeldingen, varsellisten og leserekkefølgen, VoiceOver på iPhone, Safari- og iOS-versjonen på iPhonen) er **ikke gjennomført** etter brukerens beslutning og står som **uverifisert** i `issues.md`, README og her.
+
+### Endelig krav- og avvikskontroll
+
+**Akseptkriteriene (story 4.2).**
+
+| Akseptkriterium | Status |
+|---|---|
+| 1. SM-10: to personer forklarer «lav» på 10040; dato og resultat uten navn | **Oppfylt** etter den presiserte lesningen (godkjent av brukeren); ikke oppfylt etter den opprinnelige, og begge er ført |
+| 2. Mislykket sjekk: tekstene skrives om, kataloget og endringsloggen, `explanation/`, sjekken gjentas | **Oppfylt** (`22328f0`; runde 2 med nye personer) |
+| 3. Finish review mot `docs/DESIGN.md`; funn rettet eller ført; 390 × 844 og 820 × 1180; ingen kommando skriver `DESIGN.md` gjennom lenken | **Oppfylt** |
+| 4. Manuell sjekkliste: NFR-6, NFR-7, NFR-11, hver tilstand i UX-DR45; QA-loggen har dato, OS, nettleser, størrelse, enhet eller responsiv visning og resultat; feil rettet eller ført | **Oppfylt**: alle obligatoriske kontroller er gjort; 320 px-kontrollen er ført; B7 rettet; resten er dokumenterte begrensninger eller valgfrie og uverifiserte punkter |
+
+**Obligatoriske krav, valgfrie tester og dokumenterte begrensninger (endelig).**
+
+| Type | Punkter | Status |
+|---|---|---|
+| Obligatorisk (verifisert) | SM-10; NFR-6 (målt og testet, Safari/iPhone, 320 px-kontrollen); NFR-7; NFR-11 (tastatur, fokus, etiketter, kontrast, språk, alternativtekst); UX-DR45 (hver tilstand har en test, fem er sett for hånd); DR-9 | Oppfylt |
+| Valgfrie, ikke gjennomført, **uverifisert** | Skip-lenken i Safari; VoiceOver på bryterens av-tilstand, metodestatus, hele feilmeldingen, varsellisten og leserekkefølgen; VoiceOver på iPhone; Safari- og iOS-versjonen på iPhonen | Åpne i `issues.md`; Chrome-treet viser riktig semantikk, men et tre er ikke tale |
+| Dokumenterte begrensninger (story 4.4) | Shift+Tab etter en lagring; ingen rullehint på diagrammet; rutenettets kontrast (1,36:1); nabotrekantene som overlapper med 8 px; «gyldige uker» og «gyldige salgsuker» på samme side; **den midlertidige elastiske forskyvningen ved 320 px i Safari med uforklart årsak** | Føres i statustabellen og README i story 4.4 |
+| Uverifisert kilde utenfor 4.2 | Refleksjonsrapportens veiledning (del 2, 30 %) og den overordnede veiledningen | Åpent punkt |
+
+**BMAD.** Spesifikasjon godkjent ved sjekkpunkt 1 (lengdeavvik begrunnet); bygging av underagent (steg 3) med byggecommit først; BMAD Code Review gjennom `bmad-code-review` med fire skrivebeskyttede lag, triage og én commit per rotårsak (24 rader, 6 rettet i fire commits); rettinger fra designgjennomgangen, den manuelle runden og SM-10 hver i egen commit; commit-hashene står i Review Triage Log, endringsloggene og her. Spesifikasjonen settes til `done` før flettingen (alle obligatoriske krav er oppfylt), og sprintstatusen til `done` etter flettingen, som i story 4.1. Ingen ukommitterte endringer.
+
+**Lærerens tilbakemelding og sensorveiledningen.** Som i oppføringen om kravkontrollen tidligere 3. desember, uendret, med den ene forskjellen at SM-10 nå er oppfylt etter lærerens opprinnelige krav (punkt 4.5), og at sensorveiledningen del 1 ikke nevner SM-10.
+
+**Avvik (endelig liste).** (1) Spesifikasjonen over 1 600 tokens: godkjent. (2) `DESIGN.md` endret mot «Never»: brukerens godkjenning 1. desember, ført. (3) Bryterens beskrivelse endret mot den frosne teksten: Spec Change Log. (4) Design Notes feil om Shift+Tab, ikke rettet (BMAD-regel); faktaene her. (5) Byggeagenten committet rettingene selv, med godkjenning. (6) **SM-10 presisert etter at resultatene var kjent**, godkjent på vilkår, ført åpent med begge vurderingene. (7) Runde 2 tatt 3. desember og ikke 4. desember, med nye personer. (8) KI-styringstilfelle 61 til 63 (rettinger fra VoiceOver, for lempelig og så for streng SM-10-vurdering, protokoll strengere enn læreren). (9) Én utilsiktet `git stash`, gjenopprettet uten tap. (10) Valgfrie retester ikke gjentatt; ført som uverifisert.
+
+**Opprydding.** Testserveren på port 8042 er stoppet (ingen `runserver`-prosess, porten svarer ikke), og `prognose_s42` er slettet med `drop database`. Arbeidsdatabasen `prognose` er urørt (62 produkter). Ingen kode, test eller avhengighet er endret etter `22328f0`, hvor hele suiten ga 1915 bestått med `docker` i PATH; testene som leser PRD, epics og EXPERIENCE (349) er kjørt på nytt etter presiseringen og bestod. Ingen beståtte tester er gjentatt utover det.
