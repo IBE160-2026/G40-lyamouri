@@ -317,6 +317,7 @@ Gruppen bruker ikke GitHub Issues. Åpne punkter og avvik føres i [`.logs/mouni
 - **Sidelengs forskyvning i Safari.** Ved 820 × 820 i Safaris responsive visning kunne oversikten forskyves sidelengs. Ingen horisontal overflyt er målt, og årsaken er ikke bekreftet. Punktet er ført i [`.logs/mounia-03/issues.md`](.logs/mounia-03/issues.md).
 - **Ikke publisert.** Appen kjører bare lokalt (se øverst).
 - **Plattformer som ikke er testet.** Windows med Docker Desktop, oppstart uten nett på Windows, og nettlesere og enheter som ikke står i [Testede skjermer og nettlesere](#testede-skjermer-og-nettlesere). Windows på ARM støttes ikke.
+- **Ordlyden for for få uker.** Etter sjekken av tillitsmerket (SM-10, runde 1) sier tillitspanelet på et produkt med for få uker «gyldige salgsuker», mens listekortet og avsnittet «Forklaring» fortsatt sier «gyldige uker». Det er valgt og kan samkjøres senere (se [QA-loggen](docs/qa-logg.md)).
 - **Tastaturet etter en lagring.** Etter en lagret endring får bekreftelsen fokus, men produktlisten står før hovedområdet i HTML-en, så Shift+Tab derfra går bakover gjennom listen. Diagrammet gir ikke noe synlig hint om at rammen kan rulles sidelengs. Begge er kjente avveininger (se [QA-loggen](docs/qa-logg.md)).
 - **Én bruker per maskin.** Databasen har ikke passord (se [Nøkler og hemmeligheter](#nøkler-og-hemmeligheter)).
 

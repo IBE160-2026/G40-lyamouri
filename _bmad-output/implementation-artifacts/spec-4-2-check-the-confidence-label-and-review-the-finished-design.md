@@ -115,6 +115,49 @@ Headless Chrome 120.0.6099.234 (old headless mode; the new mode crashes in the s
 - **Compact rows:** 100 `.fact` spans on the overview at 390 px, 0 split over lines. 
 - **Unchanged after the fixes:** horizontal overflow 0, nothing outside the viewport or clipped, 0 failing text pairs and 0 touch targets under 44 px (touch sizes) on all nine page and size combinations; the FR-25 numbers at 1366x768 are the same (quantity bottom 318, last warning 403 to 427, trust panel 424 to 448, chart heading bottom 483 to 507).
 
+#### SM-10 round 1 follow-up, 2026-12-03
+
+Measured after commit `22328f0` (the longer reason and warning), headless Chrome 120 (old headless mode), DevTools protocol, own database `prognose_s42b` (dropped afterwards) on a separate port; no code, test or document changed. Test company A, logged in as 1001. **An accessibility tree is not speech:** these are the names, roles and descriptions that Chrome computes, not what VoiceOver says aloud, and Safari's tree may differ.
+
+1. **FR-25 and layout, 10040 and 10012** (positions in px from the top of the viewport; reason lines = height of the reason paragraph / its line height):
+
+| Product, size | Quantity | Label | Reason (lines) | Last warning | Trust panel ends | Chart heading | Overflow, outside, clipped |
+|---|---|---|---|---|---|---|---|
+| 10040, 1366x768 (vh 768) | 270-318 | 270-299 | 311-356 (2) | 368-426 | 447 | 480-506 | 0, 0, 0 |
+| 10012, 1366x768 | 270-318 | 270-299 | 311-333 (1) | 390-427 | 448 | 481-507 | 0, 0, 0 |
+| 10040, 820x1180 (vh 1180) | 348-396 | 519-548 | 560-582 (1) | 594-631 | 652 | 685-711 | 0, 0, 0 |
+| 10012, 820x1180 | 377-425 | 513-542 | 554-577 (1) | 634-671 | 692 | 725-751 | 0, 0, 0 |
+| 10040, 390x844 (vh 844) | 500-549 | 694-723 | 735-780 (2) | 792-871 | 892 | 925-951 | 0, 0, 0 |
+| 10012, 390x844 | 521-570 | 680-709 | 721-766 (2) | 844-902 | 923 | 956-982 | 0, 0, 0 |
+| 10040, 320x640 (vh 640) | 726-774 | 1020-1049 | 1061-1128 (3) | 1140-1240 | 1261 | 1294-1320 | 0, 0, 0 |
+| 10012, 320x640 | 674-722 | 888-917 | 929-974 (2) | 1052-1110 | 1131 | 1164-1190 | 0, 0, 0 |
+
+At 1366x768 the quantity, the label, the 2-line reason of 10040 and its warning all end above 768 (last bottom 447 px for the panel, 426 for the warning), and the chart heading at 480-506 is also visible, so FR-25 holds with the longer text. The three narrower sizes stack the quantity first and the trust panel below it by design (UX-DR7), so the label is below the first viewport there (as before). Reason text measured: «Lav: ingen prognose, fordi produktet har for få gyldige salgsuker (2 av minst 3).»; warning: «Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 for å lage en prognose.» Captures: `shots/10040-sm10-1366x768.png` and `shots/10040-sm10-390x844.png` in the session scratchpad.
+
+2. **Switch, 10025 and 10038** (keyboard: focus put on the switch by script, then Space; the two products gave the same names and descriptions; the setting is the company's, so a toggle on one product changes both):
+
+| State | Role | Name | Description | Checked |
+|---|---|---|---|---|
+| included (start) | switch | «Uvanlige uker» | «Slå av for å holde dem utenfor. Endringen gjelder alle produkter i bedriften.» | true |
+| excluded (after Space and the reload) | switch | «Uvanlige uker» | «Slå på for å ta dem med. Endringen gjelder alle produkter i bedriften.» | false |
+| included again (second Space) | switch | «Uvanlige uker» | «Slå av for å holde dem utenfor. Endringen gjelder alle produkter i bedriften.» | true |
+
+After each Space the page reloaded at the same address, and focus was on the confirmation: `div.confirmation`, `role="status"`, `tabindex="-1"`, tree live `polite`, atomic, focused, focus ring `solid 3px rgb(29, 86, 196)`, `:focus-visible` true. Confirmation texts: 10025 «Innstillingen er endret: uvanlige uker holdes nå utenfor. Grunnprognose: 41,0 → 21,3» and «… tas nå med. Grunnprognose: 21,3 → 41,0»; 10038 «… holdes nå utenfor. Grunnprognose: 14,3 → 14,3 (uendret)» and the mirror. A later plain reload showed no confirmation (`.confirmation` absent) and `document.activeElement` was `body`. The tree has no state sentence in the description (commit `87905e2`); the visible sentence «Uvanlige uker tas med.» is separate text next to the switch.
+
+3. **Lists in the tree** (role `list`, not ignored; listitem counts from the tree): warnings list on 10012: 2; on 10040: 1; chart legend (10012): 6; week path on the overview: 2; trust key on the overview: 3; the confirmation's list after a saved change returning to 10025 (safety margin 40): role list, 1 item (the line «Foreslått bestillingsmengde: 2 → 8»). A confirmation without lines (returning to the overview) has no list. List items have no computed name (normal for a listitem).
+
+4. **Reading order** (tree, landmarks and headings, document order):
+   - Overview: banner; navigation «Hovedmeny»; navigation «Produkter»; heading 2 «Produktoversikt 30 produkter»; search; status (empty); regions and heading 3 «Bestill snart …», «Uten prognose …», «Øvrige produkter …»; main «Denne uken»; heading 1 «Denne uken»; heading 2 «Slik leser du tillitsmerket». The settings bar is not a landmark and does not appear.
+   - Product 10025: the same banner, navigations, list and groups; main «Valgt produkt»; heading 1 (product name); navigation «Forrige og neste produkt»; heading 2 «Hva bør du bestille?», «Kan du stole på prognosen?», «Hva skjer med salget?»; region «Diagram over salg og prognose»; heading 2 «Slik er tallene regnet ut» with heading 3 «Salgshistorikk, alle ukene», «Prognoseutregning», «Ukeprognoser og scenarioer», «Utregning av bestillingsmengde»; heading 2 «Forklaring».
+   - Innstillinger: banner; navigation «Hovedmeny»; main; heading 1 «Innstillinger»; status (empty).
+   - After load focus is on `body` on every page. Tab order, first ten stops, at 1366x768 without touch: overview and each product page: 1 skip link («Gå til Denne uken» or «Gå til produktet»), 2 «Produktoversikt», 3 «Logg ut», 4 «Endre innstillinger», 5 search field, 6 to 10 the first five products (Isskrape, Strøsand 25 kg, Lyspære LED E27 9 W, Skruer 4×40 mm, Snøskuffe aluminium). So the skip link is first. Innstillinger: «Produktoversikt», «Logg ut», radio «Glidende gjennomsnitt» (the group is one stop), Vindu, Scenarioprosent, Sikkerhetsmargin (Glattingsfaktor is disabled and skipped), radio «Tas med» (group), «Lagre», «Avbryt», then body.
+
+5. **Innstillinger by keyboard:** focus on the radio «Glidende gjennomsnitt», ArrowDown selects «Eksponentiell glatting»; the status region (`role="status"`, tree live polite) then holds «Vindu: Ikke i bruk med eksponentiell glatting. Glattingsfaktor: 0,1–0,9.»; Vindu is disabled and Glattingsfaktor enabled, with `aria-describedby` «window-range window-unused» and «smoothing_factor-range». With 150 in Sikkerhetsmargin and Enter: the page is `/innstillinger/` again with the form refused; one `role="alert"` (live assertive, atomic) `id="safety_margin-error"` with text «Sikkerhetsmargin må være mellom 0 og 100 %. Den forrige verdien er beholdt.» (the DOM text also starts with the hidden «!» icon, which is `aria-hidden`); the field has `aria-describedby="safety_margin-range safety_margin-error"` and `aria-invalid="true"`, it keeps the typed 150, it has `autofocus`, and focus is on it (`input#id_safety_margin`, ring `solid 3px rgb(29, 86, 196)`). Its tree entry: textbox, name «Sikkerhetsmargin», description «0–100 % Sikkerhetsmargin må være mellom 0 og 100 %. Den forrige verdien er beholdt.», invalid true.
+
+6. **320x640 sweep:** the overview and ten product pages (10001, 10004, 10007, 10012, 10025, 10031, 10038, 10040, 10042, 10043): `scrollWidth` 320 and `clientWidth` 320 on all 11, none with `scrollWidth > clientWidth`.
+
+**Not measured:** what VoiceOver says aloud, in what order and with what pauses (the trees above are Chrome's, not Safari's), whether it announces the confirmation, the status region or the alert, and how it reads «(uendret)» and the number formats; Safari and the real iPhone 13; whether a screen reader user finds «Lav» explained (SM-10 is a human test). Not measured either: a Shift+Tab walk (the earlier finding stands) and the Tab order inside the product list beyond the first products.
+
 **UX-DR45 coverage table** (state -> existing test, or new test from this story):
 
 | State | Test |

@@ -2783,3 +2783,53 @@ Beståttkriterium: navnet sies én gang i begge tilstander, tilstanden (på/av) 
 - To personer gir ikke en statistisk slutning; SM-10 er en kvalitativ sjekk (PRD SM-10).
 
 **Status.** Spesifikasjonen står på `in-review` og sprintstatusen på `review`; story 4.2 kan ikke settes til `done` og ingen PR åpnes før en ny runde er bestått. Ordrette svar og begrensningene over gjelder runde 1 uendret.
+
+## 2026-12-03 – SM-10 etter runde 1: ny begrunnelse, målinger, klassifisering av de gjenstående punktene og én kort manuell runde 4. desember (SM-10, FR-19, FR-25; NFR-6, NFR-11; UX-DR45; DR-9)
+
+**Ny ordlyd etter protokollen (brukerens valg A, 3. desember 2026).** Byggecommit `22328f0` (hash i UX-endringsloggen: `b7182e5`). Begrunnelsen for «Lav» uten prognose er «Lav: ingen prognose, fordi produktet har for få gyldige salgsuker (2 av minst 3).», og varselet er «Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 for å lage en prognose.» (med én: «bare 1 gyldig salgsuke»; med ingen: «0 gyldige salgsuker» uten «bare»). Tallene er produktets gyldige uker og kjernens minimum (`MINIMUM_VALID_WEEKS`). Rad i Meldingskatalogen («Confidence label reason» og «Insufficient data, few weeks»), Flow 3, «Mockup differences» (mockupen viser fortsatt de gamle setningene, og spinen gjelder) og en rad i UX-endringsloggen. **Uendret etter avtale:** listeteksten «Ingen prognose: færre enn 3 gyldige uker» (PRD FR-24-eksempel), avsnittet «Forklaring», vindusvariantene, tegnforklaringen og de andre Lav-, Middels- og Høy-tekstene. **Kjent inkonsistens:** på siden til 10040 sier tillitspanelet nå «gyldige salgsuker», mens «Forklaring» og listekortet fortsatt sier «gyldige uker»; føres som begrensning, og brukeren kan velge å samkjøre tekstene etter SM-10. Alle andre dokumenter som siterer de gamle setningene er historikk (loggene, spesifikasjonen for story 2.12, mockupene).
+
+**Automatiske tester.** 1915 bestått, ingen hoppet over (med `docker` i PATH; 1915 tester samles inn), Ruff, `ruff format --check` og `makemigrations --check` er rene; kjørt av hovedøkta etter byggingen. Nytt: 2, 1 og 0 gyldige uker for begrunnelsen og varselet (tallene leses fra kjernens resultat), at tillitspanelet til 10040 viser den nye begrunnelsen og det nye varselet (leser elementet, ikke hele siden), og at «gyldige salgsuker» og begge tallene står i begrunnelsen. E29-testene av merkene er uendret og grønne. Avsnittet «Forklaring» beholder sin setning gjennom en egen funksjon (`tests/test_explanation.py` er uendret).
+
+**Målinger i hodeløs Chrome 120 etter endringen** (egen database og port, slettet; arbeidsdatabasen og testserveren urørt; gammel hodeløs modus; **et tilgjengelighetstre er ikke tale**).
+
+| Kontroll | Resultat |
+|---|---|
+| FR-25 ved 1366 × 768 med den lengre begrunnelsen | 10040: bestillingsmengde 270–318, merke 270–299, begrunnelse 311–356 (2 linjer), siste varsel 368–426, tillitspanelet slutter 447, diagramoverskriften 480–506; alt over 768. 10012: tillitspanelet slutter 448 |
+| Begrunnelsens linjer | 1 linje ved 820 × 1180, 2 ved 390 × 844, 3 på 10040 ved 320 × 640 |
+| Sidelengs rulling, utenfor skjermen, avkutting | 0 på alle åtte kombinasjoner; og 0 av 11 sider (oversikten og ti produktsider) ved 320 × 640 |
+| Bryteren (10025 og 10038) | på: rolle bryter, navn «Uvanlige uker», beskrivelse «Slå av for å holde dem utenfor. Endringen gjelder alle produkter i bedriften.», avkrysset; av: beskrivelse «Slå på for å ta dem med. Endringen gjelder alle produkter i bedriften.», ikke avkrysset; etter Mellomrom er fokus på bekreftelsen (`role="status"`, høflig, 3 px blå ramme); etter vanlig omlasting ingen bekreftelse og fokus på `body` |
+| Lister i tilgjengelighetstreet | alle har rolle `list`: varsler (2 elementer på 10012, 1 på 10040), tegnforklaringen (6), ukestien (2), nøkkelen (3), bekreftelsens liste (1 etter en lagring) |
+| Rekkefølge | landemerker: banner, «Hovedmeny», «Produkter», liste, søk, status, gruppene, `main` med `h1`, `h2`, `h3`; skip-lenken er første Tab-stopp på oversikten og på produktsidene; på Innstillinger: «Produktoversikt», «Logg ut», radiogruppen, Vindu, Scenarioprosent, Sikkerhetsmargin, radiogruppen for uvanlige uker, «Lagre», «Avbryt» |
+| Innstillinger | piltast på radioknappen gir statusen «Vindu: Ikke i bruk med eksponentiell glatting. Glattingsfaktor: 0,1–0,9.»; 150 gir én `role="alert"` med «Sikkerhetsmargin må være mellom 0 og 100 %. Den forrige verdien er beholdt.», feltet har `aria-invalid` og `aria-describedby` til varselet og har fokus |
+
+**Ikke målt** (kan ikke måles i Chrome): hva VoiceOver sier høyt og i hvilken rekkefølge, om statusregionen og varselet leses opp, Safaris eget tre, den ekte iPhonen, en Shift+Tab-gjennomgang og om en leser finner «Lav»-forklaringen klar (SM-10 er en menneskelig test).
+
+### Klassifisering av de gjenstående uverifiserte punktene
+
+Kildene: akseptkriteriene i storyen (epics.md, story 4.2), PRD (SM-10, NFR-6, NFR-7, NFR-11), BMAD (sjekklisten er obligatorisk; en retting hver rotårsak), sensorveiledningen (kriterium 4: lesbar kontrast, tastaturnavigasjon, alternativtekst, skjemaetiketter og skjermstørrelser; **skjermleser er ikke nevnt**) og lærerens tilbakemelding (SM-10 er knyttet til PRD-ens tese i sprintplanen). Akseptkriteriet for NFR-11 lister «keyboard only, visible focus, labels, contrast, `lang="nb"` og diagrammets tekstalternativ»; VoiceOver står der ikke, men er lagt inn som oppfølging av de utsatte punktene.
+
+| Punkt | Type | Status og begrunnelse |
+|---|---|---|
+| SM-10, begge består | **Obligatorisk** (AC 1, PRD SM-10, læreren) | Runde 1: 1 av 2. Ny ordlyd bygd og testet. **Runde 2 4. desember** |
+| Ingen sidelengs rulling fra 320 px (NFR-6) | **Obligatorisk** | Målt 0 overløp i Chrome på alle sider og størrelser, også etter ny tekst, og bestått i Safari/iPhone-testene. Den midlertidige forskyvningen ved 320 px i Safari er sett igjen og er ikke forklart: **én kort kontroll** (under). Står ellers som dokumentert begrensning |
+| Tastatur alene, synlig fokus, etiketter, kontrast, språk, diagrammets alternativ (NFR-11) | **Obligatorisk** | Verifisert: automatiske tester, Chrome-målinger og brukerens tastaturtester i Safari (A2–A5). Bekreftelsens fokusramme er sett i Safari |
+| UX-DR45, hver tilstand | **Obligatorisk** | Alle tilstander har en test (tabellen i spesifikasjonen) og fem er sett for hånd; Should-tilstandene er ikke bygd |
+| NFR-7 (markører som skilles på form) | **Obligatorisk** | Verifisert: tester, tegnforklaringen og brukerens sjekk av diagrammet |
+| Første Tab til skip-lenken i Safari (A1) | **Valgfri** | Skip-lenken er første fokuserbare element (parsertest) og første Tab-stopp i Chrome på alle sider. Safari hopper over lenker med Tab hvis innstillingen «Trykk på Tab for å utheve hvert element» er av; kontrolleres med Option+Tab på 1 minutt |
+| VoiceOver: navnet i av-tilstand, metodestatus, hele feilmeldingen, varsellisten som liste, leserekkefølge | **Valgfri** (ikke i akseptkriteriene eller sensorveiledningen) | Semantikken er verifisert i Chrome-treet (se over); selve opplesingen kan bare høres. Kontrolleres i den korte runden hvis det er tid; avvik føres som begrensning |
+| VoiceOver på iPhone 13, og Safari- og iOS-versjonen der | **Valgfri** | Ikke gjort; føres som ikke testet i README |
+| Shift+Tab etter en lagring | **Dokumentert begrensning** (beslutning 2. desember) | Story 4.4 tar den inn i statustabellen |
+| Ingen rullehint på diagrammet; rutenettets kontrast; nabotrekantene | **Dokumentert begrensning** (beslutninger 1. desember) | Story 4.4 |
+| «Forklaring» og listekortet sier «gyldige uker» mens tillitspanelet sier «gyldige salgsuker» | **Dokumentert begrensning** (valgt omfang for ordlyd A) | Samkjøring krever en ny godkjenning etter SM-10; story 4.4 |
+| Refleksjonsrapporten (del 2, 30 %) | **Uverifisert kilde**, utenfor story 4.2 | Veiledningen mangler i repoet; åpent punkt |
+
+**Rettelser i denne runden.** Én rotårsak (begrunnelsen og varselet), én commit (`22328f0`). Ingen andre rettelser var nødvendige: de obligatoriske punktene er verifisert eller er en dokumentert begrensning. Ingen beståtte tester er gjentatt utenom den fulle suiten etter ordlydsendringen.
+
+### Én kort manuell runde 4. desember 2026 (brukeren)
+
+Serveren `http://127.0.0.1:8042/` kjører den nye koden mot en testdatabase med standardinnstillinger (kontrollert 3. desember; arbeidsdatabasen er urørt). Rekkefølgen er satt opp så alt kan gjøres på én sittende, ca. 15 minutter.
+1. **SM-10, runde 2 (obligatorisk).** To personer utenfor gruppen, én og én, på MacBook Air i Safari, produkt 10040 og standardinnstillingene, de samme nøytrale replikkene som i runde 1 (ikke gi dem svarene fra runde 1). Bruk gjerne nye personer. Kriteriet er uendret: begge må navne at produktet har for få gyldige salgsuker (ingen prognose fordi færre enn 3 gyldige uker). Meld ordrett svar, uten navn.
+2. **320 px i Safari (obligatorisk kontroll, 2 minutter).** Åpne `http://127.0.0.1:8042/produkter/` som første side i en ny fane uten historikk, i responsiv designmodus ved 320 bredde, og prøv å dra siden sidelengs. Gjør det samme etter at du har gått innlogging → oversikt → produkt. Meld om siden beveger seg og i hvilken retning, og om den går tilbake av seg selv.
+3. **Skip-lenken i Safari (valgfritt, 1 minutt).** Trykk Option+Tab på oversikten: er «Gå til Denne uken» første stopp med synlig ramme?
+4. **VoiceOver (valgfritt, 5 minutter).** På 10025: navnet i av-tilstand (sies «Uvanlige uker» én gang?). På Innstillinger: leses statusen når metoden byttes, og leses hele feilmeldingen for 150? På 10012: leses varslene som liste («liste, 2 elementer»), og er leserekkefølgen riktig?
+Ingenting som ikke er meldt, føres som verifisert.
