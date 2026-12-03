@@ -111,7 +111,7 @@ Fullføre avslutningen av story 4.2 etter BMAD: flettingen etter godkjenning, gr
 
 ### Åpne punkter
 - Brukerens godkjenning av push og PR for `docs/avslutning-story-4-2` og senere flettingen; deretter CI på `main`.
-- Sletting av den eksterne `story/4-2-check-the-confidence-label-and-review-the-design` venter på godkjenning.
+- Den eksterne story-grenen er slettet etter brukerens godkjenning (PR #72 var flettet).
 - Valgfrie retester er uverifisert (skip-lenken i Safari, VoiceOver på bryterens av-tilstand, metodestatus, feilmelding, varselliste, leserekkefølge og iPhone). Dokumenterte begrensninger for story 4.4 (Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden «gyldige uker», elastisk bevegelse ved 320 px i Safari). Refleksjonsrapportens veiledning (del 2) mangler.
 - Story 4.3 er ikke startet, og `/clear` er ikke brukt.
 
