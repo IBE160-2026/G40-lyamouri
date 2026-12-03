@@ -707,9 +707,9 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Hvorfor det hører hjemme her:** KI skrev en tilgjengelighetsløsning som så riktig ut i markup og i Chromes tilgjengelighetstre, og ingen automatisk test kunne høre at navnet ble sagt to ganger. Det fanget en person med VoiceOver, en måling og granskere uten kontekst. Det viser også at hovedøktas egen kontroll av en gransker kan være feil, og at en underagent som leser koden kan rette den.
 - **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Én `general-purpose`-underagent bygde og rettet (gjenbrukt for alle rettingene), en skrivebeskyttet `impeccable-finish-reviewer` gjennomgikk designet, og fire `general-purpose`-underagenter (Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor) gransket skrivebeskyttet; kontrollsummen av alle sporede filer var lik før og etter.
 - **Prompten fra brukeren (sammendrag):** gjennomfør story 4.2 fra oppdatert `main` med full BMAD-prosess; undersøk `workflow.md`-avviket; bygg med underagent; automatiser mest mulig og samle manuelle tester i én omgang; følg opp VoiceOver, fokus og opplesing; byggecommit først, så én commit per retting; faktisk BMAD Code Review; ikke konstruer testresultater; kontroller sensorveiledningen for delen som teller 30 %; ikke åpne PR eller erklær storyen ferdig før SM-10 er gjennomført.
-- **Sesjonen:** eksport av økta kommer i avslutningen etter SM-10 (se arbeidsloggen og `issues.md`).
+- **Sesjonen:** [eksport av økta](../.logs/mounia-03/sessions/4-2-2026-12-03.txt), maskert (se arbeidsloggen og `issues.md`); dekker økta fram til eksporten, ikke avslutningen etterpå.
 - **Verifisert av brukeren 2. desember 2026:** Safari 18.6 på Mac (tastatur og mus), VoiceOver på Mac (bekreftelsen, bryteren, søket, diagrammet og tabellen), responsiv visning og den ekte iPhone 13. **Ikke verifisert:** at `87905e2` leses riktig i av-tilstand og punktene som står som uverifisert i QA-loggen. SM-10 ble kjørt 3. desember 2026 med resultatet 1 av 2 bestått (se tilfelle 62 og QA-loggen).
-- **Commit eller pull request:** byggecommit `daf654a`, rettingene `7184b53`, `d3a3443`, `e6f5177`, `af6f866`, `a01aaec`, `7957afc`, `70c0a62`, `c7af1e2` og `87905e2` på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; ingen PR ennå.
+- **Commit eller pull request:** byggecommit `daf654a`, rettingene `7184b53`, `d3a3443`, `e6f5177`, `af6f866`, `a01aaec`, `7957afc`, `70c0a62`, `c7af1e2` og `87905e2` på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; PR #72, flettet som `7862b5f`, CI på `main` (kjøring 47079393804) grønn med 1915 bestått.
 - **Kilde:** «Review Triage Log» og «Build measurements» i [spesifikasjonen for story 4.2](../_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md).
 - **QA-loggen:** [Story 4.2](qa-logg.md#2026-12-02--story-42-tilgjengelighet-tekster-måling-designgjennomgang-review-og-manuell-runde-sm-10-fr-19-fr-25-nfr-4-nfr-6-nfr-7-nfr-11-ux-dr7-ux-dr45-dr-9).
 
@@ -721,8 +721,8 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Hvorfor det hører hjemme her:** En KI som vurderer sitt eget arbeids testresultat har en tendens til å finne at det består. Det var brukeren som holdt kriteriet fast. Rutinen etterpå er å anvende kriteriet slik det står, å føre grensetilfeller som ikke bestått og å la brukeren avgjøre om de skal godtas.
 - **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagent deltok i vurderingen.
 - **Prompten fra brukeren (sammendrag):** «Korriger vurderingen av SM-10 mot det opprinnelige suksesskriteriet. Person 1 består, men person 2 nevner ikke for få gyldige salgsuker …».
-- **Sesjonen:** eksport av økta kommer i avslutningen etter at SM-10 er bestått.
-- **Commit eller pull request:** første vurdering `82d9471`; korreksjonen i den påfølgende dokumentasjonscommiten på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; ingen PR ennå.
+- **Sesjonen:** [eksport av økta](../.logs/mounia-03/sessions/4-2-2026-12-03.txt), maskert (se arbeidsloggen og `issues.md`); dekker økta fram til eksporten, ikke avslutningen etterpå.
+- **Commit eller pull request:** første vurdering `82d9471`; korreksjonen i den påfølgende dokumentasjonscommiten på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; PR #72, flettet som `7862b5f`, CI på `main` (kjøring 47079393804) grønn med 1915 bestått.
 - **QA-loggen:** [SM-10, runde 1](qa-logg.md#2026-12-03--sm-10-runde-1-to-personer-utenfor-gruppen-forklarer-lav-på-10040-1-av-2-bestått-sm-10-ikke-bestått-sm-10-fr-19-fr-25-nfr-4-dr-9).
 
 ### 63. Protokollen for SM-10 var strengere enn lærerens krav, og kriteriet ble presisert etter at resultatene var kjent, i story 4.2 (3. desember 2026)
@@ -733,8 +733,8 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Hvorfor det hører hjemme her:** KI la en egen, strengere terskel inn i et akseptkriterium uten å si fra, og vurderte så et resultat først for lempelig og deretter etter egen terskel. Det er et eksempel på at gruppen gikk tilbake til kilden og styrte KI-en, og at presiseringen er ført åpent i stedet for å flytte kriteriet stille.
 - **KI-bruk:** Sonnet 5.5 (`claude-sonnet-5-5`, som økta oppgir; nivået er ikke vist). Ingen underagent deltok i vurderingen.
 - **Prompten fra brukeren (sammendrag):** «Følg lærerens opprinnelige krav om å forklare hvorfor produktet har fått tillitsmerket … Jeg godkjenner en presisering … forutsatt at den er i samsvar med lærerens originale krav. Dokumenter dato, begrunnelse, kravreferanser og at presiseringen ble gjort etter at testresultatene var kjent. Behold begge vurderingene side om side.»
-- **Sesjonen:** eksport av økta kommer i avslutningen.
-- **Commit eller pull request:** presiseringen `3589d73` (hash i endringsloggene `c80ec7c`) på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; ingen PR ennå.
+- **Sesjonen:** [eksport av økta](../.logs/mounia-03/sessions/4-2-2026-12-03.txt), maskert (se arbeidsloggen og `issues.md`); dekker økta fram til eksporten, ikke avslutningen etterpå.
+- **Commit eller pull request:** presiseringen `3589d73` (hash i endringsloggene `c80ec7c`) på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; PR #72, flettet som `7862b5f`, CI på `main` (kjøring 47079393804) grønn med 1915 bestått.
 - **Kilde:** [QA-loggen, SM-10: runde 2 og presiseringen](qa-logg.md).
 
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).
