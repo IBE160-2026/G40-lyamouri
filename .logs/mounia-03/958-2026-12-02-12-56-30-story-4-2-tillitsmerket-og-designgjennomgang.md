@@ -62,3 +62,21 @@ Korrigere SM-10-vurderingen (runde 1 er 1 av 2 og SM-10 er ikke bestått), følg
 - Dokumenterte begrensninger for story 4.4: Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden.
 - Refleksjonsrapportens veiledning (del 2) mangler.
 - Undersøkelse 3. desember (etter brukerens innvending): protokollens krav om «for få gyldige salgsuker» er strengere enn lærerens forslag og enn PRD-ens bokstavelige SM-10; sensorveiledningen del 1 nevner ikke SM-10. Ført som tillegg i QA-loggen uten å endre svar, vurderinger, kode eller kriterier; beslutning om hvilken lesning som gjelder trengs fra brukeren (`issues.md`).
+
+## 2026-12-03 kl. 18:00 — Mounia-03 (fortsettelse 2)
+
+### Oppgave
+Følge lærerens opprinnelige krav om å forklare hvorfor produktet har merket «lav», presisere PRD, epic-akseptkriteriet og protokollen (godkjent av brukeren på vilkår av samsvar), dokumentere runde 1 og 2 med alle fire svar og begge vurderingene side om side, beholde den forbedrede teksten og gjennomføre samlet krav- og avvikskontroll. Ikke åpne PR, `/clear` eller story 4.3.
+
+### Plan
+- Sammenligne kildene (sensorveiledningen del 1, lærerens punkt 4.5, PRD SM-10, R-16, Flow 3, protokollen), presisere kriteriet åpent etter at resultatene var kjent, føre runde 2, vurdere mot begge lesninger og kontrollere kravene.
+
+### Resultat
+- Undersøkelsen: protokollen var strengere enn lærerens krav; sensorveiledningen del 1 nevner ikke SM-10. Presiseringen (`3589d73`, hash i endringsloggene `c80ec7c`) er gjort i PRD (SM-10 og §12), `epics.md` (inventar, story 4.2, endringslogg) og Flow 3 (med rad i UX-endringsloggen), med dato, begrunnelse, kravreferanser og at den er gjort etter at resultatene var kjent.
+- QA-loggen har alle fire svar ordrett og anonymt, begge vurderingene side om side (opprinnelig lesning: ikke bestått, 2 av 4; presisert: bestått, 4 av 4, med forbehold om at ett svar i runde 2 ligner sidens tekst nesten ordrett), den presiserte protokollen og den samlede krav- og avvikskontrollen mot BMAD, lærerfeedback og sensorveiledningen. KI-styringstilfelle 63. Kode og den forbedrede begrunnelsesteksten er uendret. Ingen push og ingen PR.
+
+### Åpne punkter
+- Én kort manuell kontroll gjenstår før `done`: 320 px i Safari (obligatorisk NFR-6-kontroll); valgfritt skip-lenken og VoiceOver; og brukeren melder om personene i runde 2 var de samme som i runde 1 og om noen leste siden høyt.
+- Etter runden: `done`, PR med BMAD Review-kommentar, grønn CI, separat flettegodkjenning, sesjonseksport og avslutning. Testserveren og `prognose_s42` står til kontrollene er ferdige.
+- Dokumenterte begrensninger for story 4.4 og refleksjonsrapportens veiledning (del 2) er uendret åpne.
+
