@@ -2833,3 +2833,39 @@ Serveren `http://127.0.0.1:8042/` kjører den nye koden mot en testdatabase med 
 3. **Skip-lenken i Safari (valgfritt, 1 minutt).** Trykk Option+Tab på oversikten: er «Gå til Denne uken» første stopp med synlig ramme?
 4. **VoiceOver (valgfritt, 5 minutter).** På 10025: navnet i av-tilstand (sies «Uvanlige uker» én gang?). På Innstillinger: leses statusen når metoden byttes, og leses hele feilmeldingen for 150? På 10012: leses varslene som liste («liste, 2 elementer»), og er leserekkefølgen riktig?
 Ingenting som ikke er meldt, føres som verifisert.
+
+## 2026-12-03 – Undersøkelse: er vår SM-10-protokoll strengere enn lærerens krav? (SM-10; DR-5, DR-9)
+
+**Bakgrunn.** Brukeren vurderer at begge testpersonene i runde 1 har forstått hovedbudskapet, og at formålet er å teste brukerforståelse og ikke evnen til å gjengi en bestemt formulering. Undersøkelsen er et tillegg: alle ordrette svar og alle tidligere vurderinger (inkludert «bestått med forbehold» i `82d9471`, korreksjonen til «1 av 2» i `d0da618` og SM-10 som «ikke bestått») står uendret, og verken kode, tester eller suksesskriterier er endret. Bare **runde 1** er gjennomført (to personer 3. desember 2026); runde 2 den 4. desember er ikke kjørt, så det finnes ikke resultater fra en andre runde.
+
+**Hva hver kilde faktisk krever.**
+
+| Kilde | Hva den sier om SM-10 |
+|---|---|
+| Sensorveiledningen, del 1 (7 sider; søkt på nytt 3. desember 2026 etter «SM-10», «testperson», «brukertest», «tillit», «tillitsmerke» og «forståelse»: 0 treff) | **Ingenting om SM-10, brukertest eller forståelse av et tillitsmerke.** Nærmeste: kriterium 4 («brukeren forstår hva som kan gjøres og hva som skjer», «forståelige tilbakemeldinger, feilmeldinger og tomtilstander»), uten terskel. SM-10 er altså ikke et krav i veiledningen. **Ikke lest:** den overordnede veiledningen og veiledningen for del 2 |
+| Lærerens tilbakemelding på PRD-en, punkt 4.5 (alvorlighet lav) | SM-ene måler ikke «at brukeren faktisk forstår tillitsmerket, som er tesen». Forslag: «SM-10: to personer utenfor gruppen får se produktsiden og kan **forklare hvorfor** ett produkt har tillitsmerket "lav"». Et forslag med «for eksempel», uten krav om at en bestemt betingelse nevnes og uten terskel |
+| PRD SM-10 (gruppens tekst, `47a8857`, kilde oppgitt som lærerens punkt 4.5) | «each explains in their own words, **without reading the reason aloud**, why it has that label. The check passes when both **name the condition that decided the label (R-16)**.» Setningen om å navne betingelsen står ikke i lærerens tekst; i avstemmingen er første utkast gjengitt som «kan forklare med egne ord hvorfor det har merket», og når setningen kom inn er ikke sporet i denne undersøkelsen |
+| R-16 i PRD-en | Første betingelse: «The product has **no forecast**, or fewer than 12 valid weeks: lav.» For 10040 er betingelsen som avgjorde merket altså «ingen prognose» (E29 e: «the no-forecast condition is checked first»); «færre enn 3 gyldige uker» er grunnen til at det ikke finnes noen prognose (R-6). Begrunnelsesteksten nevner begge |
+| EXPERIENCE.md, Flow 3 | Eksempelsvar: «it has too few weeks of sales to make a forecast», og «he names the deciding condition». Feilsituasjonen er: «if Jonas **cannot explain** the label» |
+| Vår protokoll (QA-loggen, skrevet av Claude 2. desember) | Bestått hvis svaret navner «ingen prognose fordi produktet har **færre enn 3 gyldige uker (for få uker med salg)**»; svar som bare gjentar «lav» eller «ikke så sikker» består ikke. **Parentesen og kravet om uker er protokollens egen presisering** (hentet fra Flow 3-eksempelet), ikke fra PRD-en eller læreren |
+
+**De to personene mot tre lesninger av kravet.**
+
+| | Lærerens ordlyd: kan forklare hvorfor «lav» | PRD bokstavelig: navner betingelsen som avgjorde (R-16: ingen prognose) | Vår protokoll: også for få gyldige salgsuker |
+|---|---|---|---|
+| Person 1: «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» | Ja | Ja | Ja |
+| Person 2: «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» | Ja | Ja (kan ikke si hvor mye som skal bestilles, altså ingen prognose; nevner ikke grunnen, uker) | **Nei** (nevner ikke uker) |
+
+**Forståelsen av hovedbudskapet.** Begge svarene viser at personen har forstått kjernen i tesen: «lav» betyr at det ikke finnes nok data til å gi et forslag til bestilling, og derfor bør tallet ikke brukes uten videre. Svarene er egne ord og ikke en gjengivelse av sidens tekst.
+
+**Konklusjon (det som kan fastslås).**
+1. **Protokollen er strengere enn lærerens krav**, og etter min lesning også strengere enn PRD-ens bokstavelige tekst («navner betingelsen som avgjorde merket (R-16)», der første betingelse for et produkt uten prognose er «ingen prognose»). Det ekstra kravet om «for få gyldige salgsuker» kom fra protokollens egen presisering (og fra Flow 3-eksempelet) og ble forsterket av korreksjonen 3. desember. Under lærerens ordlyd og PRD-ens bokstavelige lesning består begge personene; «1 av 2» gjelder bare under protokollens lesning.
+2. **Sensorveiledningen stiller ikke noe krav til SM-10.** Den vurderer ikke om testpersoner kan gjengi en betingelse; den ser bare etter spor av designarbeid og forståelige tilbakemeldinger. SM-10 er et gruppesatt mål (PRD §8) med lærerens forslag som utgangspunkt.
+3. **Det som ikke er avklart,** og som eieren av kravet (brukeren) må avgjøre: om «betingelsen som avgjorde merket» betyr «ingen prognose» (bokstavelig R-16), «for få gyldige uker» (protokollen og Flow 3) eller «en forklaring med egne ord av hvorfor» (lærerens ordlyd). Det er en uklarhet i PRD-ens SM-10, ikke et nytt krav.
+
+**Forbehold som skal stå i loggen uansett valg.**
+- Hvis lesningen endres etter at resultatet er kjent, må det føres som en **presisering med dato og grunn**, ikke som en stille endring, og begge vurderingene (under protokollen: 1 av 2; under den nye lesningen: 2 av 2) skal stå ved siden av hverandre. Ellers ser det ut som at kriteriet er flyttet etter resultatet.
+- Den nye ordlyden («for få gyldige salgsuker (2 av minst 3)») er uansett en forbedring av begrunnelsen: person 2 sa ikke noe om uker, så «gyldige uker» kom ikke tydelig nok fram. Den står ved lag og endres ikke her.
+- Runde 2 4. desember er billig tilleggsbevis (15 minutter). Hvis den kjøres, må kriteriet **avgjøres på forhånd** og føres før svarene kommer.
+
+**Avklaring som trengs fra brukeren før noe endres.** (1) Hvilken lesning skal gjelde for SM-10: protokollens (for få gyldige salgsuker), PRD-ens bokstavelige («ingen prognose») eller lærerens («forklare hvorfor»)? (2) Hvis ikke protokollens: skal PRD-ens SM-10, epic-akseptkriteriet og protokollen få en presisering (krever godkjenning, rad i endringsloggene), og skal runde 1 da føres som 2 av 2 under den presiserte lesningen, med dagens vurdering stående ved siden av? (3) Skal runde 2 kjøres uansett?
