@@ -156,7 +156,7 @@ Decisions made in the main session: «Last product reviewed» is UX-DR23 (Should
 
 ### SM-10 (2026-12-03, user)
 
-Two people outside the group, one at a time, MacBook Air, Safari, product 10040, default settings, neutral replicas. Person 1: «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» Person 2: «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» Both pass the criterion (R-16: no forecast because of too few valid weeks); person 2 is the borderline case (names missing data and no basis for an amount, not weeks). No text was revised and no second round was run. Limits and the full judgment are in the QA log.
+Two people outside the group, one at a time, MacBook Air, Safari, product 10040, default settings, neutral replicas. Person 1: «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» Person 2: «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» Person 1 passes the criterion (R-16: no forecast because of too few valid weeks); **person 2 does not** (names missing data and no basis for an amount, not too few valid weeks). Round 1 is 1 of 2 and SM-10 is not passed; the main session's first judgment («pass with reservation») was withdrawn on the user's correction. The protocol is followed: the reason texts are rewritten, the tests follow, and the check is repeated on 2026-12-04. Limits and the full judgment are in the QA log.
 
 ## Spec Change Log
 

@@ -2587,7 +2587,7 @@ Brukeren godkjente push og PR (ikke fletting) ved sjekkpunkt 1, og godkjente fle
 
 ## 2026-12-02 – Story 4.2: tilgjengelighet, tekster, måling, designgjennomgang, review og manuell runde (SM-10, FR-19, FR-25; NFR-4, NFR-6, NFR-7, NFR-11; UX-DR7, UX-DR45; DR-9)
 
-**Status.** Bygget, målt, gransket og manuelt testet. **SM-10 var ikke kjørt da denne oppføringen ble skrevet** (kjørt og bestått 3. desember 2026, se oppføringen under), og storyen var derfor ikke `done`: spesifikasjonen står på `in-review` og sprintstatusen på `review`. Ingen PR er åpnet.
+**Status.** Bygget, målt, gransket og manuelt testet. **SM-10 var ikke kjørt da denne oppføringen ble skrevet** (kjørt 3. desember 2026, runde 1: 1 av 2 bestått, ikke bestått; se oppføringen under), og storyen var derfor ikke `done`: spesifikasjonen står på `in-review` og sprintstatusen på `review`. Ingen PR er åpnet.
 
 **Hva som er gjort.** Spesifikasjonen ([spec-4-2](../_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md)) ble godkjent av brukeren 1. desember 2026 (ca. 4 000 tokens mot BMADs 1 600; begrunnelse: ett mål, men fire akseptkriterier og ni utsatte punkter som verifiserer hverandre). Én `general-purpose`-underagent bygde (BMAD-steg 3). Byggecommit `daf654a`; rettingene fra designgjennomgangen `7184b53`, `d3a3443`, `e6f5177` og `af6f866`; rettingene fra BMAD Code Review `a01aaec`, `7957afc`, `70c0a62` og `c7af1e2`; rettingen etter den manuelle runden `87905e2`. Dokumentasjonscommits: `f7530e8`, `6b584f8`, `343ea59`, `36d27f2`, `316d561` og `3f8692f`.
 
@@ -2719,7 +2719,7 @@ Brukeren satte startinnstillingene tilbake. **Ikke meldt:** om 3 px-rammen rundt
 
 **Hvis sjekken ikke består.** Gruppen skriver om begrunnelsestekstene: ny rad i Meldingskatalogen («Confidence label reason», «Insufficient data, few weeks») og en rad i endringsloggen til UX-en; `explanation/` følger tekstene, testene oppdateres, og sjekken gjentas 4. desember 2026 med to personer (de samme eller nye). Resultatet av begge runder føres.
 
-**Status.** Ikke kjørt da protokollen ble skrevet (2. desember 2026). **Kjørt 3. desember 2026 og bestått, se oppføringen «SM-10: to personer utenfor gruppen forklarer «Lav» på 10040».**
+**Status.** Ikke kjørt da protokollen ble skrevet (2. desember 2026). **Kjørt 3. desember 2026: runde 1 ga 1 av 2 bestått og SM-10 er ikke bestått, se oppføringen om SM-10.**
 
 **Sluttkjøring av testene i denne økten.** Etter rettingen av bryterens beskrivelse (`87905e2`) kjørte hovedøkta hele suiten: **1913 bestått og 1 hoppet over** (testen av `compose.yaml`, fordi `docker` ikke var i PATH i skallet; i CI hoppes den ikke over). Ruff, `ruff format --check` og `makemigrations --check` er rene. Byggeagenten meldte 1914 bestått etter reviewrettingene; hovedøktas kjøring ga 1913. Forskjellen er forklart i oppføringen under («Shift+Tab beholdes, forskjellen på 1913 og 1914 tester …»): 1914 tester samles inn, og byggeagentens skall hadde `docker` i PATH, så testen av `compose.yaml` ble ikke hoppet over. Ingen andre tester er kjørt på nytt etter den manuelle runden.
 
@@ -2758,7 +2758,7 @@ Beståttkriterium: navnet sies én gang i begge tilstander, tilstanden (på/av) 
 
 **Oppryddingen.** Testserveren på port 8042 er stoppet (ingen `runserver`-prosess, porten svarer ikke), og databasen `prognose_s42` er slettet med `drop database`. Arbeidsdatabasen `prognose` er urørt (62 produkter), og serverne er avsluttet. Telefonserveren ble stoppet av brukeren. Ingen adresse er skrevet i noen fil.
 
-## 2026-12-03 – SM-10: to personer utenfor gruppen forklarer «Lav» på 10040 (SM-10, FR-19, FR-25; NFR-4; DR-9)
+## 2026-12-03 – SM-10, runde 1: to personer utenfor gruppen forklarer «Lav» på 10040: 1 av 2 bestått, SM-10 ikke bestått (SM-10, FR-19, FR-25; NFR-4; DR-9)
 
 **Oppsett.** Brukeren gjennomførte SM-10 3. desember 2026 med **to personer utenfor prosjektgruppen**, én og én, på en MacBook Air i Safari, produkt 10040 «Snøskuffe aluminium» i Testbedrift A og standardinnstillingene, etter protokollen over. Testserveren var `127.0.0.1:8042` mot en frisk `prognose_s42` (arbeidsdatabasen urørt). Før testen kontrollerte Claude med `curl` at innstillingslinjen viste standardverdiene og at siden viser «Lav: ingen prognose, færre enn 3 gyldige uker.», «Produktet har 2 gyldige uker. …» og «Ingen foreslått bestillingsmengde». macOS 15.6.1 og Safari 18.6 er **lest av Claude** fra maskinen 3. desember 2026 og er ikke meldt av brukeren. Brukeren meldte at begge personene fikk de nøytrale replikkene fra protokollen.
 
@@ -2767,13 +2767,14 @@ Beståttkriterium: navnet sies én gang i begge tilstander, tilstanden (på/av) 
 | Person | Svar | Vurdering mot kriteriet |
 |---|---|---|
 | 1 | «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» | **Bestått** |
-| 2 | «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» | **Bestått, med forbehold** (se under) |
+| 2 | «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» | **Ikke bestått** (se under) |
 
-**Vurdering (streng lesning av protokollens kriterium).** Kriteriet er at svaret navner betingelsen som avgjorde merket, «ingen prognose fordi produktet har færre enn 3 gyldige uker (for få uker med salg)», og at et svar som bare gjentar «lav» eller «ikke så sikker» uten grunnen ikke består. Jeg leste det som to elementer: (1) svaret gir en grunn og ikke bare «lav», og grunnen er at det mangler data til en prognose, og (2) svaret knytter det til at det ikke finnes noe grunnlag for en bestillingsmengde. Begge svarene er egne ord og ikke en gjengivelse av sidens tekst («Lav: ingen prognose, færre enn 3 gyldige uker.»).
-- **Person 1** oppfyller begge elementene og nevner i tillegg tidsdimensjonen («de siste uker»): «ikke nok data de siste uker» tilsvarer «for få uker med salg», og «ingen forslag til mengde» tilsvarer «ingen prognose». Klart bestått.
-- **Person 2** oppfyller begge elementene i grunntrekk: «ikke grunnlag data» er mangel på data, og «til å vite hvor mye skal de bestille» er at det ikke finnes noe grunnlag for en mengde. **Forbeholdet:** svaret nevner ikke uker eller hvor lang salgshistorikken er, og «ikke grunnlag data» skiller ikke «for få uker» fra «ingen data i det hele tatt». Det er grensetilfellet. Jeg vurderer det likevel som bestått, fordi eneste data et produkt har i appen er ukentlig salg, og svaret treffer det sidens tekst sier (det finnes ingen prognose fordi produktet har for lite data). En strengere sensor kan lese det annerledes; kriteriet er ikke endret, og brukeren kan overstyre vurderingen.
+**Vurdering mot det opprinnelige kriteriet (rettet etter brukerens instruksjon 3. desember 2026).** Kriteriet i PRD SM-10 og i protokollen er at begge navner betingelsen som avgjorde merket: «ingen prognose fordi produktet har færre enn 3 gyldige uker (for få uker med salg)». Et svar som bare gjentar «lav» eller «ikke så sikker» uten grunnen består ikke.
+- **Person 1 består.** «ikke nok data de siste uker» navner for få uker med data, og «ingen forslag til mengde» navner at det ikke finnes noen prognose.
+- **Person 2 består ikke.** «ikke grunnlag data til å vite hvor mye skal de bestille» sier at det mangler data, men navner ikke at produktet har for få gyldige salgsuker (ingen uker, ingen antall, ingen tidsdimensjon). «Ikke grunnlag data» skiller ikke «for få uker» fra «ingen data i det hele tatt», og betingelsen i R-16 er nettopp for få gyldige uker. Svaret gir en grunn, men ikke den som avgjorde merket.
+- **Min første vurdering var for lempelig.** I første versjon av denne oppføringen (commit `82d9471`) førte jeg person 2 som «bestått med forbehold» fordi svaret treffer sidens tekst i grove trekk. Brukeren korrigerte det samme dag mot det opprinnelige kriteriet, som ikke er endret. Det er et tilfelle for KI-styringsloggen (#62).
 
-**Resultat: SM-10 er bestått (2 av 2).** Protokollen sier at ingen omskriving av begrunnelsestekstene og ingen ny runde 4. desember er nødvendig når begge består; derfor er Meldingskatalogen, `explanation/` og UX-endringsloggen **ikke** endret for SM-10, og en ny runde er ikke gjennomført.
+**Resultat: runde 1 er 1 av 2 bestått, og SM-10 er ikke bestått.** Protokollen sier da at gruppen skriver om begrunnelsestekstene (rad i Meldingskatalogen for «Confidence label reason» og «Insufficient data, few weeks», og en rad i UX-endringsloggen), at `explanation/` følger tekstene, at testene oppdateres og at sjekken gjentas 4. desember 2026 med to personer (de samme eller nye). Det er gjort eller planlagt i oppføringen om runde 2 (se under og `issues.md`).
 
 **Begrensninger ved sjekken (ikke skjult).**
 - To personer, og det er brukeren (et gruppemedlem) som ledet testen og noterte svarene; ingen lydopptak, og svarene er gjengitt av brukeren, ikke hørt av Claude.
@@ -2781,4 +2782,4 @@ Beståttkriterium: navnet sies én gang i begge tilstander, tilstanden (på/av) 
 - Årsaken står på siden flere steder (tillitspanelet, kortet i listen og «Forklaring»); sjekken måler dermed om personen forstår og kan gjengi den synlige teksten med egne ord, slik protokollen og PRD SM-10 er formulert, ikke om de finner den.
 - To personer gir ikke en statistisk slutning; SM-10 er en kvalitativ sjekk (PRD SM-10).
 
-**Føring i andre dokumenter.** Statusen «SM-10 er ikke kjørt» i oppføringen om story 4.2 og i protokollen over gjelder tidspunktet da de ble skrevet; denne oppføringen gjelder fra 3. desember 2026. Spesifikasjonen står fortsatt på `in-review` og sprintstatusen på `review`; de øvrige uverifiserte punktene fra story 4.2 er fortsatt åpne (`issues.md`).
+**Status.** Spesifikasjonen står på `in-review` og sprintstatusen på `review`; story 4.2 kan ikke settes til `done` og ingen PR åpnes før en ny runde er bestått. Ordrette svar og begrensningene over gjelder runde 1 uendret.
