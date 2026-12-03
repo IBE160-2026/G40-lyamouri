@@ -35,10 +35,29 @@ Klargjøre testmiljøet for SM-10 etter protokollen i QA-loggen (frisk testdatab
 - Vurdere svarene mot protokollens kriterium, føre resultatet i QA-loggen og de andre dokumentene, og la story 4.2 stå på `in-review`.
 
 ### Resultat
-- Testmiljøet ble klargjort 3. desember 2026 (arbeidsdatabasen urørt, 62 produkter). SM-10 ble gjennomført av brukeren med to personer utenfor gruppen; begge består (person 1 klart, person 2 med forbehold: nevner ikke uker). Svarene står ordrett og anonymt i QA-loggen sammen med begrensningene ved sjekken. Ingen omskriving av tekstene og ingen andre runde.
-- Oppdatert: QA-loggen, README, statustabellen, arbeidslogg, KI-styringslogg (#61), spesifikasjonen og `issues.md` (SM-10-punktet lukket). Ingen kode, ingen test og ingen commit utenom dokumentasjon. Ingen push og ingen PR.
+- Testmiljøet ble klargjort 3. desember 2026 (arbeidsdatabasen urørt, 62 produkter). SM-10 ble gjennomført av brukeren med to personer utenfor gruppen; etter brukerens korreksjon mot det opprinnelige kriteriet: **person 1 består, person 2 består ikke (nevner ikke for få gyldige salgsuker), SM-10 runde 1 er 1 av 2 og ikke bestått**. Min første vurdering («bestått med forbehold») er trukket tilbake. Svarene står ordrett og anonymt i QA-loggen sammen med begrensningene ved sjekken. Begrunnelsestekstene skal skrives om og sjekken gjentas 4. desember.
+- Oppdatert: QA-loggen, README, statustabellen, arbeidslogg, KI-styringslogg, spesifikasjonen og `issues.md` (SM-10-punktet står åpent). Ingen kode, ingen test og ingen commit utenom dokumentasjon. Ingen push og ingen PR.
 
 ### Åpne punkter
 - Testserveren på 127.0.0.1:8042 og `prognose_s42` står ennå; de stoppes og slettes når brukeren sier fra.
 - Story 4.2 står på `in-review`: de øvrige uverifiserte punktene (første Tab til skip-lenken, VoiceOver på metodestatusen, hele feilmeldingen, varsellisten og leserekkefølgen, navnet i av-tilstand, VoiceOver på iPhone, forskyvningen ved 320 px) må avgjøres som akseptert og flyttet til story 4.4, eller verifiseres, før `done` og PR.
 - Etter det: PR med BMAD Review-kommentar, grønn CI, separat flettegodkjenning, sesjonseksport og avslutning. Refleksjonsrapporten (del 2) mangler veiledning.
+
+## 2026-12-03 kl. 14:30 — Mounia-03 (fortsettelse)
+
+### Oppgave
+Korrigere SM-10-vurderingen (runde 1 er 1 av 2 og SM-10 er ikke bestått), følge protokollen (ny begrunnelsestekst, tester, dokumentasjon, ny test 4. desember), klassifisere alle gjenstående uverifiserte punkter, automatisere det som kan automatiseres og samle de manuelle kontrollene i én kort runde, uten å endre kriteriene. Ingen push, PR, `/clear` eller story 4.3.
+
+### Plan
+- Rette dokumentene, skrive om begrunnelsen etter brukerens valg av ordlyd, måle i Chrome, klassifisere punktene (obligatorisk, valgfritt, dokumentert begrensning) og forberede runden 4. desember.
+
+### Resultat
+- Vurderingen er rettet i QA-loggen og seks andre dokumenter (`d0da618`); KI-styringstilfelle 62. Ordlyd A bygget og testet (`22328f0`, hash i endringsloggen `b7182e5`; 1915 tester bestått). Chrome-målinger etter endringen: FR-25 holder, 0 overløp ved 320 px, tilgjengelighetstreet for bryter, lister, rekkefølge, metodestatus og feilmelding. Klassifiseringen og planen for den korte runden står i QA-loggen. Testserveren på 8042 kjører den nye koden mot en testdatabase med standardinnstillinger; arbeidsdatabasen er urørt. Ingen push og ingen PR.
+
+### Åpne punkter
+- SM-10 runde 2 med to personer 4. desember 2026; ingen `done` og ingen PR før den er bestått.
+- Den korte runden: kontrollen av forskyvningen ved 320 px i Safari (obligatorisk), skip-lenken med Option+Tab og VoiceOver (valgfritt).
+- Testserveren og testdatabasen `prognose_s42` stoppes og slettes når runden er ferdig.
+- «Gyldige uker» og «gyldige salgsuker» på samme side: samkjøring etter SM-10 krever godkjenning.
+- Dokumenterte begrensninger for story 4.4: Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden.
+- Refleksjonsrapportens veiledning (del 2) mangler.
