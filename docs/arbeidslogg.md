@@ -1211,6 +1211,7 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * Claude kjørte ved en feil `git stash` i en kontrollkommando, som skjulte den ukommitterte QA-loggen; den ble gjenopprettet med `git stash pop` umiddelbart, ingenting gikk tapt.
 * Oppdatert: QA-loggen (oppføring og protokoll for SM-10), README (testede skjermer og begrensninger), spesifikasjonen, `deferred-work.md`, `issues.md` (18 punkter oppdatert, seks nye), statustabellen, KI-styringsloggen (#61) og sesjonsloggen. Hele suiten etter siste retting: 1913 bestått og 1 hoppet over.
 * **SM-10 er ikke kjørt.** Spesifikasjonen står på `in-review` og sprintstatusen på `review`. Ingen PR er åpnet, ingenting er pushet, og story 4.2 er ikke erklært ferdig. Story 4.3 er ikke startet, og `/clear` er ikke brukt.
+* 3. desember 2026: brukeren gjennomførte SM-10 med to personer utenfor gruppen (MacBook Air, Safari, 10040, standardinnstillinger; Claude klargjorde en frisk testdatabase og testserver og åpnet siden i Safari). Svarene er ført ordrett og anonymt i QA-loggen. Begge består: person 1 klart, person 2 med forbehold (nevner ikke uker). Ingen omskriving av tekstene og ingen andre runde. Spesifikasjonen står fortsatt på `in-review`; ingen PR er åpnet.
 
 ## 4. Videre dokumentasjon
 

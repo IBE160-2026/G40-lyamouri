@@ -154,6 +154,10 @@ Defects: **B7** VoiceOver said «Uvanlige uker» twice (name and the start of th
 
 Decisions made in the main session: «Last product reviewed» is UX-DR23 (Should, FR-29, Story 6.2) and not a gap while FR-29 is not built; the finish review's scroll-hint finding is not fixed (the user's decision); the gridlines are an accepted contrast exception and the triangles' overlap is recorded; DESIGN.md changed on the user's approval of the axis colour (`e6f5177`).
 
+### SM-10 (2026-12-03, user)
+
+Two people outside the group, one at a time, MacBook Air, Safari, product 10040, default settings, neutral replicas. Person 1: «Lav, har ikke nok data de siste uker, ingen forslag til mengde for bestilling.» Person 2: «Lav betyr at det har ikke grunnlag data til å vite hvor mye skal de bestille.» Both pass the criterion (R-16: no forecast because of too few valid weeks); person 2 is the borderline case (names missing data and no basis for an amount, not weeks). No text was revised and no second round was run. Limits and the full judgment are in the QA log.
+
 ## Spec Change Log
 
 - 2026-12-02, triggered by the user's VoiceOver test (B7): approach (b) of the frozen block says the state sentence, the action and the scope stay as the switch's description, and VoiceOver then says the name twice. Amended outside the frozen block: the description is the action and the scope only and the state sentence stays visible; commit `87905e2`. Known-bad state avoided: the name repeated by its description. KEEP: the static name «Uvanlige uker» and the native checked state. Recorded as a deviation from the frozen text with the user's report as the reason; the frozen block is not edited.
