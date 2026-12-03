@@ -1,0 +1,2204 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/G40-lyamouri
+
+
+❯ /clear                                                                        
+
+❯ Gjennomfør Story 4.2 fra oppdatert main med full BMAD-prosess fra start til   
+  avslutning.Les først prosjektets styringsdokumenter, lærerfeedback, original  
+  sensorveiledning, PRD, arkitektur, DESIGN.md, EXPERIENCE.md, epics.md,        
+  epic-4-context.md, sprintstatus, issues.md, deferred-work.md og relevante     
+  læringspunkter fra tidligere stories. Marker eventuelle utilgjengelige eller  
+  uverifiserte kilder-Verifiser ren og synkronisert main og opprett riktig      
+  story-gren.-Gjennomfør alle obligatoriske BMAD-steg med full                  
+  sporbarhet.-Utarbeid storyspesifikasjonen med samtlige relevante krav,        
+  akseptkriterier, avhengigheter og testplan. Begrunn eventuelle lengdeavvik og 
+  innhent godkjenning.-Implementer Story 4.2 innenfor avtalt scope, inkludert   
+  relevante utsatte punkter. Bruk underagent til bygging i henhold til BMAD,    
+  slik som i Story 4.1.-Kontroller før bygging at nødvendige BMAD-skills og     
+  workflow-filer er tilgjengelige. Undersøk problemet med manglende             
+  workflow\.md fra Story 4.1. Dokumenter og avklar eventuelle nødvendige        
+  avvik.-Gjennomfør nødvendige funksjons-, regresjons-, sikkerhets- og          
+  tilgjengelighetstester. Automatiser mest mulig og samle nødvendige manuelle   
+  tester i én omgang.-Følg opp relevante utsatte punkter om VoiceOver,          
+  tilgjengelige navn, fokus og opplesing av bekreftelsesmeldinger.-Følg         
+  lærerens commit-kriterium: Byggecommit først, deretter én commit per          
+  reviewrettelse. Grupper bare ved dokumentert felles rotårsak og dersom BMAD   
+  tillater det.-Gjennomfør faktisk BMAD Code Review og triage. Dokumenter alle  
+  funn, beslutninger, begrunnelser og commit-hasher.-Kontroller ustabile        
+  testmønstre, personvern, sikkerhet og sporbarhet.-Oppdater QA-logg,           
+  arbeidslogg, KI-styringslogg, sesjonslogg, README, spesifikasjon, issues.md,  
+  deferred-work.md og øvrige relevante dokumenter fortløpende med faktiske      
+  resultater.-Testutstyr: MacBook Air med Safari og fysisk iPhone 13 med iOS    
+  27.0.1. Gjenbruk allerede bekreftede versjonsopplysninger dersom de er        
+  uendret.-Kontroller original sensorveiledning for dokumentet eller            
+  innleveringsdelen som teller 30 % av samlet karakter. Identifiser nøyaktig    
+  navn, krav og planlagt plassering i prosjektets leveranse. Sikre at           
+  oppfølgingen dokumenteres uten å utvide Story 4.2 unødvendig.-Før PR og       
+  merge: Gjennomfør samlet krav- og avvikskontroll mot BMAD, lærerfeedback og   
+  sensorveiledning. Løs nødvendige avvik og begrunn eventuelle utsettelser med  
+  kravreferanse og oppfølgingsstory.-Følg BMADs statusoverganger, inkludert     
+  done før fletting når kriteriene er oppfylt.-Fullfør PR med BMAD              
+  Review-kommentar og fungerende permanente lenker. Verifiser grønn CI før      
+  separat flettegodkjenning.-Etter godkjent merge: Verifiser grønn CI på main,  
+  oppdater status og logger, gjennomfør maskert sesjonseksport og               
+  avslutningsdokumentasjon samlet. Sikre ren, synkronisert lokal main og trygg  
+  grenopprydding. Be om nødvendige godkjenninger for avslutnings-PR.Arbeid      
+  selvstendig og effektivt. Samle nødvendige spørsmål og godkjenninger. Ikke    
+  gjenta beståtte tester uten relevant grunn. Ikke konstruer dokumentasjon      
+  eller testresultater. Ikke les utenfor prosjektmappen, omskriv historikk      
+  eller svekk sikkerheten.Identifiser og håndter BMAD-avvik fortløpende. Behold 
+  tidligere uverifiserte punkter inntil de faktisk er verifisert.Ikke erklær    
+  storyen ferdig før alle obligatoriske krav er verifisert og alle avvik er     
+  håndtert eller begrunnet. Ikke bruk /clear eller start neste story.           
+
+⏺ Jeg starter med å verifisere main og kartlegge styringsdokumentene.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Main er ren og synkron. Nå leser jeg kjernedokumentene: sprintstatus,
+  epic-4-kontekst, Story 4.2 i epics, issues og deferred-work.
+
+  Searched for 3 patterns, read 3 files, listed 1 directory, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Jeg har lest styringsdokumentene, sprintstatus, epics (Story 4.2) og
+  deferred-work. Nå undersøker jeg workflow.md-avviket og henter tekst ut av
+  sensorveiledningen (PDF).
+
+  Searched for 3 patterns, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Sensorveiledningen er lest, og feilen i workflow.md er reprodusert; «30 %»
+  viser til refleksjonsrapporten (Del 2), som ikke finnes i repoet. Nå leser jeg
+  BMAD-stegene og Story 4.1-spesifikasjonen som mal. · summary
+
+  Ran 9 shell commands (ctrl+o to expand)
+
+⏺ Jeg leser fortsatt kontekst: nå siste QA-logg-seksjon (Story 4.1),
+  lærerfeedbacken og eksisterende tester/maler for tilgjengelighet.
+
+  Searched for 1 pattern, listed 1 directory, ran 8 shell commands (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · Hvordan skal Story 4.2 håndtere de utsatte VoiceOver-/fokuspunktene 
+     (bekreftelsen leses ikke opp ved sideinnlasting, fokus ender på <body> 
+     etter bryteren for uvanlige uker, ingen opplesing når et felt på 
+     Innstillinger slås av/på)? → Bygg de standardbaserte rettingene nå 
+     (Anbefalt)
+     · Når er de to personene utenfor gruppen (SM-10, «Snøskuffe aluminium» = 
+     lav) tilgjengelige? Storyen kan ikke settes til done før begge har forklart
+     merket. → 3.–4. desember (som i sprintplanen)
+     · Skal tre tekst-/eksempelpunkter som krever din godkjenning tas med i 4.2?
+     (1) «Last siden på nytt og prøv igjen.» kan villede etter en POST; (2) 
+     antall treff «3 produkter» ved søk (valgfritt, ny katalogtekst); (3) 
+     enklere eksempel enn Strøsand 25 kg i EXPERIENCE.md/epics.md. → (1) Rett 
+     teksten «Last siden på nytt …», (2) Vis og annonser antall treff i søket
+
+  Searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Skill(bmad-code-review)
+  ⎿  Successfully loaded skill
+
+⏺ Skill-verktøyet lastet bmad-code-review uten feil, så rendering og HALT er
+  ikke aktuelt. Feilen i 4.1 kom av at render_skill.py ble kjørt manuelt på en
+  skill uten workflow.md; jeg fortsetter med spesifikasjonen. · summary
+
+  Listed 1 directory, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-labe
+       l-and-review-the-finished-design.md)
+  ⎿  Wrote 107 lines to _bmad-output/implementation-artifacts/spec-4-2-chec
+     k-the-confidence-label-and-review-the-finished-design.md
+      1 ---
+      2 title: 'Story 4.2: Check the confidence label with real readers a
+        nd review the finished design'
+      3 type: 'feature'
+      4 created: '2026-12-01'
+      5 status: 'draft'
+      6 route: 'dispatch'
+      7 review_loop_iteration: 0
+      8 context: ['{project-root}/_bmad-output/implementation-artifacts/e
+        pic-4-context.md']
+     … +99 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Spesifikasjonen er skrevet: _bmad-output/implementation-artifacts/spec-4-2-che
+  ck-the-confidence-label-and-review-the-finished-design.md (status draft).
+
+  Kort oppsummert
+  - Bygges: fokus flyttes til bekreftelsen etter lagret endring, og bryteren får
+    statisk navn «Uvanlige uker» (tilstanden beskrives separat). Innstillinger
+    får en statusregion når metoden byttes, og role="list" settes på de fem
+    listene. Dessuten rettes «Expired form» og antall treff i søket legges til
+    (se ordlyden under).
+  - Testes automatisk: tests/test_accessibility.py for begge testbedriftene, en
+    UX-DR45-dekningstabell og mål i hodeløs Chrome ved 320, 360×800, 390×844,
+    820×1180, 1180×820 og 1366×768. Målingene bruker en egen database
+    prognose_s42, og scriptet committes ikke.
+  - Finish review: den skrivebeskyttede impeccable-finish-reviewer kjøres, og
+    hvert vesentlig funn rettes i én commit hver eller føres i QA-loggen.
+  - Manuelt: én runde med Safari, iPhone 13, VoiceOver og tastatur. SM-10
+    kjøres 3.–4. desember, og storyen blir først done etterpå.
+
+  Ordlyden du godkjenner
+  - «Skjemaet er utløpt. Gå til produktoversikten og prøv igjen.» pluss lenken
+    «Til produktoversikten».
+  - «3 produkter passer søket.» og «1 produkt passer søket.»
+
+  Lengdeavvik: spesifikasjonen er ca. 2 500 ord, anslagsvis 4 000 tokens, mot
+  BMADs 1 600. Begrunnelse: det er ett mål (kontrollere og ferdigstille
+  Must-bygget), men storyens krav dekker fire akseptkriterier og ni utsatte
+  punkter. Å dele den ville skille tilgjengelighetsrettingene fra målingene som
+  verifiserer dem. Det er samme begrunnelse som godkjent for Story 4.1.
+
+  Funn før bygging
+  - workflow.md-avviket er avklart. bmad-code-review har ingen workflow.md med
+    vilje, og render_skill.py gjelder bare bmad-build og bmad-build-auto.
+    Skillen lastet uten feil via Skill-verktøyet.
+  - Sensorveiledningen: del 1-PDF-en er lest. Delen som teller 30 % av samlet
+    karakter er refleksjonsrapporten (del 2). Veiledningen for den og den
+    overordnede veiledningen ligger ikke i repoet, så jeg fører det som
+    uverifisert og åpent punkt uten å bygge noe i 4.2.
+  - Utgangspunkt: main var ren og synkron. Baseline er 1880 bestått og 1 hoppet
+    over (docker ikke i PATH i dette skallet).
+
+⏺ User answered Claude's questions:
+  ⎿  · Godkjenner du spesifikasjonen for Story 4.2 (inkludert lengdeavviket på 
+     ca. 4 000 tokens og de to ordlydene over), slik at jeg setter den til 
+     ready-for-dev og starter bygging med underagent? → Godkjenn og fortsett 
+     (Anbefalt)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Spesifikasjonen er committet (f7530e8). Nå sendes byggingen til en underagent
+  (BMAD-steg 3), slik som i Story 4.1.
+
+⏺ Agent(Build Story 4.2 from the spec)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Byggeagenten kjører i bakgrunnen. Jeg venter på meldingen om at den er ferdig,
+  og jeg rører ikke de samme filene i mellomtiden.
+
+✻ Crunched for 7m 21s · done Tuesday 8:07 PM
+
+› Message from general-purpose
+  Story 4.2 build is done in the working tree, uncommitted (no commit, no push).
+  The finish review's five findings are not fixed. I did not write the records
+  you own (QA log, work and AI logs, session log, README, status table,
+  `issues.md`, `deferred-work.md`, sprint status) or the SM-10 protocol and
+  manual checklist. The `sesjonslogg` skill was not run.
+
+  **Verification:** full `uv run pytest` gave 1907 passed. `ruff check`, `ruff
+  format --check` and `makemigrations --check` are clean. The files I touched
+  passed five repeat runs (246 tests). Measurement ran in headless Chrome 120
+  (old headless mode; new mode crashes in the sandbox) against `prognose_s42`.
+  That database is dropped, the server and Chrome are stopped, and the working
+  database was never touched. None of this is Safari, VoiceOver or a real
+  device.
+
+  **Code and text changes**
+  - **Focus after a save:** `app.js` gives `.confirmation` `tabindex="-1"` and
+  focuses it. `app.css` has a `.confirmation:focus` ring. Without the script
+  nothing moves.
+  - **Switch name:** `explanation/unusual_switch.py` has `NAME = "Uvanlige
+  uker"`. The template uses `aria-label` for it. `aria-describedby` is now
+  state, action and scope.
+  - **Method-change status:** Innstillinger has an empty `role="status"` region
+  (`.visually-hidden`, new CSS). `app.js` fills it on a method change from the
+  page's own labels, hints and notes. The script has no Norwegian text.
+  - **Lists:** `role="list"` on the five stripped lists.
+  - **Expired form:** «Skjemaet er utløpt. Gå til produktoversikten og prøv
+  igjen.» with the link «Til produktoversikten».
+  - **Match count:** «3 produkter passer søket.» / «1 produkt passer søket.» in
+  the search status region. The server renders it for `?sok=`, and `app.js` uses
+  a template from the server. Code is in `product_list.py`, `views.py`,
+  `_match_count.html` and `_product_list.html`.
+  - **Touch targets (found by measurement):** the skip link was 38,5 px and the
+  chart-table `summary` was 37 px on touch. Both are now in the touch rules in
+  `app.css`.
+  - **Docs:** EXPERIENCE.md has the Message Catalogue rows, the switch row and a
+  change log row. `epics.md` has Story 1.4 and its change log row. Both log
+  rows say "hash added by the main session", so you must fill in the build
+  commit hash.
+
+  **Tests**
+  - New `tests/test_accessibility.py` has 15 tests across the login page,
+  overview with and without search, product screens of both companies,
+  Innstillinger (also refused), the page after a save, and the error pages.
+  - Extended `test_week_screen`, `test_app_shell` (node drivers for focus, match
+  count and touch targets), `test_settings_page`, `test_unusual_weeks_switch`
+  and `test_error_pages`. Regexes in `test_settings_confirmation`,
+  `test_product_screen` and `test_week_screen` were adjusted for the new markup.
+  - I checked that the accessibility tests catch a removed `role="list"` and a
+  removed switch name.
+
+  **Measurement (numbers are in the spec's "Build measurements")**
+  - No horizontal scroll or cut-off at any of the six sizes, on all 62 products
+  and the other pages. One column below 901 px with the product area first.
+  - After the touch fix there is no target under 44 px and no field under 16 px.
+  Chart labels are 12 and 13 px. FR-25 holds at 1366×768.
+  - No text pair fails WCAG AA. Chart graphics below 3:1: baseline 2,35, grid
+  1,36, «Siste 12 uker» 1,36.
+  - Browser check of the changes: switch name and description, confirmation
+  focus after Space, click and a keyboard save, the method status text and the
+  search counts.
+  - `docs/DESIGN.md` is unchanged. The UX-DR45 coverage table is in the spec;
+  the Should states are listed as not built.
+
+  **Open, risky or for you to decide**
+  1. **Finish review not fixed.** The read-only reviewer's findings are all in
+  the spec's Build measurements:
+     - The sales line crosses the value label «50».
+     - Right-edge axis labels collide with the baseline, gridlines and last dot.
+     - Scenario captions sit on gridlines.
+     - The chart frame gives no hint that it scrolls.
+     - Compact product rows wrap inside a fact at 390 px.
+     - It also advises fixing the baseline and «Siste 12 uker» contrast (the
+  baseline fix to `#738699`), which means a DESIGN.md token change that needs
+  your approval.
+     - It advises recording the grid and overlapping-triangle points.
+  2. **Design Notes claim is wrong.** Shift+Tab from the focused confirmation
+  does not reach the header in one step. The product list comes before `main` in
+  the HTML, so it walks back through the list. I did not change it because the
+  DOM order is a UX-DR7 requirement.
+  3. **Possible gap: "Last product reviewed".** EXPERIENCE.md says without FR-30
+  the button becomes «Tilbake til produktoversikten», but no such button
+  exists. The epic marks the state Should, so I listed it as not built.
+  4. **Not checked in a browser:**
+     - The 403 expired page was captured and its text read, but I did not view
+  the screenshot (the reviewer only opened it).
+     - The skip link focused is not in a screenshot (headless has no window
+  focus).
+     - The `?sok=` match-count page was only checked through the test client,
+  not rendered visually.
+  5. **Match count in the script:** it formats the count as a plain number,
+  while the server uses `display.whole_number`. They match up to 999 products.
+  6. **Chrome oddity:** the chart's accessible name repeats its summary in the
+  description. That is existing markup; check it in VoiceOver.
+
+  Captures for the review are in the session scratchpad under `measure/shots/`,
+  outside the repository.
+
+  Changed files: `src/web/static/web/app.js`, `app.css`, `src/web/views.py`,
+  `src/web/templates/403_csrf.html`, `web/{_unusual_switch,_confirmation,_produc
+  t_list,_match_count,_week,_chart,product,settings}.html`,
+  `src/explanation/{unusual_switch,product_list}.py`,
+  `tests/test_accessibility.py` and the test files named above, the
+  EXPERIENCE.md and `epics.md` rows, and `_bmad-output/implementation-artifacts/
+  spec-4-2-check-the-confidence-label-and-review-the-finished-design.md` (Build
+  measurements section only).
+
+⏺ Byggeagenten er ferdig. Jeg verifiserer mot diffen og ikke rapporten: først
+  status og omfang.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build Story 4.2 from the spec" finished · 38m 7s
+
+  Ran 4 shell commands (ctrl+o to expand)
+⏺ Verifisert hos meg: 1907 bestått, Ruff og makemigrations --check er rene, og
+  diffen følger spesifikasjonen. Jeg committer byggecommiten først.
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Byggecommiten er daf654a. Finish review ga fem funn, og to av dem trenger din
+  beslutning før jeg fikser:
+
+⏺ User answered Claude's questions:
+  ⎿  · DESIGN.md sier at aksen (grunnlinjen i diagrammet) har 3:1 mot hvitt, men
+     målt er grunnlinjen 2,35:1 og linja «Siste 12 uker» 1,36:1 (rutenettet 
+     1,36:1). Hva skal skje? En endring av DESIGN.md krever din godkjenning og 
+     en rad i endringsloggen. → Bytt til feltfargen #738699 (Anbefalt)
+     · Finish review fant at ingenting viser at diagramrammen kan rulles 
+     sidelengs (den åpner ved nyeste uker). Hva gjør vi? → Føres som ikke 
+     rettet, med begrunnelse (Anbefalt)
+     · Godkjenner du alle commits i review- og rettefasen av Story 4.2 (én 
+     commit per rotårsak etter byggecommiten `daf654a`), slik at jeg slipper å 
+     spørre per commit? → Ja, godkjent for 4.2 (Anbefalt)
+  ⎿  Resuming agent a9e6160
+
+⏺ Rettingene er sendt til samme byggeagent. Jeg venter på svar og rører ikke
+  koden i mellomtiden.
+
+✻ Baked for 2m 48s · done Tuesday 8:51 PM
+
+› Message from general-purpose
+  The finish-review fixes are committed locally (no push), one commit per root
+  cause. After the last commit the full `uv run pytest` gives 1912 passed. `ruff
+  check`, `ruff format --check` and `makemigrations --check` are clean, and the
+  working tree is clean.
+
+  **Commits**
+  - `7184b53` Halo round the chart texts (findings 1, 2, 3). Every chart text
+  gets a 3 px halo painted under the glyph (`paint-order: stroke`). The halo is
+  in the panel colour on `.c-label`, `.c-flabel` and `.c-value`. It is in the
+  forecast-area tint on the right-edge labels (new class `c-label-area` in
+  `_chart.html`), `.c-region` and `.c-cap`. Computed sizes are unchanged at 12
+  and 13 px. I used the halo only and did not change label placement in
+  `web/chart.py`. New test in `test_app_shell.py`, and `test_product_screen.py`
+  now allows the new class.
+  - `d3a3443` Clearance of the right-edge labels (finding 2). `TICK_CLEARANCE`
+  goes from 1,5 to 8 and `AREA_RIGHT` from 24 to 32, so «40» keeps 8 px from the
+  last forecast dot. New test in `test_chart.py` for two, three and four
+  digits. The existing test that only three or more digits widen the margin is
+  still green.
+  - `e6f5177` Axis contrast, user-approved. The baseline and «Siste 12 uker» are
+  now `#738699` (3,75:1, was 2,35 and 1,36). I kept the `axis` token at the
+  same value as `field` rather than removing it, because a test pins 26 colour
+  tokens. DESIGN.md is changed at its real path only (Colors paragraph, contrast
+  table row, recent-period line, axes line), and `docs/DESIGN.md` shows no
+  diff. The sentence that wrongly said axis met 3:1 is corrected, and the
+  gridlines in `border` (1,36:1) are written as an accepted exception.
+  EXPERIENCE.md has a change log row. New test checks the axis contrast and the
+  stroke colours.
+  - `af6f866` Compact product rows (finding 5). Each fact in `.prow .facts` is
+  now a `<span class="fact">` with `white-space: nowrap`, so the line breaks
+  between facts and the row text is unchanged. New test in
+  `test_product_list.py`. I amended the one test that matched the old raw markup
+  of the row (`test_isolation.py`) into this commit.
+  - `6b584f8` Spec only: the new measurements under «Build measurements». The
+  text in `docs/DESIGN.md`-linked files was not edited by hand beyond the real
+  path.
+
+  **Re-measurement** (fresh `prognose_s42`, dropped afterwards, working database
+  untouched; headless Chrome 120; 10025, 10012 and 10040 at 390x844, 820x1180
+  and 1366x768)
+  - No horizontal overflow, nothing outside the viewport or clipped, no failing
+  text pair, and no touch target under 44 px at the touch sizes. At 1366
+  non-touch some targets are under 44 px, as expected.
+  - Chart label sizes are 12 px (labels, values, week labels) and 13 px
+  (captions, region label). Where the chart is scaled up in the 1366 panel they
+  read 12,63 and 13,68.
+  - The last forecast dot is at x 808 and the right labels start at 820,9 on the
+  840 px chart (gap 8,4 px beyond the dot radius). On the 1506 px chart of
+  10012 they are 1474 and 1486,9.
+  - Baseline and «Siste 12 uker» computed `#738699`, 3,75:1.
+  - 100 `.fact` spans on the overview at 390, none split over lines.
+  - FR-25 numbers at 1366x768 are unchanged (quantity bottom 318, trust panel
+  ends 424 to 448, chart heading ends 483 to 507).
+  - I looked at the 1366 capture of 10025: the sales line is broken under «50»
+  and the right-edge labels stand clear of the gridlines. I did not open the
+  other captures.
+  - Re-captured PNGs are in the scratchpad `measure/shots/`, outside the
+  repository.
+
+  **Risks and notes**
+  - Chart width on the long 10012 chart is now 1506 px (was 1498) because of the
+  wider margin. Tests are symbolic and pass.
+  - The halo breaks the sales line locally under a value label. That is
+  intentional, but check the look in Safari.
+  - The EXPERIENCE.md change log row says «hash added by the main session»; the
+  earlier build rows still need your hashes too.
+  - Not fixed, as decided: the missing scroll hint, the gridline contrast, the
+  overlapping triangles. The earlier Design Notes error about Shift+Tab from the
+  confirmation reaching the header is still open.
+  ⎿  You've hit your 5-hour limit · resets 10:40pm (Europe/Oslo)
+     /upgrade or /usage-credits to finish what you’re working on.
+
+⏺ Usage limit reached · continuing automatically at 10:40pm · esc to 
+  cancel
+
+✻ Baked for 0s · done Tuesday 9:00 PM
+
+⏺ Agent "Build Story 4.2 from the spec" finished · 9m 36s
+
+⏺ Usage limit reset · Continuing automatically
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Nå starter den faktiske BMAD Code Review via bmad-code-review-skillen
+  (aktivering og steg 1).
+
+⏺ API Error: Your computer went to sleep mid-response. The response 
+  above may be incomplete.
+
+✻ Crunched for 3h 41m 29s · done Tuesday 11:36 PM
+
+❯ Fortsett Story 4.2 fra der økten ble avbrutt da Mac-en gikk i dvale.          
+  Kontroller faktisk status på rettingene, commits og BMAD Code Review før du   
+  fortsetter etter den godkjente startprompten. Ikke gjenta allerede fullført   
+  arbeid.                                                                       
+
+⏺ Jeg kontrollerer faktisk status før jeg fortsetter.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Grenen har alle åtte commits, arbeidstreet er rent, og arbeidsdatabasen er
+  frisk. BMAD Code Review er ikke startet ennå, så jeg starter den nå. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · BMAD Code Review, steg 1: målet er grenen mot main (`main...HEAD`, 8 
+     commits, 31 filer, +1281/−93, 2111 diff-linjer, modus `full` med 
+     spesifikasjonen for Story 4.2 og `epic-4-context.md`). Fire 
+     skrivebeskyttede lag (Blind Hunter, Edge Case Hunter, Verification Gap, 
+     Acceptance Auditor) leser diffen, og sjekksum før og etter kontrollerer at 
+     ingenting er endret. Fortsette? → Ja, start reviewen (Anbefalt)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Sjekksum før review: ff3fee552fb7cbeb. Jeg starter de fire lagene parallelt,
+  skrivebeskyttet.
+
+⏺ 4 background agents launched (↓ to manage)
+   ├ Blind Hunter review
+   ├ Edge Case Hunter review
+   ├ Verification Gap review
+   └ Acceptance Auditor review
+
+⏺ Fire lag kjører. Jeg la merke til en skrivefeil i diff-stien til Verification
+  Gap-laget. Hvis det rapporterer at filen ikke finnes, kjører jeg det på nytt
+  med riktig sti. Jeg venter på resultatene.
+
+✻ Brewed for 53s · done Wednesday 8:52 AM
+
+› Message from general-purpose
+  Note: the diff path in the task had a stray slash
+  (`<feil-sti>`). The file is actually at
+  `<midlertidig-mappe>/review-4-2.diff`, and I reviewed that one. I did
+  not run the test suite.
+
+  Parts I screened as non-behavioral and skipped: the Markdown spec, DESIGN.md,
+  EXPERIENCE.md, epics.md and sprint-status edits, pure CSS values (halo,
+  `--color-axis`, `.visually-hidden`, `.prow .fact`), and the comment-only
+  edits.
+
+  The other behavioral parts have tests that run and observe the changed output:
+  - **Match count, server side:** `tests/test_week_screen.py` asserts the
+  rendered region for 3 matches, 1 match, an empty search, a blanks-only search
+  and no match.
+  - **Match count, script:** `tests/test_app_shell.py` runs the real `app.js`
+  under node with mocked DOM.
+  - **Focus to the confirmation:** a node `vm` test asserts the tabindex, then
+  focus, and nothing when no confirmation is present.
+  - **Method status region:** `tests/test_settings_page.py` runs `app.js` and
+  asserts the text and the empty state on load.
+  - **Switch name and description:** `tests/test_unusual_weeks_switch.py` and
+  `tests/test_accessibility.py` assert the rendered attributes in both states.
+  - **Right-edge clearance and margin:** `tests/test_chart.py` asserts the
+  geometry.
+  - **Expired-form page:** `tests/test_error_pages.py` asserts text and link,
+  and that the old text is gone.
+  - **`role="list"`:** `tests/test_accessibility.py` asserts it on the rendered
+  pages.
+
+  Searches run: `grep` for `Last siden på nytt` and `9AABBD` outside
+  `_bmad-output` and `.logs`. The remaining hits are only the negative assertion
+  in `tests/test_error_pages.py`, a historical entry in `docs/qa-logg.md`, and
+  a docstring in `tests/test_app_shell.py`. No stale production use was found.
+
+  ### The halo tint class on the right-edge chart labels is verified only as
+  source text
+
+  - **Changed surface:** `src/web/templates/web/_chart.html:22` and `:26`. The
+  right-edge value labels and "Enheter per uke" now get `c-label{% if region %}
+  c-label-area{% endif %}`. `region` is the `{% with region=chart.forecast %}`
+  variable (opens at line 14, closes at line 61). `.c-label-area` in
+  `src/web/static/web/app.css` gives a turquoise-tint halo so the labels sit on
+  the forecast area.
+  - **Impacted consumer or site:** the rendered chart SVG on the product screen,
+  `_chart.html` rendered by `src/web/views.py` for `/produkter/<n>/`.
+  - **Existing test evidence (Regression gap):**
+    - `tests/test_app_shell.py` around line 1098 counts the literal template
+  text `c-label{% if region %} c-label-area{% endif %}" x="{{
+  chart.right_tick_x` as appearing twice. This reads the source file and renders
+  nothing.
+    - The `.c-label-area` CSS rule is asserted by the same test, again from the
+  stylesheet text.
+    - `tests/test_product_screen.py:968` and `:975` match the rendered
+  right-edge labels with `c-label(?: c-label-area)?`, so they pass whether or
+  not the class is present.
+    - I searched `tests/` for `c-label-area`. The only hits are those three
+  places. No test renders a product page and asserts that the right-edge labels
+  carry `c-label-area` when there is a forecast, or lack it when there is none.
+  - **Missing verification:** a rendered-HTML assertion. For a product with a
+  forecast, both right-edge `<text>` elements (`x = width - RIGHT_TICK_GAP`)
+  have class `c-label c-label-area`. For a product without a forecast (the
+  existing "no forecast region" case in `tests/test_product_screen.py`), they
+  have class `c-label` only.
+  - **Demonstration:** move the two right-edge `<text>` lines out of the `{%
+  with region=... %}` block, or rename the `with` variable and update the other
+  uses. `region` is then empty at those lines, so the class is never added. The
+  source-text count test still passes. The product-screen regexes accept the
+  label either way. The labels then keep the panel-white halo over the tinted
+  forecast area, which is the defect the finish review's findings 1 to 3 were
+  about.
+  - **Consequence:** the halo fix for the right-edge axis labels can regress to
+  a white halo on the tint, a visible rectangle-like fringe, with no test
+  failing.
+  - **Disposition:** `patch`. Add one test beside
+  `test_the_value_axis_is_repeated_at_the_right_edge_of_the_picture` in
+  `tests/test_product_screen.py` that renders the two product cases above and
+  asserts the class on the right-edge labels.
+
+  ## Other findings
+
+  - `tests/test_accessibility.py`
+  `test_the_skip_link_is_first_on_the_overview_and_the_product_screen`
+  hard-codes `assert checked == 11`, and `test_every_page_kind_is_read`
+  hard-codes `len(pages) >= 25`. Adding or removing a page kind or a seeded
+  product will fail these counts without any accessibility regression. This is
+  brittleness, not a gap.
+
+⏺ Verification Gap-laget fant riktig fil selv (jeg fører skrivefeilen i stien i
+  loggen). Jeg venter på de tre andre.
+
+✻ Crunched for 1s · done Wednesday 8:54 AM
+
+⏺ Agent "Verification Gap review" finished · 1m 23s
+
+› Message from general-purpose
+  Floor: the diff is 138,298 bytes, about 135.1 kB (about 138.3 kB if 1 kB =
+  1000 bytes). floor(sqrt(135.1) + 1) = floor(12.6) = 12, and min(12, 10) = 10.
+  So N = 10. I found 14 issues.
+
+  - **The spec's own prohibitions contradict the diff.** The frozen "Never"
+  clause says "No change of DESIGN.md". The diff changes the `axis` token and
+  rewrites the Colors and Forecast chart text in DESIGN.md. The Boundaries
+  section does allow a change with the user's approval and a change-log row, but
+  the frozen block was never renegotiated. The "Spec Change Log" section is
+  empty, so the frozen intent and the delivered change disagree with no trace.
+  The spec also says "No second Message Catalogue change beyond the two above",
+  yet the UX change log row also edits the Unusual-weeks switch row.
+
+  - **The EXPERIENCE.md change-log row claims DESIGN.md edits that the diff does
+  not contain.** The row says the chart texts get a halo and that "the right
+  margin of the chart is 32 (was 24)". The DESIGN.md hunks only change the axis
+  colour, the exception sentence for the gridlines, the contrast table row and
+  the dashed-line wording. No halo or margin-32 text appears, and the right-edge
+  sentence still describes the old geometry. Either DESIGN.md is incomplete or
+  the row overstates. Nothing in the row shows the user approved the halo or the
+  margin change either, only the axis colour.
+
+  - **The compact-row fix is not specified in DESIGN.md.** The CSS comment for
+  `.prow .fact` says "(finish review of Story 4.2, DESIGN.md)". The new visible
+  `.match-count` line and the `.visually-hidden` utility are also absent from
+  DESIGN.md. They are new visual elements added to a design that is otherwise
+  token-governed.
+
+  - **The new settings-page status region is missing from EXPERIENCE.md's
+  body.** The change log says "on Innstillinger a status region says which two
+  fields a change of method switches". The diff adds no Component Patterns row,
+  no Message Catalogue note and no Accessibility Floor entry for it. The
+  focus-after-save behaviour is documented only in the Unusual-weeks switch row,
+  although it applies to every saved settings change, including Innstillinger
+  itself. The `role="list"` rule and the aria-label naming rule are not added to
+  the Accessibility Floor either.
+
+  - **The spec's Design Notes are stale and contradict the measurements.**
+  Design Notes still say moving focus "costs one Shift+Tab to reach the header".
+  The build measurements found that Shift+Tab from the confirmation goes
+  backwards through the product list, starting with the last product, because
+  the list precedes `main` in the DOM. That was "Not changed" with no recorded
+  decision, no QA-log reference and no test. The result is a keyboard-only
+  detour after every save, which is an SC 2.4.3 concern. The spec also still
+  carries the paragraph "not yet fixed in this build, left to the main session"
+  directly above the paragraph that records the fixes.
+
+  - **Findings left open are not recorded anywhere in this diff.** The spec says
+  finding 4 (no hint that the chart frame scrolls, and it opens clipping a
+  glyph at 390 and 820), the overlapping unusual-week triangles (8 px at 12 px
+  spacing) and the gridline exception are "recorded". The diff contains no QA
+  log, `issues.md` or `deferred-work.md` entry for them. The triangle overlap,
+  where adjacent data markers are hard to tell apart, has no test and no stated
+  reason. The scroll-hint omission leaves sighted touch users to find the
+  sideways scroll by accident.
+
+  - **The "Records" task and the SM-10 protocol are absent from the diff.** The
+  spec lists the QA log, work log, AI steering log, session log, README tested
+  screens, status table, `issues.md` (including the open point for the missing
+  part-2 guideline), `deferred-work.md` and the nine-point manual checklist. It
+  also says the SM-10 protocol is "prepared in the QA log". None of these files
+  appear in the diff. If the diff is meant to be complete, the story cannot be
+  review-ready.
+
+  - **Story status is inconsistent.** The spec frontmatter says `status:
+  'in-progress'` and the sprint-status YAML sets `in-progress`. The most recent
+  commit message says the spec was set to in-review and the sprint to review.
+  The diff shows neither, so either the diff is stale or the commit did not do
+  what its message says.
+
+  - **Re-measurement after the fixes covers fewer sizes than the original
+  sweep.** The original pass covered 320, 360, 390, 820, 1180 and 1366. The
+  post-fix pass covers only 10025, 10012 and 10040 at 390, 820 and 1366. `.prow
+  .fact { white-space: nowrap }` is the change most likely to cause overflow at
+  320 and 360, and neither was re-measured. The chart width also changed from
+  1498 to 1506 px, and the overview rows and the Innstillinger page were not
+  re-checked. The "0 horizontal overflow" claim is therefore unproven at the
+  narrowest sizes for the changed CSS.
+
+  - **The halo colour may be wrong on part of the chart.** `.c-label, .c-flabel,
+  .c-value` get a `surface` (white) halo. The right-edge labels, `.c-region`
+  and `.c-cap` get a tint halo because they sit on the turquoise forecast area.
+  Forecast week labels (`.c-flabel`) and forecast values (`.c-value`) probably
+  also sit on the tint, which would give them white halo patches. The notes
+  verify only the sales line under «50» and the right-edge labels at 1366, so
+  this is unverified. The halo also fixes the "line runs through the value
+  label" finding by erasing part of the sales line instead of the `chart.py`
+  placement fix the finding suggested. The new test asserts only the CSS
+  literals (`paint-order`, `stroke`, `3px`), not the rendered result.
+
+  - **Match-count behaviour and wording gaps.** The visible `.match-count` line
+  appears and disappears as the user types, which shifts the list down. The
+  status region announces a new count on every keystroke, so "s", "st", "str"
+  each speak, with no debounce. The script formats the count with
+  `String(count)`, while the server uses `display.whole_number`. The two would
+  differ for counts of 1000 or more. The tests only cover counts of 1 to 3.
+  `list_context` also sets two parallel variables, `match_count` and
+  `match_text`, which can drift apart.
+
+  - **Accessibility tests that are weaker than their docstrings.**
+    - The list test hard-codes `STRIPPED_LISTS` by class name instead of
+  deriving the lists from `list-style: none` in `app.css`, so a new marker-less
+  list would pass.
+    - The chart test says the title and description "say something", but it only
+  asserts the referenced texts are non-empty.
+    - `assert checked == 11`, `confirmations == 2`, `references >= 100` and
+  `fields >= 40` are brittle counts tied to the current fixtures.
+    - `test_accessibility.py` imports `PAGES` and `form_for` from sibling test
+  modules.
+    - Several new tests are regex or substring checks on template source:
+  `test_a_compact_row_keeps_each_fact_on_one_line`, the `c-label-area` count and
+  the `test_isolation.py` regex now tied to span markup. They test the markup,
+  not behaviour.
+
+  - **Redundant switch announcement and an unresolved decision in the coverage
+  table.**
+    - The switch's name is now "Uvanlige uker", and its description starts with
+  "Uvanlige uker tas med." (`switch-state`). That repeats the name when read
+  aloud. The spec leaves this to the user's VoiceOver round without noting it as
+  a risk.
+    - The UX-DR45 table says "each of the 22 states" but does not show the
+  count. It groups four Should states in one row.
+    - The "Last product reviewed" row ends with "Main session to decide whether
+  it is a gap", which is an unresolved decision left inside the spec.
+⏺ Blind Hunter og Verification Gap har levert. Jeg venter på Edge Case Hunter og
+  Acceptance Auditor før triage.
+
+✻ Cooked for 2s · done Wednesday 8:54 AM
+
+⏺ Agent "Blind Hunter review" finished · 1m 43s
+
+› Message from general-purpose
+  Acceptance audit of Story 4.2, diff `review-4-2.diff` against the spec and
+  `epic-4-context.md`. I found no failure of the four code-level behaviours the
+  spec fixes: the focus move and `role="list"` fixes, the static switch name,
+  the method status region, and the match count and expired-form texts. The
+  findings are one hard contradiction, two partly-met criteria, and a few
+  smaller gaps. I read the diff and the HEAD state of related files, ran only
+  read-only commands, and did not run the tests.
+
+  ## Findings
+
+  - **DESIGN.md is changed, against "Never" and AC 3.**
+    - Constraint: "Never: No change of DESIGN.md" and AC 3 "…and DESIGN.md is
+  unchanged".
+    - Evidence: the diff edits `ux-G40-lyamouri-2026-11-15/DESIGN.md` in three
+  places. The `axis` token goes from `#9AABBD` to `#738699`. The Colors
+  paragraph is rewritten to declare the gridlines an "accepted exception". The
+  Forecast chart bullets change the recent-period line to `axis`.
+    - The spec contradicts itself here. The Finish review bullet allows a
+  DESIGN.md change with the user's approval and a change log row. The
+  Implementation Notes say both "DESIGN.md is unchanged" (finish-review
+  paragraph) and "DESIGN.md changed at its real path only" (Axis bullet).
+    - The only approval recorded is "the user approved the axis colour on
+  2026-12-01". No approval is recorded for writing the gridline exception into
+  DESIGN.md. The spec's own deferred-point handling says grid 1,36:1 should be
+  "recorded" in the QA log.
+    - The frozen AC cannot be met as written. The spec needs to be renegotiated,
+  or the prose edit dropped.
+
+  - **The change log claims DESIGN.md edits that are not in the diff.**
+    - Constraint: the rule that a DESIGN.md change needs a matching change log
+  row (DR-5).
+    - Evidence: the new EXPERIENCE.md row ("DESIGN.md (Colors, Forecast
+  chart)…") says "the labels and captions of the chart get a halo… and the right
+  margin of the chart is 32 (was 24)". The DESIGN.md diff contains neither the
+  halo nor the margin value. It still says only "the right margin grows only
+  when the labels have three digits or more". The log row and the document
+  disagree.
+
+  - **Finish-review finding 4 is "recorded" without a reason in any file the
+  diff or HEAD holds.**
+    - Constraint: AC 3 and the Finish review bullet, "fixed in this story… or
+  recorded in the QA log with its reason".
+    - Evidence: Implementation Notes say only "Not fixed by decision: the
+  missing scroll hint (finding 4, recorded), the gridline contrast, the
+  overlapping triangles". No reason is given. `docs/qa-logg.md` at HEAD has no
+  Story 4.2 entry for finding 4, and `issues.md` has no 4.2 entry for it either.
+    - Finding 4 is a real defect: the chart frame opens clipping a glyph at 390
+  and 820 px, and nothing tells the reader it scrolls. The records are the main
+  session's job, so this is pending rather than breached. It must be written
+  before the story closes.
+
+  - **Part of the Design Notes premise is contradicted and left as is.**
+    - Constraint: the frozen Design Notes ("costs one Shift+Tab to reach the
+  header") and the "Last product reviewed" row of the UX-DR45 table.
+    - Evidence: the build measurement says "Shift+Tab from the confirmation does
+  not reach the header in one step", because the product list precedes `main`
+  in the DOM. It is "Not changed".
+    - The coverage table also leaves "Last product reviewed" to the "main
+  session to decide whether it is a gap". Neither is a code violation, but both
+  need a decision or a record, so the spec does not state something measured to
+  be false.
+
+  - **The I/O row "Expired form: link leads to login when logged out" has no
+  test.**
+    - Constraint: I/O matrix row "Expired form" and the Tasks line "each
+  tested".
+    - Evidence: the new
+  `test_the_expired_form_page_sends_the_reader_to_the_overview_not_to_a_reload`
+  uses a logged-in client. It asserts the sentence and the "Til
+  produktoversikten" link, and does not assert where the link goes for a
+  logged-out visitor.
+    - The behaviour comes from `error.html`: the `{% block link %}` override is
+  removed, so the base link to `products` shows. The login redirect is covered
+  only indirectly by `test_login.py`.
+
+  - **The script builds the method sentence's structure.**
+    - Constraint: "(c) …no Norwegian text is added to the script".
+    - Evidence: `sentenceOf` and `announceMethod` in `app.js` compose ``
+  `${label}: ${detail}` ``, join with ". ", and strip and append ".". Only
+  punctuation is added, and every word comes from the page. This is within the
+  spirit of the constraint, but the sentence format is now script-owned.
+    - The same applies to the match-count token handling, which is correctly
+  server-fed through `data-singular` and `data-plural`. I list this as low
+  severity.
+
+  - **One new test asserts a short string against a whole document.**
+    - Constraint: "No assertion of a short string against a whole page".
+    - Evidence:
+  `test_the_baseline_and_the_line_of_the_recent_period_meet_3_to_1_on_the_panel`
+  ends with `assert "accepted exception" in DESIGN.read_text(...)`. It is not
+  an HTML page, but it ties a test to prose wording in a file the spec forbids
+  changing.
+
+  ## Checked and consistent with the spec
+
+  - **Focus to the confirmation:** `app.js` sets `tabindex="-1"` and focuses.
+  The template has no tabindex, `.confirmation:focus` draws the ring, and a node
+  test covers the shown and not-shown cases.
+  - **Switch:** its name is `aria-label` "Uvanlige uker". The state sentence,
+  action and scope are the description, and the test fails if the name equals
+  the state sentence.
+  - **Method status region:** it is empty on load, filled on change from the
+  page's own label and note or hint, and has a node test.
+  - **`role="list"`:** it is on all five `list-style: none` lists. All five
+  `list-style` rules in `app.css` map to those lists, and no `<ul>` or `<ol>` is
+  left without the role.
+  - **Match count:** server-rendered for `?sok=` and script-rendered from a
+  server template. The script holds no Norwegian text beyond the `{count}`
+  token. Singular, plural, whitespace-empty and no-match cases are tested.
+  - **Expired form:** new wording and link in `403_csrf.html`. EXPERIENCE.md and
+  `epics.md` carry the matching Message Catalogue, change log and Story 1.4
+  changes with hash `daf654a`.
+  - **Other spec items:**
+    - Each new test names an FR, NFR or UX-DR.
+    - `tests/test_accessibility.py` covers every required page kind and rule for
+  both test companies.
+    - The UX-DR45 table is present, with "not built (Should)" rows marked.
+    - Touch-target fixes for `.skip-link` and `summary` are in the touch media
+  query and tested.
+    - The commits it cites (`daf654a`, `7184b53`, `d3a3443`, `e6f5177`,
+  `af6f866`) exist in git.
+    - The diff does not touch the forecasting core, models, migrations,
+  dependencies or workflows.
+    - It does not touch the Strøsand example.
+    - It writes no manual-test or SM-10 result.
+
+  Paths:
+  - `<prosjektmappe>/_bmad-output/implementation-artifacts/spe
+  c-4-2-check-the-confidence-label-and-review-the-finished-design.md`
+  - `<prosjektmappe>/_bmad-output/planning-artifacts/ux-design
+  s/ux-G40-lyamouri-2026-11-15/DESIGN.md`
+  - `<prosjektmappe>/_bmad-output/planning-artifacts/ux-design
+  s/ux-G40-lyamouri-2026-11-15/EXPERIENCE.md`
+  - `<prosjektmappe>/docs/qa-logg.md`
+  - `<prosjektmappe>/tests/test_error_pages.py`
+  - `<prosjektmappe>/tests/test_app_shell.py`
+
+⏺ Acceptance Auditor har levert. Jeg venter på Edge Case Hunter.
+
+✻ Brewed for 7s · done Wednesday 8:55 AM
+
+⏺ Agent "Acceptance Auditor review" finished · 2m 6s
+
+› Message from general-purpose
+  [
+  {"location":"src/web/templates/web/_chart.html:22,26 and
+  src/web/static/web/app.css (.c-label-area)","trigger_condition":"Right-edge
+  label outside the forecast tint: 'Enheter per uke' at y=18 (area top 24),
+  top/baseline ticks, or width above area_right","guard_snippet":"only add
+  c-label-area to labels whose box lies inside the area polygon (y between
+  chart.top and chart.baseline and x <= region.area_right); otherwise keep the
+  surface-coloured halo","potential_consequence":"Turquoise-tint halo is drawn
+  on white ground, giving a faint tinted fringe around those labels"},
+  {"location":"src/web/static/web/app.js:638-646
+  (sentenceOf)","trigger_condition":"A [data-used-by] field without an input
+  element","guard_snippet":"const input = field.querySelector('input'); if
+  (!input) { return null; } const used =
+  !input.disabled;","potential_consequence":"TypeError in the change handler
+  after applyMethod; the status region is never filled (applyMethod guards the
+  same case, announceMethod does not)"},
+  {"location":"src/explanation/product_list.py:306-311 vs
+  src/web/static/web/app.js:572-579","trigger_condition":"Match count of 1000 or
+  more, where whole_number may group digits","guard_snippet":"let the server
+  render the number inside the plural pattern, or format in the script with the
+  same grouping; or assert in a test that count <
+  1000","potential_consequence":"Server text and script text for the same count
+  could differ (e.g. '1 234' versus '1234') and be announced differently"},
+  {"location":"src/web/static/web/app.js:526-530","trigger_condition":"Confirmat
+  ion present but page restored from bfcache (persisted pageshow) or script runs
+  before layout; focus() called with default
+  scroll","guard_snippet":"confirmation.focus({ preventScroll: false }) is fine,
+  but guard with if (document.activeElement === document.body) before moving
+  focus, so an autofocus/hash target is not
+  overridden","potential_consequence":"Focus is taken from a field or fragment
+  target the browser had already focused"},
+  {"location":"src/web/static/web/app.js:638-646 (sentenceOf, used
+  field)","trigger_condition":"Used field has no .field-hint:not(.field-unused)
+  (hint absent) or the note is missing","guard_snippet":"fall back to the label
+  alone: return detail ? `${label.textContent}:
+  ${detail.textContent}`.replace(/\\.$/, '') :
+  label.textContent;","potential_consequence":"Field is silently dropped from
+  the announcement, so one of the two switched fields goes unannounced"},
+  {"location":"src/web/chart.py:349-350 (TICK_CLEARANCE 1.5 to
+  8)","kind":"claim","confidence":"high","trigger_condition":"d3a3443: 'høyre
+  marg er 32 i stedet for 24 ... uten at marg-regelen for tre sifre eller mer
+  endres'","guard_snippet":"The margin formula max(AREA_RIGHT, DOT_RADIUS +
+  TICK_CLEARANCE + tick_width + RIGHT_TICK_GAP) uses the changed TICK_CLEARANCE,
+  so for three digits the margin went from 31 to 37.5 and for four digits from
+  38 to 44.5; the chart is 6.5 px wider for them","potential_consequence":"A
+  reader who believed the three-digit rule was untouched would not expect wider
+  charts or shifted right-edge geometry for products with values of 100 or
+  more"},
+  {"location":"src/web/static/web/app.css:1291-1303 and
+  src/web/templates/web/_chart.html:22,26","kind":"claim","confidence":"medium",
+  "trigger_condition":"7184b53: 'Hver diagramtekst får en kant i fargen den står
+  på' (tint for the right-edge labels and
+  captions)","guard_snippet":"c-label-area is set whenever a forecast region
+  exists, not when the label stands on the tint: 'Enheter per uke' (y=18) lies
+  above AREA_TOP=24; for histories of about 5 weeks or fewer the width stays 840
+  while area_right is far lower (e.g. 630 for 4 weeks), so the right labels at
+  x=836 stand outside the tint; ticks at the top and baseline straddle the area
+  edge","potential_consequence":"Someone trusting the claim would not expect a
+  tinted halo on white ground; the re-measurement covered only 10025, 10012 and
+  10040, so short-history products were not checked"}
+  ]
+
+⏺ Alle fire lag har levert. Først kontrollerer jeg at ingen endret noe (sjekksum
+  før: ff3fee552fb7cbeb), og så leser jeg triage-steget.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Edge Case Hunter review" finished · 2m 48s
+
+⏺ Sjekksummen er uendret (ff3fee552fb7cbeb, ren git status), så lagene var
+  skrivebeskyttede. Før triage verifiserer jeg de påstandene som kan avgjøres i
+  koden.
+
+  Searched for 2 patterns, read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Triage er gjort: 38 funn totalt (BH 14, EC 7, VG 1 + 1 merknad, AA 7 + 1
+  skrivefeil-merknad). Jeg sender seks avgrensede rettinger, én per rotårsak,
+  til den samme byggeagenten.
+  ⎿  Resuming agent a9e6160
+
+⏺ Rettingene P1–P7 er sendt til byggeagenten. Mens den jobber, skriver jeg ikke
+  i de samme filene. Jeg venter på svaret, så fører jeg Review Triage Log med
+  commit-hasher.
+
+✻ Crunched for 1m 49s · done Wednesday 8:57 AM
+
+› Message from general-purpose
+  All the review fixes are done and committed locally (no push) except P5, which
+  I did not change because it would break the page. The full `uv run pytest`
+  gives 1914 passed. `ruff check`, `ruff format --check` and `makemigrations
+  --check` are clean, the working tree is clean, and the working database was
+  never touched.
+
+  **P1: no defect, so no commit.** Fresh `prognose_s42`, dropped afterwards;
+  headless Chrome 120 with touch emulation (`pointer: coarse` true). I measured
+  the overview, 10012, 10025, 10040 and Innstillinger at 320x640, 360x800 and
+  1180x820:
+  - Horizontal page overflow was 0 on all 15 page and size combinations
+  (`scrollWidth` equal to `clientWidth` at 320, 360 and 1180).
+  - Elements outside the viewport and text clipped by overflow were 0
+  everywhere.
+  - Touch targets under 44 px were 0. The counted targets were 37 on the
+  overview, 39 on each product page and 12 on Innstillinger. Fields under 16 px
+  were 0, and failing text-contrast pairs were 0.
+  - The 100 `.fact` spans on the overview had 0 split over lines. The widest is
+  160,4 px.
+  - Only `div.chartwrap` (840 or 1506 px wide) and `div.tablewrap` scroll
+  sideways, inside their own frames.
+
+  **Commits**
+  - `a01aaec` P2 (EC-1, EC-7, BH-10, VG-1): the tinted halo on the right-edge
+  labels now follows the ground they stand on.
+    - `web/chart.py` has `ChartGeometry.edge_labels_on_area`, true only with a
+  forecast and when `right_tick_x <= area_right`. The template uses it for the
+  value labels. «Enheter per uke» at the right edge always gets plain `c-label`.
+    - New test `test_the_halo_of_the_labels_at_the_right_edge_follows_the_ground
+  _they_stand_on` in `test_product_screen.py` renders pages: 10012 (`c-label
+  c-label-area`), a 3-week product with a forecast (plain, area ends before the
+  minimum width) and 10040 without a forecast (plain).
+    - The template source-count test in `test_app_shell.py` is removed.
+  - `7957afc` P6 (VG-2, AA-7): the fixed numbers in
+  `tests/test_accessibility.py` are replaced.
+    - Page count, skip-link pages and confirmations are computed from the
+  constants and names the test builds.
+    - Fields, aria references, named links and buttons, skip links,
+  confirmations and error messages are checked against an independent regex
+  count over the same HTML, outside `<template>`.
+    - The `"accepted exception"` assertion is removed from `test_app_shell.py`;
+  the contrast assertions stay.
+  - `70c0a62` P7 (AA-5): new test in `test_error_pages.py` for «Expired form,
+  logged out». I could not write it the way you described. A logged-out POST
+  never reaches the 403 page: I checked `/`, `/logg-ut/`, `/innstillinger/`,
+  `/innstillinger/uvanlige-uker/` and `/produkter/`, and each returns 302 to `/`
+  before the security check (the Story 1.8 order). The test therefore makes the
+  403 page while the client is logged in, asserts the link «Til
+  produktoversikten», calls `client.logout()`, follows the link and asserts it
+  ends on `web/login.html` after a redirect, with no company data. The docstring
+  explains this.
+  - `c7af1e2` P3 (BH-2, BH-4, AA-2): EXPERIENCE.md only.
+    - The change-log row for the finish review now says only what DESIGN.md
+  contains: axis token, gridline exception, «Siste 12 uker» line, and nothing
+  else. The halo and the right margin of 32 are named as implementation in
+  `chart.py` and `app.css`.
+    - The body text the build row promised is added: the method status region
+  (Innstillinger), focus to the confirmation (State Patterns «Settings changed»
+  and Interaction Primitives «Settings»), `role="list"` on lists with
+  `list-style: none` and the static switch name (Accessibility Floor). No new
+  Norwegian user text, and the other rows are unchanged.
+
+  **P5: not done, no commit.** `"match_count"` in `list_context` is read:
+  `_match_count.html` uses `{{ match_count }}` for `data-count="{{ match_count
+  }}"`, and tests assert `data-count="3"`. The script reads that attribute to
+  avoid writing the same count twice. Removing the key would break the
+  server-rendered markup and tests. If you want it dropped, the attribute would
+  first have to come from `match_text` or another source.
+
+  **Risks**
+  - The P2 test builds a small company with a 3-week product, so it depends on
+  three valid weeks giving a forecast. It asserts that `c-area` is present and
+  fails if that changes.
+  - The P6 raw-regex counts match element tags on raw HTML, so an unusual
+  attribute layout (for example a `hidden` word inside another attribute) could
+  make the independent count diverge from the parser. All pages pass now.
+  - The EXPERIENCE.md rows still say «hash added by the main session» for both
+  the build and the finish review.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build Story 4.2 from the spec" finished · 5m 37s
+
+⏺ P5 feilet på grunn av min egen kode: match_count leses fra _match_count.html,
+  så funnet ble false, og byggeagenten hadde rett i å la være. Raden i
+  EXPERIENCE.md fikk likevel plassholderen tilbake, så jeg fyller inn hashene
+  nå. · summary
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Nå fører jeg Review Triage Log i spesifikasjonen (alle funn, verdikt,
+  begrunnelse, rute og commit).
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Review er ferdig. Neste er den manuelle runden. Jeg henter testproduktene for
+  tilstandssjekken og forbereder en testserver mot en egen database.
+
+  Searched for 1 pattern, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Background command "Start test server on port 8042 against test database"
+completed (exit code 0)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Byggingen og reviewen er ferdig, og testserveren kjører på 127.0.0.1:8042 mot
+  en egen database (prognose_s42, arbeidsdatabasen er urørt). Safari er åpnet på
+  innloggingen. Her er den samlede manuelle runden, som du kjører én gang og
+  melder i chatten.
+
+  Før du starter: logg inn som 1001 / testbedrift-a. Meld om macOS 15.6.1,
+  Safari 18.6 og iPhone 13 med iOS 27.0.1 er uendret. Skriv også om du kjørte på
+  ekte enhet eller i responsiv visning.
+
+  A. Safari på Mac, tastatur og mus
+  1. Oversikten: første Tab går til «Gå til Denne uken» med synlig blå ramme.
+  2. Søk «str» gir «3 produkter passer søket.». «10012» gir «1 produkt passer
+     søket.», «zzz» gir «Ingen produkter passer søket.» med lenken «Vis alle
+     produkter», og et tomt felt gir tom linje.
+  3. Åpne 10012 ved 1366 × 768: bestillingsmengde, tillitsmerke og varslene er
+     synlige uten rulling. I diagrammet er tallene (for eksempel «50», «40»,
+     «0») ikke overstrøket, og grunnlinjen og «Siste 12 uker» er tydeligere.
+  4. Åpne 10025, slå bryteren av med mus og deretter på med mellomrom.
+     «Grunnprognose: 41,0 → 21,3» skal vises. Meld hvor fokus havner
+     (bekreftelsen skal ha blå ramme), og hva Shift+Tab gjør derfra.
+  5. Innstillinger: bytt metode, og meld om felt og «Ikke i bruk …» endres.
+     Skriv 150 i sikkerhetsmargin, lagre, og meld at feilen vises og at fokus
+     står i feltet. Sett så tilbake 10 % og lagre.
+
+  B. VoiceOver (Cmd+F5), meld hva som leses opp
+  6. Bekreftelsen etter lagring og etter bryteren: leses den opp uten at du
+  leter?
+  7. Bryteren: hva sier VoiceOver (navn, av/på, beskrivelse)? Gjentas navnet
+  unødig?
+  8. Søket: leses antallet opp for hvert tegn, eller bare ved slutten?
+  9. Innstillinger: leses statusen når metoden byttes? Leses feilen opp?
+  10. Produktsiden: leses varslene som en liste («liste, 2 elementer»)? Hva sier
+  diagrammet, og kan du åpne «Tabell med alle ukene i grafen»? Er
+  leserekkefølgen riktig på oversikten og produktsiden?
+
+  C. Responsiv visning i Safari (Utvikler → Responsiv designmodus; meld at det
+  var responsiv visning)
+  11. 320, 360 × 800, 390 × 844, 820 × 1180 og 1180 × 820 på oversikten, 10012
+  og Innstillinger: ingen sidelengs rulling, ingenting avkuttet, produktet først
+  i én kolonne (opptil 900 px).
+
+  D. Ekte iPhone 13 (egen server mot testdatabasen, uten å røre
+  arbeidsdatabasen; bytt <adressen> med Macens private adresse):
+  PROGNOSE_LAN_HOST=<adressen> 
+  DATABASE_URL=postgresql://prognose@127.0.0.1:15432/prognose_s42 uv run python 
+  src/manage.py runserver --insecure <adressen>:8000
+  12. Innlogging, oversikt, 10040, 10012 og 10025 åpner og er lesbare. Bryteren
+  kan trykkes og viser bekreftelsen. Innstillinger-feltene zoomer ikke inn. Alt
+  er enkelt å treffe med tommel, og søket virker.
+  13. Diagrammet kan rulles sidelengs i rammen og åpner ved nyeste uker.
+  Valgfritt: VoiceOver på iPhone på bryteren og bekreftelsen.
+
+  E. Tilstander (UX-DR45), kort blikk i Safari: feil innlogging (10040 uten
+  prognose og «Lav», 10025 med bryteren av, 10004 nytt nivå, /finnes-ikke/ for
+  siden som ikke finnes). Meld bare avvik.
+
+  Når du er ferdig, stopper jeg testserveren og fører resultatene i QA-loggen.
+  SM-10 med de to personene kjøres 3.–4. desember. Jeg lager protokollen i
+  QA-loggen og tar ingen PR før den er kjørt.
+
+✻ Brewed for 14m 42s · done Wednesday 9:04 AM
+
+❯ Manuell testrunde Story 4.2 gjennomført 02.12.2026.-Tastatur og mus-&#x41;1:  
+  Første Tab til «Gå til Denne uken» ikke sikkert verifisert. Synlig fokusramme 
+  på øvrige elementer.-A2: Søk med str, 10012, zzz og tomt søk fungerer.-A3:    
+  Bestillingsmengde, tillitsmerke og varsler synlige ved 1366 × 768 i Safari.   
+  Diagram og tabell fungerer.-A4: Bryteren fungerer med Tab og mellomrom. Etter 
+  lagring var ingen fokusramme synlig på bryteren. Shift+Tab flyttet fokus til  
+  «Isskrape», og siden rullet oppover.-A5: Bestått. Metodebytte, feltstatus,    
+  validering av 150 % og automatisk fokus på feilfelt fungerer.B – VoiceOver på 
+  Mac-&#x42;6: Bekreftelsen leses automatisk etter lagring og bruk av           
+  bryteren.-B7: Navn, beskrivelse og status på/av leses korrekt, men «Uvanlige  
+  uker» gjentas to ganger i begge tilstander.-B8: Søkeresultatet leses opp én   
+  gang etter ferdig inntasting.-B9: Ugyldige data og gyldig verdiområde leses   
+  opp. Automatisk opplesing av metodestatus og hele feilmeldingen er            
+  uverifisert.-B10: Diagrammet identifiseres, og tabellen kan åpnes og leses.   
+  Varsellistens struktur med to elementer og fullstendig leserekkefølge er      
+  uverifisert.C – Responsiv designmodus i Safari-&#x33;20 × 800, 360 × 800, 390 
+  × 844, 820 × 1180 og 1180 × 820 kontrollert.-Ingen vedvarende                 
+  layoutproblemer rapportert.-Midlertidig sidelengs forskyvning ved 320 px      
+  observert. Mulig elastisk rulling i Safari, men årsaken er ikke sikkert       
+  verifisert.D – Ekte iPhone 13-&#x49;nnlogging, søk, produktoversikt og        
+  produktvisning fungerer. 10040 bekreftet i søkeresultatet, 10012 og 10025     
+  kontrollert.-Bryter og bekreftelse fungerer.-Tydelig fokusramme og numerisk   
+  tastatur med desimalkomma. Ingen synlig automatisk zoom i                     
+  skjermbildet.-Diagrammet rulles innenfor egen ramme og åpner ved nyeste       
+  uker.-Valgfri VoiceOver på iPhone ikke gjennomført.E – UX-DR45-&#x31;0040     
+  uten prognose og med Lav.-10025: grunnprognose 41,0 → 21,3 og uvanlige uker   
+  holdt utenfor.-10004: nytt nivå vises korrekt.-Feil innlogging og 404-side    
+  fungerer.-Startinnstillingene gjenopprettet.macOS 15.6.1 bekreftet. Safari-   
+  og iOS-versjon ikke kontrollert på nytt.Gjennomfør samlet triage av avvikene, 
+  nødvendige rettelser med egne commits og kun målrettede retester. Oppdater    
+  alle relevante logger med faktiske resultater, og marker uverifiserte punkter 
+  tydelig. Følg BMAD, lærerfeedback og sensorveiledningen. Unngå                
+  dobbeltarbeid.Forbered protokollen for SM-10 med to testpersoner 3.–4.        
+  desember. Ikke åpne PR eller erklær Story 4.2 ferdig før SM-10 er gjennomført 
+  og nødvendige avvik håndtert. Ikke bruk /clear eller start neste story.       
+
+⏺ Testrunden er mottatt. Jeg trekker ut avvikene og trenger bare én rettelse: B7
+  (navnet gjentas) er et bekreftet funn. Først stopper jeg testserveren og
+  leser Safari-versjonen fra systemet.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Macen kjører macOS 15.6.1 og Safari 18.6, som er uendret. Telefonserveren din
+  kjører fortsatt på lokalnettet og bør stoppes; jeg sender B7-rettelsen til
+  byggeagenten nå. · summary  ⎿  Resuming agent a9e6160
+
+⏺ Mens byggeagenten retter B7, fører jeg loggene. Først formatene i arbeidslogg,
+  KI-styringslogg og statustabell.
+
+  Searched for 2 patterns, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Personvernskanning av diffen (1 449 tilføyde linjer) ga ingen treff. Jeg
+  skriver QA-loggen nå. B7-commit-hashen fylles inn når byggeagenten er ferdig.
+
+  Read 1 file (ctrl+o to expand)
+
+› Message from general-purpose
+  The B7 fix is committed locally as `87905e2` (no push). The switch's
+  description is now the action and the scope only, so VoiceOver no longer gets
+  «Uvanlige uker» from the description as well as the name.
+
+  **Tests and checks:**
+  - `tests/test_unusual_weeks_switch.py`, `tests/test_accessibility.py`,
+  `tests/test_settings_confirmation.py` and `tests/test_error_pages.py`: 101
+  passed.
+  - `ruff check` and `ruff format --check` are clean.
+  - I did not run the full suite, and I started no server or Chrome.
+
+  **What changed:**
+  - **`src/web/templates/web/_unusual_switch.html`:** the checkbox has
+  `aria-describedby="switch-action switch-scope"`. The visible `<b
+  id="switch-state">` stays on screen. The template comment now says why the
+  state sentence is not in the description.
+  - **`src/explanation/unusual_switch.py`:** the comment next to `NAME` now
+  matches.
+  - **`tests/test_unusual_weeks_switch.py`:** asserts the new `aria-describedby`
+  and that `switch-state` is not in the checkbox's attributes.
+  - **`tests/test_accessibility.py`:** the switch test is renamed to `test_the_s
+  witch_has_a_static_name_and_the_action_and_scope_as_its_description`.
+    - It now asserts the description is `[action, scope]`.
+    - It asserts the name does not appear in any description text, and that the
+  name differs from the state sentence.
+    - It asserts the sentence still stands on screen as `switch-state`.
+  - **`EXPERIENCE.md`:** I updated the Unusual-weeks switch row and the
+  Accessibility Floor line. I added a new change-log row dated 2026-12-02 with
+  the VoiceOver reason and the line «hash added by the main session».
+
+  **Open point:** the earlier change-log row dated 2026-12-01 (the build row)
+  still says the state sentence, action and scope are the description. I left
+  that row as history because the new row corrects it, but the two rows now
+  disagree. The hash of `87905e2` goes in the new row.
+
+⏺ Agent "Build Story 4.2 from the spec" finished · 43s
+
+⏺ B7-rettingen er 87905e2. Jeg fyller inn hashen, kjører hele suiten selv og
+  fører sluttresultatet i QA-loggen.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ I kjørte ved en feil git stash i den siste kommandoen, og det skjulte
+  QA-loggen. Jeg gjenoppretter den med en gang.
+
+  Ran 11 shell commands (ctrl+o to expand)
+
+⏺ Write(.logs/mounia-03/958-2026-12-02-12-56-30-story-4-2-tillitsmerket-og-desig
+       ngjennomgang.md)
+  ⎿  Wrote 26 lines to .logs/mounia-03/958-2026-12-02-12-56-30-story-4-2-ti
+     llitsmerket-og-designgjennomgang.md
+      1 # Story 4.2: tillitsmerket og designgjennomgang
+      2 
+      3 ## 2026-12-02 kl. 13:40 — Mounia-03
+      4 
+      5 ### Oppgave
+      6 Brukeren ba om Story 4.2 fra oppdatert `main` med full BMAD-prose
+        ss: lese styringsdokumentene, lærerfeedbacken og sensorveiledning
+        en, undersøke `workflow.md`-avviket fra story 4.1, lage spesifika
+        sjonen, bygge med underagent, automatisere tester og samle de man
+        uelle i én runde, følge opp VoiceOver, fokus og opplesing, ha byg
+     … +21 lines (~3 KB) (ctrl+o to expand)
+
+⏺ Siste steg før oppsummeringen: jeg committer sesjonsloggen og issues.md etter
+  sesjonslogg-skillen (bare disse to filene).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Story 4.2 er bygget, gransket og manuelt testet, men den er ikke ferdig. SM-10
+  med to personer utenfor gruppen er ikke kjørt. Spesifikasjonen står på
+  in-review, sprintstatusen på review, og ingen PR er åpnet eller noe pushet.
+
+  Slik sto det da økta ble tatt opp igjen: alle åtte commits fantes,
+  arbeidstreet var rent, og ingen prosesser eller prognose_s42 var igjen. Den
+  faktiske BMAD Code Review var ikke startet, så jeg kjørte den da (se under).
+
+  Gjort
+  - workflow.md-avviket: ikke en feil i skillen. render_skill.py gjelder bare
+    bmad-build og bmad-build-auto, mens bmad-code-review har arbeidsflyten i
+    SKILL.md. Skillen lastet uten feil via Skill-verktøyet.
+  - Sensorveiledningen: delen som teller 30 % av samlet karakter er
+    refleksjonsrapporten (del 2). Veiledningen for den ligger ikke i repoet. Jeg
+    fører det som uverifisert og åpent punkt, og bygde ingenting for den i 4.2.
+  - Bygg og rettinger: byggecommit daf654a, så én commit per rotårsak.
+    - Designgjennomgangen: 7184b53, d3a3443, e6f5177, af6f866.
+    - BMAD Code Review: a01aaec, 7957afc, 70c0a62, c7af1e2.
+    - Den manuelle runden: 87905e2.
+  - Hele suiten: 1913 bestått og 1 hoppet over (docker var ikke i PATH i
+    skallet). Byggeagenten meldte 1914 etter review-rettingene, og den ene
+    testen til forskjell er ikke forklart.
+  - BMAD Code Review: fire skrivebeskyttede lag, sjekksum lik før og etter. 24
+    rader i Review Triage Log: 6 rettet, 3 utsatt, 14 avvist. Min egen påstand
+    om «død kode» var feil og er ført som false.
+  - Manuell runde (din rapport): bestått på det meste. Feil funnet og rettet:
+    VoiceOver sa «Uvanlige uker» to ganger på bryteren (87905e2).
+  - Personvernskanning av alle tilføyde linjer: ingen treff.
+  - Logger: QA-logg (med SM-10-protokoll), arbeidslogg, KI-styringslogg (#61),
+    sesjonslogg, README, statustabell, issues.md og deferred-work.md er
+    oppdatert.
+
+  Ikke verifisert (står slik i alle logger)
+  - SM-10.
+  - Første Tab til skip-lenken i Safari.
+  - Om bekreftelsens fokusramme er synlig.
+  - VoiceOver på metodestatusen, hele feilmeldingen, varsellisten og
+    leserekkefølgen.
+  - At 87905e2 leses riktig.
+  - VoiceOver på iPhone.
+  - Årsaken til forskyvningen ved 320 px.
+
+  Avvik og feil på min side
+  - DESIGN.md er endret på den virkelige stien med din godkjenning (aksefargen
+    #738699), selv om spesifikasjonen sa «ikke endre». Avviket er ført, og det
+    frosne avsnittet er ikke omskrevet.
+  - Spesifikasjonens setning om «én Shift+Tab til toppen» er feil. Den står
+    urettet fordi BMAD avviser rettinger av selve spesifikasjonen, og faktaene
+    står i QA-loggen.
+  - Jeg kjørte ved en feil git stash og skjulte QA-loggen. Den ble gjenopprettet
+    umiddelbart, og ingenting gikk tapt.
+
+  Beslutninger som trenger deg
+  - Shift+Tab etter en lagring: fokus går bakover gjennom listen og siden ruller
+    opp. Det er en kjent avveining. En løsning (skip-lenke eller bekreftelsen
+    først i DOM) er et designvalg som trenger din godkjenning, ellers føres det
+    som begrensning i 4.4.
+  - Telefonserveren din: den kjører fortsatt på lokalnettet og bør stoppes. Jeg
+    har ikke skrevet adressen noe sted.
+
+  Neste steg: SM-10 3.–4. desember etter protokollen i QA-loggen. Gi meg
+  resultatet uten navn, så fører jeg det, gjør eventuelle tekstrettinger, åpner
+  PR med BMAD Review-kommentar, følger CI, ber om flettegodkjenning og gjør
+  avslutningen med maskert sesjonseksport. Story 4.3 er ikke startet, og /clear
+  er ikke brukt.
+
+✻ Sautéed for 7m 13s · done Wednesday 12:57 PM
+
+❯ Telefonserveren er stoppet. Behold dagens Shift+Tab-løsning dersom den        
+  oppfyller obligatoriske tilgjengelighetskrav, og dokumenter eventuell         
+  begrensning for Story 4.4. Avklar forskjellen mellom 1913 og 1914 tester.     
+  Forbered én målrettet VoiceOver-retest av bryteren etter rettelsen. Ikke      
+  gjenta beståtte tester. Ingen push, PR eller avslutning før SM-10 er          
+  gjennomført.                                                                  
+
+⏺ Jeg tar de tre punktene i rekkefølge. Først forskjellen mellom 1913 og 1914:
+  samler testene og kjører compose.yaml-testen med docker i PATH.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Forskjellen skyldes at testen av compose.yaml ble hoppet over når docker
+  manglet i PATH; med docker på plass bestod alle 1914 testene, så ingenting er
+  tapt. Jeg forbereder nå retesten med en frisk testdatabase. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Alle tre punktene er gjort, og ingenting er pushet. Det er ingen PR og ingen
+  avslutning før SM-10 er kjørt.
+
+  Shift+Tab beholdes.
+  - Etter det som er målt bryter den ikke NFR-11, UX-DR7 eller WCAG 2.4.3, så
+    jeg har ikke endret den. Bekreftelsen har fokus, Tab går videre, og
+    Shift+Tab når listen med synlig fokus. Rekkefølgen følger DOM-en, som UX-DR7
+    krever, og skip-lenken dekker 2.4.1.
+  - Min tidligere formulering om «et SC 2.4.3-problem» var for sterk. Det er en
+    ulempe (omvei bakover og en rulling opp), ikke et påvist brudd. Dette er
+    ikke en full WCAG-revisjon, og Shift+Tab-oppførselen er ikke hørt med
+    VoiceOver.
+  - Begrensningen er ført i QA-loggen, issues.md, deferred-work.md og README.
+    Story 4.4 tar den inn i statustabellen med formuleringen som ligger i
+    QA-loggen.
+
+  1913 mot 1914 er forklart. pytest --collect-only samler 1914 tester. Min
+  kjøring ga 1913 bestått og 1 hoppet over, fordi docker ikke var i PATH i mitt
+  skall. Da hoppes testen av compose.yaml over. Byggeagentens skall hadde
+  docker, så alle 1914 ble kjørt. tests/test_compose.py gir 1 bestått og 1
+  hoppet over uten docker og 2 bestått med. Ingen test er tapt. Min tidligere
+  påstand om at byggeagenten «byttet ut én test» var feil og er rettet i
+  QA-loggen. CI skal vise 1914 bestått.
+
+  VoiceOver-retesten av bryteren er forberedt. Testserveren kjører på
+  http://127.0.0.1:8042/ mot en frisk prognose_s42 (arbeidsdatabasen er urørt).
+  Logg inn som 1001 / testbedrift-a, åpne 10025 og rull til bryteren. Fire steg:
+  1. Slå på VoiceOver og gå til bryteren. Forventet: «Uvanlige uker», bryter,
+     på, så beskrivelsen «Slå av for å holde dem utenfor. Endringen gjelder alle
+     produkter i bedriften.». Meld om navnet nå sies bare én gang.
+  2. Slå den av med VO+mellomrom. Forventet: bekreftelsen leses automatisk.
+  3. Gå til bryteren igjen. Forventet: «Uvanlige uker», bryter, av, og
+     beskrivelsen «Slå på for å ta dem med. …».
+  4. Slå den på igjen. I samme rapport: meld om bekreftelsens blå ramme var
+     synlig.
+
+  Bestått betyr at navnet sies én gang i begge tilstander, at på/av leses, og at
+  bekreftelsen leses automatisk. Meld resultatet i chatten, så fører jeg det
+  uten å anta noe på forhånd, stopper serveren og sletter testdatabasen.
+
+  SM-10 (3.–4. desember) og de uverifiserte punktene fra forrige runde står
+  fortsatt åpne.
+
+✻ Churned for 1m 24s · done Wednesday 1:08 PM
+
+❯ Målrettet VoiceOver-retest gjennomført på Mac i Safari, produkt 10038.        
+  «Uvanlige uker» leses bare én gang når bryteren er på. Ved av-tilstanden ble  
+  opplesingen bekreftet, men ikke entydig dokumentert. Bekreftelsesmeldingen    
+  leses automatisk, og blå fokusramme er synlig. Bryteren er tilbake på «tas    
+  med.Dokumenter faktiske resultater, stopp testserveren og rydd opp i          
+  testdatabasen. Behold øvrige uverifiserte punkter åpne. Ingen push, PR eller  
+  /clear før SM-10 er gjennomført.                                              
+
+⏺ Retesten er mottatt. Jeg avslutter testmiljøet først og fører resultatet
+  deretter.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Serveren er stoppet, prognose_s42 er slettet, og arbeidsdatabasen er intakt
+  (62 produkter). Nå fører jeg resultatet.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Retesten er ført, og testmiljøet er ryddet. Ingenting er pushet, ingen PR er
+  åpnet, og /clear er ikke brukt.
+
+  Resultat av retesten (VoiceOver, Safari på Mac, produkt 10038, ikke 10025 som
+  planlagt; avviket er ført):
+  - På-tilstand: «Uvanlige uker» leses bare én gang. Rettingen 87905e2 virker
+    her.
+  - Bekreftelsen: leses automatisk, og den blå fokusrammen er synlig i Safari.
+    Det punktet er nå verifisert.
+  - Av-tilstand: opplesingen er bekreftet, men ikke entydig dokumentert. Jeg har
+    ikke ført den som bestått.
+  - Ikke meldt: den eksakte beskrivelsesteksten i begge tilstander, og om «på»
+    og «av» ble sagt.
+
+  Opprydding
+  - Testserveren på port 8042 er stoppet, og ingen runserver-prosess finnes.
+  - prognose_s42 er slettet. Arbeidsdatabasen prognose er urørt (62 produkter).
+  - Ingen adresse er skrevet i noen fil.
+
+  Loggført i QA-loggen, README (liste over det som ikke er hørt entydig),
+  issues.md, deferred-work.md og sesjonsloggen, og committet lokalt (637c80e og
+  a37a802).
+
+  Fortsatt åpent:
+  - SM-10 (3.–4. desember).
+  - Navnet i av-tilstand etter rettingen.
+  - Første Tab til skip-lenken i Safari.
+  - VoiceOver på metodestatusen, hele feilmeldingen, varsellisten og
+    leserekkefølgen.
+  - VoiceOver på iPhone, og Safari- og iOS-versjonen der.
+  - Årsaken til forskyvningen ved 320 px.
+  - Refleksjonsrapportens veiledning (del 2, 30 %).
+  - Rullehint og Shift+Tab som begrensninger for story 4.4.
+
+  Spesifikasjonen står fortsatt på in-review og sprintstatusen på review.
+
+✻ Worked for 40s · done Wednesday 1:20 PM
+
+❯ Vis meg den eksisterende SM-10-protokollen fra QA-loggen med testoppgaver,    
+  suksesskriterier og hvordan jeg skal registrere resultatene. Ikke endre noe.  
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Dette er protokollen slik den står i docs/qa-logg.md under «Protokoll for
+  SM-10 (3. og 4. desember 2026)». Jeg har ikke endret noe. Teksten over er den
+  eksakte ordlyden.
+
+  Oppgaver
+  1. Finn to personer utenfor gruppen som ikke har lest README, produkttekstene
+     eller QA-loggen.
+  2. Forbered en frisk testdatabase (ikke arbeidsdatabasen). Logg inn som 1001
+     og åpne produkt 10040 «Snøskuffe aluminium». Sjekk at innstillingslinjen
+     viser standardverdiene.
+  3. Gi hver person de to nøytrale replikkene. Først introduksjonen, deretter
+     spørsmålet om merket, med beskjeden om å si det med egne ord og ikke lese
+     forklaringen høyt.
+  4. Ikke hint, ikke korriger og ikke svar på spørsmål om hva som er riktig før
+     personen har svart. Noter bare hva personen sier.
+
+  Suksesskriterier
+  - Hver person består hvis svaret navner betingelsen som avgjorde merket: ingen
+    prognose fordi produktet har færre enn 3 gyldige uker (for få uker med
+    salg).
+  - Svar som bare gjentar «lav» eller «ikke så sikker» uten grunnen består ikke.
+  - SM-10 er bestått når begge består. Én som ikke består, gjør sjekken ikke
+    bestått.
+
+  Registrering (NFR-4, DR-9)
+  - Skriv i QA-loggen: dato, enhet og nettleser, antall personer, bestått eller
+    ikke per person, og ett avsnitt om hva de sa med egne ord.
+  - Ingen navn og ingenting som identifiserer dem.
+  - Det enkleste er å melde resultatet til meg i chatten uten navn. Da fører jeg
+    det i QA-loggen, og jeg antar ingenting på forhånd.
+
+  Hvis sjekken ikke består
+  - Gruppen skriver om begrunnelsestekstene: ny rad i Meldingskatalogen
+    («Confidence label reason», «Insufficient data, few weeks») og en rad i
+    UX-endringsloggen.
+  - explanation/ og testene oppdateres.
+  - Sjekken gjentas 4. desember med to personer, de samme eller nye. Resultatet
+    av begge runder føres.
+
+  Status: ikke kjørt, og ingen resultat er ført eller antydet.
+
+  Merk: protokollen sier ikke hva du gjør hvis en person spør «hva menes?». Det
+  står bare at du ikke skal svare før personen har svart. Jeg kan legge til en
+  konkret regel hvis du vil, for eksempel å si «Si det du tror, det finnes ikke
+  noe feil svar». Det krever at du ber meg endre den.
+
+✻ Churned for 9s · done Wednesday 1:25 PM
+
+❯ Vis meg kun de to nøytrale replikkene jeg skal si til testpersonene. Ikke     
+  endre noe.                                                                    
+⏺ Dette er de to replikkene fra protokollen. Jeg har ikke endret noe.
+
+  1. «Dette er en side i et program som foreslår hva en butikk bør bestille. Du
+     trenger ikke kunne noe om temaet. Se på siden så lenge du vil.»
+  2. «Det står et merke ved produktnavnet. Hva betyr merket for dette produktet,
+     og hvorfor har det fått det?»
+
+  Til replikk 2 hører en beskjed i protokollen: be personen ikke lese
+  forklaringen høyt, med ordene «Si det med dine egne ord.». Si ingenting annet,
+  og ikke pek på en tekst.
+
+✻ Brewed for 2s · done Wednesday 1:29 PM
+
+❯ Begge testpersonene er tilgjengelige. Klargjør testmiljøet for SM-10 i        
+  henhold til protokollen i QA-loggen, med frisk testdatabase og                
+  standardinnstillinger. Start testserveren, og åpne produkt 10040 – Snøskuffe  
+  aluminium i Safari. Ikke endre arbeidsdatabasen. Avvent faktiske              
+  testresultater.                                                               
+  ⎿  2 skills available
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Testmiljøet for SM-10 er klart, og jeg venter på de faktiske resultatene.
+
+  Klargjort
+  - Database: prognose_s42 er ny, med seed-data. Innstillingene er standard for
+    begge bedrifter (glidende gjennomsnitt 3 uker, scenarioprosent 10 %,
+    sikkerhetsmargin 10 %, uvanlige uker tas med).
+  - Arbeidsdatabasen prognose: urørt (62 produkter). Arbeidstreet er rent og
+    ingenting er pushet.
+  - Testserver: kjører på http://127.0.0.1:8042/.
+  - Safari: åpnet på /produkter/10040/. Siden krever innlogging, så Safari viser
+    innloggingen først.
+
+  Det du gjør:
+  1. Logg inn som 1001 / testbedrift-a.
+  2. Åpne produkt 10040 «Snøskuffe aluminium». Bruk søket «Snøskuffe» eller
+     http://127.0.0.1:8042/produkter/10040/.
+  3. Sjekk at innstillingslinjen viser standardverdiene før hver person. Jeg har
+     sjekket dem på forhånd.
+
+  Forhåndskontroll av 10040 (med curl, ikke Safari) viser disse tekstene på
+  siden:
+  - Trust-panelet: «Lav: ingen prognose, færre enn 3 gyldige uker.» og
+    «Produktet har 2 gyldige uker. Prognose regner ut en prognose når produktet
+    har minst 3 gyldige uker.»
+  - Beslutningspanelet: «Ingen foreslått bestillingsmengde».
+  - Forklaringen nederst på siden sier også: «Tillitsmerket er lavt fordi det
+    ikke finnes noen prognose, siden produktet har færre enn 3 gyldige uker.»
+  - Kortet for produktet i listen til venstre viser «Ingen prognose: færre enn 3
+    gyldige uker».
+
+  Årsaken står altså synlig flere steder, slik designet er. Protokollen sjekker
+  at personen forklarer den med egne ord uten å lese høyt, og den endrer jeg
+  ikke.
+
+  Når testene er ferdige: meld resultatet i chatten uten navn. Oppgi hvilken
+  dag, hvilken enhet og nettleser, og om hver person bestod. Skriv også med egne
+  ord hva de sa. Jeg fører det i QA-loggen. Etterpå stopper jeg serveren og
+  sletter prognose_s42.
+
+✻ Crunched for 49s · done 9:29 AM
+
+❯ SM-10 gjennomført 03.12.2026 med to personer utenfor prosjektgruppen,         
+  individuelt på MacBook Air i Safari, produkt 10040 og standardinnstillinger.  
+  Begge fikk de nøytrale replikkene.Testperson 1: «Lav, har ikke nok data de    
+  siste uker, ingen forslag til mengde for bestilling.»Testperson 2: «Lav betyr 
+  at det har ikke grunnlag data til å vite hvor mye skal de bestille.»Vurder    
+  begge svarene strengt mot de eksisterende suksesskriteriene for SM-10.        
+  Dokumenter de faktiske svarene anonymt, og følg protokollen dersom testen     
+  ikke består. Ikke endre suksesskriteriene eller åpne PR ennå.                 
+
+⏺ Jeg vurderer svarene mot kriteriene og fører resultatet. Først leser jeg
+  versjonene fra systemet.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ SM-10 er bestått (2 av 2). Jeg har ikke endret suksesskriteriene og ikke åpnet
+  PR. Resultatet er ført i QA-loggen, README, statustabellen, arbeidslogg,
+  KI-styringslogg, spesifikasjonen, issues.md og sesjonsloggen. Det er committet
+  lokalt (82d9471 og b4185ad), og ingenting er pushet.
+
+  Vurdering mot kriteriet (navner betingelsen: ingen prognose fordi produktet
+  har færre enn 3 gyldige uker, og et svar som bare gjentar «lav» består ikke).
+  Jeg leste det som to elementer: en grunn som er mangel på data til en
+  prognose, og at det mangler grunnlag for en bestillingsmengde.
+
+  ┌────────┬───────────────────────────────┬─────────────────────────────────┐
+  │ Person │    Svar (ordrett, anonymt)    │            Vurdering            │
+  ├────────┼───────────────────────────────┼─────────────────────────────────┤
+  │        │ «Lav, har ikke nok data de    │ Klart bestått. Nevner både data │
+  │ 1      │ siste uker, ingen forslag til │  over uker og at det ikke       │
+  │        │  mengde for bestilling.»      │ finnes noe forslag.             │
+  ├────────┼───────────────────────────────┼─────────────────────────────────┤
+  │        │ «Lav betyr at det har ikke    │                                 │
+  │ 2      │ grunnlag data til å vite hvor │ Bestått, men grensetilfellet.   │
+  │        │  mye skal de bestille.»       │                                 │
+  └────────┴───────────────────────────────┴─────────────────────────────────┘
+
+  Person 2 gir en grunn og knytter den til at det ikke finnes noe grunnlag for
+  en mengde. Men svaret nevner ikke uker eller hvor lang salgshistorikken er, og
+  «ikke grunnlag data» skiller ikke «for få uker» fra «ingen data i det hele
+  tatt». Jeg godtok det fordi eneste data et produkt har i appen er ukentlig
+  salg, og svaret treffer det sidens tekst sier. En strengere sensor kan lese
+  det annerledes. Det står i QA-loggen, og du kan overstyre vurderingen.
+
+  Siden begge bestod, ga protokollen ingen omskriving av begrunnelsestekstene og
+  ingen runde 4. desember. Meldingskatalogen og explanation/ er derfor uendret.
+
+  Begrensninger ved sjekken (ført i QA-loggen):
+  - To personer, ledet av deg som gruppemedlem, uten opptak. Jeg har ikke hørt
+    svarene selv.
+  - Du meldte ikke at personene hadde unngått README og begrunnelsestekstene, at
+    ingen fikk hint, hvor lenge de så på siden, eller om de rullet ned til
+    «Forklaring».
+  - Årsaken står på siden flere steder, så sjekken måler om de forstår og
+    gjengir den synlige teksten, ikke om de finner den.
+  - macOS 15.6.1 og Safari 18.6 er lest av meg fra systemet, ikke meldt av deg.
+
+  Status: spesifikasjonen står fortsatt på in-review og sprintstatusen på
+  review. Før done og PR må de øvrige uverifiserte punktene avgjøres:
+  - Første Tab til skip-lenken.
+  - VoiceOver på metodestatusen, hele feilmeldingen, varsellisten og
+    leserekkefølgen.
+  - Navnet i av-tilstand.
+  - VoiceOver på iPhone.
+  - Forskyvningen ved 320 px.
+
+  Du kan akseptere dem som kjente begrensninger flyttet til story 4.4, eller
+  verifisere dem først.
+
+  Testmiljøet (127.0.0.1:8042 og prognose_s42) står fortsatt. Si fra, så stopper
+  jeg serveren og sletter databasen.
+
+✻ Sautéed for 1m 35s · done 9:39 AM
+
+❯ Korriger vurderingen av SM-10 mot det opprinnelige suksesskriteriet. Person 1 
+  består, men person 2 nevner ikke for få gyldige salgsuker. Registrer derfor   
+  første runde som 1 av 2 bestått, og samlet SM-10 som ikke bestått. Behold de  
+  ordrette svarene og dokumenter begrunnelsen.Følg eksisterende protokoll for   
+  forbedring av begrunnelsesteksten, nødvendige tester, dokumentasjon og ny     
+  brukertest 4. desember, uten å endre suksesskriteriene.Vurder samtidig alle   
+  resterende uverifiserte punkter mot BMAD, lærerfeedback, sensorveiledningen   
+  og obligatoriske akseptkriterier. Skill mellom obligatoriske krav, valgfrie   
+  tester og dokumenterte begrensninger. Gjennomfør nødvendige rettelser og      
+  automatiser mest mulig. Samle eventuelle nødvendige manuelle retester i én    
+  kort runde. Ikke gjenta beståtte tester.Oppdater relevante logger og          
+  dokumenter. Stopp testserveren og rydd opp i testdatabasen når den ikke       
+  lenger trengs. Behold arbeidsdatabasen urørt.Ingen push, PR, /clear eller     
+  oppstart av Story 4.3 før nødvendige krav er håndtert og SM-10 er bestått.    
+
+⏺ Jeg retter vurderingen og følger protokollen. Først undersøker jeg hvor
+  begrunnelsesteksten står i koden, katalogen, kravene og testene.
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg retter først vurderingen i alle dokumenter: runde 1 er 1 av 2, og SM-10 er
+  ikke bestått.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Nå trenger jeg din godkjenning av ny ordlyd, siden den endrer
+  Meldingskatalogen. Protokollen sier at raden «Confidence label reason» og
+  raden «Insufficient data, few weeks» skal skrives om.
+
+⏺ User answered Claude's questions:
+  ⎿  · Person 2 navnet ikke «for få gyldige salgsuker». Dagens tekst for 10040 
+     er «Lav: ingen prognose, færre enn 3 gyldige uker.» og «Produktet har 2 
+     gyldige uker. Prognose regner ut en prognose når produktet har minst 3 
+     gyldige uker.». Hvilken ny ordlyd skal jeg bygge og teste før runde 2 den 
+     4. desember? (Listeteksten «Ingen prognose: færre enn 3 gyldige uker» og 
+     «Forklaring»-avsnittet er uendret; de andre Lav-/Middels-/Høy-tekstene er 
+     uendret.) → A: «salgsuker» og tall (Anbefalt)
+
+⏺ Ordlyd A er godkjent. Jeg sjekker hvor de gamle tekstene står utenfor koden,
+  så byggeagenten får hele omfanget.
+
+  Searched for 1 pattern (ctrl+o to expand)
+  ⎿  Resuming agent a9e6160
+
+⏺ Byggeagenten skriver om begrunnelsen og testene nå. Jeg venter på svaret før
+  jeg fortsetter med klassifiseringen av de gjenstående punktene.
+
+✻ Cogitated for 2m 35s · done 9:49 AM
+
+› Message from general-purpose
+  The SM-10 round 1 wording is committed locally as `22328f0` (no push). The
+  full `uv run pytest` gives 1915 passed. `ruff check`, `ruff format --check`
+  and `makemigrations --check` are clean. I started no server or Chrome and did
+  not touch the spec, README, other records or the working database. The
+  `.logs/` files you or the user changed were already modified and are left
+  unstaged.
+
+  **Changed files**
+  - `src/explanation/trust.py`:
+    - The reason for too few valid weeks is now «ingen prognose, fordi produktet
+  har for få gyldige salgsuker (N av minst 3)», with N from
+  `len(result.valid_weeks)` and 3 from `MINIMUM_VALID_WEEKS`. The full reason is
+  still «Lav: » + phrase + «.» followed by any other warnings.
+    - The warning is «Produktet har bare 2 gyldige salgsuker. Prognose trenger
+  minst 3 for å lage en prognose.»; with one it reads «bare 1 gyldig salgsuke»,
+  and with none «0 gyldige salgsuker» without «bare».
+    - A new `explanation_insufficient_data_text` returns the old warning
+  sentence for «Forklaring».
+  - `src/explanation/explanation.py`: the paragraph used the warning text, so it
+  would have changed. It now takes the old sentence from
+  `explanation_insufficient_data_text`, so «Forklaring» is unchanged.
+  `tests/test_explanation.py` passes untouched, and the E29 label tests are
+  unchanged and green.
+  - `tests/test_trust_texts.py`: expectations are rewritten.
+    - The 2/1/0 valid-weeks case is parametrized, with numbers read from
+  `len(result.valid_weeks)` and `core.MINIMUM_VALID_WEEKS`.
+    - It asserts that «gyldige salgsuker» and both numbers appear in the reason
+  (FR-8, FR-19, UX-DR45, SM-10).
+    - The catalogue singular check now reads the new sentence.
+  - `tests/test_trust_seed.py`, `tests/test_product_list.py`,
+  `tests/test_product_screen.py`:
+    - The pinned reason and warning sentences are updated.
+    - New test: the trust panel of 10040 shows the new reason and the new
+  warning. It reads the element, not the whole page, with the count taken from
+  the core's result for the seed product.
+    - The `panel.endswith("færre enn 3 gyldige uker.")` line stays, because it
+  checks the «Forklaring» paragraph, which is unchanged.
+  - `EXPERIENCE.md`:
+    - The «Confidence label reason» and «Insufficient data, few weeks» rows are
+  updated.
+    - Flow 3 step 2 quotes the new sentences.
+    - «Mockup differences» says the approved mockup still has the old sentences
+  and the spine wins.
+    - New UX change log row dated 2026-12-03, with «hash added by the main
+  session».
+  - `epics.md` is unchanged: it only quotes the list text «Ingen prognose: færre
+  enn 3 gyldige uker», which stays.
+
+  **Risks and notes**
+  - «Forklaring» for a product with too few valid weeks still says the old
+  «Produktet har 2 gyldige uker. Prognose regner ut en prognose når produktet
+  har minst 3 gyldige uker.», and the trust panel next to it now says the new
+  wording. That is what you asked, but a reader sees both sentences on the same
+  screen.
+  - The old sentences still appear in `docs/qa-logg.md`,
+  `docs/ki-styringslogg.md` and the PRD/feedback files (only as the list text or
+  as history), and the mockup HTML files. I left them alone.
+  - The UX change log rows for the 2026-12-02 switch fix and this one still
+  carry «hash added by the main session». The 2026-12-02 row already has
+  `87905e2` filled in by someone else.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build Story 4.2 from the spec" finished · 3m 41s
+
+⏺ Tester med docker i PATH er grønne, Ruff er ren, og diffen stemmer med det
+  godkjente. Jeg fyller inn hashen og setter i gang automatiseringen for de
+  gjenstående punktene i Chrome. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Resuming agent a9e6160
+
+  Searched for 2 patterns, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Serveren på 8042 kjører nå den nye koden, og siden for 10040 viser den nye
+  begrunnelsen og det nye varselet. Jeg venter på målingene fra byggeagenten før
+  jeg klassifiserer de gjenstående punktene.
+✻ Crunched for 2m 26s · done 9:54 AM
+
+› Message from general-purpose
+  The measurements are done. I found no defect, and I changed no code, test or
+  other document. The only edit is the new section «SM-10 round 1 follow-up,
+  2026-12-03» in the spec's «Build measurements» (uncommitted, as asked). I used
+  my own database `prognose_s42b` and my own port 8043. Both are dropped and
+  stopped, 8042 and `prognose_s42` were not touched, and `prognose` was never
+  touched. The working tree shows the spec modified plus the two `.logs` files
+  that were already modified.
+
+  **An accessibility tree is not speech.** Everything below is Chrome's computed
+  tree, not what VoiceOver says aloud.
+
+  1. **FR-25 and layout.** At 1366x768, 10040 has the quantity at 270-318, the
+  label at 270-299, the reason at 311-356 (2 lines), the last warning at
+  368-426, the trust panel ending at 447 and the chart heading at 480-506. All
+  of it is above 768, so FR-25 holds with the longer text. 10012 is the same,
+  with a 1-line reason and the panel ending at 448.
+     - The reason is 1 line at 820x1180, 2 lines at 390x844 and 3 lines on 10040
+  at 320x640 (2 on 10012).
+     - Horizontal overflow, elements outside the viewport and clipped text are 0
+  on all 8 combinations.
+     - Below 1366 the trust label sits below the first viewport (for example
+  694-723 at 390x844), which is the by-design stacking.
+     - Captures are in the session scratchpad `shots/`:
+  `10040-sm10-1366x768.png` and `10040-sm10-390x844.png`.
+  2. **Switch, 10025 and 10038.** Both products gave the same names and
+  descriptions.
+     - Included: role switch, name «Uvanlige uker», description «Slå av for å
+  holde dem utenfor. Endringen gjelder alle produkter i bedriften.», checked
+  true.
+     - Excluded: description «Slå på for å ta dem med. Endringen gjelder alle
+  produkter i bedriften.», checked false. Toggling back restores the included
+  state.
+     - After Space the page reloads and focus is on `div.confirmation`
+  (`role="status"`, `tabindex="-1"`, tree live polite, atomic, ring `solid 3px
+  rgb(29, 86, 196)`).
+     - 10025 confirmations: «… holdes nå utenfor. Grunnprognose: 41,0 → 21,3»
+  and the mirror. 10038 says «14,3 → 14,3 (uendret)».
+     - A plain reload shows no confirmation, and focus is on `body`.
+  3. **Lists.**
+     - Warnings: 10012 has 2 items, 10040 has 1.
+     - Chart legend on 10012: 6.
+     - Overview week path: 2. Overview key: 3.
+     - The confirmation's list after a saved change returning to 10025 is a list
+  with 1 item. A confirmation without lines (returning to the overview) has no
+  list.
+     - Every list has role `list`.
+  4. **Reading order.**
+     - Overview landmarks in order: banner, navigation «Hovedmeny», navigation
+  «Produkter», heading 2 «Produktoversikt», search, status, the three group
+  regions with heading 3, main «Denne uken», heading 1, heading 2 «Slik leser du
+  tillitsmerket».
+     - A product page has the same start, then main «Valgt produkt» with its h1,
+  h2 and h3 as in the spec.
+     - Innstillinger: banner, navigation, main, h1, status.
+     - Focus is on `body` after load on every page.
+     - The skip link is the first Tab stop on the overview and on product pages
+  (10025 and 10040). The first ten stops are skip link, «Produktoversikt», «Logg
+  ut», «Endre innstillinger», the search field, then the first five products.
+     - On Innstillinger: «Produktoversikt», «Logg ut», radio group, Vindu,
+  Scenarioprosent, Sikkerhetsmargin (Glattingsfaktor is disabled and skipped),
+  the unusual-weeks radio group, «Lagre», «Avbryt», then `body`.
+  5. **Innstillinger by keyboard.** ArrowDown on the radio selects
+  «Eksponentiell glatting», and the status region says «Vindu: Ikke i bruk med
+  eksponentiell glatting. Glattingsfaktor: 0,1–0,9.» With 150 in
+  Sikkerhetsmargin and Enter, the refusal page has one `role="alert"`.
+     - Alert text: «Sikkerhetsmargin må være mellom 0 og 100 %. Den forrige
+  verdien er beholdt.» The DOM text also begins with the `aria-hidden` «!» icon.
+     - The field has `aria-describedby="safety_margin-range
+  safety_margin-error"` and `aria-invalid="true"`, keeps 150, and has focus with
+  a 3 px ring. Its tree entry is a textbox named «Sikkerhetsmargin» whose
+  description includes the alert text.
+  6. **320x640 sweep.** The overview and ten product pages all have
+  `scrollWidth` 320 and `clientWidth` 320, so 0 of 11 overflow.
+
+  **Could not be measured:**
+  - What VoiceOver says aloud, in what order, with what pauses, and whether it
+  announces the confirmation, the status region or the alert.
+  - Safari's own tree, and anything on the real iPhone 13.
+  - Whether a reader finds the «Lav» explanation clear (SM-10 is a human test).
+  - A Shift+Tab walk; the earlier finding stands.
+  - Tab order beyond the first ten stops.
+
+  **One note on method (not a defect in Prognose):** in this headless Chrome,
+  reading `Accessibility.getFullAXTree` and then using Tab and navigating
+  crashed the browser. I split the work into separate runs so the full-tree
+  reads had no key presses after them. The numbers are not affected.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build Story 4.2 from the spec" finished · 8m 0s
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ SM-10 er korrigert til runde 1: 1 av 2 bestått, SM-10 ikke bestått.
+  Begrunnelsen er skrevet om, og runde 2 gjenstår 4. desember. Ingenting er
+  pushet, ingen PR er åpnet, og story 4.3 og /clear er ikke brukt.
+
+  Korrigert vurdering. Person 1 består. Person 2 består ikke, fordi svaret sier
+  «ikke grunnlag data», men ikke for få gyldige salgsuker. De ordrette svarene
+  og begrunnelsen står i QA-loggen. Rettelsen er gjort i QA-loggen, README,
+  statustabellen, arbeidslogg, KI-styringslogg, spesifikasjonen, issues.md og
+  sesjonsloggen (d0da618). Min første vurdering var for lempelig, og den står i
+  git-historikken. Den er ført som KI-styringstilfelle 62.
+
+  Protokollen er fulgt, med den ordlyden du godkjente (A):
+  - Begrunnelsen er nå «Lav: ingen prognose, fordi produktet har for få gyldige
+    salgsuker (2 av minst 3).»
+  - Varselet er «Produktet har bare 2 gyldige salgsuker. Prognose trenger minst
+    3 for å lage en prognose.», med egne former for 1 og 0.
+  - Commit 22328f0 med tester. Meldingskatalogen, Flow 3, mockup-avviket og
+    UX-endringsloggen er oppdatert. Kriteriet er uendret.
+  - Hele suiten: 1915 bestått med docker i PATH, og Ruff er ren.
+  - Målt i Chrome etter endringen: FR-25 holder ved 1366 × 768, og det er 0
+    sidelengs overløp ved 320 px på oversikten og ti produktsider.
+  - Ikke endret (avtalt): listeteksten, «Forklaring» og de andre
+    tillitstekstene. Siden til 10040 sier derfor nå både «gyldige salgsuker» og
+    «gyldige uker». Det er ført som begrensning og som åpent punkt. Du kan velge
+    å samkjøre tekstene etter SM-10.
+
+  Klassifisering av de gjenstående punktene (tabell i QA-loggen):
+  - Obligatorisk:
+    - SM-10 runde 2.
+    - Kontrollen av den midlertidige sidelengs forskyvningen ved 320 px i
+      Safari. Chrome måler 0 overløp.
+    - NFR-7, UX-DR45 og NFR-11 (tastatur, fokus, etiketter, kontrast, språk) er
+      verifisert.
+  - Valgfritt: skip-lenken i Safari (Option+Tab) og VoiceOver-opplesing.
+    Sensorveiledningen og akseptkriteriene krever ikke skjermleser. Semantikken
+    er målt i Chrome-treet (bryter i begge tilstander, lister, rekkefølge,
+    metodestatus, feilmelding), men et tre er ikke tale.
+  - Dokumenterte begrensninger for story 4.4: Shift+Tab, manglende rullehint,
+    rutenettets kontrast, nabotrekantene og ordlyden over.
+  - Uverifisert kilde utenfor 4.2: refleksjonsrapportens veiledning (del 2).
+
+  Den korte runden 4. desember (ca. 15 minutter, planen står i QA-loggen):
+  1. SM-10 runde 2 med to personer, helst nye, med samme replikker og uten å
+     fortelle dem svarene fra runde 1.
+  2. 320 px-kontrollen: åpne oversikten som første side i en ny fane, i
+     responsiv visning ved 320 px, og prøv å dra sidelengs. Gjør det samme etter
+     innlogging → oversikt → produkt.
+  3. Valgfritt: Option+Tab for skip-lenken, og VoiceOver på 10025, Innstillinger
+     og 10012.
+
+  Ingenting som ikke er meldt, føres som verifisert.
+
+  Testmiljøet: serveren på http://127.0.0.1:8042/ kjører den nye koden mot
+  prognose_s42 med standardinnstillinger (kontrollert). Den må stå til runde 2,
+  så jeg har ikke stoppet den eller slettet databasen ennå. Si fra når runden er
+  ferdig, så rydder jeg. Arbeidsdatabasen er urørt (62 produkter). Dersom
+  Mac-en har vært i dvale, kan serveren ha stoppet. Si fra, så starter jeg den
+  på nytt.
+
+✻ Brewed for 19m 45s · done 10:04 AM
+
+❯ Jeg vurderer at alle testpersonene har forstått hovedbudskapet, selv om de    
+  uttrykker seg forskjellig. Formålet er å teste brukerforståelse, ikke evnen   
+  til å gjengi en bestemt formulering. Vurder derfor begge testrundene mot den  
+  originale sensorveiledningen og det faktiske SM-10-kravet, og undersøk om vår 
+  egen testprotokoll er strengere enn lærerens krav. Behold alle faktiske svar  
+  og tidligere vurderinger. Ikke endre kode eller suksesskriterier før dette    
+  er avklart.                                                                   
+
+⏺ Jeg undersøker kildene før jeg vurderer noe: sensorveiledningen, lærerens
+  tilbakemelding om SM-10, PRD-kravet og vår protokoll. Jeg endrer ingenting.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Jeg fører undersøkelsen i QA-loggen som et tillegg, uten å endre svar,
+  vurderinger, kode eller kriterier.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Ja, protokollen vår er strengere enn lærerens krav. Etter min lesning er den
+  også strengere enn PRD-ens bokstavelige SM-10-tekst. Jeg har ført
+  undersøkelsen som et tillegg i QA-loggen. Svar, vurderinger, kode og kriterier
+  er uendret.
+
+  Bare runde 1 er gjennomført (to personer 3. desember). Runde 2 4. desember er
+  ikke kjørt, så det finnes ingen andre runde å vurdere. Si fra hvis du har
+  resultater jeg ikke har.
+
+  Hva kildene faktisk krever
+  - Sensorveiledningen (del 1): ingenting om SM-10, brukertest eller forståelse
+    av et tillitsmerke. Jeg søkte på nytt etter «SM-10», «testperson»,
+    «brukertest», «tillit» og «forståelse», og fikk 0 treff. Nærmeste er
+    kriterium 4 («forståelige tilbakemeldinger»), uten terskel. Den overordnede
+    veiledningen og del 2 er ikke lest.
+  - Lærerens tilbakemelding, punkt 4.5: «to personer utenfor gruppen … kan
+    forklare hvorfor ett produkt har tillitsmerket "lav"», som et forslag («for
+    eksempel»). Den krever ikke at en bestemt betingelse nevnes.
+  - PRD SM-10 (vår egen tekst): «navner betingelsen som avgjorde merket (R-16)».
+    R-16 sier at første betingelse er «ingen prognose, eller færre enn 12
+    gyldige uker». For 10040 er den avgjørende betingelsen altså «ingen
+    prognose». «Færre enn 3 gyldige uker» er grunnen til at prognosen mangler.
+    Når setningen om å navne betingelsen kom inn, har jeg ikke sporet.
+  - Vår protokoll: krever «for få gyldige salgsuker». Parentesen og ukekravet er
+    min egen presisering, hentet fra Flow 3-eksempelet. Din korreksjon i går
+    forsterket den.
+
+  De to personene mot tre lesninger
+
+  ┌────────┬────────────┬─────────────────────────────────┬────────────────┐
+  │        │ Lærerens   │    PRD bokstavelig («ingen      │ Vår protokoll  │
+  │        │   ordlyd   │           prognose»)            │                │
+  ├────────┼────────────┼─────────────────────────────────┼────────────────┤
+  │ Person │ Ja         │ Ja                              │ Ja             │
+  │  1     │            │                                 │                │
+  ├────────┼────────────┼─────────────────────────────────┼────────────────┤
+  │ Person │            │ Ja (sier at det ikke går an å   │ Nei (nevner    │
+  │  2     │ Ja         │ vite hvor mye som skal          │ ikke uker)     │
+  │        │            │ bestilles)                      │                │
+  └────────┴────────────┴─────────────────────────────────┴────────────────┘
+
+  Begge svarene viser at hovedbudskapet er forstått: «lav» betyr at det ikke
+  finnes nok data til et bestillingsforslag. Det er kjernen i tesen. «1 av 2»
+  stemmer bare under protokollens lesning.
+
+  Mine forbehold
+  - Eieren av kravet, altså du, må avgjøre hvilken lesning som gjelder. Det er
+    en uklarhet i PRD-ens SM-10, ikke et nytt krav.
+  - Hvis lesningen endres nå, at resultatet er kjent, må det føres som en
+    presisering med dato og grunn, med begge vurderingene side om side (1 av 2
+    under protokollen, 2 av 2 under den nye lesningen). Ellers ser det ut som at
+    kriteriet er flyttet etter resultatet. Det er den delen en sensor vil lese
+    kritisk.
+  - Den nye ordlyden «for få gyldige salgsuker (2 av minst 3)» er en forbedring
+    uansett. Person 2 sa ikke noe om uker, så «gyldige uker» kom ikke tydelig
+    nok fram.
+  - Runde 2 er billig tilleggsbevis (ca. 15 minutter). Kriteriet må i så fall
+    avgjøres og føres før svarene kommer.
+
+  Jeg trenger tre avklaringer før jeg endrer noe
+  1. Hvilken lesning skal gjelde for SM-10: protokollens (for få gyldige
+     salgsuker), PRD-ens bokstavelige («ingen prognose») eller lærerens
+     («forklare hvorfor»)?
+  2. Hvis ikke protokollens: skal PRD-ens SM-10, epic-akseptkriteriet og
+     protokollen få en presisering (krever din godkjenning og rader i
+     endringsloggene), og skal runde 1 føres som 2 av 2 under den presiserte
+     lesningen med dagens vurdering stående ved siden av?
+  3. Skal runde 2 kjøres uansett?
+
+  Testserveren (127.0.0.1:8042) og prognose_s42 står fortsatt, og
+  arbeidsdatabasen er urørt. Ingenting er pushet, ingen PR er åpnet, og story
+  4.3 er ikke startet.
+
+✻ Brewed for 1m 55s · done 10:19 AM
+
+❯ Følg lærerens opprinnelige krav om å forklare hvorfor produktet har fått      
+  tillitsmerket, basert på den originale sensorveiledningen.-Jeg godkjenner en  
+  presisering av PRD, epic-akseptkriteriet og protokollen, forutsatt at den er  
+  i samsvar med lærerens originale krav. Dokumenter dato, begrunnelse,          
+  kravreferanser og at presiseringen ble gjort etter at testresultatene var     
+  kjent. Behold begge vurderingene side om side, uten å overskrive den          
+  opprinnelige vurderingen.-Runde 2 er allerede gjennomført 03.12.2026 på       
+  MacBook Air i Safari med den forbedrede teksten.-Testperson 1: «Lav: har ikke 
+  nok informasjon, gi ikke informasjon til hvor mye må bestille.»Testperson 2:  
+  «Lav: produkt Har bare 2gyldige salguker, prognose trenger minst              
+  3.»Dokumenter begge testrundene med alle fire svarene ordrett og anonymt.     
+  Vurder resultatene mot begge lesningene. Behold den forbedrede                
+  begrunnelsesteksten.Gjennomfør deretter samlet krav- og avvikskontroll mot    
+  BMAD, lærerfeedback og sensorveiledningen. Samle eventuelle nødvendige        
+  manuelle retester i én kort runde. Ikke gjenta beståtte tester.Behold         
+  testmiljøet inntil nødvendige kontroller er ferdige. Ikke åpne PR før         
+  kravkontrollen er ferdig. Ikke bruk /clear eller start Story 4.3.             
+
+⏺ Jeg kartlegger først hvor SM-10-kriteriet står formulert i PRD, epics,
+  EXPERIENCE og README, så presiseringen blir konsekvent.
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg gjør presiseringen i PRD, epics og EXPERIENCE, slik at den er forankret i
+  lærerens punkt 4.5. Hash fylles inn etter commit.
+
+  Read 1 file, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Testene som leser dokumentene er grønne (349 bestått). Jeg committer
+  dokumentasjonen og loggene.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ SM-10 er presisert til lærerens opprinnelige krav, og begge vurderingene står
+  side om side i QA-loggen. Story 4.2 står fortsatt på in-review, og én kort
+  manuell kontroll gjenstår før den kan settes til done. Ingen PR er åpnet,
+  ingenting er pushet, story 4.3 er ikke startet, og /clear er ikke brukt.
+
+  Merk: du viste til den originale sensorveiledningen. Del 1 av den nevner ikke
+  SM-10, brukertest eller forståelse av et tillitsmerke (søkt: 0 treff). Kravet
+  kommer fra lærerens tilbakemelding på PRD-en, punkt 4.5, og det er der
+  presiseringen er forankret. Det står uttrykkelig i dokumentene. Den
+  overordnede veiledningen og del 2 er ikke lest.
+
+  Presiseringen er gjort i PRD (SM-10 og §12), epics.md (inventar,
+  akseptkriterium og endringslogg) og Flow 3 med rad i UX-endringsloggen
+  (3589d73, hash i c80ec7c). Kriteriet er nå at begge kan forklare hvorfor
+  produktet har merket «lav», og at forklaringen viser at det følger av dataene.
+  De trenger ikke bruke begrunnelsens ordlyd eller nevne uker. «Med egne ord»
+  og «ikke les høyt» er uendret. Dato, begrunnelse, kravreferanser og at den er
+  gjort etter at resultatene var kjent står i alle tre endringsloggene og i
+  QA-loggen. Den forbedrede teksten er beholdt, og koden er uendret.
+
+  De fire svarene (ordrett og anonymt i QA-loggen)
+
+  ┌───────┬────────┬──────────────────────────┬───────────────┬─────────────┐
+  │ Runde │ Person │           Svar           │ Opprinnelig   │ Presisert   │
+  │       │        │                          │    lesning    │   lesning   │
+  ├───────┼────────┼──────────────────────────┼───────────────┼─────────────┤
+  │       │        │ «Lav, har ikke nok data  │               │             │
+  │ 1     │ 1      │ de siste uker, ingen     │ Bestått       │ Bestått     │
+  │       │        │ forslag til mengde for   │               │             │
+  │       │        │ bestilling.»             │               │             │
+  ├───────┼────────┼──────────────────────────┼───────────────┼─────────────┤
+  │       │        │ «Lav betyr at det har    │               │             │
+  │ 1     │ 2      │ ikke grunnlag data til å │ Ikke bestått  │ Bestått     │
+  │       │        │  vite hvor mye skal de   │               │             │
+  │       │        │ bestille.»               │               │             │
+  ├───────┼────────┼──────────────────────────┼───────────────┼─────────────┤
+  │       │        │ «Lav: har ikke nok       │               │             │
+  │ 2     │ 1      │ informasjon, gi ikke     │ Ikke bestått  │ Bestått     │
+  │       │        │ informasjon til hvor mye │               │             │
+  │       │        │  må bestille.»           │               │             │
+  ├───────┼────────┼──────────────────────────┼───────────────┼─────────────┤
+  │       │        │ «Lav: produkt Har bare   │               │ Bestått,    │
+  │ 2     │ 2      │ 2gyldige salguker,       │ Bestått, med  │ med         │
+  │       │        │ prognose trenger minst   │ forbehold     │ forbehold   │
+  │       │        │ 3.»                      │               │             │
+  └───────┴────────┴──────────────────────────┴───────────────┴─────────────┘
+
+  - Opprinnelig lesning (måtte nevne for få gyldige uker): ikke bestått, 1 av 2
+    i hver runde.
+  - Presisert lesning: bestått, 4 av 4.
+  - Forbehold: runde 2, person 2 ligner varselet på siden nesten ordrett
+    («Produktet har bare 2 gyldige salgsuker. Prognose trenger minst 3 …»). Det
+    er ikke meldt om personen leste teksten høyt, og kriteriet krever egne ord.
+    Begge svarene i runde 2 begynner også med «Lav:», slik begrunnelsen på siden
+    gjør.
+  - Ikke meldt: om personene i runde 2 var de samme som i runde 1, hvilke
+    replikker som ble brukt, og om svarene ble sagt eller skrevet.
+
+  Dine tidligere vurderinger, og min første, for lempelige, står i historikken.
+  Det er ført som KI-styringstilfelle 62 og 63.
+
+  Samlet krav- og avvikskontroll (QA-loggen)
+  - Akseptkriteriene: 1–3 er oppfylt. 4 er oppfylt unntatt én obligatorisk
+    kontroll.
+  - BMAD: spesifikasjon med godkjent lengdeavvik, bygging av underagent,
+    fire-lags review og én commit per rotårsak. To commits samler funn med
+    felles rotårsak, og det er begrunnet i triagen.
+  - Lærerfeedback: SM-10 og commit-kriteriet er fulgt.
+  - Sensorveiledningen: kriterium 1, 3, 4, 6 og 7 er sjekket.
+  - Avvik: ni avvik er dokumentert, blant annet at runde 2 ble tatt 3. desember
+    og ikke 4. desember.
+  - Dokumenterte begrensninger for story 4.4: Shift+Tab, rullehint, rutenettets
+    kontrast, nabotrekantene og ordlyden «gyldige uker» mot «gyldige salgsuker».
+
+  Den ene korte manuelle runden som gjenstår (ca. 10 minutter, serveren står på
+  http://127.0.0.1:8042/)
+  1. Obligatorisk: 320 px i Safari. Åpne /produkter/ som første side i en ny
+     fane uten historikk, i responsiv visning ved 320 bredde, og prøv å dra
+     siden sidelengs. Gjør det samme etter innlogging → oversikt → produkt. Meld
+     om siden beveger seg og hvilken vei, og om den går tilbake av seg selv.
+  2. Meld også: var personene i runde 2 de samme som i runde 1, og leste noen
+     siden høyt?
+  3. Valgfritt: Option+Tab for skip-lenken, og VoiceOver på bryterens
+     av-tilstand, metodestatusen, feilmeldingen for 150, varsellisten og
+     leserekkefølgen.
+
+  Etter at du har meldt resultatet, fører jeg det og setter storyen til done.
+  Deretter åpner jeg PR, men først etter din godkjenning av push. Testserveren
+  og prognose_s42 står til da. Arbeidsdatabasen er urørt, og
+  refleksjonsrapportens veiledning (del 2) er fortsatt åpent.
+
+✻ Crunched for 3m 59s · done 10:27 AM
+
+❯ Siste manuelle kontroll gjennomført 03.12.2026.-Safari i responsiv            
+  designmodus ved 320 × 800 px: Både i ny fane uten historikk og etter          
+  innlogging → oversikt → produkt beveger siden seg midlertidig mot høyre, men  
+  går automatisk tilbake når styreflaten slippes. Ingen vedvarende sidelengs    
+  forskyvning. Dette tyder på elastisk rulling i Safari, men årsaken er ikke    
+  endelig bekreftet.-Begge testpersonene i SM-10 runde 2 var nye. Begge svarte  
+  med egne ord uten å lese teksten høyt.-Jeg godkjenner SM-10 som bestått etter 
+  den dokumenterte, presiserte vurderingen basert på lærerens krav. Behold      
+  også resultatene etter den opprinnelige, strengere protokollen.-Valgfrie      
+  retester gjennomføres ikke på nytt. Behold dem som uverifisert.Oppdater       
+  relevante logger og dokumenter, gjennomfør endelig krav- og avvikskontroll,   
+  og rydd opp i testmiljøet uten å berøre arbeidsdatabasen. Fortsett            
+  avslutningen av Story 4.2 etter BMAD-prosessen. Be om nødvendig godkjenning   
+  før push, PR og merge. Ikke bruk /clear eller start Story 4.3 før fullstendig 
+  avslutning.                                                                   
+
+⏺ Jeg fører den siste kontrollen, rydder testmiljøet og gjør endelig
+  kravkontroll. Først rydder jeg og verifiserer at ingen kode er endret siden
+  siste fulle testkjøring.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · Story 4.2 er klar for innlevering: spesifikasjonen er `done`, alle 
+     obligatoriske krav er oppfylt, og endelig krav- og avvikskontroll er ført. 
+     Grenen `story/4-2-check-the-confidence-label-and-review-the-design` har 39 
+     commits mot `main` (44 filer, ingen endring i `.github/`, `main` har ikke 
+     flyttet seg). Godkjenner du at jeg pusher grenen og åpner pull request med 
+     BMAD Review-kommentar (alle 24 funn med beslutning og commit, permanente 
+     lenker som jeg verifiserer)? → Ja, push og åpne PR (Anbefalt)
+
+  Pushed to story/4-2-check-the-confidence-label-and-review-the-design, ran 1 shell command (ctrl+o to expand)
+
+⏺ Før PR-kommentaren fant jeg en tellefeil i loggene mine: de sier 6 rettet, 3
+  utsatt og 14 avvist, mens tabellen gir 24 oppføringer fordelt annerledes. Jeg
+  verifiserer tallene og retter loggene. · summary
+
+  Created PR #72, commented on PR #72, edited PR #72, ran 9 shell commands (ctrl+o to expand)
+
+⏺ PR #72 er åpnet med BMAD-review og grønn CI, og jeg venter på din separate
+  godkjenning før jeg fletter. Etter flettingen verifiserer jeg CI på main,
+  setter sprintstatus til done og oppdaterer loggene. · summary
+
+⏺ User answered Claude's questions:
+  ⎿  · Godkjenner du at jeg fletter PR #72 (Story 4.2) inn i `main` med en 
+     flettecommit? CI er grønn på siste commit (1915 bestått, Ruff og 
+     Windows-jobben grønne), PR-en er MERGEABLE/CLEAN, og BMAD 
+     Review-kommentaren er komplett. → Ja, flett med flettecommit (Anbefalt)
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ PR #72 er flettet som 7862b5f, og CI på main er grønn (kjøring 47079393804,
+  1915 bestått). Lokal main er synkronisert. Jeg lager nå
+  avslutningsdokumentasjonen på en egen gren.
+
+  Listed 1 directory, ran 4 shell commands (ctrl+o to expand)
+⏺ Story 4.2 er flettet (PR #72, 7862b5f), og CI på main er grønn med 1915
+  bestått. Avslutningsdokumentasjonen ligger committet på grenen
+  docs/avslutning-story-4-2 (adc3159). Sprintstatusen er satt til done.
+
+  Jeg trenger at du kjører sesjonseksporten. Skriv dette i prompten:
+
+  /export 4-2-2026-12-03.txt
+
+  Jeg kan ikke kjøre /export selv. Når filen finnes i prosjektroten, gjør jeg
+  dette:
+  1. Maskerer stier, brukernavn og ID-er etter samme mønster som i story 4.1.
+  2. Skanner den maskerte filen.
+  3. Sletter den umaskerte kopien og legger den maskerte i
+     .logs/mounia-03/sessions/4-2-2026-12-03.txt.
+  4. Fører sesjonsloggen og issues.md i samme dokumentasjons-PR.
+
+  Eksporten dekker økta fram til eksporten, ikke avslutningen etterpå.
+
+  Etterpå ber jeg om godkjenning for push og PR av docs/avslutning-story-4-2, og
+  senere for fletting. Jeg sletter ikke den eksterne story-grenen uten egen
+  godkjenning. Den lokale story-grenen sletter jeg i samme omgang, siden den er
+  flettet.
+
+  Ikke startet: Story 4.3. /clear er ikke brukt.
+
+✻ Sautéed for 8m 27s · done 10:49 AM
+
+❯ Sesjoneksporten er gjennomført. Fortsett med avslutningen som planlagt.       
+
+  Listed 1 directory, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Jeg finner ikke eksportfilen i prosjektmappen. Jeg har lett i roten,
+  .logs/mounia-03/sessions/ og de siste endrede filene, og ingen
+  4-2-2026-12-03.txt finnes. Jeg leter ikke utenfor prosjektmappen.
+
+  Det jeg trenger fra deg (ett av tre):
+  1. Kjør /export 4-2-2026-12-03.txt på nytt, og kontroller at filen havner i
+     prosjektroten G40-lyamouri. Hvis kommandoen ga et valg om utklippstavle
+     eller en annen mappe, velg filen i prosjektroten.
+  2. Hvis filen ligger et annet sted, flytt eller kopier den inn i prosjektroten
+     med det navnet. Jeg leser den ikke fra stedet den ligger nå.
+  3. Hvis eksporten ikke lot seg lage, si fra, så fører jeg det som uverifisert
+     i QA-loggen og issues.md, og avslutter uten eksport. Story 4.3-kravet om
+     eksporterte sesjoner for hver story ville da bli et åpent punkt.
+
+  Status mens jeg venter:
+  - docs/avslutning-story-4-2 har adc3159 (sprintstatus done, QA-logg,
+    arbeidslogg, KI-styringslogg og statustabell). Den er ikke pushet.
+  - Den lokale story-grenen er slettet etter at den var flettet. Den eksterne
+    story/4-2-check-the-confidence-label-and-review-the-design står, til du
+    godkjenner sletting.
+  - issues.md har to nye åpne punkter (avslutnings-PR og sletting av den
+    eksterne grenen).
+  - Sesjonsloggens sluttseksjon og eksporten ført som siste commit skrives når
+    filen finnes.
+
+  Ingen push, PR eller fletting er gjort for avslutningen, story 4.3 er ikke
+  startet, og /clear er ikke brukt.
+
+✻ Worked for 19s · done 10:52 AM
