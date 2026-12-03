@@ -97,3 +97,21 @@ Føre den siste manuelle kontrollen, godkjenningen av SM-10 og at de valgfrie re
 - Valgfrie uverifiserte punkter og dokumentert begrensning for story 4.4 (blant annet den elastiske bevegelsen ved 320 px, Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden «gyldige uker»); refleksjonsrapportens veiledning (del 2).
 - Etter flettingen: CI på `main`, status og logger, maskert sesjonseksport og avslutningsdokumentasjon samlet, sprintstatus `done`, opprydding av grener, og avslutnings-PR med godkjenning.
 
+## 2026-12-03 kl. 11:30 — Mounia-03 (avslutning)
+
+### Oppgave
+Fullføre avslutningen av story 4.2 etter BMAD: flettingen etter godkjenning, grønn CI på `main`, status og logger, maskert sesjonseksport og avslutningsdokumentasjon samlet, trygg opprydding og godkjenning før push og PR for avslutningen.
+
+### Plan
+- Pushe story-grenen og åpne PR #72 med BMAD Review-kommentar etter brukerens godkjenning, fletting etter grønn CI og separat godkjenning, deretter en dokumentasjons-PR for avslutningen.
+
+### Resultat
+- PR #72 er flettet som `7862b5f` etter brukerens godkjenning; CI på PR-en (kjøring 47078787862 på `0516e0f`) og på `main` (kjøring 47079393804 på `7862b5f`) er grønn med 1915 bestått; 18 permalenker kontrollert. Lokal `main` er synkronisert, den lokale story-grenen er slettet, den eksterne er beholdt.
+- Sprintstatusen er `done` (`adc3159`). Sesjonseksporten er maskert og skannet uten treff og ligger i `.logs/mounia-03/sessions/4-2-2026-12-03.txt`. QA-logg, arbeidslogg, KI-styringslogg (#61 til #63), statustabell, `issues.md` og denne loggen er oppdatert på grenen `docs/avslutning-story-4-2`. Ingen kode er endret etter `22328f0`.
+
+### Åpne punkter
+- Brukerens godkjenning av push og PR for `docs/avslutning-story-4-2` og senere flettingen; deretter CI på `main`.
+- Sletting av den eksterne `story/4-2-check-the-confidence-label-and-review-the-design` venter på godkjenning.
+- Valgfrie retester er uverifisert (skip-lenken i Safari, VoiceOver på bryterens av-tilstand, metodestatus, feilmelding, varselliste, leserekkefølge og iPhone). Dokumenterte begrensninger for story 4.4 (Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden «gyldige uker», elastisk bevegelse ved 320 px i Safari). Refleksjonsrapportens veiledning (del 2) mangler.
+- Story 4.3 er ikke startet, og `/clear` er ikke brukt.
+
