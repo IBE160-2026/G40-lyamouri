@@ -24,3 +24,21 @@ Brukeren ba om Story 4.2 fra oppdatert `main` med full BMAD-prosess: lese styrin
 - Refleksjonsrapporten (del 2, 30 %) mangler veiledning i repoet.
 - VoiceOver-retesten av bryteren (`87905e2`) er gjort på 10038 (ikke 10025 som planlagt): navnet leses én gang i på-tilstand, bekreftelsen leses automatisk og fokusrammen er synlig; **av-tilstand er ikke entydig dokumentert** og står åpent. Testserveren er stoppet og `prognose_s42` slettet; arbeidsdatabasen er urørt. Telefonserveren er stoppet av brukeren.
 - Etter SM-10: PR med BMAD Review-kommentar, grønn CI, separat fletteapprobasjon, sesjonseksport og avslutning.
+
+## 2026-12-03 kl. 09:38 — Mounia-03
+
+### Oppgave
+Klargjøre testmiljøet for SM-10 etter protokollen i QA-loggen (frisk testdatabase, standardinnstillinger, testserver, 10040 i Safari, arbeidsdatabasen urørt), og deretter vurdere de to svarene brukeren meldte strengt mot kriteriene, føre dem anonymt og følge protokollen. Ikke endre suksesskriteriene og ikke åpne PR.
+
+### Plan
+- Opprette `prognose_s42` på nytt med seed-data, kontrollere standardinnstillingene og at 10040 viser årsaken, starte serveren på `127.0.0.1:8042` og åpne siden med `open -a Safari`.
+- Vurdere svarene mot protokollens kriterium, føre resultatet i QA-loggen og de andre dokumentene, og la story 4.2 stå på `in-review`.
+
+### Resultat
+- Testmiljøet ble klargjort 3. desember 2026 (arbeidsdatabasen urørt, 62 produkter). SM-10 ble gjennomført av brukeren med to personer utenfor gruppen; begge består (person 1 klart, person 2 med forbehold: nevner ikke uker). Svarene står ordrett og anonymt i QA-loggen sammen med begrensningene ved sjekken. Ingen omskriving av tekstene og ingen andre runde.
+- Oppdatert: QA-loggen, README, statustabellen, arbeidslogg, KI-styringslogg (#61), spesifikasjonen og `issues.md` (SM-10-punktet lukket). Ingen kode, ingen test og ingen commit utenom dokumentasjon. Ingen push og ingen PR.
+
+### Åpne punkter
+- Testserveren på 127.0.0.1:8042 og `prognose_s42` står ennå; de stoppes og slettes når brukeren sier fra.
+- Story 4.2 står på `in-review`: de øvrige uverifiserte punktene (første Tab til skip-lenken, VoiceOver på metodestatusen, hele feilmeldingen, varsellisten og leserekkefølgen, navnet i av-tilstand, VoiceOver på iPhone, forskyvningen ved 320 px) må avgjøres som akseptert og flyttet til story 4.4, eller verifiseres, før `done` og PR.
+- Etter det: PR med BMAD Review-kommentar, grønn CI, separat flettegodkjenning, sesjonseksport og avslutning. Refleksjonsrapporten (del 2) mangler veiledning.
