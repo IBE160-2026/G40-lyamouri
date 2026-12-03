@@ -61,3 +61,4 @@ Korrigere SM-10-vurderingen (runde 1 er 1 av 2 og SM-10 er ikke bestått), følg
 - «Gyldige uker» og «gyldige salgsuker» på samme side: samkjøring etter SM-10 krever godkjenning.
 - Dokumenterte begrensninger for story 4.4: Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden.
 - Refleksjonsrapportens veiledning (del 2) mangler.
+- Undersøkelse 3. desember (etter brukerens innvending): protokollens krav om «for få gyldige salgsuker» er strengere enn lærerens forslag og enn PRD-ens bokstavelige SM-10; sensorveiledningen del 1 nevner ikke SM-10. Ført som tillegg i QA-loggen uten å endre svar, vurderinger, kode eller kriterier; beslutning om hvilken lesning som gjelder trengs fra brukeren (`issues.md`).
