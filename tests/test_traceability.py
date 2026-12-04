@@ -794,16 +794,39 @@ def test_a_trace_row_without_a_pull_request_link_is_found(tmp_path):
 # --- no personal data, no local path, no secret (NFR-4) -----------------------------------
 
 
-LOCAL_PATH = re.compile(r"/Users/([A-Za-z0-9._-]{3,})/")
+# A local path of a person: `/Users/<name>`, `/home/<name>` or `X:\Users\<name>`, where the name
+# has three or more characters and does not go on. `/home/runner` is the home of GitHub's
+# runners and holds no person. `/Users/<bruker>` (a placeholder) and a bare `/Users/` in prose
+# do not match, because `<` and `…` are not name characters.
+LOCAL_PATH = re.compile(
+    r"(?:/Users/|/home/|[A-Za-z]:\\Users\\)([A-Za-z0-9._-]{3,})(?![A-Za-z0-9._-])"
+)
+# The home folders of GitHub's runners hold no person: `/home/runner` on Linux and
+# `C:\Users\runneradmin` on Windows (the setup test of Story 1.3 names the second).
+RUNNER_HOMES = {"/home/": "runner", "\\Users\\": "runneradmin"}
 # The domain starts with a letter: `prognose@127.0.0.1` in a database URL and
 # `eslint-config-next@16.4.0` in a package version are not addresses.
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+")
 KEY_BLOCK = re.compile(r"-----BEGIN [A-Z ]+-----")
-# Addresses that hold no personal data: the GitHub noreply addresses, the SSH remote of
-# GitHub, the co-author line of Claude Code, and the decorator `@pytest.mark.…`.
+# Addresses that hold no personal data:
+# - `@users.noreply.github.com`: the GitHub noreply addresses;
+# - `git@github.com`: the SSH remote of GitHub, a user name and not a person;
+# - `noreply@anthropic.com`: the co-author line of Claude Code on a commit;
+# - `@pytest.mark…`, `@pytest.fixture…` and `@pytest.parametrize…`: decorators in a diff.
 ALLOWED_ADDRESS = re.compile(
-    r"@users\.noreply\.github\.com$|^git@github\.com$|^noreply@anthropic\.com$|@pytest\."
+    r"@users\.noreply\.github\.com$|^git@github\.com$|^noreply@anthropic\.com$"
+    r"|^\+?@pytest\.(?:mark|fixture|parametrize)(?:\.\w+)*$"
 )
+SCANNED_SUFFIXES = {".md", ".txt", ".yaml", ".yml", ".json", ".html", ".toml"}
+SCANNED_FOLDERS = ("_bmad-output", "docs", ".logs")
+
+
+def is_runner_home(found):
+    """True for `/home/runner` and `X:\\Users\\runneradmin`, the home of a GitHub runner."""
+    return any(
+        marker in found.group(0) and found.group(1) == name
+        for marker, name in RUNNER_HOMES.items()
+    )
 
 
 def privacy_hits(path):
@@ -811,8 +834,8 @@ def privacy_hits(path):
     hits = []
     for number, line in enumerate(read(path).splitlines(), start=1):
         for found in LOCAL_PATH.finditer(line):
-            if found.group(1) != "<bruker>":
-                hits.append((number, "a local path under /Users/"))
+            if not is_runner_home(found):
+                hits.append((number, "a local path of a person"))
         for found in EMAIL.finditer(line):
             if not ALLOWED_ADDRESS.search(found.group(0)):
                 hits.append((number, "an e-mail address"))
@@ -821,18 +844,24 @@ def privacy_hits(path):
     return hits
 
 
-def documents_to_scan():
-    files = [README, *REPO_ROOT.glob("docs/*.md")]
-    files += REPO_ROOT.glob(".logs/**/*.md")
-    files += REPO_ROOT.glob(".logs/**/*.txt")
-    files += REPO_ROOT.glob("_bmad-output/**/*.md")
+def documents_to_scan(root=REPO_ROOT):
+    """The README, `.env.example` and every text file of the scanned folders."""
+    root = Path(root)
+    files = [root / "README.md", root / ".env.example"]
+    for folder in SCANNED_FOLDERS:
+        files += [
+            path
+            for path in (root / folder).rglob("*")
+            if path.suffix in SCANNED_SUFFIXES
+        ]
     return sorted({path for path in files if path.is_file()})
 
 
 def test_no_document_holds_personal_data_a_local_path_or_a_secret():
-    """NFR-4: the README, the documents, the logs, the session exports and the BMAD output
-    hold no `/Users/<name>/` path, no e-mail address other than a GitHub noreply address,
-    and no key block. `/Users/<bruker>` and a bare `/Users/` in prose are allowed."""
+    """NFR-4: the README, `.env.example`, the documents, the logs, the session exports and the
+    BMAD output (also its yaml, json, html and toml files) hold no local path of a person, no
+    e-mail address other than the allowed ones, and no key block. `/Users/<bruker>` and a
+    bare `/Users/` in prose are allowed."""
     files = documents_to_scan()
     assert len(files) > 100, "the documents to scan were not found"
     problems = [
@@ -843,21 +872,67 @@ def test_no_document_holds_personal_data_a_local_path_or_a_secret():
     assert not problems, "; ".join(problems)
 
 
-def test_a_local_path_an_address_and_a_key_are_found_and_allowed_forms_pass(tmp_path):
-    """NFR-4: the check finds each kind and names the line; the allowed forms pass."""
-    bad = tmp_path / "bad.md"
-    bad.write_text(
-        "ok\nSee /Users/anna/prosjekt/x\nWrite to anna@example.com\n-----BEGIN PRIVATE KEY-----\n",
-        encoding="utf-8",
+def hits_of(tmp_path, text):
+    file = tmp_path / "f.md"
+    file.write_text(text, encoding="utf-8")
+    return privacy_hits(file)
+
+
+def test_each_form_of_a_local_path_is_found_and_the_allowed_forms_pass(tmp_path):
+    """NFR-4: `/Users/<name>` with and without a trailing slash, `/home/<name>` and
+    `X:\\Users\\<name>` are found; `/Users/<bruker>/x`, a bare `/Users/`, a short name and
+    `/home/runner` pass."""
+    found = "a local path of a person"
+    assert hits_of(tmp_path, "See /Users/anna/prosjekt/x") == [(1, found)]
+    assert hits_of(tmp_path, "See /Users/anna") == [(1, found)]
+    assert hits_of(tmp_path, "See /home/anna/x") == [(1, found)]
+    assert hits_of(tmp_path, "See /home/anna") == [(1, found)]
+    assert hits_of(tmp_path, "See C:\\Users\\anna\\x") == [(1, found)]
+    assert hits_of(tmp_path, "See /Users/<bruker>/x and a bare /Users/ in prose") == []
+    assert hits_of(tmp_path, "See /Users/…") == []
+    assert hits_of(tmp_path, "See /Users/ab/x") == []
+    assert hits_of(tmp_path, "The runner uses /home/runner/work") == []
+    assert hits_of(tmp_path, "In C:\\Users\\runneradmin\\prognose") == []
+    assert hits_of(tmp_path, "See /Users/runner/x") == [(1, found)]
+    assert hits_of(tmp_path, "See /home/runneradmin/x") == [(1, found)]
+    assert hits_of(tmp_path, "See /home/runnerx/work") == [(1, found)]
+
+
+def test_an_address_and_a_key_are_found_and_the_allowed_addresses_pass(tmp_path):
+    """NFR-4: an e-mail address and a key block are found. Allowed: a GitHub noreply address,
+    `git@github.com` (the SSH remote of GitHub), `noreply@anthropic.com` (the co-author line
+    of Claude Code) and the decorators `@pytest.mark`, `@pytest.fixture` and
+    `@pytest.parametrize`; `@pytest.` in another address is found."""
+    address = "an e-mail address"
+    assert hits_of(tmp_path, "Write to anna@example.com") == [(1, address)]
+    assert hits_of(tmp_path, "anna@pytest.example.com") == [(1, address)]
+    assert hits_of(tmp_path, "+@pytest.other") == [(1, address)]
+    assert hits_of(tmp_path, "-----BEGIN PRIVATE KEY-----") == [(1, "a key block")]
+    allowed = (
+        "1+x@users.noreply.github.com, git@github.com:IBE160-2026/G40-lyamouri.git, "
+        "Co-Authored-By: Claude <noreply@anthropic.com>, +@pytest.mark.parametrize, "
+        "+@pytest.fixture"
     )
-    assert privacy_hits(bad) == [
-        (2, "a local path under /Users/"),
-        (3, "an e-mail address"),
-        (4, "a key block"),
+    assert hits_of(tmp_path, allowed) == []
+
+
+def test_the_scan_reaches_yaml_json_html_toml_and_env_example(tmp_path):
+    """NFR-4: the scan lists the README, `.env.example` and the yaml, json, html, toml, md and
+    txt files of `_bmad-output/`, `docs/` and `.logs/`, in subfolders too, and nothing else."""
+    names = [
+        "README.md",
+        ".env.example",
+        "_bmad-output/a/b.yaml",
+        "_bmad-output/c.yml",
+        "_bmad-output/d.json",
+        "_bmad-output/e.html",
+        "docs/f.toml",
+        ".logs/u/s/g.txt",
+        ".logs/h.md",
     ]
-    good = tmp_path / "good.md"
-    good.write_text(
-        "/Users/<bruker>/x and a bare /Users/ in prose, 1+x@users.noreply.github.com\n",
-        encoding="utf-8",
-    )
-    assert privacy_hits(good) == []
+    skipped = ["src/x.md", "_bmad-output/i.png"]
+    for name in [*names, *skipped]:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("x", encoding="utf-8")
+    assert documents_to_scan(tmp_path) == sorted(tmp_path / name for name in names)
