@@ -3144,3 +3144,222 @@ Etter at den siste commiten var pushet, ble de 23 kommentarene på story-PR-ene 
 **Sesjonseksport og personvernkontroll (DR-5, NFR-4).** Brukeren kjørte `/export 4-3-2026-12-04.txt`; filen havnet i prosjektroten. Claude maskerte stien til prosjektet (`<prosjektmappe>`), den midlertidige mappen, brukernavnet (`<bruker>`), bruker-ID-en og økt-ID-en (10, 2 og 2 linjer; fragmenter av en sti som var brutt over to linjer ble funnet og maskert i en egen runde), og de tre eksempelstiene i reviewlagenes tekst (to Unix-stier og en Windows-sti med navnet «name» som mønstereksempel) ble gjort om til `<navn>`  fordi personvernstesten leser dem som stier. Resten av eksporten er uendret, så promptene er originale. Personvernstesten (`tests/test_traceability.py`) er grønn med den maskerte filen, den umaskerte kopien i prosjektroten er slettet, og den maskerte ligger i `.logs/mounia-03/sessions/4-3-2026-12-04.txt` (987 linjer). Eksporten dekker økta fram til eksporten, ikke avslutningen etterpå. Eksportene til story 1.1 til 4.2 er kontrollert mot kravet (finnes, nevnt i sesjonsloggen, skannet av testen) og ikke endret; ingen manglende eksport er konstruert. Hele suiten etter avslutningsendringene: 1947 bestått.
 
 **Dokumentasjons-PR #75 og en rød CI-kjøring (4. desember 2026).** Avslutningen ble pushet på grenen `docs/avslutning-story-4-3` og [PR #75](https://github.com/IBE160-2026/G40-lyamouri/pull/75) ble åpnet etter brukerens godkjenning. Claude pushet én commit (`f705ecf`, om slettingen av den eksterne grenen) med en kjede som ikke stoppet på en feilet test: personvernstesten feilet lokalt fordi QA-loggens egen tekst nevnte to eksempelstier bokstavelig, og CI-kjøring [47306590469](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47306590469) ble rød. Feilen er en AI-feil (en push uten å lese testresultatet). Teksten ble skrevet om (`ad82032`), hele suiten ga 1947 bestått lokalt, og CI-kjøring [47307203325](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47307203325) på `ad82032` er grønn med 1947 bestått. Ingen kode er endret, og ingen rød kjøring ligger på `main`. Personvernstesten fanget altså en reell feil i en logg, som den skal.
+
+## 2026-12-04 – Story 4.4: sluttkontroll før innlevering (DR-1, DR-2, DR-7, DR-8, DR-9, NFR-4, NFR-6, NFR-7, NFR-8, NFR-11, SM-2; D-2, D-3; UX-DR7)
+
+**Hva som ble gjort.** Spesifikasjonen ([spec-4-4](../_bmad-output/implementation-artifacts/spec-4-4-check-the-final-commit-before-submission.md)) ble godkjent 4. desember 2026 med fire beslutninger (ordlyden «gyldige uker» beholdes, de 14 sesjonsloggene får et tillegg, tidsavbruddet bygges hvis det er trygt, Windows-kravet beholdes) og en endret rekkefølge (manuell runde før fletting, klonekontroll på flettet kode). En byggeagent laget tidsavbruddet, testene og målingene; BMAD Code Review ga 16 funn (se Review Triage Log i spesifikasjonen og kommentaren på [PR #76](https://github.com/IBE160-2026/G40-lyamouri/pull/76#issuecomment-7410222578)). PR #76 ble flettet som [`87cea5f`](https://github.com/IBE160-2026/G40-lyamouri/commit/87cea5ff7e8daeef6f48607ff1a18d4f76550543). Koden og README som sensoren sjekker ut, er den commiten; commitene etter den endrer bare `docs/`, `.logs/` og `_bmad-output/` (kontrollert med `git diff --stat` mot `87cea5f` før den siste flettingen).
+
+**Commits.** Spesifikasjon [`b416967`](https://github.com/IBE160-2026/G40-lyamouri/commit/b4169670afe720fc306becbc4adcfe7000418955); bygg [`82df046`](https://github.com/IBE160-2026/G40-lyamouri/commit/82df046e810355abc7684acc48f3ebae759e2b48) (tidsavbrudd og sju tester) og [`95abb70`](https://github.com/IBE160-2026/G40-lyamouri/commit/95abb7080fd64cd721fb6f5a563d273370860414) (tillegg i 14 sesjonslogger); reviewrettinger [`29c517a`](https://github.com/IBE160-2026/G40-lyamouri/commit/29c517ad2dfd6de1de320a6497d22b5e003b0d58), [`4c47667`](https://github.com/IBE160-2026/G40-lyamouri/commit/4c4766710440f01fcea1c560e6870400bd8ecc33) og [`2e43716`](https://github.com/IBE160-2026/G40-lyamouri/commit/2e437166152a692d9d154065c23cada0376f1691); triage-logg [`be281c4`](https://github.com/IBE160-2026/G40-lyamouri/commit/be281c48b9238f63ce43d5b3840fa13dc858c6a6); README [`41fb16a`](https://github.com/IBE160-2026/G40-lyamouri/commit/41fb16a6bf02d43f9dcfe95bd83380815fd9081b).
+
+### Testresultater (DR-2, DR-7)
+
+| Kjøring | Resultat |
+|---|---|
+| Grunnlinje på `4cbc618` (byggeagenten, lokalt) | 1946 bestått og 1 hoppet over (`tests/test_compose.py`, fordi `docker` ikke lå i PATH). Exit-status ble ikke lest ved den første kjøringen, fordi utdataene gikk gjennom en pipe; oppsummeringen viste ingen feil. |
+| Etter bygget (Claude, lokalt, exit-status lest) | 1953 bestått, 1 hoppet over, exit 0 |
+| Etter reviewrettingene `2e43716` (Claude, lokalt) | 1954 bestått, 1 hoppet over, exit 0; `ruff check` og `ruff format --check` exit 0 (105 filer) |
+| Personvernstestene etter `be281c4` og README-testene etter `41fb16a` | 2 og 25 bestått, exit 0 |
+| CI på PR #76, `be281c4` ([47326022746](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47326022746)) | 1955 bestått, ingen hoppet over; Windows-jobben ([47326023162](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47326023162)) grønn |
+| CI på PR #76, `41fb16a` ([47345510754](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47345510754)) | 1955 bestått, `ruff check` og `ruff format --check` rene; Windows-jobben ([47345510783](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47345510783)) grønn |
+| CI på `main` etter flettingen, `87cea5f` ([47346424777](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47346424777)) | grønn |
+| Ny klone av `87cea5f`: `uv run pytest`, `ruff check`, `ruff format --check` | 1955 bestått, ingen hoppet over, exit 0; `ruff check` og `ruff format --check` exit 0; klonen uendret etterpå |
+
+Åtte tester ble lagt til: tidsavbruddet (to, den ene mot en stille socket), `asset`-reserven, `ABOVE_RIGHT`, `ABOVE`, markørstiene mot `MARKER_RISE`, og to FR-3-konsekvenser. Commitmeldingen til `82df046` kan leses som ni; riktig antall er sju i den commiten (ett for tidsavbruddet, fire for hullene fra story 2.10, to for FR-3) og én til i `4c47667`.
+
+**Tidsavbruddet (NFR-10, AD-12).** `connect_timeout` er 10 sekunder i `env.database_config`. Målt: en socket som tar imot tilkoblingen og ikke svarer ga `OperationalError` etter 10,0 s med verdien 10 (byggeagenten) og etter 2,0 s med verdien 1 (testen); uten opsjonen var tilkoblingen blokkert etter 8 s. Det begrenser selve tilkoblingen, ikke en spørring som stopper etterpå (utsatt, se «Begrensninger» under). Tallet 130 sekunder i den eldre oppføringen fra story 1.4 er ikke målt i denne storyen.
+
+### Manuell runde (DR-9, NFR-6, NFR-7, NFR-11)
+
+Kjørt av brukeren 4. desember 2026 på `be281c4` (koden er den samme som i `87cea5f`; README ble endret etterpå) og meldt i chat. Serveren kjørte fra grenen på maskinens private adresse (`runserver --insecure <PROGNOSE_LAN_HOST>:8000`), og `127.0.0.1` svarte ikke, som README beskriver. Ingen oppdateringer siden forrige test.
+
+| Dato | System | Nettleser | Type | Størrelse eller enhet | Resultat |
+|---|---|---|---|---|---|
+| 4. des. 2026 | macOS 15.6.1 | Safari 18.6 | ekte nettleser | 1366 × 768 | **Bestått:** Tab går via skip-lenke, meny, søkefelt og produktkort med synlig fokusring |
+| 4. des. 2026 | macOS 15.6.1 | Safari 18.6 | ekte nettleser | produkt 10012 | **Bestått (NFR-7):** trekant, firkanter og tegnforklaring vises riktig |
+| 4. des. 2026 | macOS 15.6.1 | Safari 18.6 | ekte nettleser | produkt 10025 | **Bestått (NFR-7, FR-16):** trekantene ble hule da bryteren ble slått av, og grunnprognosen gikk fra 41,0 til 21,3 |
+| 4. des. 2026 | macOS 15.6.1 | Safari 18.6 | responsiv visning, ikke enhet | 820 × 1180 og 1180 × 820 (iPad-størrelsene), 360 × 800 (Android-størrelsen), 320 × 800 | **Delvis:** innholdet er leselig; midlertidig sidelengs bevegelse er observert og siden går automatisk tilbake |
+| 4. des. 2026 | macOS 15.6.1 | Safari 18.6 | responsiv visning, ikke enhet | 320 px, kontrollen | Bevegelsen skjer både i en ny fane uten historikk og etter navigasjon til 10012, og går automatisk tilbake. **Årsaken er ikke verifisert. Kontrollen på en annen nettside er ikke gjennomført**, så det er ikke vist om det er elastisk rulling i Safari |
+| 4. des. 2026 | iOS 27.0.1 | Safari (versjon ikke kontrollert) | ekte enhet, iPhone 13, over lokalnettet | innlogging og oversikt, begge testbedrifter | **Bestått** |
+| 4. des. 2026 | iOS 27.0.1 | Safari (versjon ikke kontrollert) | ekte enhet, iPhone 13 | produkt 10012, Testbedrift A | **Bestått:** diagrammet åpner ved nyeste uker og ruller i egen ramme uten at resten av siden beveger seg; bryteren og statusteksten fungerer; «Forklaring» er leselig uten zoom |
+
+Ikke gjentatt, etter avtale: VoiceOver (de valgfrie kontrollene fra story 4.2 står som **uverifisert**) og Windows. En ekte iPad og en ekte Android-telefon er ikke brukt; de to størrelsene er bare sett i responsiv visning. Safari-versjonen på iPhone er ikke kontrollert.
+
+### Målinger av byggeagenten (headless Chrome 120, ikke Safari)
+
+Kjørt mot en midlertidig database (`prognose_measure`, slettet etterpå) med de to testbedriftene; utviklingsdatabasen ble ikke rørt. Chrome måtte startes i gammel headless-modus med `--no-sandbox`, fordi den nye krasjet i sandkassen.
+
+| Mål | Resultat |
+|---|---|
+| Tab-rekkefølge på produktlisten (1366 px, Testbedrift A) | 39 Tab-stopp, så forlater fokus dokumentet: skip-lenke, Produktoversikt, Logg ut, Endre innstillinger, søk, 5 kort, 25 rader, `main`, to lenker i «Denne uken», så `BODY`. Shift+Tab fra toppen går til startlenken, så `main`, så radene nedenfra. |
+| Etter en lagret innstilling | Fokus lander på `div.confirmation`. Shift+Tab går til `main` og så bakover gjennom produktradene fra bunnen: **den kjente begrensningen er bekreftet** (brukerens beslutning 2. desember 2026) |
+| Bryteren for uvanlige uker (10012) | 40 Tab-trykk for å nå den; med skript er «Lagre» `display:none`; mellomrom veksler og laster siden på nytt med fokus på bekreftelsen |
+| Sidelengs overflyt ved 320 og 390 px | **0 px** på alle sider (32 for Testbedrift A, 34 for B, og innloggingssiden). Safari er ikke målt. |
+| Kontrast, rutenettet i diagrammet (WCAG 2.2 SC 1.4.11, krav 3:1) | **1,36:1 mot hvit og 1,25:1 mot prognosetonen: under kravet.** Rutenettet er støtte; verdiene står i tabellen under diagrammet |
+| Kontrast, andre deler | grunnlinje og akse 3,75; linje for siste periode 3,75 (hvit) og 3,43 (tone); blekklinje, punkter og rombe 16,14; gul trekant 7,41 og 6,77; rød firkant 6,57; prognoselinje 5,68 og 5,19; kanten på prognosebåndet 4,46 |
+| Kontrast, tekst (SC 1.4.3) | etiketter 6,97; ukeetiketter 5,68; enheter 16,14; bildetekster 14,75 (tone) og 12,68 (bånd) |
+| To uvanlige uker ved siden av hverandre, 12 px mellom ukene | Ingen seed-produkt har det, så et syntetisk produkt ble lagt i den midlertidige databasen. Rammene overlapper med **8 px**; ved lik høyde overlapper formene 27,2 px² (16 % av én trekant). For paret 40 og 45 enheter er det omtrent 0,65 px mellom formene, men 2 px-streken på den hule trekanten når inn i den andre |
+| Rullehint på diagrammet | Rammen gir ingen: ingen skygge, maske, gradient, kant eller tekst. Innholdet er 1506 px mot en ramme på 884, 746, 316 og 246 px ved 1366, 820, 390 og 320 px, og rammen åpner ved høyre kant (skjuler 41, 50, 79 og 84 % til venstre). Headless macOS viser bare overleggsrullefelt |
+
+Ingenting av dette er endret i designet. Kontrasten og trekantene krever en designbeslutning (godkjent trekant på 20 px, brukerens beslutning 1. og 2. desember) og føres som begrensninger i README og statustabellen.
+
+**NFR-8 (2 sekunder).** Målt med Djangos testklient mot den lokale databasen, fem målinger per side: oversikten og produktsidene rendres på 0,017 til 0,063 s (største enkeltmåling 0,063 s) og innstillingssiden på 0,004 til 0,006 s, for Testbedrift A (30 produkter) og B (32 produkter), hver med 104 uker. Spesifikasjonens 50 produkter er ikke målt, tiden i nettleseren er ikke målt, og oppdateringen etter en innstillingsendring er ikke målt separat.
+
+### Ny klone av flettet kode, bare README (SM-2, D-3, DR-1)
+
+Kjørt av Claude Code (ikke en person) 4. desember 2026 på macOS 15.6.1 (Apple M1) med uv 0.12.13 og Docker Desktop (Docker 29.9.3) etter flettingen, på `main` = [`87cea5f`](https://github.com/IBE160-2026/G40-lyamouri/commit/87cea5ff7e8daeef6f48607ff1a18d4f76550543). Klonen lå i en mappe med et annet navn enn `G40-lyamouri`, slik at Docker Compose ikke brukte utviklingsdatabasen og volumet; utviklingsdatabasen var stoppet mens testen kjørte, fordi begge bruker porten 15432. Imaget `postgres:18.7`, Python 3.13 og pakkene lå trolig allerede lokalt (`compose up` tok 3 s og `uv sync` under 1 s; det er ikke kontrollert separat). README-kommandoene ble kjørt i den rekkefølgen README gir; skriptet ligger utenfor repoet.
+
+| Steg | Resultat | Tid (s) |
+|---|---|---|
+| `git clone` av `main` | HEAD `87cea5f`; 0 endrede filer rett etter utsjekkingen; 662 sporede filer | 2 |
+| `docker compose up -d --wait` | exit 0, databasen klar | 3 |
+| `uv sync --locked` | exit 0 | 0 |
+| `uv run python src/manage.py migrate` | exit 0 | 3 |
+| `uv run python src/manage.py load_seed` | exit 0 | 1 |
+| `uv run python src/manage.py runserver --insecure` | første svar på `http://127.0.0.1:8000/` med HTTP 200, siden viser «Prognose» | 1 |
+| Innlogging som `1001` / `testbedrift-a` med `curl` | `/produkter/` svarer HTTP 200, «Logg ut» finnes, 30 produkter | – |
+| Totalt fra start til innlogget | | 11 |
+
+SM-2 (høyst 15 minutter fra klonen når forhåndskravene er installert) er **oppfylt som måling med 11 sekunder**, og README-tiden (30 sekunder, målt i story 4.1 inkludert pauser mellom verktøykall) stemmer i størrelsesorden og er ikke endret. **Ikke målt:** installasjon av uv og Docker Desktop, nedlasting av PostgreSQL-imaget og Docker Desktops størrelse (sensorveiledningen gir 15 til 20 minutter på en ren maskin); en person som følger bare README (brukeren godtok 1. desember at Claudes klonetest teller for story 4.1). **SM-2 er derfor bekreftet bare av en KI-agent**, og det står i statustabellen. Windows: ikke gjort (D-3).
+
+**Oppstart uten nett (SM-2, NFR-1).** Kjørt av **brukeren** 4. desember 2026 i Terminal-appen med et skript Claude skrev (det ligger utenfor repoet og er ikke committet), på klonen av `87cea5f` etter klonekontrollen over. Brukeren avsluttet Docker Desktop og slo av Wi-Fi selv, kjørte skriptet og slo Wi-Fi på igjen. Maskinen: macOS 15.6.1, uv 0.12.13, Docker 29.9.3. Skriptet tok først ned klonens container med `docker compose down` (containeren fjernes, volumet med dataene beholdes), startet Docker Desktop med `open -a Docker`, kjørte `docker compose up -d --wait` og `runserver --insecure`, og logget inn som `1001`.
+
+| Steg | Resultat (meldt av brukeren) | Tid (s) |
+|---|---|---|
+| Nettprøve mot github.com | `000`, ingen forbindelse | – |
+| Docker Desktop før start | avsluttet | – |
+| Docker Desktop startet (`docker info` svarer) | ok | 6 |
+| `docker compose up -d --wait` | exit 0 | 2 |
+| `runserver --insecure`: første svar på `http://127.0.0.1:8000/` | HTTP 200 | 1 |
+| Innlogget som `1001` / `testbedrift-a` | HTTP 200 på `/produkter/`, «Logg ut» finnes, 30 produkter | – |
+| Totalt fra start til innlogget | | 10 |
+
+Resultatet er **bestått** på macOS: Docker Desktop, databasen og appen starter uten nett fra en avsluttet Docker Desktop, på siste kode (`87cea5f`). Siden containeren var tatt ned og volumet beholdt, viser de 30 produktene og innloggingen også at dataene overlevde en omstart av databasen (FR-4, SM-5), men bare for seedingen; en innstilling endret i skjemaet er ikke prøvd på tvers av omstart. Ikke gjort: valget **System** i Docker Desktop, og alt på Windows (D-3). Klonen, containeren og volumet er slettet etterpå, og utviklingsdatabasen er startet igjen (2 bedrifter, 62 produkter).
+
+### Historikkskanning (NFR-4, AC-4)
+
+**Metode.** Et skript utenfor repoet gikk gjennom hver commit og hver blob som kan nås fra en ref (`git rev-list --all`, `--objects --all`), og kommitmeldingene, i kategoriene hemmeligheter (private nøkler, tokens, passordtilordninger, PBKDF2-hasher, lange base64- og heksverdier), personopplysninger (e-post, telefon, personnavn) og lokale stier (macOS, Windows, Linux, midlertidige mapper). Skriptet skriver bare antall, commit og filsti, aldri en treffverdi. Kjørt to ganger: av byggeagenten på `95abb70` (447 commits, 1814 blober) og av Claude på `87cea5f` (**455 commits, 1841 blober, 11 refs** inkludert alle eksterne grener og taggen `archive/story-1-1-project-skeleton`, hentet med `git fetch origin --prune --tags`). Ikke skannet: bildepiksler og komprimerte PDF-strømmer.
+
+| Kategori | Resultat |
+|---|---|
+| Filer som aldri skulle vært committet (`.env`, `.secret_key`, `.DS_Store`, `node_modules`, virtuelle miljøer, byggemapper) | **0** |
+| Hemmeligheter | **0 ekte funn.** De 9 treffene på private nøkler ligger alle i `tests/test_traceability.py` (fixturen til personvernstesten); de 5 PBKDF2-hashene er de dokumenterte testhashene i `data/seed/*.json` og `tests/seed_files.py`; passordtreffene (119) er variabelnavn og tilordninger i kode og tester (`src/web/views.py`, `src/web/forms.py`, `src/prognose/settings.py`, testfiler) og ikke verdier; de lange base64- og heksverdiene er kontrollsummer, commit- og handlings-id-er og testdata (ikke kontrollert enkeltvis) |
+| Personopplysninger i filer | **0 reelle e-postadresser eller telefonnumre** (treffene er `git@github.com`, brukeren i `DATABASE_URL`, versjonsstrenger, dekoratorer og SVG-stier). Navnet til gruppemedlemmet står i README under «Medlemmer» og i en sesjonslogg som sitat: **tilsiktet**. |
+| Lokale stier | **Ett ekte funn:** en tidligere versjon av `spec-4-1-set-up-and-try-prognose-from-the-readme.md` hadde en sti i den midlertidige mappen med hjemmemappenavnet, i tre versjoner (`9910011d`, `5b8ca3ab`, `3906311e`). Den ble fjernet i `c2d760a`, så `HEAD` er ren, men stien ligger i historikken. De andre stitreffene er testfixturer, GitHub-løperens hjemmemapper (`runneradmin`, `/home/runner`) og maskerte plassholdere. |
+| Commit-metadata (kan ikke rettes uten å omskrive historikken) | **61 commits** (18. september til 16. november 2026) har forfatterens fulle navn med en e-postadresse fra den lokale maskinen (brukernavn pluss vertsnavn). **7 commits** har institusjonelle e-postadresser for to personer: seks (`d14b6e0`, `3029c71`, `f93187b`, `6976dc3`, `e340433`, `42cfae9`) som trolig kommer fra kursmalen (ikke verifisert), og én egen commit (`87d9abc`) gjort via GitHubs nettgrensesnitt. Nyere commits bruker GitHubs noreply-adresse. |
+
+Skanningen skiller mellom mønstertreff og funn: «0 ekte funn» er min klassifisering (byggeagentens og min egen kontroll av filbanene), ikke et bevis for at ingen lang streng i et blob er en nøkkel. **Historikken er ikke omskrevet** (brukerens regel), og verdiene er ikke gjengitt her. Funnene er rapportert til brukeren.
+
+### Docker Desktop (DR-1; utsatt punkt i spinen)
+
+Vilkårene ble lest 4. desember 2026 på Dockers egen side «Docker Desktop license» (`docs.docker.com/subscription/desktop-license/`): gratis er små bedrifter (færre enn 250 ansatte og under 10 millioner dollar i årlig omsetning), personlig bruk, utdanning og ikke-kommersielle åpen kildekode-prosjekter. Prissiden `docker.com/pricing/` sier ikke noe om lisensen. Begge sidene mangler en oppdateringsdato, så «fortsatt gratis» gjelder datoen lesingen ble gjort. Prognose brukes i en utdanning og lokalt, så Docker Desktop er gratis for dette formålet.
+
+### FR-3 (DR-8, D-2)
+
+Byggeagenten kontrollerte hver av de sju testbare konsekvensene i PRD-ens FR-3, pluss innledningen (to bedrifter à 10 til 50 produkter), mot navngitte tester, og Claude kontrollerte at to av de nye testene finnes og består.
+
+| # | Konsekvens | Bevis | Verifisert |
+|---|---|---|---|
+| 1 | Felter per produkt | `test_the_seed_files_have_the_documented_schema` | ja |
+| 2 | Mest 104 uker; produkter med færre enn 3, 3 til 11 og 12 til 103 gyldige uker | `test_the_companies_have_the_documented_size_and_numbers`, `test_the_histories_cover_the_ranges_of_valid_weeks` | ja |
+| 3 | Et produkt for hvert av de åtte mønstrene | `test_every_pattern_has_a_product_that_shows_it`, `test_every_warning_is_triggered_by_at_least_one_test_product`, `test_every_confidence_label_including_high_is_given_to_a_test_product`, og ny `test_the_products_named_for_two_patterns_get_those_results_from_the_core` | ja |
+| 4 | Regeltestprodukter bygd fra §5.7-seriene | `test_the_rule_test_products_come_from_the_workbook`, `test_every_rule_test_product_has_its_series_stock_and_expected_results` og to tester i `test_reference_examples.py` | ja |
+| 5 | Identiske data ved hver kjøring | `test_two_runs_write_identical_files`, `test_the_committed_files_equal_a_fresh_run` | ja |
+| 6 | Skript og utdata på dokumenterte steder | `test_the_script_runs_as_the_readme_says`, og ny `test_the_script_and_its_output_are_in_the_places_that_the_readmes_document` | ja |
+| 7 | Kundenummer og passord i README | `test_the_files_hold_hashes_that_accept_the_readme_passwords`, `test_the_logins_are_the_seed_companies` | ja |
+| inn. | To bedrifter à 10 til 50 produkter | `test_the_companies_have_the_documented_size_and_numbers` (30 og 32 produkter) | ja |
+
+Forbehold: testen definerer «en lang rekke utsolgte uker på slutten» som de siste 9 ukene; PRD-en gir ikke et tall. **Beslutning:** FR-3 settes til «bygd» ved innlevering, med dette forbeholdet i raden.
+
+### Oppfølgingspunktene fra story 4.2 og 4.3 (AC-7)
+
+| Punkt | Resultat |
+|---|---|
+| Tab og Shift+Tab | Målt (se over). Shift+Tab etter en lagring er en **kjent begrensning** (brukerens beslutning 2. desember 2026): fokus går bakover gjennom listen. Står i statustabellen og README. Brukeren meldte synlig fokusring på skip-lenken, menyen, søkefeltet og produktkortene i Safari 18.6 ved 1366 × 768 (4. desember) |
+| Rullehint, rutenettets kontrast, nabotrekanter | Målt, **ikke endret**; begrensninger i README og statustabellen (UX-DR26, UX-DR27, NFR-7, NFR-11) |
+| «gyldige uker» og «gyldige salgsuker» | Brukerens beslutning (2A): ordlyden beholdes. Byggeagenten listet stedene: «gyldige salgsuker» i `src/explanation/trust.py` (linje 104, 108, 194), «gyldige uker» i `trust.py` (98, 101, 148, 200, 206, 210), `explanation.py` (143) og `week.py` (39, 43, 45); ingen mal har noen av dem. Begrensning i README og statustabellen (FR-19, FR-26, UX-DR31) |
+| Sidelengs bevegelse i Safari ved 320 px | Observert igjen; årsaken **ikke verifisert**; kontrollen på en annen nettside **ikke gjort** (se den manuelle runden). Utenfor kravet så lenge siden går tilbake av seg selv og Chrome måler 0 px overflyt |
+| VoiceOver | **Uverifisert**, ikke gjentatt (brukerens beslutning 4. desember). NFR-11 krever lesbar kontrast, tastatur med synlig fokus, synlige etiketter, norsk språk og tekstalternativ for diagrammet, ikke skjermleser; det som er prøvd i story 4.2 står i README og statustabellen |
+| FR-3 | «bygd» (se over) |
+| De 15 sesjonsloggene som nevner eksporten som kode | 14 logger fikk et datert tillegg «Tillegg fra story 4.4» med permalenke (`95abb70`); loggen for story 2.11 nevner to eksporter, så det er 14 logger for 15 eksporter. Ingen eksisterende linje er endret (56 linjer lagt til, 0 fjernet). Alle 15 permalenker finnes lokalt og oppløses på GitHub (`gh api`) |
+| Tidsavbrudd for databasetilkobling (NFR-10, AD-12) | Bygget og testet (se over). En spørring som stopper etter tilkoblingen er **ikke begrenset**: `statement_timeout` kan avbryte legitime spørringer og trenger en beslutning; begrensning i statustabellen |
+| Testhullene fra story 2.10 | Lukket (fire tester) |
+| Windows-minimumsversjoner | Brukerens beslutning: kravet beholdes; Windows-versjonene står som uverifisert |
+| Windows-meldingene og Docker Desktop ikke startet | **Ikke gjenskapt** (ingen Windows x64-PC; Docker Desktop ble ikke avsluttet for denne sjekken) |
+| `CompanySettings` skrevet på annen måte enn skjemaet (story 3.1, 8.1) | Story 8.1 er ikke bygd, så raden står som **kjent begrensning** i statustabellen (FR-20, AD-9, NFR-10) |
+| Refleksjonsrapporten (del 2) og den overordnede sensorveiledningen | **Ikke tilgjengelige og ikke lest.** Ingenting er bygd eller antatt |
+| Innleveringsfristen 8. desember kl. 23.59 | **Ikke kontrollert mot Canvas** (ingen tilgang); kommer fra brukerens melding og står slik i PRD-ens endringslogg, mens lærerens PRD-tilbakemelding sier 1. desember |
+| Valgfritt: semantisk kildesjekk av research-rapportene; lærebok om (R,S)-policyen | **Utgår** (ikke gjort, valgfritt, ingen oppfølgingsstory), som `issues.md` sa ved story 4.4 |
+
+### Skriptkontrollene på siste commit (DR-5, DR-7, SM-8)
+
+Kjørt 4. desember 2026 mot `main` = `87cea5f` med `gh pr list --state merged` og `git log`: 75 flettede pull requests, 28 story- og fix-PR-er; alle flettecommitene ligger på `main`; alle story-PR-ene har en BMAD Code Review-kommentar **bortsett fra #56** (opprydningen i story 2.11, ikke en story-PR i seg selv); kommentarene med eksportlenke finnes på alle bortsett fra #8 og #22 (lenker eksporten i beskrivelsen, som dokumentert), #56 og #76 (eksporten legges til i dokumentasjons-PR-en). **13 commits** siden 20. november nevner ingen story i emnet (11 med `git log --since`, pluss `a20d31f` som er fra tidligere samme dag og `1f63d93` der ordet «story» står uten å være en storyreferanse); de er de samme 13 som i `docs/sporbarhet.md`, ingen nye er kommet til, og alle commitene i story 4.4 nevner «Story 4.4».
+
+### Egne feil og avvik i story 4.4 (AG-6, DR-9)
+
+| Avvik | Oppdaget av | Retting |
+|---|---|---|
+| Steg 1 i `bmad-code-review` stopper for en bekreftelse av omfanget; Claude holdt ikke sjekkpunktet fordi oppdraget ba om selvstendig kjøring | Claude | Ført i Review Triage Log og PR-kommentaren |
+| Reviewagentene var av typen Explore (uten skriveverktøy), og at de ikke endret noe ble kontrollert med HEAD, `git status --porcelain`, hashen av `git diff HEAD` og stash-listen, ikke med en kontrollsum av hele treet (ignorerte filer er ikke dekket) | Claude | Ført i PR-en; svakere enn i story 4.3 |
+| Byggeagenten skrev en kommentar og en testdokstreng med påstander som ikke var målt (130 sekunder, at PostgreSQL avviser under oppstart, atferd ved en pauset database) | BMAD Code Review (Blind Hunter, Edge Case Hunter, Acceptance Auditor) | `4c47667`: kommentaren sier bare det som er målt, og en test viser at driveren gir opp |
+| Byggeagentens første `pytest`-kjøring ga ikke en lest exit-status (utdataene gikk gjennom en pipe) | Byggeagenten selv | Claude kjørte suiten på nytt med exit-status lest (1953 bestått, exit 0) |
+| NFR-8-målingen ga først HTTP 400 på alle sider, fordi testklienten brukte vertsnavnet `testserver`, som Prognose med rette avviser (først en feil filsti, så feil URL og felt) | Claude | Rettet til `127.0.0.1` og de riktige adressene før tallene ble brukt; ingen tall fra de første kjøringene er ført |
+| En kommando for å sammenligne to skanninger skrev «identiske» selv om begge JSON-ene ikke kunne leses (avbrutt pipe) | Claude | Påstanden ble trukket tilbake i samme melding og er ikke brukt; de to skanningene er sammenlignet på kategoriene og antallene, som stemmer |
+| Commitmeldingen til `82df046` kan leses som ni tester | BMAD Code Review (Edge Case Hunter) | Ikke omskrevet (historikk); riktig antall står her |
+| Tillegget i de 14 sesjonsloggene bruker overskriften «Tillegg fra story 4.4» uten «2026-12-04 —» foran, slik de fem fra story 4.3 har | Byggeagenten | Beholdt (instruksen ba om akkurat den overskriften); to formater i loggene |
+
+### Begrensninger og det som er uverifisert ved innlevering
+
+| Punkt | Status | Krav |
+|---|---|---|
+| Windows x64 med Docker Desktop, oppstart uten nett på Windows, Windows-meldingene i README | Ikke testet (D-3); CI kjører bare oppsettet uten Docker på Windows Server | SM-2, D-3 |
+| SM-2 med en person som følger bare README | Ikke gjort; bekreftet bare av en KI-agent | SM-2 |
+| Installasjon av uv og Docker Desktop, nedlasting av imaget | Ikke målt | SM-2 |
+| VoiceOver (metodestatus, hele feilmeldingen, varsellisten som liste, leserekkefølge, av-tilstand på bryteren, iPhone) | Uverifisert | NFR-11 |
+| Safari-versjonen på iPhone 13 | Ikke kontrollert | DR-9 |
+| Ekte iPad og ekte Android-telefon; Chrome, Edge og Firefox som ekte nettlesere | Ikke brukt | NFR-6 |
+| Sidelengs bevegelse i Safari ved 320 px | Årsaken ikke verifisert; kontrollen på en annen nettside ikke gjort | NFR-6 |
+| Shift+Tab etter en lagring | Kjent begrensning (beslutning) | SC 2.4.3, UX-DR7 |
+| Rutenettets kontrast (1,36:1), nabotrekantene (8 px), ingen rullehint | Kjent, ikke endret | SC 1.4.11, UX-DR26, UX-DR27 |
+| «gyldige uker» og «gyldige salgsuker» | Kjent, beholdt | FR-19, FR-26, UX-DR31 |
+| En spørring som stopper etter at tilkoblingen er opprettet | Ingen tidsgrense | NFR-10 |
+| En innstilling skrevet utenfor skjemaet og `load_seed` | Kan gi 500 | FR-20, AD-9 |
+| 50 produkter à 104 uker (NFR-8) og tid i nettleseren | Ikke målt | NFR-8 |
+| Frist 8. desember mot Canvas; overordnet veiledning og veiledningen for del 2 | Ikke kontrollert og ikke lest | – |
+| Historikken: 61 commits med navn og lokal e-postadresse, 7 med institusjonelle adresser, én sti i tre eldre versjoner | Rapportert, ikke rettet | NFR-4 |
+
+### Samlet krav- og avvikskontroll før dokumentasjons-PR (4. desember 2026)
+
+**Akseptkriteriene (story 4.4, `epics.md` og spesifikasjonen).**
+
+| Akseptkriterium | Status | Grunnlag |
+|---|---|---|
+| Siste commit: `pytest`, `ruff check` og `ruff format --check` lokalt og i CI (DR-2, DR-7) | **Oppfylt** | 1955 bestått i CI på PR #76 (`41fb16a`), på `main` (`87cea5f`) og i en ny klone, ingen hoppet over; ruff-kontrollene exit 0 |
+| Manuell sjekkliste for NFR-6, NFR-7, NFR-8, NFR-11 og SM-2 med oppstart uten nett, hvert resultat med dato, system, nettleser og utfall; NFR-6 på ekte iPhone 13 over lokalnettet og i responsiv visning ved 320 px og iPad- og Android-størrelsene, ført hver for seg (DR-9) | **Delvis oppfylt** | NFR-6: bestått på iPhone 13 og ved fire størrelser i Safari, men den midlertidige sidelengs bevegelsen ved 320 px er ikke forklart. NFR-7: bestått (Safari, 10012 og 10025). NFR-8: målt på serveren. NFR-11: tastatur, kontrast og tekstalternativ målt eller kontrollert; **VoiceOver uverifisert**. SM-2 uten nett: bestått på macOS. Ekte iPad og Android er ikke brukt |
+| Ny klone, bare README: innlogget innen 15 minutter, oppstart uten nett etter installasjon, oppsettstiden i README stemmer (SM-2, D-3) | **Delvis oppfylt** | macOS: 11 s og 10 s uten nett, begge med exit 0. **Windows ikke testet (D-3). SM-2 er bekreftet bare av en KI-agent; en person som følger bare README er ikke gjort; installasjonen av uv og Docker Desktop er ikke målt** |
+| Hele historikken skannet for hemmeligheter, personopplysninger og lokale stier; resultatet i QA-loggen (NFR-4) | **Oppfylt** | 455 commits, 1841 blober; ingen hemmeligheter eller forbudte filer; commit-metadata og én gammel sti rapportert, ikke rettet |
+| Docker Desktops vilkår sjekket på nytt | **Oppfylt** | Lest 4. desember 2026 på Dockers egen side; gratis for personlig bruk og utdanning |
+| Statustabell og README: status ved innlevering for hver FR, hver Should-FR som ikke er bygd med grunn begge steder, hver epic som ikke er bygd markert; KI-loggen har minst ett tilfelle per implementert epic (DR-1, DR-5, DR-8, D-2) | **Oppfylt** | 38 rader: 23 bygd, 1 delvis bygd (FR-2), 14 ikke bygd, hver avvikende med en grunn; epic 5 til 8 markert; KI-loggen har 65 tilfeller med minst fem per epic 1 til 4 (tilfelle 65 er nytt) |
+
+**Oppfølgingspunktene og de andre kravene fra oppdraget.** Hvert punkt fra story 4.2 og 4.3 er lukket eller ført som begrensning med kravreferanse (tabellen over). `issues.md`: 68 åpne punkter gjennomgått, 19 lukket med bevis, 49 åpne med datert merknad, eier og kravreferanse, og to nye punkter fra denne storyen; `deferred-work.md` er oppdatert. De to SM-10-vurderingene og resultatene er beholdt uendret, og ingen fullført manuell test er gjentatt.
+
+**BMAD og læreren.** Spesifikasjonen ble godkjent før bygging; bygget ble committet først (`82df046`, `95abb70`) og hver retting har egen commit (`29c517a`, `4c47667`, `2e43716`, tre ulike rotårsaker); reviewen er kjørt av fire skrivebeskyttede lag, og alle 16 funn har dom og begrunnelse. Permalenker med full commit-hash er brukt i PR-beskrivelsen og kommentaren. Push, PR og fletting ble godkjent hver for seg. **Avvik fra BMAD:** `bmad-build` ble ikke startet som skill (byggingen fulgte spesifikasjonen for hånd gjennom en underagent), og sjekkpunktet i steg 1 av `bmad-code-review` ble ikke holdt (se «Egne feil og avvik»).
+
+**Sensorveiledningen del 1.** Kriterium 1 (prosess og KI-styring): sporbarhetsindeksen har rad for hver story, KI-loggen 65 tilfeller, hver story-PR en BMAD-kommentar bortsett fra opprydningen #56. Kriterium 3: 1955 tester og dokumentert review. Kriterium 6: README er kjørt fra en ny klone på 11 s, men en person har ikke fulgt den, og Windows er ikke prøvd. Kriterium 7: rota har bare README, `CLAUDE.md` og konfigurasjonsfiler, ingen byggeartefakter eller `.env` er sporet, største sporede fil er 1,1 MB (en hjelpefil i `.claude/skills/impeccable`). Varseltegnene i veiledningen (én stor commit, README som ikke virker, committede nøkler, feilende tester) er ikke funnet. **Ikke lest:** den overordnede sensorveiledningen og veiledningen for del 2 (refleksjonsrapporten, 30 % av karakteren); ingenting er antatt.
+
+**Utsatt eller ikke gjort, med begrunnelse og oppfølging.**
+
+| Punkt | Begrunnelse | Oppfølging |
+|---|---|---|
+| Windows x64 med Docker Desktop, oppstart uten nett på Windows | Ingen Windows x64-PC (D-3); kravet er uendret etter brukerens beslutning | Statustabell, README og `issues.md` |
+| SM-2 med en person; total oppsettstid med installasjon | Ingen ren maskin og ingen testperson | Statustabell og README |
+| VoiceOver | Brukerens beslutning 4. desember: ikke gjentatt | Uverifisert i statustabell og README (NFR-11) |
+| Årsaken til den sidelengs bevegelsen i Safari | Kontrollen på en annen nettside er ikke gjort | `issues.md` (NFR-6) |
+| Rutenettets kontrast, nabotrekantene, rullehint, Shift+Tab, ordlyden | Krever designbeslutninger eller er brukerens valg | Statustabell, README og `issues.md` |
+| Spørringer uten tidsgrense etter tilkoblingen | `statement_timeout` kan avbryte legitime spørringer | `issues.md` (NFR-10) |
+| Frist mot Canvas; overordnet veiledning og veiledningen for del 2 | Ikke tilgjengelig for Claude | `issues.md`; brukeren må hente veiledningen |
+| Historikken: navn og lokal e-postadresse i 61 commits, institusjonelle adresser i 7 og en gammel sti | Historikk skrives ikke om (brukerens regel) | Rapportert; brukerens egen kontroll av GitHub-innstillingen (`issues.md`) |
+| Lenkene i PR #76, kommentaren og indeksen etter grensletting | Grenen slettes først etter godkjenning | Kontrolleres før og etter slettingen |
+
+### Sesjonseksport og personvernkontroll (DR-5, NFR-4)
+
+Brukeren kjørte `/export 4-4-2026-12-04.txt`; filen havnet i prosjektroten. Claude telte treffene før maskeringen uten å skrive ut verdiene: tre stier til den midlertidige mappen (to av dem brutt over to linjer), én sti til prosjektmappen med brukernavnet og én privat IPv4-adresse fra telefontesten; ingen e-postadresser utenom `git@github.com`, ingen UUID-er, ingen agent-ID-er og ingen Windows-stier. De ble maskert som `<midlertidig-mappe>`, `<prosjektmappe>` og `<privat-adresse>` (5 treff; de brutte stiene er slått sammen, så filen har 2 381 linjer). Resten av eksporten er uendret, så promptene er originale. Den maskerte filen er skannet på nytt etter kontonavnet, hjemmemapper, kontoens ID i stier, midlertidige stier, private IP-adresser, e-postadresser, UUID-fragmenter og utdatafiler (null treff), den umaskerte kopien i prosjektroten er slettet, og den maskerte ligger i `.logs/mounia-03/sessions/4-4-2026-12-04.txt`. Eksporten dekker økta fram til eksporten, ikke dokumentasjons-PR-en, flettingen og oppryddingen etterpå. Eksportene til story 1.1 til 4.3 er ikke endret.
