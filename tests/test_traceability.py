@@ -1063,3 +1063,62 @@ def test_a_placeholder_in_a_change_log_row_is_found(tmp_path):
         f"{file}:2 holds «not committed yet»",
         f"{file}:4 holds «not committed yet»",
     ]
+
+
+# --- the Krav column follows the story's Requirements line (DR-5, SM-8) -----------------------
+
+EPICS = REPO_ROOT / "_bmad-output/planning-artifacts/epics.md"
+FR_ID = re.compile(r"\bFR-\d+[a-z]?\b")
+
+
+def requirement_lines(epics_text):
+    """The `**Requirements:**` line of each `### Story E.S:` section, as {«E.S»: line}."""
+    lines = {}
+    for section in re.split(r"^### Story ", epics_text, flags=re.MULTILINE)[1:]:
+        number = re.match(r"(\d+\.\d+):", section)
+        found = re.search(r"\*\*Requirements:\*\* ([^\n]*)", section)
+        if number and found:
+            lines[number.group(1)] = found.group(1)
+    return lines
+
+
+def krav_problems(index_text, requirements):
+    """Every FR id of a story's Requirements line stands in the Krav cell of its row."""
+    problems = []
+    for line in index_text.splitlines():
+        match = re.match(r"\| (\d+\.\d+) \|", line)
+        if not match:
+            continue
+        story = match.group(1)
+        if story not in requirements:
+            problems.append(f"row {story} has no Requirements line in epics.md")
+            continue
+        krav = table_cells(line)[1]
+        for fr in dict.fromkeys(FR_ID.findall(requirements[story])):
+            if not re.search(rf"\b{re.escape(fr)}\b", krav):
+                problems.append(f"row {story} lacks {fr} of its Requirements line")
+    return problems
+
+
+def test_every_fr_of_a_stories_requirements_line_is_in_its_trace_row():
+    """DR-5, SM-8: the Krav cell of each row of `docs/sporbarhet.md` names every FR (FR-17b
+    too) that the `**Requirements:**` line of the story in `epics.md` names."""
+    requirements = requirement_lines(read(EPICS))
+    assert len(requirements) >= 25, "the Requirements lines of epics.md were not read"
+    problems = krav_problems(read(TRACE_INDEX), requirements)
+    assert not problems, f"{relative(TRACE_INDEX)}: " + "; ".join(problems)
+
+
+def test_a_trace_row_that_drops_an_fr_of_its_requirements_line_is_found():
+    """DR-5: the check names the row and the FR; FR-17b is not mistaken for FR-17."""
+    epics = (
+        "### Story 9.1: A\n\n**Priority:** Must. **Requirements:** FR-3, FR-17b; NFR-1.\n\n"
+        "### Story 9.2: B\n\n**Priority:** Must. **Requirements:** FR-4.\n"
+    )
+    requirements = requirement_lines(epics)
+    assert requirements == {"9.1": "FR-3, FR-17b; NFR-1.", "9.2": "FR-4."}
+    index = "| 9.1 | FR-3, FR-17; NFR-1 | x |\n| 9.2 | FR-4 | x |\n| 9.3 | FR-5 | x |\n"
+    assert krav_problems(index, requirements) == [
+        "row 9.1 lacks FR-17b of its Requirements line",
+        "row 9.3 has no Requirements line in epics.md",
+    ]
