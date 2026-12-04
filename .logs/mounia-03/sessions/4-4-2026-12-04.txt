@@ -1,0 +1,2382 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/G40-lyamouri
+
+
+❯ /clear                                                                        
+
+❯ Gjennomfør Story 4.4 fra oppdatert main med full BMAD-prosess fra start til   
+  avslutning. Følg lærerens demonstrerte arbeidsmetode og læringspunktene fra   
+  tidligere stories.-**Forberedelse og kravgrunnlag-**&#x56;erifiser ren og     
+  synkronisert main. Story 4.3 ble avsluttet på 4cbc618.-Les prosjektets        
+  styringsdokumenter, lærerfeedback, original sensorveiledning, Product Brief,  
+  PRD, arkitektur, DESIGN.md, EXPERIENCE.md, epics.md, epic-4-context.md dersom 
+  den finnes, sprintstatus, sporbarhet.md, issues.md, deferred-work.md og       
+  relevante logger.-Marker utilgjengelige eller uverifiserte kilder. Ikke påstå 
+  at dokumenter er lest dersom de ikke er tilgjengelige.-Opprett riktig         
+  story-gren og utarbeid komplett storyspesifikasjon med kravreferanser,        
+  akseptkriterier, avhengigheter og testplan. Be om godkjenning av              
+  spesifikasjonen før implementering.**2. Oppfølgingspunkter fra Story 4.2 og   
+  4.3-**&#x4B;ontroller Shift+Tab og tastaturnavigasjon.-Vurder manglende       
+  indikasjon på horisontal scrolling, kontrast i rutenettet og tilstøtende      
+  trekanter.-Kontroller konsistent terminologi for «gyldige uker» og «gyldige   
+  salgsuker».-Undersøk observert elastisk sideveis bevegelse i Safari ved 320   
+  px, uten å anta årsaken.-Vurder uverifisert tilgjengelighet, inkludert        
+  VoiceOver, mot faktiske krav.-Behold begge dokumenterte SM-10-vurderingene og 
+  deres opprinnelige resultater. Ikke endre eller gjenta gjennomførte tester    
+  uten faglig begrunnelse.-Avklar FR-3-status mot faktiske krav og              
+  implementasjon.-Vurder og håndter de 15 sesjonsloggene som omtaler eksporten  
+  uten klikkbar lenke. Bevar opprinnelig dokumentasjon.-Gjennomfør              
+  personvernskanning av hele Git-historikken. Rapporter eventuelle funn uten å  
+  eksponere sensitive verdier. Ikke omskriv historikken.-Behold dokumentasjonen 
+  av de 13 eldre committene uten story-referanse. Ikke omskriv                  
+  historikken.-Kontroller innleveringsfristen 8. desember kl. 23.59 mot         
+  autoritativ kilde dersom tilgjengelig.-Avklar tilgjengeligheten av overordnet 
+  sensorveiledning og veiledningen for del 2, refleksjonsrapporten. Marker      
+  manglende kilder åpent. Ikke konstruer krav.-Gjennomgå øvrige åpne punkter i  
+  issues.md og deferred-work.md. Håndter dem innenfor faktisk scope, eller      
+  begrunn eventuell utsettelse med kravreferanse og oppfølging.**3. BMAD Build  
+  og Code Review-**&#x47;jennomfør alle obligatoriske BMAD-steg med full        
+  sporbarhet.-Bruk byggeagent basert på godkjent storyspesifikasjon.-Gjennomfør 
+  nødvendige funksjons-, regresjons-, sikkerhets-, personvern- og               
+  tilgjengelighetstester.-Automatiser mest mulig og samle nødvendige manuelle   
+  tester i én omgang.-Følg lærerens commit-kriterium: Bygget committes før      
+  reviewrettinger. Hver retting får egen commit, med gruppering kun ved samme   
+  dokumenterte rotårsak.-Gjennomfør faktisk BMAD Code Review med                
+  skrivebeskyttede reviewagenter. Verifiser at reviewagentene ikke endrer       
+  filer.-Gjennomfør triage og dokumenter alle funn, beslutninger, begrunnelser  
+  og commit-hasher.-Samle nødvendige lokale commit-godkjenninger. Be separat om 
+  godkjenning til push, PR, fletting og grenopprydding.**4. Kvalitetssikring    
+  og læringspunkter-**&#x4B;ontroller faktiske testresultater og exit-status    
+  før enhver push. Stopp ved feilede tester og finn årsaken før du              
+  fortsetter.-Unngå utilsiktet kjøring av shell-kommandoer, inkludert           
+  ekspansjon i heredoc uten anførselstegn.-Bruk permanente lenker med full      
+  commit-hash fra starten i alle relevante PR-beskrivelser, kommentarer og      
+  sporbarhetslenker. Ikke bruk midlertidige story- eller dokumentasjonsgrener i 
+  slike lenker.-Kontroller at lenkene fungerer før og etter grensletting.-Ikke  
+  svekk sikkerheten, les utenfor prosjektmappen, konstruer testresultater       
+  eller omskriv historikken.-Identifiser og håndter avvik selvstendig.          
+  Dokumenter egne feil, årsaker og rettelser åpent.**5. Dokumentasjon og        
+  sporbarhet-**&#x4F;ppdater fortløpende arbeidslogg, KI-styringslogg, QA-logg, 
+  sesjonslogg, README, storyspesifikasjon, sprintstatus, issues.md,             
+  deferred-work.md, sporbarhetsindeks og øvrige relevante                       
+  dokumenter.-Dokumenter faktiske prompter, beslutninger, tester, reviewfunn,   
+  avvik, godkjenninger og resultater.-Skill tydelig mellom verifisert, delvis   
+  oppfylt, uverifisert og utsatt.-Før PR og fletting: Gjennomfør samlet krav-   
+  og avvikskontroll mot BMAD, lærerfeedback, sensorveiledning og godkjent       
+  spesifikasjon.**6. PR og fullstendig avslutning-**&#x4F;pprett PR med full    
+  BMAD Review-kommentar og fungerende permalenker.-Verifiser grønn CI før du    
+  ber om godkjenning til fletting.-Etter godkjent fletting: Verifiser grønn CI  
+  på main.-Gjennomfør maskert sesjonseksport med personvernkontroll. Be meg     
+  kjøre /export når riktig tidspunkt er nådd.-Fullfør                           
+  avslutningsdokumentasjonen samlet i egen dokumentasjonsgren og PR, inkludert  
+  rad 4.4 i sporbarhetsindeksen.-Verifiser grønn CI før og etter fletting av    
+  dokumentasjons-PR.-Sikre ren og synkronisert lokal main, bevar alle commits   
+  og gjennomfør trygg lokal og ekstern grenopprydding etter godkjenning. La     
+  gamle grener fra tidligere stories stå urørt.-Kontroller alle relevante       
+  permalenker etter grensletting.-Gi en samlet sluttrapport med faktiske        
+  testresultater, PR-numre, commit-hasher, CI-status, dokumentasjon, avvik og   
+  eventuelle gjenstående punkter.Arbeid selvstendig, effektivt og grundig.      
+  Identifiser og håndter nødvendige krav og avvik proaktivt. Samle spørsmål og  
+  godkjenninger. Unngå unødvendige kontroller, gjentakelser, dobbeltarbeid og   
+  tokenbruk.Ikke erklær Story 4.4 ferdig før alle obligatoriske krav er         
+  verifisert og eventuelle avvik er håndtert eller begrunnet. Ikke bruk /clear  
+  eller start neste story uten min godkjenning.                                 
+  ❯                                                                             
+
+⏺ Jeg starter med fase 1: verifisere main og kartlegge styringsdokumentene.
+
+  Searched for 2 patterns, read 3 files, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Jeg er i fase 1 med main ren og synkron på 4cbc618, og har lest Story 4.4 og
+  de åpne punktene. Jeg leser sporbarhet.md og Story 4.3 som mal, og skriver
+  deretter storyspesifikasjonen og ber om godkjenning før bygging. · summary
+
+  Read 1 file, listed 1 directory, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Jeg leste nettopp kravgrunnlaget og har hentet ut teksten i sensorveiledningen
+  (PDF-en kunne ikke leses direkte). Neste steg er å lese den, så skrive
+  storyspesifikasjonen.
+
+  Read 1 file, ran 4 shell commands (ctrl+o to expand)
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-4-4-check-the-final-commit-be
+       fore-submission.md)
+  ⎿  Wrote 100 lines to _bmad-output/implementation-artifacts/spec-4-4-chec
+     k-the-final-commit-before-submission.md
+       1 ---
+       2 title: 'Story 4.4: Check the final commit before submission'
+       3 type: 'chore'
+       4 created: '2026-12-04'
+       5 baseline_commit: '4cbc618ca94057c00a2164e91b8766b6da25f1ad'
+       6 status: 'draft'
+       7 route: 'dispatch'
+       8 review_loop_iteration: 0
+       9 context: ['{project-root}/_bmad-output/implementation-artifacts/
+         epic-4-context.md']
+     … +91 lines (ctrl+o to expand)
+
+⏺ Spesifikasjonen er ferdig og ligger som utkast uten kode eller commit, og jeg
+  venter på din godkjenning før jeg går videre. Fire valg avgjør hva
+  byggeagenten gjør, og de kommer under. · summary
+
+⏺ User declined to answer questions
+  ⎿  · Skal spesifikasjonen for Story 4.4 godkjennes, så jeg committer den 
+     lokalt og starter bygging med byggeagent? (Godkjent som den står 
+     (Recommended) / Godkjent med endringer / Ikke godkjent)
+     · «gyldige uker» (listekort og «Forklaring») og «gyldige salgsuker» 
+     (tillitspanelet) er uensartet. Skal ordlyden samkjøres? (Behold og før som 
+     begrensning (Recommended) / Samkjør til «gyldige salgsuker» / Samkjør til 
+     «gyldige uker»)
+     · De 15 sesjonslogger som nevner eksporten som kode i stedet for lenke 
+     (story 1.6 til 2.12 og 4.2): hva gjør jeg? (Legg til datert tillegg med 
+     lenke (Recommended) / Ikke rør loggene)
+     · To utsatte punkter er rutet til 4.4: tidsavbrudd for databasetilkobling 
+     og Windows-minimumsversjon. Hva velger du? (Bygg connect timeout med test 
+     (Recommended) / Windows minimum: Windows 11 23H2 på x64 / Behold 
+     Windows-kravet som i dag)
+
+⏺ Du ville avklare noe før du svarer. Hva er det du vil ha avklart, og gjelder
+  det alle fire spørsmålene eller bare noen av dem?
+
+✻ Churned for 2m 36s · done 11:48 AM
+
+❯ Vis en kort oppsummering av spesifikasjonen, akseptkriteriene testplanen og   
+  fire valgene før godkjenning                                                  
+
+⏺ Story 4.4: «Check the final commit before submission»
+
+  Dette er et sammendrag av spesifikasjonen. Ingenting er committet, og ingen
+  kode er skrevet. Filen ligger ucommittet på grenen
+  story/4-4-check-the-final-commit-before-submission.
+
+  Hva storyen gjør
+
+  Sensoren sjekker ut siste commit før fristen, følger bare README, kjører
+  testene og leser historikken. Story 4.4 beviser at siste commit tåler dette.
+  Den setter også status ved innlevering. 26 åpne punkter er rutet hit.
+
+  Akseptkriterier
+
+  ┌─────┬────────────────────────────────────────────────────────────────────┐
+  │ AC  │                              Innhold                               │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ 1   │ pytest, ruff check og ruff format --check gir exit 0 lokalt, og CI │
+  │     │  er grønn på PR og main.                                           │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │     │ Manuell sjekkliste for NFR-6, 7, 8, 11 og SM-2 med offline-start.  │
+  │ 2   │ Hvert resultat får dato, system, nettleser, versjon og utfall.     │
+  │     │ Ekte enhet og responsiv visning føres hver for seg.                │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │     │ Ny klone av siste commit, bare README. Innlogget testbedrift innen │
+  │ 3   │  15 minutter, og oppstart uten nett. Er det ingen annen person som │
+  │     │  følger README, står det i statustabellen at SM-2 bare er          │
+  │     │ bekreftet av KI.                                                   │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ 4   │ Personvernskanning av hele historikken. Funn rapporteres som       │
+  │     │ antall og kategori, uten verdier. Historikken skrives ikke om.     │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ 5   │ Dockers vilkår leses fra Dockers egne sider, og dato og kilde      │
+  │     │ føres i QA-loggen.                                                 │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │     │ Hver FR får status ved innlevering, og hver avvikende rad får en   │
+  │ 6   │ grunn. FR-3 avgjøres mot sine syv testbare konsekvenser. KI-loggen │
+  │     │  skal ha minst ett tilfelle per bygd epic.                         │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ 7   │ Oppfølgingspunktene fra Story 4.2 og 4.3 lukkes, føres som         │
+  │     │ begrensning med kravreferanse, eller utsettes med neste steg.      │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ 8   │ Sporbarhetskontrollene kjøres på nytt, rad 4.4 legges i            │
+  │     │ sporbarhet.md, og permalenkene sjekkes før og etter grensletting.  │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ 9   │ Alle logger og dokumenter oppdateres underveis.                    │
+  └─────┴────────────────────────────────────────────────────────────────────┘
+
+  AC-7 omfatter dette:
+  - Tab og Shift+Tab. Shift+Tab etter lagring beholdes som kjent begrensning
+    (din beslutning 2. desember).
+  - Rullehint på diagrammet, kontrast i rutenettet og nabotrekanter. Målt med
+    beregnede verdier, ingen redesign uten din godkjenning.
+  - «gyldige uker» mot «gyldige salgsuker», se valg 2.
+  - Den sideveis bevegelsen ved 320 px i Safari. Én kontrolltest, årsaken antas
+    ikke.
+  - VoiceOver-punktene som aldri ble meldt. Det som ikke meldes, forblir
+    «uverifisert».
+  - FR-3, de 15 sesjonsloggene, fristen og de manglende veiledningene.
+  - Tidsavbrudd for databasetilkobling og de tre testhullene fra Story 2.10.
+
+  Testplan
+
+  ┌──────────────────────┬──────────────────────────────┬──────────────────┐
+  │        Område        │            Metode            │       Hvem       │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │                      │ Lokal kjøring og CI,         │ Byggeagent og    │
+  │ pytest, ruff, CI     │ exit-status leses før hver   │ meg              │
+  │                      │ push                         │                  │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │ Nye tester (timeout, │ pytest, navngitt med FR-n    │ Byggeagent       │
+  │  testhull, ev. FR-3) │ eller NFR-n                  │                  │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │ Personvern           │ Test i test_traceability.py  │ Meg              │
+  │                      │ og et skript utenfor repoet  │                  │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │                      │                              │ Meg på macOS, én │
+  │ Ny klone, kun        │ Ny mappe, README-kommandoer, │  person på       │
+  │ README, offline      │  nettverk av, tid målt       │ Windows hvis     │
+  │                      │                              │ mulig            │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │ Tab-rekkefølge,      │ Headless Chrome og beregnede │                  │
+  │ kontrast, trekanter, │  WCAG-forhold                │ Byggeagent       │
+  │  overflyt ved 320 px │                              │                  │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │ Safari, iPhone 13,   │                              │                  │
+  │ størrelser,          │ Én manuell runde. Du melder  │ Du               │
+  │ VoiceOver, 320 px,   │ hvert resultat i chat.       │                  │
+  │ Windows              │                              │                  │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │ Dockers vilkår       │ Dockers egne sider           │ Meg              │
+  ├──────────────────────┼──────────────────────────────┼──────────────────┤
+  │                      │ Skrivebeskyttede agenter.    │                  │
+  │ Code review          │ git status og git diff før   │ Reviewagenter og │
+  │                      │ og etter beviser at ingen    │  meg             │
+  │                      │ fil er endret.               │                  │
+  └──────────────────────┴──────────────────────────────┴──────────────────┘
+
+  Rekkefølge:
+  1. Spesifikasjonen godkjennes.
+  2. Byggeagent bygger, og byggecommit kommer først.
+  3. Review, triage og én commit per retting.
+  4. Lokale commit-godkjenninger samles. Push og PR godkjennes hver for seg.
+  5. Grønn CI, så godkjenning av fletting.
+  6. Manuell runde og ny-klone-kjøring på flettet kode.
+  7. Dokumentasjonsgren og PR med resultatene.
+  8. Opprydding etter godkjenning.
+  9. Permalenker sjekkes på nytt.
+
+  De fire valgene
+
+  1. Godkjenning. Skal jeg committe spesifikasjonen lokalt og starte
+  byggeagenten? Svar «godkjent», «godkjent med endringer» (skriv dem i chat)
+  eller «ikke godkjent».
+
+  2. Terminologi. Listekort og «Forklaring» sier «gyldige uker», mens
+  tillitspanelet sier «gyldige salgsuker».
+  - (A) Behold og før som begrensning (min anbefaling). Ingen tekstendring, og
+    SM-10-testene står som de er. Det føres i statustabellen med FR-19, FR-26 og
+    UX-DR31.
+  - (B) Samkjør til «gyldige salgsuker». Jeg endrer listekort og «Forklaring»
+    med tester. SM-10-resultatene står urørt, men testteksten stemmer ikke
+    lenger med appen.
+  - (C) Samkjør til «gyldige uker». Jeg endrer tillitspanelet, som er teksten
+    SM-10 testet. Det gir størst avstand til de dokumenterte testene.
+
+  3. De 15 sesjonsloggene som nevner eksporten som kode.
+  - (A) Legg til et datert tillegg (min anbefaling). Én linje nederst i hver,
+    «Tillegg fra story 4.4», med permalenke. Originalteksten endres ikke. Story
+    4.3 gjorde det samme for fem logger.
+  - (B) Ikke rør loggene. Indeksen i sporbarhet.md lenker allerede alle
+    eksportene, og avviket står som kjent.
+
+  4. To utsatte punkter (flervalg).
+  - Timeout: Jeg bygger en tilkoblingstimeout i env.database_config med test
+    (NFR-10, AD-12). Er det ikke trygt, føres det som begrensning. Min
+    anbefaling er å bygge den.
+  - Windows-minimum: Du godkjenner «Windows 11 23H2 på x64». README, spinens
+    endringslogg og statustabellen oppdateres. Ellers beholdes kravet, og
+    versjonene føres som uverifisert.
+
+  Svar kort, for eksempel «godkjent, 2A, 3A, bygg timeout, behold
+  Windows-kravet», så starter jeg byggingen.
+
+✻ Brewed for 18s · done 11:49 AM
+
+❯ Godkjent med følgende beslutninger: 2A, 3A, bygg timeout dersom det er trygt, 
+  og behold eksisterende Windows-krav.Gjennomfør nødvendig manuell testing før  
+  fletting av story-PR. Endelig ny-klone-kontroll gjennomføres på flettet       
+  kode.Personvernskanningen skal omfatte hele prosjektets Git-historikk, men    
+  ikke private filer utenfor prosjektet.Oppdater spesifikasjonen med disse      
+  beslutningene og start byggeagenten uten ny godkjenningsrunde. Følg alle      
+  kravene i den opprinnelige prompten.                                          
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent(Build Story 4.4 automated checks)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Fetch(https://www.docker.com/pricing/)
+  ⎿  Received 223.9KB (200 OK)
+
+⏺ Fetch(https://docs.docker.com/subscription/desktop-license/)
+  ⎿  Received 1.7KB (200 OK)
+
+⏺ Bakgrunnsagenten bygger fortsatt, og jeg har sjekket at Docker Desktop er
+  gratis for personlig bruk og utdanning på Dockers egne sider (lest 4. desember
+  2026, uten oppdateringsdato). Jeg venter nå på rapporten og rører ikke filene
+  agenten jobber i. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Arbeidstreet er foreløpig rent, så agenten har ikke skrevet noe til repoet
+  ennå. Jeg venter på varselet om at den er ferdig.
+
+✻ Crunched for 1m 5s · done 11:55 AM
+
+› Message from general-purpose
+  The build finished and nothing is committed, added or pushed. Everything is in
+  the working tree on story/4-4-check-the-final-commit-before-submission. The
+  full report is at <midlertidig-mappe>/build-report-4-4.md. The
+  measurement scripts and raw outputs are in the same folder: measure.mjs,
+  measure2.mjs, measure-output.json, history_scan.py, history-scan.json and
+  terminology.txt.
+
+  ## 1. Runs
+  - **Baseline:** pytest gave 1946 passed and 1 skipped. The skip is
+  tests/test_compose.py, because the docker CLI is not on PATH (Docker Desktop
+  itself runs and the DB answers). With docker on PATH that is the spec's 1947.
+  The exit status of the first pytest run was not captured, because I piped the
+  output. The summary showed no failure. ruff check gave exit 0, and ruff format
+  --check gave exit 0 (105 files).
+  - **Final:** pytest gave 1953 passed and 1 skipped, exit 0. ruff check gave
+  exit 0, and ruff format --check gave exit 0 (105 files).
+  tests/test_traceability.py passes.
+
+  ## 2. Files changed
+  - `src/prognose/env.py` has a new `DATABASE_CONNECT_TIMEOUT = 10`.
+  `database_config` now returns `"OPTIONS": {"connect_timeout": 10}` (NFR-10,
+  AD-12).
+  - `tests/test_settings.py`: the two expected DATABASES dicts now include
+  OPTIONS, and there is a new test.
+  - `tests/test_app_shell.py`, `tests/test_chart.py`, `tests/test_seed_data.py`
+  and `tests/test_trust_seed.py` each have new tests. `test_trust_seed.py` now
+  imports `pattern_table` from `test_seed_data`.
+  - 14 files in `.logs/mounia-03/` (stories 1.6, 1.7, 1.8, 2.1 to 2.7, 2.9,
+  2.11, 2.12 and 4.2) each got one appended block. `git diff --stat` shows 56
+  insertions and 0 deletions.
+
+  ## 3. Tests added (7)
+  1. `test_settings.py::test_database_connection_has_a_connect_timeout` (NFR-10,
+  AD-12).
+  2. `test_app_shell.py::test_a_static_file_that_is_not_found_has_its_plain_url_
+  without_a_version`.
+  3. `test_chart.py::test_the_units_stand_above_right_when_the_three_places_befo
+  re_it_are_blocked`.
+  4. `test_chart.py::test_the_units_fall_back_to_above_when_no_place_is_free`.
+  5. `test_chart.py::test_the_marker_drawings_of_the_template_match_marker_rise_
+  and_the_collision_boxes`. Changing MARKER_RISE from 12 to 13 makes it fail; I
+  restored the value afterwards.
+  6. `test_trust_seed.py::test_the_products_named_for_two_patterns_get_those_res
+  ults_from_the_core` (FR-3, SM-7).
+  7. `test_seed_data.py::test_the_script_and_its_output_are_in_the_places_that_t
+  he_readmes_document` (FR-3, DR-2).
+
+  The connect timeout also worked against a real hang. I pointed a Django
+  connection at a socket that accepts and never answers, and it raised
+  OperationalError after 10.0 s. None of the Story 2.10 gaps needed production
+  code changes.
+
+  ## 4. FR-3
+  The PRD has six bullets under «Consequences (testable)». I split bullet 5
+  (identical data, documented places) to get seven, and also checked the lead
+  sentence. All verified, by existing tests except where noted:
+
+  | # | Consequence | Evidence | Verified |
+  |---|---|---|---|
+  | 1 | Fields per product | `test_the_seed_files_have_the_documented_schema` |
+  yes |
+  | 2 | Mostly 104 weeks; products with <3, 3 to 11 and 12 to 103 valid weeks |
+  `test_the_companies_have_the_documented_size_and_numbers`,
+  `test_the_histories_cover_the_ranges_of_valid_weeks` | yes |
+  | 3 | A product for each of the 8 patterns |
+  `test_every_pattern_has_a_product_that_shows_it`,
+  `test_every_warning_is_triggered_by_at_least_one_test_product`,
+  `test_every_confidence_label_including_high_is_given_to_a_test_product`, plus
+  new test 6 | yes |
+  | 4 | Rule test products built from the §5.7 series |
+  `test_the_rule_test_products_come_from_the_workbook`,
+  `test_every_rule_test_product_has_its_series_stock_and_expected_results`, and
+  two tests in `test_reference_examples.py` | yes |
+  | 5 | Identical data on every run | `test_two_runs_write_identical_files`,
+  `test_the_committed_files_equal_a_fresh_run` | yes |
+  | 6 | Script and output in documented places |
+  `test_the_script_runs_as_the_readme_says`, plus new test 7 | yes |
+  | 7 | Customer number and password in the README |
+  `test_the_files_hold_hashes_that_accept_the_readme_passwords`,
+  `test_the_logins_are_the_seed_companies` | yes |
+  | lead | Two companies, 10 to 50 products each |
+  `test_the_companies_have_the_documented_size_and_numbers` | yes |
+
+  One caveat on row 3: the test defines «long run of stockouts at the end» as
+  the last 9 weeks, and the PRD gives no number. The status table row still says
+  «delvis bygd»; I did not edit it.
+
+  ## 5. Measurements
+  I used headless Chrome 120 on desktop emulation, not Safari. The newer
+  headless mode crashed in this sandbox, so I used `--headless --no-sandbox`.
+  All runs used a temporary database `prognose_measure`, which I dropped
+  afterwards. The dev database was not touched.
+
+  **5a Keyboard order (1366 px, Testbedrift A):**
+  - **Product list:** 39 Tab stops, then focus leaves the document. The order is
+  skip link, Produktoversikt, Logg ut, Endre innstillinger, search, 5 cards, 25
+  rows, main, two links in the Denne uken panel, then BODY. Shift+Tab from the
+  top goes to the start link, then main, then the rows from the bottom up.
+  - **After a settings save:** focus lands on `div.confirmation`. Tab continues
+  in the main area. Shift+Tab goes to main and then back through the product
+  rows from the bottom, so the known limitation is confirmed.
+  - **Unusual-weeks switch (product 10012):**
+    - It takes 40 Tab presses to reach it.
+    - With scripts on, the Lagre button is `display:none`.
+    - Space toggles it and reloads the page, with focus on the confirmation.
+    - Shift+Tab from the confirmation behaves as after a save.
+
+  **5b Overflow at 320 and 390 px:** 0 px on every page at both widths. That is
+  32 pages for Testbedrift A, 34 for B and the login page. Safari was not
+  covered.
+
+  **5c Contrast (WCAG ratios from the real CSS tokens):**
+  - Grid line: 1.36:1 on white and 1.25:1 on the forecast tint. This is below
+  the 3:1 of 1.4.11.
+  - Baseline and axis: 3.75:1.
+  - Recent-period line: 3.75:1 on white and 3.43:1 on the tint.
+  - Ink line, dots and diamond: 16.14.
+  - Amber triangle: 7.41 on white and 6.77 on the tint.
+  - Red square: 6.57.
+  - Forecast line: 5.68 on white and 5.19 on the tint.
+  - Forecast edge on the band: 4.46.
+  - Text (1.4.3):
+    - Labels: 6.97.
+    - Week labels: 5.68.
+    - Units: 16.14.
+    - Captions: 14.75 on the tint and 12.68 on the band.
+
+  **5d Adjacent unusual triangles at the narrowest spacing (12 px):**
+  - No seed product has two adjacent unusual weeks, so I added a synthetic
+  product to the temporary database.
+  - The bounding boxes overlap by 8 px.
+  - At equal height the shapes overlap 8 × 6.8 px, which is 27.2 px² or 16 % of
+  one triangle.
+  - For the measured pair (40 and 45 units) the shapes do not overlap, with a
+  gap of about 0.65 px, but the 2 px stroke of the hollow triangle reaches into
+  it.
+
+  **5e Scroll hint:**
+  - The chart frame gives none: no shadow, mask, gradient, border or text.
+  - It scrolls at every width tested. The content is 1506 px, against a frame of
+  884, 746, 316 and 246 px at 1366, 820, 390 and 320 px.
+  - It opens scrolled to the right edge, hiding 41 %, 50 %, 79 % and 84 % of the
+  chart on the left.
+  - Headless macOS shows only overlay scrollbars.
+
+  ## 6. Terminology audit
+  I changed nothing. No template holds either phrase, because the user-visible
+  texts come from `src/explanation`. The full list of file:line is in
+  `terminology.txt`.
+  - «gyldige salgsuker» appears in `src/explanation/trust.py` at lines 104, 108
+  and 194, in `README.md` at 321, in `docs/statustabell.md` at 17 and 21, and in
+  10 more places across `docs/arbeidslogg.md`, `docs/ki-styringslogg.md` and
+  `docs/qa-logg.md`.
+  - «gyldige uker» appears in `src/explanation/trust.py` at 98, 101, 148, 200,
+  206 and 210, in `src/explanation/explanation.py` at 143, in
+  `src/explanation/week.py` at 39, 43 and 45, in `README.md` at 223, 224, 316
+  and 321, in `data/README.md` at 79, 100, 101, 102, 110 and 154, in
+  `docs/statustabell.md` at 17 and 21, and in many more places in the three
+  logs.
+  - The user-visible split: the trust panel and its reason use «gyldige
+  salgsuker». The list card and «Forklaring» use «gyldige uker».
+
+  ## 7. History scan
+  - **Scope:** 447 commits, 1814 blobs, and the refs present locally (3 local
+  branches, 6 remote-tracking, 1 tag). I did not fetch, so branches that exist
+  only on the server are not covered. Image pixels and compressed PDF streams
+  were not scanned.
+  - **Forbidden files:** 0 ever committed. Only `.env.example` exists (first
+  commit 571d4dc).
+  - **Secrets:**
+    - 0 tokens, 0 real passwords, 0 high-entropy secrets.
+    - The 9 private-key hits are the «BEGIN PRIVATE KEY» header in the
+  privacy-test fixture in `tests/test_traceability.py`.
+    - The 5 password hashes are the documented test hashes in `data/seed/*.json`
+  and `tests/seed_files.py`.
+    - The long hex strings are checksums and commit or action ids. I did not
+  check each one.
+  - **E-mail and phone numbers in files:** 0 real. The hits are
+  `git@github.com`, a DATABASE_URL user, version strings, decorators and SVG
+  path data.
+  - **Person name in files:** the group member name is in `README.md` under
+  «Medlemmer», and quoted in session log 1-2. I classed this as intentional.
+  - **Commit metadata (true findings, which cannot be fixed without rewriting
+  history):**
+    - 61 commits carry the full name with a local-machine e-mail address (user
+  name plus host), from e75456f (2026-09-18) to 8031cee (2026-11-16).
+    - 7 commits carry institutional addresses of two people: 6 commits at
+  d14b6e0, 3029c71, f93187b, 6976dc3, e340433 and 42cfae9, which I believe come
+  from the course template (not verified), and 1 own commit at 87d9abc made
+  through GitHub's web UI.
+  - **Local paths:** one true finding. `_bmad-output/implementation-artifacts/sp
+  ec-4-1-set-up-and-try-prognose-from-the-readme.md` held a local scratchpad
+  path with the home-folder user name, in three versions (9910011d, 5b8ca3ab,
+  3906311e). It was removed by c2d760a, so HEAD is clean, but the path remains
+  in history. It is the only file in the history with that user name. The other
+  path hits are test fixtures, GitHub runner homes (`runneradmin`,
+  `/home/runner`) and masked placeholders.
+
+  ## 8. Session log addenda
+  Each block is headed «## Tillegg fra story 4.4 (4. desember 2026)» and holds
+  one bullet with a permalink to the export at
+  4cbc618ca94057c00a2164e91b8766b6da25f1ad. All 15 export files exist locally.
+  All 15 permalinks also resolve on GitHub at that commit (checked with `gh
+  api`).
+
+  ## 9. Deviations and uncertainties
+  - **14 logs, 15 exports:** there are 14 log files and 15 exports, not 15 logs.
+  The story 2.11 log names two exports (2-11-2026-11-28 and 2-11-2026-11-29),
+  so its block has two links.
+  - **Heading and links:** the heading follows your instruction. The five
+  existing 4.3 addenda use «## 2026-12-04 — Tillegg fra story 4.3» and relative
+  links, so the two styles differ.
+  - **Chrome:** it needed old headless mode and `--no-sandbox`. Safari was not
+  measured.
+  - **Not done:** the status table and QA log are not edited (the lead's job).
+  The sesjonslogg skill was not used.
+
+⏺ Byggeagenten er ferdig. Jeg verifiserer arbeidet selv før jeg committer, og
+  først ser jeg på endringene og kjører testene med exit-status.
+
+  Ran 2 shell commands (ctrl+o to expand)
+⏺ Agent "Build Story 4.4 automated checks" finished · 21m 5s
+
+⏺ Testene er grønne med 1953 bestått og 1 hoppet over, og begge ruff-kontrollene
+  gikk også fint. Jeg committer byggeresultatet i to commits før reviewen. 
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Neste steg er BMAD Code Review med skrivebeskyttede agenter. Jeg leser
+  skillens arbeidsflyt først.
+
+⏺ Skill(bmad-code-review)
+  ⎿  Successfully loaded skill
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Steg 1 er bare en bekreftelse av omfanget, og siden du ba meg gjøre reviewen
+  selv, fortsetter jeg med diff, claims-fil og steg 2. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ 4 background agents launched (↓ to manage)
+   ├ Blind Hunter review
+   ├ Edge Case Hunter review
+   ├ Verification Gap review
+   └ Acceptance Auditor review
+
+⏺ De fire reviewagentene kjører (Blind Hunter, Edge Case Hunter, Verification
+  Gap og Acceptance Auditor), alle skrivebeskyttet. Jeg venter på varslene. Når
+  de er ferdige, sammenligner jeg arbeidstreet med øyeblikksbildet jeg tok før
+  start, for å verifisere at ingen fil er endret.
+
+✻ Churned for 2m 24s · done 12:18 PM
+
+› Message from Explore
+  No verification gaps found.
+
+⏺ Verification Gap-agenten fant ingenting. De tre andre kjører fortsatt, så jeg
+  venter på dem.
+
+✻ Churned for 1s · done 12:18 PM
+
+⏺ Agent "Verification Gap review" finished · 45s
+
+› Message from Explore
+  ## Acceptance audit: Story 4.4 BUILD stage, diff `review-4-4.diff`
+
+  I found no violation of a Boundary or Never rule, and no AC that this stage
+  was meant to meet and doesn't. I did not run pytest or ruff, because the
+  instructions forbid it. Claims below about test behaviour come from reading
+  the code, not from running it.
+
+  **What I checked and found in order**
+  - **Connect timeout.** `DATABASE_CONNECT_TIMEOUT = 10` is added in
+  `src/prognose/env.py` and put in `OPTIONS` by `env.database_config`.
+  `settings.py` is the only caller. This meets the spec decision (built in
+  `env.database_config` with a test, NFR-10, AD-12). Both settings tests that
+  compare the full DATABASES dict were updated.
+  - **The three Story 2.10 gaps (AC-7).**
+    - The `asset` fallback test is in `tests/test_app_shell.py`.
+    - The ABOVE_RIGHT and ABOVE tests are in `tests/test_chart.py`. The
+  `LABEL_PLACES[:-1]` slice matches the real tuple `(RIGHT, LEFT, ABOVE_LEFT,
+  ABOVE_RIGHT, ABOVE)`.
+    - The marker-path test matches the template literals: triangle `M0 -12 10
+  5H-10z`, square `x=-6 width=12`, diamond `M0 -7 7 0 0 7-7 0z`, dot `r="4.5"`.
+  These agree with `marker_box`, `MARKER_RISE` and `DOT_RADIUS` in
+  `src/web/chart.py`.
+  - **FR-3 tests.**
+    - `pattern_table` exists, and `data/README.md` has the rows "Historikk for
+  «høy»" and "Lager som dekker neste uke".
+    - The README paths the seed test asserts do exist.
+  - **Session-log addenda.**
+    - All 14 files get a purely additive hunk, with "56 insertions, 0 deletions"
+  in the commit stat. The original text is unchanged (AG-6).
+    - The permalinks use the full 40-character hash of `4cbc618`.
+    - I confirmed with `git cat-file -e` that all 15 export files exist at that
+  commit.
+    - At the baseline, each of the 14 logs does mention its export file as code
+  (not as a link), so the addendum wording "nevnte … som kode" is accurate.
+    - Logs 2.8, 2.10, 3.2, 3.3 and 4.1 already link their export, and logs 1.1
+  to 1.5 and 3.1 already link theirs, so they correctly get no addendum.
+  - **Privacy, language and commits.**
+    - No local path, secret or personal data appears in the diff.
+    - Code and the spec are in English, and the addenda are in Norwegian.
+    - The commits come in the order spec, build, logs, and each has the
+  Co-Authored-By line.
+
+  **Findings (all minor)**
+  - **Count mismatch: "15 session logs" vs 14 files touched (AC-7, session-log
+  bullet).**
+    - Evidence: the diff changes 14 log files. Log 965 (story 2.11) holds two
+  export links, so there are 15 export files.
+    - I think the spec's "15" counts exports, not logs, and nothing is missing.
+  The commit message says 14. Say so in the QA log or work log, so a reader
+  doesn't take it for a skipped log.
+  - **The connect-timeout test is structural only (AC-7, "built with a test").**
+    - Evidence: `test_database_connection_has_a_connect_timeout` asserts that
+  `config["OPTIONS"] == {"connect_timeout": 10}` and that the constant is
+  between 1 and 30.
+    - The docstring says a hung database "ends in the error page and not in a
+  wait of two minutes", and the `env.py` comment says psycopg waits "up to 130
+  seconds". The diff has nothing that shows either claim. The same goes for "a
+  slow start is retried by the next request".
+    - It doesn't break the AC as worded. The QA log should record it as a
+  configuration test, not as a test of behaviour with the container paused.
+  - **Cosmetic: double blank line in log 965.**
+    - Evidence: the hunk keeps the existing trailing blank line (context line
+  33) and adds another blank line before "## Tillegg fra story 4.4".
+    - This only changes whitespace, but the addendum is not tight against the
+  old end of the file, as it is in the other logs.
+  - **FR-3 coverage is partial, as intended.**
+    - Evidence: only two FR-3 tests were added (the pattern results from the
+  core, and the script and output locations). Nothing in the diff ties them to
+  the seven consequences.
+    - This is not a defect at this stage. The seven-consequence mapping in AC-6
+  must be done in the status table stage, and the tests must be named there. The
+  remaining gaps must be listed as "delvis bygd" with the missing consequence
+  named.
+  - **Watch item: cross-test import.**
+    - Evidence: `tests/test_trust_seed.py` now has `from test_seed_data import
+  pattern_table`.
+    - This relies on pytest's rootdir/sys.path handling, as the existing `import
+  answer_key` and `import generate_seed` lines already do. It isn't an AC
+  issue. CI (Linux and Windows) is the check for it, so confirm `ruff check` and
+  import order pass there.
+
+⏺ Acceptance Auditor er ferdig: ingen brudd på Boundary- eller Never-reglene og
+  ingen AC som dette steget skulle oppfylt, bare mindre punkter. Edge Case
+  Hunter og Blind Hunter kjører fortsatt, så jeg venter på dem før triage.
+
+✻ Sautéed for 2s · done 12:19 PM
+
+⏺ Agent "Acceptance Auditor review" finished · 1m 8s
+
+⏺ Agent "Blind Hunter review" finished · 1m 10s
+
+› Message from Explore
+  N = min(floor(sqrt(43.8) + 1), 10) = 7, because the diff is 44,872 bytes,
+  which is about 43.8 kB, and sqrt(43.8) is about 6.6. I read the diff and
+  spot-checked it against the repo without changing anything.
+
+  - **The spec counts 15 session logs, but the diff changes 14.** AC-7 and the
+  decision "15 session logs" in `_bmad-output/implementation-artifacts/spec-4-4-
+  check-the-final-commit-before-submission.md` say 15 logs get an addendum. The
+  diff touches 14 log files (958, 964, 965, 967, 969 to 978). The 15 is really
+  15 export files, because story 2.11 has two. The spec should say "15 exports
+  in 14 logs". A reader checking "15 logs" against the diff will think one is
+  missing. Logs 966 and 968 already link their exports, which the spec doesn't
+  mention.
+
+  - **The new links break the pattern of the logs that already link.** Logs 966
+  (story 2.10) and 968 (story 2.8) use relative links, for example
+  `(sessions/2-8-2026-11-27.txt)`. The 14 new addenda use absolute GitHub
+  permalinks. The wording also differs: "Loggen lenket ikke … fordi
+  sporbarhetskontrollen krever" against "Loggen nevnte … som kode … permalenke".
+  The spec doesn't say whether `tests/test_traceability.py` accepts both forms.
+  It doesn't say whether the check follows the link or only matches the file
+  name, either. No test change in the diff shows the 14 absolute links pass.
+
+  - **The permalinks make the logs depend on an external host and a fixed
+  commit.** All 15 URLs hard-code `IBE160-2026/G40-lyamouri` and `4cbc618…`. If
+  the repository is renamed, moved or forked for grading, they break. Offline,
+  which is a core requirement (SM-2), they don't work at all. The spec's own
+  AC-8 only says "Permalinks work before and after branch deletion". It doesn't
+  require a check that each URL resolves. I confirmed locally that the 15 files
+  exist at that commit, but nothing in the diff automates that check.
+
+  - **The addenda leave a double blank line, and the text is copy-pasted.** Each
+  hunk adds a blank line before `## Tillegg fra story 4.4`. In 958 and 965 the
+  file already ended with a blank line, so two blank lines in a row result
+  (markdownlint MD012). The addendum text is also pasted 14 times, with "Loggen
+  nevnte eksportfila som kode" repeated word for word. Only the story number,
+  file name and plural differ.
+
+  - **The "Spec Change Log" table is malformed.** It is a single row, `|
+  2026-12-04 | Approved … | The user's decision … |`, with no header row and no
+  `|---|` separator. Markdown renders it as plain text, not a table. It has no
+  columns for date, change and reason. It also sits outside the
+  `<frozen-after-approval>` block, yet it records a change to the dependency
+  order. The spec's `status: 'in-progress'` and "Spec approved 2026-12-04" are
+  consistent with each other, but the "Review Triage Log" is still "(empty)".
+
+  - **The README requirement contradicts the final-commit rule.** The "Always"
+  section says checks run on "the last commit that changes code or README", and
+  later commits may change only `docs/`, `.logs/` and `_bmad-output/`. AC-6
+  requires every unbuilt Should item to be listed "in the table and in the
+  README". It also requires the README setup time to match the measurement
+  (AC-3). Dependency step 7 is the documentation PR, which comes after the step
+  6 fresh-clone run. So a README edit in step 7 would create a new final commit
+  and force the run to repeat. The spec doesn't say where the README edits
+  happen.
+
+  - **Evidence is kept outside the repo and outside the checked commit.** The
+  Test Plan says the history scan uses "a script kept outside the repo". AC-4
+  records only counts and categories. An examiner can't reproduce or inspect the
+  NFR-4 result. The spec also leaves open the 1 December deadline in the
+  teacher's PRD feedback against the assumed 8 December 23:59. It records the
+  conflict under "Not verified" but gives no task to resolve it. The sources
+  list says Product Brief, `DESIGN.md`, `EXPERIENCE.md`, the architecture spine
+  and `PRODUCT.md` were not read, yet the story fixes design-related items
+  (UX-DR7, UX-DR26 and others).
+
+  - **The connect-timeout fix is only partly covered.**
+  `DATABASE_CONNECT_TIMEOUT = 10` is added to `src/prognose/env.py`. The
+  comment's claims are not verified in the diff: that psycopg waits "up to 130
+  seconds", and that PostgreSQL "refuses at once while it starts". During
+  startup PostgreSQL actually accepts the connection and returns a FATAL
+  "starting up" error. The test in `tests/test_settings.py` only checks that the
+  dict contains the constant, plus an arbitrary `1 <= … <= 30` bound. It never
+  checks real behaviour against a paused or non-answering socket, and nothing
+  covers a hang after the connection is made (no statement timeout). The value
+  is hard-coded, with no environment override for a slow Windows Docker Desktop
+  start. The README and `.env.example` are not updated, even though AC-3
+  requires the README to match the measured setup behaviour.
+
+  - **The new chart-marker test is brittle.** In `tests/test_chart.py`, `test_th
+  e_marker_drawings_of_the_template_match_marker_rise_and_the_collision_boxes`
+  runs `re.search(...).groups()` three times on `_chart.html`. If the template's
+  SVG formatting changes, it fails with `AttributeError: 'NoneType' …` and not
+  a clear assertion message. The diamond regex `M0 -(\d+) (\d+) 0 0 (\d+)-(\d+)
+  0z` ties the test to exact whitespace and number order. The dot-radius check
+  compares `str(chart.DOT_RADIUS)` with the template text, so an int/float
+  change (`3` against `3.0`) would break it for no real reason. The
+  `LABEL_PLACES[:-1]` slice in the ABOVE test silently assumes `ABOVE` is the
+  last element, and nothing asserts that.
+
+  - **Test coverage is narrower than the spec claims.** AC-6 says FR-3 must be
+  decided against seven testable consequences, each verified by a named test or
+  measurement. The new FR-3 tests are
+  `test_the_script_and_its_output_are_in_the_places_that_the_readmes_document`
+  and
+  `test_the_products_named_for_two_patterns_get_those_results_from_the_core`.
+  Together they cover documentation locations and two of the patterns, which is
+  two of the seven consequences at most. The diff has no mapping of tests to
+  consequences, and no record of which consequences are still unverified.
+  `tests/test_trust_seed.py` now imports from another test module (`from
+  test_seed_data import pattern_table`), which couples the test modules and
+  depends on the pytest import path. It would be sturdier to move
+  `pattern_table` to a shared helper, as `answer_key` and `generate_seed` are.
+
+  - **The spec's wording is unclear in places.** AC-9 says "a case for each real
+  deviation, including my own" in a document that says elsewhere it is "this
+  spec in English" and refers to "Claude" and "the build agent" in the third
+  person. It is unclear who "my" is. The sources list names "PDFKit" for text
+  extraction and "the user's message and the work log" as sources without paths.
+  The spec's Verification section gives a baseline of 1947 tests on `4cbc618`
+  but no expected new count. The diff adds 5 or more tests, so AC-1 "counts
+  recorded" has no target to compare against.
+
+⏺ Blind Hunter er ferdig med flere funn, hovedsakelig om dokumentasjon og
+  testenes robusthet. Bare Edge Case Hunter gjenstår, og jeg gjør triage når den
+  rapporterer.
+
+✻ Crunched for 2s · done 12:19 PM
+
+› Message from Explore
+  [
+  {"location":"src/prognose/env.py:161","trigger_condition":"Database accepts
+  the connection, then stops answering during a query (paused or stalled after
+  connect)","guard_snippet":"\"OPTIONS\": {\"connect_timeout\":
+  DATABASE_CONNECT_TIMEOUT, \"options\": \"-c statement_timeout=10000\"}  # or a
+  socket-level/TCP user timeout","potential_consequence":"connect_timeout
+  bounds only connection setup; stalled queries still hang the request with no
+  503 page."},
+  {"location":"src/prognose/env.py:134-161","trigger_condition":"DATABASE_URL
+  carries ?connect_timeout=N; docstring says query parameters are
+  ignored","guard_snippet":"timeout =
+  int(parse_qs(parts.query).get('connect_timeout',
+  [DATABASE_CONNECT_TIMEOUT])[0])  # or document the constant as
+  non-overridable","potential_consequence":"Slow remote or Windows database
+  setups cannot raise the fixed 10 s; the URL value is silently dropped."},
+  {"location":"tests/test_chart.py:411-427","trigger_condition":"_chart.html
+  triangle, square or diamond path text is reformatted so a regex no longer
+  matches","guard_snippet":"triangle = re.search(...); assert triangle,
+  'triangle path not found in _chart.html'","potential_consequence":"re.search
+  returns None and .groups() raises AttributeError, hiding which drawing
+  changed."},
+  {"location":"tests/test_chart.py:433-435","trigger_condition":"Dot circles in
+  _chart.html lose the class=\"c-dot\"/\"c-fdot\" followed by r= attribute
+  pattern","guard_snippet":"radii = set(re.findall(...)); assert radii, 'no dot
+  radius found'; assert radii ==
+  {str(chart.DOT_RADIUS)}","potential_consequence":"Failure shows set() !=
+  {'4.5'}, which reads like a radius mismatch rather than a changed template."},
+  {"location":"tests/test_trust_seed.py:15","trigger_condition":"test_trust_seed
+  .py is run or collected without test_seed_data importable as a top-level
+  module","guard_snippet":"move pattern_table() into a shared helper module in
+  tests/ (like answer_key) instead of importing from a test
+  module","potential_consequence":"One test module depends on another test
+  module; renaming or moving it breaks collection of the trust-seed tests."},
+  {"location":"tests/test_trust_seed.py:523-533","trigger_condition":"A README
+  pattern row lists a product number missing from RESULTS (both companies merged
+  by number)","guard_snippet":"assert number in found, number  # before
+  indexing found[number]","potential_consequence":"A bare KeyError gives no hint
+  that the README table and seed data disagree."},
+  {"location":"commit 82df046 message: 'Syv tester lukker hullene fra story 2.10
+  (asset-reserven, ABOVE_RIGHT og ABOVE, markørstiene mot MARKER_RISE) og to
+  FR-3-konsekvenser'","trigger_condition":"Seven tests close the 2.10 gaps and
+  two FR-3 consequences (reads as nine, or seven in total)","guard_snippet":"The
+  diff adds 7 tests in total: 4 for the 2.10 gaps (asset, ABOVE_RIGHT, ABOVE,
+  marker drawings), 2 for FR-3, 1 for the connect
+  timeout.","potential_consequence":"The test count in the QA log or sporbarhet
+  could be copied from this message and be
+  wrong.","kind":"claim","confidence":"medium"},
+  {"location":"commit 82df046 message and src/prognose/env.py:20-25 comment: 'en
+  pauset database gir feilsiden i stedet for å vente i opptil 130
+  sekunder'","trigger_condition":"A paused database gives the error page instead
+  of waiting up to 130 seconds","guard_snippet":"The code sets only
+  connect_timeout=10 on new connections. No statement or socket timeout exists,
+  and the 130 s figure and the paused-container behaviour are not tested.
+  DATABASE_ERRORS in web/middleware.py handles OperationalError only after the
+  error is raised.","potential_consequence":"A database paused after the
+  connection is open still hangs; the 130 s figure is unmeasured and reported as
+  fact.","kind":"claim","confidence":"medium"}
+  ]
+
+⏺ Alle fire lag er ferdige. Jeg verifiserer først at ingen reviewagent endret
+  noe, og leser deretter triage-steget.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Edge Case Hunter review" finished · 1m 18s
+
+⏺ Reviewagentene har ikke endret noe: HEAD, status og diff er identiske med
+  øyeblikksbildet før start. Før triage verifiserer jeg tre påstander mot koden.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Verifiseringen ga to funn: importer mellom testmoduler er tillatt i
+  prosjektet, så de rører vi ikke, mens de doble blanke linjene i logg 958 og
+  965 rettes. Deretter ser jeg på chart- og tidsavbruddstesten. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg lager de tre rettingene som separate commits, i tre ulike grupper etter
+  rotårsak. Først de dobbelte blanke linjene i loggene.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Tidsavbruddet er ikke målt: kommentaren sin påstand om 130 sekunder og
+  PostgreSQL-oppstart stemmer ikke. Jeg erstatter kommentaren med de faktiske
+  målingene og lager en test mot en socket som aksepterer tilkoblinger og aldri
+  svarer. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Testen består. Jeg sjekker også at den kan feile, ved å koble til samme stille
+  socket uten opsjonene og se at tilkoblingen da blir hengende.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Mutasjonssjekken viser at opsjonen virker: med connect_timeout=1 ga driveren
+  opp etter 2,0 s, mens tilkoblingen uten opsjonen var blokkert etter 8 s. Jeg
+  committer rettingen og går videre til chart-testen. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Alle tre rettingene er committet, og hele suiten er grønn: 1954 bestått, 1
+  hoppet over, exit 0, og begge ruff-kontrollene har exit 0. Nå fører jeg
+  triage-loggen i spesifikasjonen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Reviewen er ferdig og committet, men README må være endelig før jeg ber om
+  godkjenning til push og PR. Jeg leser nå avsnittene om begrensninger og
+  testede skjermer. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ README har fått de fleste begrensningene fra før, så jeg må rette setningen om
+  Story 4.4 og oppdatere «Testede skjermer» etter den manuelle runden. Jeg
+  leser de to avsnittene først. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg har gjort ferdig bygging og review lokalt og stopper for push og PR, som
+  krever din godkjenning hver for seg.
+
+  Status
+
+  Commits på grenen
+  spesifikasjon b416967, bygg 82df046 og 95abb70, tre review-rettinger 29c517a,
+  4c47667 og 2e43716, triage-logg be281c4
+  ────────────────────────────────────────
+  Tester
+  1954 bestått, 1 hoppet over (test_compose.py, fordi docker ikke ligger på PATH
+
+  her), exit 0. ruff check og ruff format --check har exit 0.
+  ────────────────────────────────────────
+  BMAD Code Review
+  4 skrivebeskyttede agenter. HEAD, status og diff var identiske før og etter.
+  16
+  funn: 3 rettet, 1 utsatt, 1 håndtert i planen, 11 avvist med begrunnelse. Alt
+   står i spesifikasjonens Review Triage Log.
+  ────────────────────────────────────────
+  Timeout
+  Bygget. En stille socket ga OperationalError etter 2,0 s ved
+  connect_timeout=1,
+  og uten opsjonen var tilkoblingen blokkert etter 8 s. En spørring som henger
+  etter at tilkoblingen er opprettet, er ikke avgrenset. Det føres som
+  begrensning, fordi statement_timeout kan avbryte legitime spørringer.
+  ────────────────────────────────────────
+  Docker-vilkår
+  Docker Desktop er gratis for personlig bruk og utdanning
+  (docs.docker.com/subscription/desktop-license/, lest 4. desember 2026). Siden
+   har ingen oppdateringsdato.
+
+  Personvernskanning av hele historikken (verdier maskert)
+
+  Skanningen dekket 447 commits og 1814 blobs, og bare refs som finnes lokalt.
+  - Hemmeligheter: 0 funn. Ingen .env, .secret_key, tokens eller reelle passord
+    er committet.
+  - Treff i filer: private-key-treffene er testfixturen i
+    tests/test_traceability.py, og passord-hashene er de dokumenterte
+    testhashene.
+  - Funn som ikke kan rettes uten å omskrive historikken:
+    - 61 commits har fullt navn med en e-postadresse fra den lokale maskinen
+      (18. september til 16. november).
+    - 7 commits har institusjonelle e-postadresser for to personer. Seks kommer
+      trolig fra kursmalen (ikke verifisert), og én er din egen commit gjort via
+      GitHub.
+    - Én lokal sti med hjemmemappenavnet lå i tre versjoner av en spesifikasjon.
+      Den er fjernet i c2d760a, men ligger i historikken.
+  - Jeg omskriver ingenting. Funnene føres i QA-loggen uten verdier.
+
+  Manuell runde før fletting
+
+  Dette kjøres på grenen etter push. Du melder resultatene i chat.
+
+  Før du starter: oppgi macOS-, Safari- og iOS-versjon, siden QA-loggen krever
+  dem. Start serveren som i README-avsnittet «Test på en ekte telefon», og si
+  fra når den går.
+
+  1. Mac, Safari, 1366 × 768: logg inn som 1001. Tab fra toppen av oversikten
+     skal gå via skip-lenke, meny, søk og produkter med synlig fokusring.
+  2. Mac, Safari, produkt 10012: diagrammet skal vise mønstrene forskjellig fra
+     farge alene (trekant, firkant, tegnforklaring). Den hule trekanten for
+     «holdt utenfor» sees ved å slå bryteren av på 10025.
+  3. Responsiv visning (iPad, Android og 320 px): åpne oversikten og 10012 ved
+     820 × 1180, 1180 × 820, 360 × 800 og 320 × 800. Svar om noe er uleselig
+     eller blir stående forskjøvet sidelengs.
+  4. Kontrolltest ved 320 px (obligatorisk): (a) åpne siden i en ny fane uten
+     historikk. (b) Gå innlogging → oversikt → produkt. Meld om bevegelsen
+     kommer, om den går tilbake av seg selv, og om den også skjer på en vanlig
+     kontrollside. Jeg antar ingen årsak.
+  5. iPhone 13, Safari over lokalnettet: innlogging for begge testbedriftene,
+     oversikten, 10012 (diagrammet ruller i egen ramme og åpner ved nyeste
+     uker), bryteren, «Forklaring».
+  6. Valgfritt, bare hvis du vil: VoiceOver-punktene fra story 4.2 som du valgte
+     å ikke gjenta (se spørsmålet under).
+
+  Disse tar jeg selv på flettet kode, uten din innsats:
+  - Ny klone som følger bare README, med tidsmåling og oppstart uten nett.
+  - NFR-8-målinger (2 s).
+  - Skriptkontroller.
+  - Personvernskanning på nytt.
+
+⏺ User declined to answer questions
+  ⎿  · Godkjenner du push av grenen 
+     story/4-4-check-the-final-commit-before-submission til origin og 
+     opprettelse av PR med BMAD Review-kommentar (permalenker med full 
+     commit-hash)? (Ja, push og opprett PR / Nei, vent)
+     · Hva med de valgfrie VoiceOver-punktene fra story 4.2 som du tidligere 
+     valgte å ikke gjenta? (Behold som uverifisert (Recommended) / Ta dem med i 
+     den manuelle runden)
+     · Er en Windows x64-PC tilgjengelig for en README-kjøring før innleveringen
+     (D-3)? (Nei, ikke tilgjengelig / Ja, jeg kjører den etter flettingen)
+
+⏺ Du ville avklare spørsmålene før du svarer. Hva er det du vil ha avklart, og
+  gjelder det alle tre eller bare noen av dem?
+
+✻ Baked for 32m 31s · done 12:26 PM
+
+❯ Bekreft kort byggecommit, reviewfunn, separate rettingscommits og lokale      
+  testresultater før push. Ikke kjør testene på nytt.                           
+
+⏺ Bekreftelse før push (ingen tester kjørt på nytt)
+
+  Commits på grenen siden 4cbc618, i rekkefølge
+
+  ┌─────────┬────────────────────────────────────────────────────────────────┐
+  │ Commit  │                            Innhold                             │
+  ├─────────┼────────────────────────────────────────────────────────────────┤
+  │ b416967 │ Spesifikasjonen, godkjent med dine beslutninger                │
+  ├─────────┼────────────────────────────────────────────────────────────────┤
+  │ 82df046 │ Byggecommit: tidsavbrudd for databasetilkobling og 7 nye       │
+  │         │ tester                                                         │
+  ├─────────┼────────────────────────────────────────────────────────────────┤
+  │ 95abb70 │ Byggecommit: datert tillegg i 14 sesjonslogger (56 linjer lagt │
+  │         │  til, 0 endret)                                                │
+  ├─────────┼────────────────────────────────────────────────────────────────┤
+  │ 29c517a │ Rettingscommit 1: den dobbelte blanke linjen i logg 958 og 965 │
+  ├─────────┼────────────────────────────────────────────────────────────────┤
+  │ 4c47667 │ Rettingscommit 2: kommentaren om tidsavbruddet og testen, som  │
+  │         │ nå viser at driveren gir opp                                   │
+  ├─────────┼────────────────────────────────────────────────────────────────┤
+  │ 2e43716 │ Rettingscommit 3: tydelige meldinger i chart-testen            │
+  ├─────────┼────────────────────────────────────────────────────────────────┤
+  │ be281c4 │ Review Triage Log i spesifikasjonen (kun dokumentasjon)        │
+  └─────────┴────────────────────────────────────────────────────────────────┘
+
+  Byggecommitene kom før alle rettingene. Hver retting har egen commit, og de
+  tre har ulike rotårsaker, så ingen er gruppert.
+
+  Reviewfunn: 16 funn fra 4 skrivebeskyttede agenter.
+  - 3 er rettet (se over).
+  - 1 er utsatt: en spørring som henger etter at tilkoblingen er opprettet. Det
+    føres som begrensning i statustabellen.
+  - 1 er håndtert i planen: README-endringer skal inn i story-PR-en, ikke
+    dokumentasjons-PR-en.
+  - 11 er avvist med begrunnelse.
+  - Verification Gap-agenten fant ingenting.
+  - HEAD, status og diff var uendret etter reviewen.
+
+  Lokale testresultater fra de to siste fulle kjøringene, begge lest med
+  exit-status:
+  - Etter byggingen: 1953 bestått, 1 hoppet over, exit 0.
+  - Etter rettingene (ved 2e43716): 1954 bestått, 1 hoppet over, exit 0. ruff 
+    check og ruff format --check har exit 0.
+  - Hoppet over er tests/test_compose.py, fordi docker ikke ligger på PATH på
+    denne maskinen. CI på Linux har docker.
+
+  Forbehold: den siste fulle kjøringen ble gjort før be281c4. Den commiten
+  endrer bare spesifikasjonen, men personvernstesten i
+  tests/test_traceability.py skanner dokumentfiler, og den er ikke kjørt etter
+  den endringen. Jeg kjører ikke testene på nytt som du ba om. Vil du at jeg
+  likevel kjører den ene personvernstesten før push, eller pusher vi og lar CI
+  på PR-en avgjøre?
+
+  Vil du svare på de tre spørsmålene om push og PR, VoiceOver og Windows?
+
+✻ Baked for 19s · done 12:28 PM
+
+❯ Kjør kun den relevante personvernstesten før push. Hvis den består,           
+  godkjenner jeg push og opprettelse av PR med BMAD Review-kommentar.VoiceOver: 
+  Ikke gjenta de valgfrie testene. Behold dem som uverifisert.Windows: Behold   
+  eksisterende krav og dokumenter det som ikke kan verifiseres på en ekte       
+  Windows-maskin.Ikke flett PR før den nødvendige manuelle testingen er         
+  gjennomført og CI er grønn.                                                   
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Begge personvernstestene bestod. Exit-status ble ikke skrevet ut (zsh bruker
+  pipestatus), så jeg leser den eksplisitt.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Personvernstestene består med exit 0. Jeg sjekker at ingen workflow-filer er
+  endret, og pusher.
+
+  Pushed to story/4-4-check-the-final-commit-before-submission (ctrl+o to expand)
+
+⏺ Pushet. Jeg ser på formatet til PR #74 og BMAD Review-kommentaren der, så jeg
+  følger samme mal.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg skriver beskrivelsen og kommentaren til PR #74 med tabell over funn og
+  commit-hasher, og henter de fulle hashene først. · summary
+
+  Created PR #76, ran 1 shell command (ctrl+o to expand)
+
+⏺ PR #76 er opprettet. Nå BMAD Review-kommentaren, med funnene fra triage-loggen
+  og permalenker.
+
+  Commented on PR #76 (ctrl+o to expand)
+
+⏺ CI kjører på PR-en. Mens jeg venter måler jeg NFR-8 (sidene åpner innen 2
+  sekunder) mot den lokale databasen. Serveren er ikke involvert, jeg bruker
+  Djangos testklient.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg skrev feil sti i omdirigeringen. Jeg bruker den riktige scratchpad-stien.
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Klienten bruker verten «testserver», som Prognose med rette avviser. Jeg
+  bruker 127.0.0.1, så målingene blir ekte.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ NFR-8 er målt: oversikt og produktsider rendres på 0,017 til 0,063 s, godt
+  under 2 s. Seed-dataene har 30 og 32 produkter, ikke 50, så 50 produkter er
+  ikke målt direkte. Jeg sjekker CI.
+
+  Ran 2 shell commands (ctrl+o to expand)
+⏺ CI er grønn. Jeg henter testtallet fra loggen og fører det i PR-beskrivelsen.
+
+  Edited PR #76, ran 1 shell command (ctrl+o to expand)
+
+⏺ CI er grønn og PR-beskrivelsen er oppdatert. Neste er den manuelle runden før
+  fletting, og jeg starter serveren fra grenen på maskinens private adresse så
+  både Mac og iPhone kan koble til. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Serveren kjører fra grenen (be281c4) og svarer på http://<privat-adresse>:8000/.
+  Den svarer ikke på 127.0.0.1, som README beskriver. Brukes Macen, bruk den
+  samme adressen. CI er grønn, så den manuelle runden kan starte.
+
+  Manuell runde: meld resultatene i chat
+
+  Innlogging: 1001 med testbedrift-a (se README for passord og for Testbedrift
+  B).
+
+  Først, oppgi versjonene (DR-9): macOS, Safari på Mac og iOS og Safari på
+  iPhone 13.
+
+  På Mac, Safari:
+  1. Tab fra toppen av oversikten ved ca. 1366 × 768 går via skip-lenke, meny,
+     søk og produkter, og fokusringen er synlig hele veien.
+  2. Produkt 10012 viser forskjellige markører (trekant, firkant,
+     tegnforklaring). På 10025 slår du bryteren av og ser den hule trekanten for
+     «holdt utenfor».
+  3. Responsiv visning ved 820 × 1180, 1180 × 820, 360 × 800 og 320 × 800, på
+     oversikten og på 10012. Meld om noe er uleselig eller blir stående
+     forskjøvet sidelengs.
+  4. 320 px-kontrollen (obligatorisk):
+     - (a) Åpne siden i en ny fane uten historikk og prøv å dra sidelengs.
+     - (b) Gå innlogging → oversikt → produkt og dra sidelengs.
+     - Meld om siden beveger seg, om den går tilbake av seg selv, og om en
+       vanlig kontrollside (for eksempel en annen nettside) gjør det samme. Jeg
+       antar ingen årsak.
+
+  På iPhone 13, Safari over lokalnettet:
+  5. Innlogging for begge testbedriftene, oversikten, 10012 med diagrammet som
+  ruller i egen ramme og åpner ved nyeste uker, bryteren, og
+  «Forklaring»-teksten.
+
+  VoiceOver gjentas ikke (dine beslutning), og Windows dokumenteres som ikke
+  verifisert.
+
+  Når du har meldt resultatene, fører jeg dem i QA-loggen og README og gjør
+  ferdig README i denne PR-en.
+
+✻ Cooked for 4m 5s · done 12:34 PM
+
+※ recap: Målet er å fullføre Story 4.4 med full BMAD-prosess. PR #76 er åpen med grønn CI, og serveren kjører for den manuelle runden. Neste steg er at du kjører de fem punktene i Safari og på iPhone og melder resultatene i chat.
+
+❯ Manuell testing av Story 4.4 gjennomført 4. desember 2026.Testmiljø:-macOS    
+  15.6.1.-Safari 18.6 på Mac.-iPhone 13 med iOS 27.0.1, Safari. Separat         
+  Safari-versjon på iPhone er ikke kontrollert.-Ingen oppdateringer siden       
+  forrige test.Mac:-Tastaturnavigasjon ved 1366 × 768: bestått. Synlig          
+  fokusring på skip-lenke, meny, søkefelt og produktkort.-Diagram på 10012:     
+  trekant, firkanter og tegnforklaring vises riktig. På 10025 ble trekantene    
+  hule da bryteren ble slått av. Normalprognosen endret seg fra 41,0 til 21,3.  
+  Bestått.-Responsiv visning ved 820 × 1180, 1180 × 820, 360 × 800 og 320 ×     
+  800: gjennomførte kontroller viser leselig innhold. Midlertidig sideveis      
+  bevegelse observert, men siden går automatisk tilbake.-Kontroll ved 320 px:   
+  sideveis bevegelse forekommer både i ny fane uten historikk og etter          
+  navigasjon til produkt 10012. Siden går automatisk tilbake. Årsaken er ikke   
+  verifisert. Kontroll på en annen nettside er ikke gjennomført. IPhone         
+  13:-Innlogging og produktoversikt for begge testbedrifter: bestått.-Produkt   
+  10012 i testbedrift A: diagrammet åpner ved nyeste uker og ruller i egen      
+  ramme uten at resten av siden beveger seg.-Bryteren og statusteksten          
+  fungerer.-«Forklaring» er leselig uten zoom.-VoiceOver gjentas ikke, og       
+  Windows er ikke manuelt verifisert, som tidligere avtalt.Dokumenter faktiske  
+  resultater og begrensninger i QA-loggen og relevante dokumenter. Ikke         
+  registrer uverifiserte punkter som bestått. Fortsett med resterende           
+  automatiserte kontroller og README som planlagt. Ikke gjenta beståtte         
+  manuelle tester. Be om godkjenning før fletting av PR #76.                    
+
+⏺ Takk for rapporten. Jeg stopper serveren og går gjennom README for det som må
+  rettes i denne PR-en før fletting.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Background command "Start the app on the private address for the manual round"
+failed with exit code 143
+
+⏺ Serveren er stoppet, og exit 143 skyldes min egen pkill. Jeg retter nå
+  setningen om Story 4.4 og legger til de nye radene i tabellen over testede
+  skjermer. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ README-testene består (25). README er også dokumentfil for personvernstesten,
+  så jeg kjører sporbarhetsfilen, som er rask, før jeg committer.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ README-endringen er committet lokalt som 41fb16a. Den er ikke pushet, fordi
+  push krever din godkjenning hver gang.
+
+  Det som er gjort siden den manuelle runden
+  - Resultatene dine er ført slik du meldte dem, i tre nye rader i
+    README-tabellen over testede skjermer.
+  - Uverifisert er holdt adskilt fra bestått:
+    - årsaken til den sidelengs bevegelsen
+    - kontrollen på en annen nettside
+    - VoiceOver
+    - Windows
+    - Safari-versjonen på iPhone
+  - Tre nye begrensninger er ført: rutenettets kontrast (1,36:1), nabotrekantene
+    (8 px overlapp) og at tidsgrensen gjelder tilkoblingen og ikke en spørring
+    som stopper etterpå.
+  - Setningen «Story 4.4 lister dem til slutt» er fjernet.
+  - Testene som berører README og dokumentfilene består: test_readme.py (25) og
+    test_traceability.py, begge exit 0. Resten av suiten er ikke kjørt på nytt,
+    siden bare README er endret.
+
+  Hva som ikke endres i PR #76: statustabellen, QA-loggen, KI-loggen,
+  arbeidsloggen og sporbarhetsindeksen. De føres i dokumentasjons-PR-en etter
+  fletting og klonekontrollen, som planlagt.
+
+  Godkjenner du push av 41fb16a til PR #76? Jeg venter så på grønn CI på den nye
+  siste committen og ber deretter separat om godkjenning til fletting. Jeg
+  fletter ikke før du har sagt ja.
+
+✻ Cogitated for 1m 1s · done 2:32 PM
+
+※ recap: Vi gjennomfører Story 4.4, sluttkontrollen før innlevering. Byggingen, reviewen, PR #76 og den manuelle runden er gjort, og README-commit 41fb16a ligger lokalt. Neste steg er at du godkjenner push av den, så jeg kan vente på grønn CI.
+
+❯ Ja, jeg godkjenner push av 41fb16a til PR#76. Verifiser grønn CI før du ber   
+  om godkjenning til fletting.                                                  
+
+  Pushed to story/4-4-check-the-final-commit-before-submission, ran 1 shell command (ctrl+o to expand)
+
+⏺ CI er grønn på 41fb16a (1955 bestått, Ruff ren), og PR-en er flettbar. Jeg
+  fører den manuelle runden og den nye CI-kjøringen i PR-beskrivelsen.
+
+  Edited PR #76 (ctrl+o to expand)
+
+⏺ PR #76: klar for fletting, venter på din godkjenning
+
+  Kontroll mot spesifikasjonen, sensorveiledningen og lærerens kriterier
+
+  Krav: Byggecommit før review-rettinger, én commit per rotårsak
+  Status: Oppfylt: 82df046 og 95abb70 først, deretter 29c517a, 4c47667 og
+  2e43716
+  ────────────────────────────────────────
+  Krav: Skrivebeskyttede reviewagenter
+  Status: Verifisert: HEAD, status og diff var uendret. Svakere enn en
+  kontrollsum av hele treet, og det står i PR-en.
+  ────────────────────────────────────────
+  Krav: Triage, begrunnelser og commit-hasher dokumentert
+  Status: Ja: Review Triage Log i spesifikasjonen og BMAD Review-kommentaren på
+  PR #76
+  ────────────────────────────────────────
+  Krav: Tester lest med exit-status før push
+  Status: Ja. Lokalt 1954 bestått og 1 hoppet over, exit 0. CI på 41fb16a har
+  1955 bestått og Ruff ren.
+  ────────────────────────────────────────
+  Krav: Permalenker med full hash
+  Status: Ja, i PR-beskrivelsen og kommentaren. Ingen gren i lenkene.
+  ────────────────────────────────────────
+  Krav: Manuell testing før fletting
+  Status: Gjennomført og ført i PR-en og README. Uverifisert er holdt adskilt:
+  årsaken til sidelengs bevegelse, kontrollen på en annen nettside, VoiceOver,
+  Windows og Safari-versjonen på iPhone.
+  ────────────────────────────────────────
+  Krav: Ingen endring av UI-tekst, design eller krav
+  Status: Bekreftet. Terminologien er beholdt (2A).
+
+  Det som gjenstår etter fletting (ikke endringer i kode eller README, med
+  mindre klonekontrollen avdekker noe):
+  - Klonekontroll på flettet kode: README-kommandoer, tidsmåling, innlogget
+    testbedrift og oppstart uten nett.
+  - Historikkskanning og skriptkontroller: det gjentas på siste commit, og
+    funnene føres uten verdier.
+  - Dokumentasjons-PR: statustabell med status ved innlevering og
+    FR-3-avgjørelse, QA-logg, KI-logg, arbeidslogg, sesjonslogg, sporbarhetsrad
+    4.4, issues.md, deferred-work.md, sprintstatus og den maskerte eksporten (da
+    ber jeg deg kjøre /export).
+
+  Merknad om den endelige kontrollen: hvis klonekontrollen avdekker en feil som
+  krever endring i kode eller README, blir det en ny siste commit, og kontrollen
+  kjøres på nytt (planen M6).
+
+  Godkjenner du fletting av PR #76? Jeg bruker en vanlig flettecommit, som for
+  PR #74 og #75. Jeg sletter ikke story-grenen (det krever egen godkjenning
+  senere), og jeg fletter ikke noe annet.
+
+✻ Churned for 2m 41s · done 2:39 PM
+
+❯ Ja, jeg godkjenner fletting av PR#76. Fortsett med klonekontroll og           
+  avslutning som planlagt.                                                      
+
+  Merged PR #76 (ctrl+o to expand)
+
+⏺ Fletting er gjort: 87cea5f på main, og main er synkron. Jeg henter
+  README-kommandoene og metoden fra klonetesten i Story 4.1 for å kjøre samme
+  kontroll på flettet kode.
+
+  Searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Offline-delen kan jeg ikke kjøre selv, siden den krever at nettet slås av og
+  ville kutte min egen forbindelse. Jeg kjører nettdelen først på en fersk klone
+  og ser på innloggingsskjemaet for å verifisere innloggingen. · summary
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Jeg skriver én kontrollskript for scratchpad (ikke committet). Den brukes både
+  på nett nå og av deg uten nett senere. Den kloner bare i online-modus.
+
+  Made 1 scratchpad edit +61 (ctrl+o to expand)
+
+⏺ Skriptet skriver loggene til /tmp, men jeg skal bruke scratchpad. Jeg retter
+  det, stopper utviklingsdatabasen midlertidig (porten 15432 deles, som i
+  tidligere klonetester) og kjører online-delen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Den nettavhengige delen er ferdig med exit 0 på alle fem kommandoene; klonen
+  ga 87cea5f uten endrede filer, og hele kjøringen tok 11 s. Nå kjører jeg
+  testkommandoene fra README i klonen. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Testene i klonen: 1955 bestått, ingen hoppet over, exit 0. ruff check og ruff 
+  format --check har exit 0, og klonen er uendret etterpå. Nå sjekker jeg CI på
+  main etter fletting.
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ CI på main er grønn for 87cea5f (kjøring 47346424777). Nå gjentar jeg
+  historikkskanningen på flettet kode, og først henter jeg alle eksterne grener
+  så ingen refs mangler.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Sammenligningen med byggeagentens kjøring var ugyldig fordi en pipe ble
+  avbrutt, så jeg stoler ikke på den. Jeg kontrollerer nå selv hvilke filer de
+  viktigste treffene ligger i, uten å se verdiene. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Treffene fordeles nå etter byggeagentens klassifisering: private-key-funnene
+  ligger kun i personvernfixturen, passordtreffene er variabelnavn, og hashene
+  er dokumenterte testhasher. Jeg kjører sporbarhetskontrollene (AC-8) på siste
+  commit. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Alle skriptkontrollene på siste commit er grønne: de 28 PR-ene er flettet til
+  main, og alle unntatt opprydnings-PR-en #56 har BMAD-kommentar. Jeg lager
+  dokumentasjonsgrenen fra main nå. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Mange rader står fortsatt som «delvis bygd» fra før skjermene fantes. Statusen
+  ved innlevering må avgjøres mot det som faktisk er bygd. Jeg leser grunnene
+  og testkolonnene.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Tolv rader er merket «delvis bygd», og flere peker på Should-stories som ikke
+  er bygd, så statusen må avgjøres mot PRD-ens testbare konsekvenser. Jeg setter
+  en skrivebeskyttet agent på den analysen mens jeg skriver resten av
+  dokumentasjonen. · summary
+
+⏺ Explore(Audit FR statuses against PRD)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Mens agenten jobber, leser jeg formatene på det jeg skal skrive i QA-loggen,
+  arbeidsloggen, KI-loggen og sporbarhetsindeksen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg har QA-loggens hovedoppføring for Story 4.4 klar fra det som er målt, og
+  legger til offline-start, dokumentasjons-PR og eksport når de er ferdige. 
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Første del er skrevet. Del to dekker klonekontrollen, historikkskanningen,
+  Docker-vilkårene, FR-3, oppfølgingspunktene, skriptkontrollene og mine egne
+  feil.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg venter på statusanalysen før jeg skriver statustabellen. Ingen fil i
+  repoet er endret ennå på denne grenen.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Klonekontrollen på flettet kode er ferdig, bortsett fra oppstarten uten nett.
+  Den kan jeg ikke kjøre selv, fordi nettet må slås av, og da mister jeg
+  forbindelsen. Det gjorde du også 22. november. Statusanalysen av FR-radene
+  kjører fortsatt i bakgrunnen.
+
+  Resultat så langt på 87cea5f (main)
+
+  ┌───────────────────────────┬─────────────────────────────────────────────┐
+  │         Kontroll          │                  Resultat                   │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ Fersk klone,              │ Alle fem exit 0, første svar HTTP 200,      │
+  │ README-kommandoene        │ innlogget som 1001 med 30 produkter, 11 s   │
+  │                           │ totalt                                      │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ pytest, ruff check, ruff  │ 1955 bestått, ingen hoppet over, alle exit  │
+  │ format --check i klonen   │ 0, klonen uendret                           │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ CI på main                │ Grønn (kjøring 47346424777)                 │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │                           │ 0 hemmeligheter og 0 forbudte filer.        │
+  │ Historikkskanning, 455    │ Funnene som ikke kan rettes uten omskriving │
+  │ commits og 1841 blober    │  er commit-metadata (61 + 7 commits) og én  │
+  │                           │ eldre sti.                                  │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ Skriptkontroller          │ 13 commits uten story i emnet er uendret,   │
+  │                           │ og ingen nye er kommet til                  │
+  └───────────────────────────┴─────────────────────────────────────────────┘
+
+  Din del: oppstart uten nett (ca. 3 minutter)
+
+  1. Avslutt Docker Desktop helt (Quit i menyen), som 22. november, så det blir
+     en kald start.
+  2. Slå av Wi-Fi.
+  3. Kjør dette i Terminal-appen:
+
+  bash <midlertidig-mappe>/clone-check.sh offline 
+  <midlertidig-mappe>/klon-4-4
+
+  4. Slå Wi-Fi på igjen og lim inn hele utskriften her.
+
+  Skriptet nedgraderer klonens database, starter Docker Desktop, starter appen
+  og logger inn som 1001. Linjen «Nettprøve mot github.com» skal vise 000. Hvis
+  den viser 200, var nettet ikke av, og kjøringen teller ikke.
+
+  Jeg rydder etterpå (klonen og dens database) og starter utviklingsdatabasen
+  igjen.
+
+✻ Brewed for 7m 42s · done 2:50 PM
+
+› Message from Explore
+  STATUS AT SUBMISSION: 11 of the 12 rows can be «bygd». FR-2 stays «delvis
+  bygd» (borderline, see its section).
+
+  I changed nothing and ran no tests. Every `test_*` name cited in the 12 rows
+  of docs/statustabell.md was grepped against tests/, and all of them exist. The
+  names below are all confirmed. Every PRD consequence has real test or
+  implementation evidence unless marked otherwise.
+
+  Abbreviations: B = built, BM = built but only manually verified, N = not
+  built, DEP(FR-x) = depends on a Should item that is not built.
+
+  ## FR-2 Isolasjon av bedriftens data: proposed «delvis bygd» (borderline)
+  Reason (no): «Serverkontrollen, «ikke funnet» for en annen bedrifts produkt,
+  og lister og innstillinger bare for egen bedrift er bygd og testet med to
+  kontoer (FR-2). Å endre en annen bedrifts bestillingsmengder og den samlede
+  bestillingsoversikten er ikke bygd, fordi de hører til FR-29 og FR-30 (bør-ha,
+  ikke bygd).»
+
+  1. Server checks the company on every request.
+     - Evidence: `LoginRequiredMiddleware` (src/prognose/settings.py:60,
+  src/web/middleware.py:63); the views take `request.user`.
+     - Tests: `test_every_page_but_the_login_sends_a_visitor_to_the_login_page`,
+  `test_every_query_function_takes_the_company_first`,
+  `test_no_view_or_form_uses_a_model_manager_for_company_data`.
+     - Verdict: B.
+  2. Another company's product gives «not found» with none of its data.
+     - Tests:
+  `test_another_companys_product_gives_the_page_of_an_unknown_address`,
+  `test_a_shared_number_opens_each_companys_own_product`.
+     - Verdict: B.
+  3. Lists hold only the company's products.
+     - Tests: `test_each_company_sees_only_its_own_data`,
+  `test_the_holds_only...` is not a name; the real one is
+  `test_the_list_holds_only_the_logged_in_companys_products`, and
+  `test_a_search_never_shows_another_companys_product`.
+     - Verdict: B for the product overview. The «combined order overview» is
+  DEP(FR-30).
+  4. Automated test: A tries to read B's products, history, stock and settings,
+  and to change B's settings and order quantities.
+     - Evidence for reads and settings changes:
+  `test_a_company_reads_and_changes_only_its_own_settings` (the POST carries
+  `company=<B>`),
+  `test_the_post_takes_the_company_from_the_login_and_not_from_the_form`,
+  `test_company_a_switches_only_its_own_setting`,
+  `test_the_seed_companies_see_only_their_own_products`.
+     - Changing order quantities has no route and no model: N, DEP(FR-29).
+     - Verdict: B for everything except order quantities; the order-quantity
+  part is DEP(FR-29).
+
+  Why strict: PRD FR-2 says the company can see and change "only its own
+  settings and order quantities". Consequence 4 says the test must try "to
+  change B's settings and order quantities, both directly and through lists".
+  Consequence 3 names "the combined order overview" as an example. epics.md
+  (line 678) states that the FR-2 test is extended to the quantity route and the
+  combined overview in the Should epic.
+  Alternative: «bygd» is defensible only if the row says that order quantities
+  and the combined overview do not exist in v1 (no route to attack). I recommend
+  «delvis bygd» under your rule.
+
+  ## FR-3 Syntetisk datasett: proposed «bygd»
+  Reason (no): «Datasettet for to testbedrifter er bygd og testet (FR-3): 30 og
+  32 produkter med 104 uker, alle mønstre og gyldig-uke-områdene, regnearkets 11
+  regeltestprodukter, en generator som gir identiske filer, og kundenummer og
+  passord i README. Produktene er kontrollert mot kjernen i story 2.6, så den
+  gamle grunnen er borte.»
+
+  1. Fields per product (number, name, weekly history, stockout flag, stock):
+  `test_the_seed_files_have_the_documented_schema`,
+  `test_the_companies_have_the_documented_size_and_numbers`. B.
+  2. Most products have 104 weeks, and the three valid-week ranges (<3, 3 to 11,
+  12 to 103) exist in each company:
+  `test_the_companies_have_the_documented_size_and_numbers`,
+  `test_the_histories_cover_the_ranges_of_valid_weeks`. B.
+  3. One product per pattern (trend, season, stockouts, unusual weeks, level
+  shift, long stockout run at the end, stock covering next week, «høy»):
+  `test_every_pattern_has_a_product_that_shows_it`. B.
+  4. Rule test products are built from the §5.7 series, and the spreadsheet
+  holds the expected values (DR-3):
+  `test_every_rule_test_product_has_its_series_stock_and_expected_results`,
+  `test_products_use_the_series_of_their_source`,
+  `test_the_rule_test_products_come_from_the_workbook`, `test_a_rule_test_produc
+  t_of_the_seed_data_gets_the_results_of_the_spreadsheet` (parametrised over
+  11), `test_every_rule_test_product_of_the_spreadsheet_is_in_the_seed_data`. B.
+  This is the item the old reason said was missing.
+  5. Identical on every run, documented places:
+  `test_two_runs_write_identical_files`,
+  `test_the_committed_files_equal_a_fresh_run`,
+  `test_the_script_and_its_output_are_in_the_places_that_the_readmes_document`,
+  `test_the_script_runs_as_the_readme_says`. B.
+  6. Customer number and password in README: README.md lines 146-153
+  (1001/testbedrift-a, 1002/testbedrift-b);
+  `test_the_files_hold_hashes_that_accept_the_readme_passwords`. B.
+
+  ## FR-8 For lite data: proposed «bygd»
+  Reason (no): «Produkter med færre enn 3 gyldige uker, og med færre
+  beregningsuker enn vinduet, får ingen prognose, et varsel som nevner vinduet
+  og antall uker, ingen foreslått bestillingsmengde og teksten «brukeren
+  bestemmer» (FR-8, E11 a og b). Testet i kjernen, teksten og produktsiden.»
+
+  1. <3 valid weeks gives no forecast plus a warning:
+  `test_fewer_than_three_valid_weeks_gives_no_forecast`,
+  `test_too_few_valid_weeks_has_a_list_text_a_warning_and_a_reason`,
+  `test_no_forecast_is_the_insufficient_data_warning_for_both_reasons`. B.
+  2. Window larger than the calculation weeks: no forecast, and the warning
+  names window and number:
+  `test_too_few_calculation_weeks_gives_no_forecast_and_names_the_numbers`,
+  `test_the_window_case_names_the_window_the_weeks_used_and_the_reason_of_e29_e`
+  (text «…over 12 uker trenger 12 uker brukt i beregningen. Produktet har
+  10.»). B.
+  3. No suggested quantity, and the user decides:
+  `test_without_a_forecast_the_panel_says_that_the_user_decides`,
+  `test_a_product_without_a_forecast_says_that_the_user_decides`. B.
+  4. Results match E11:
+  `test_every_stated_warning_and_label_is_the_one_the_core_finds` (E11 a, b via
+  E29), plus the E11 cases in tests/test_forecast.py. B.
+  The line «Regnearket kommer i story 2.9» is stale; it is not a consequence.
+
+  ## FR-11 Foreslått bestillingsmengde: proposed «bygd»
+  Reason (no): «Mengden følger R-8 med gulv på 0 og én avrunding opp, og er
+  testet mot regnearket (E4, E5, E6, E21), også på produktsiden (FR-11).
+  Utregningslinjen er FR-12, som er bygd.»
+
+  1. Matches E4, E5 (70, not 71), E6, E21:
+  `test_every_stated_value_of_a_case_is_the_one_the_core_calculates`,
+  `test_e5_rounds_70_point_00000000000001_to_70_and_not_to_71`,
+  `test_e5_gives_70_and_not_71`,
+  `test_e21_is_shown_with_two_decimals_and_ordered_as_one_unit`. B.
+  2. Stock covers the need, so the quantity is 0 and never negative:
+  `test_a_stock_that_covers_the_need_gives_0_and_keeps_the_negative_result`,
+  `test_an_order_of_zero_is_a_quantity_and_not_a_missing_value`. B.
+  3. Rounded up once after 6 decimals:
+  `test_round_up_to_units_rounds_to_6_decimals_and_then_up`,
+  `test_a_real_remainder_is_rounded_up_once`,
+  `test_the_order_quantity_is_rounded_up_once_as_the_spreadsheet_states`. B.
+  4. No forecast gives no quantity:
+  `test_a_product_without_a_forecast_says_that_the_user_decides`. B.
+
+  ## FR-15 Utsolgte uker: proposed «bygd»
+  Reason (no): «Utsolgte uker er aldri gyldige uker og brukes aldri i
+  beregningen. De har egen markør i diagrammet og står i listen over utelatte
+  uker, og varselet i de siste 12 ukene er bygd (FR-15, E7, E16, E17). Markørene
+  er også kontrollert for hånd i Safari på Mac og på iPhone 13.»
+
+  1. Not valid weeks and not counted in thresholds:
+  `test_stockout_weeks_are_not_valid_weeks_and_never_flagged`,
+  `test_the_units_of_a_stockout_week_are_never_used`. B.
+  2. One marker per stockout week in the chart:
+  `test_every_flagged_week_of_the_spreadsheet_has_one_marker_of_its_kind` (E16,
+  E19, E15), `test_every_marker_of_the_product_is_in_the_picture_by_its_shape`.
+  B, and also checked by hand in Safari on Mac on 28 Nov (QA-logg line 1546;
+  20006 «fungerer»).
+  3. The screen lists the stockout weeks by week number:
+  `test_stockout_weeks_are_listed_with_their_reason` (E7),
+  `test_a_stockout_week_and_an_excluded_unusual_week_are_listed_together`. B.
+  4. A stockout week in the recent period triggers a warning:
+  `test_every_stated_warning_and_label_is_the_one_the_core_finds`; the negative
+  case is `test_a_stockout_week_before_the_recent_period_is_not_a_warning`;
+  `test_strosand_has_the_texts_of_the_catalogue_and_the_reason_of_fr_19`. B.
+  5. Same forecast as with the weeks removed (E7, E16, E17):
+  `test_every_case_that_states_its_weeks_matches_the_spreadsheet`,
+  `test_every_rule_test_product_matches_the_spreadsheet`,
+  `test_exponential_smoothing_skips_the_stockout_weeks_in_its_table`. B.
+  Device checks: Safari on Mac was reported on 28 Nov. The iPhone 13 diagram was
+  reported in the QA log for story 4.2 (line 2660), and in README line 265 for
+  story 4.4. The table's «iPhone 13 er ikke utført» is therefore outdated.
+
+  ## FR-17 Nytt nivå: proposed «bygd»
+  Reason (no): «Nytt nivå (tre uvanlige uker på rad, R-11) er bygd og testet
+  (E8, E9, E15, E16). Ukene er alltid med i beregningen, har egen rombemarkør i
+  diagrammet og teller som aktivt varsel som nevnes i begrunnelsen for
+  tillitsmerket. Selve varseltesten er FR-17b (bør-ha, ikke bygd), og FR-17
+  viser selv dit.»
+
+  1. Level-shift weeks stay in the calculation whatever the setting:
+  `test_the_calculation_weeks_follow_the_setting_for_unusual_weeks`,
+  `test_a_level_shift_is_tagged_with_its_own_words_and_stays_used`. B.
+  2. Detection per R-10 and R-11 (E8, E9, E15, E16):
+  `test_every_case_that_states_its_weeks_matches_the_spreadsheet`,
+  `test_a_run_of_unusual_weeks_is_broken_by_a_week_that_is_not_unusual`,
+  `test_the_same_run_with_a_stockout_inside_is_still_a_level_shift`, `test_a_fou
+  rth_high_week_after_a_level_shift_is_checked_against_the_new_level`. B.
+  3. Own marker per level-shift week:
+  `test_a_level_shift_is_a_diamond_and_has_no_triangle`,
+  `test_every_flagged_week_of_the_spreadsheet_has_one_marker_of_its_kind`. B,
+  plus Safari on 28 Nov (10004 «tre markører»).
+  4. Active warning for the label, and the reason names it:
+  `test_a_level_shift_in_the_recent_period_is_an_active_warning`,
+  `test_a_level_shift_is_named_in_the_reason_and_has_no_warning_text_yet`. B.
+     - The PRD text says "The dedicated warning text is FR-17b (Should)", so it
+  is not required. No «endret nivå» string exists in src (grep).
+  Minor: the PRD ASSUMPTION asks for validation on "level-shift and seasonal
+  test products". The seasonal part belongs to R-14 and R-17 (Should, not
+  built). The level-shift validation is done.
+
+  ## FR-18 Varsel om gamle data: proposed «bygd»
+  Reason (no): «Varselet kommer når siste gyldige uke ligger mer enn 8 uker før
+  siste datauke, talt etter posisjon. Det gjelder også en lang rekke utsolgte
+  uker på slutten, og teksten sier hvor mange uker som har gått (FR-18, E12).
+  Testet i kjernen, teksten og på produktsiden.»
+
+  1. A long stockout run at the end triggers it:
+  `test_old_data_is_more_than_8_weeks_since_the_latest_valid_week` (E12 95
+  versus 96), `test_a_product_without_a_forecast_can_also_have_old_data`. B.
+  2. States the number of weeks:
+  `test_old_data_names_the_weeks_since_the_latest_valid_week` («Det har gått 9
+  uker…»). B.
+  3. Matches E12: the same tests. B.
+  The product screen shows it:
+  `test_each_warning_has_the_kind_and_shape_of_the_design`,
+  `test_the_rows_draw_their_shapes`.
+
+  ## FR-19 Tillitsmerke: proposed «bygd»
+  Reason (no): «Alle produkter får tillitsmerke etter R-16 med en begrunnelse på
+  norsk som nevner betingelsen og de aktive varslene (E29 a til g), og det er
+  testet i kjernen, teksten, listen og produktsiden. SM-10 (to lesere) er kjørt
+  3. desember og bestått etter presiseringen (QA-loggen).»
+
+  1. The reason names the deciding condition and the active warnings:
+  `test_high_has_the_reason_of_the_catalogue`,
+  `test_an_active_warning_with_a_short_history_names_only_the_warning`,
+  `test_the_warnings_of_the_recent_period_are_one_phrase_in_r_15_order`,
+  `test_the_first_condition_that_applies_decides_the_label`. B.
+  2. Results match E29:
+  `test_every_stated_warning_and_label_is_the_one_the_core_finds` (E29 a to g),
+  `test_the_label_thresholds_are_12_valid_weeks_104_weeks_and_100_valid_weeks`,
+  `test_every_confidence_label_including_high_is_given_to_a_test_product`,
+  `test_a_rule_test_product_shows_what_the_spreadsheet_states`. B.
+  - R-15 item 6 (seasonal warning, FR-36) is Should and not built. FR-19 does
+  not require it. FR-36's own consequence "counts for the label" belongs to
+  FR-36.
+  - SM-10 is not a FR-19 consequence. It was run on 3 Dec: the first round
+  failed, and the second passed after a clarification. It is an honest note, not
+  a blocker.
+
+  ## FR-21 Endringer gjelder alle produktene: proposed «bygd»
+  Reason (no): «Alle innstillinger i FR-21-tabellen unntatt sesongjustering er
+  bygd og testet mot regnearket (E1 til E4, E8): lagringen gjelder alle
+  produktene med en gang, siden sier «Endringen gjelder alle produkter i
+  bedriften.», og bekreftelsen viser gammel og ny verdi. Sesongjustering er
+  merket «Should» i PRD-tabellen og hører til FR-9 (ikke bygd).»
+
+  1. The scope text always shown: `test_every_place_where_settings_change_says_t
+  he_change_applies_to_every_product` (overview, product screen and
+  Innstillinger); src/explanation/settings_bar.py:12. B.
+  2. The confirmation shows the previous and new value: `test_each_fr_21_variant
+  _confirms_the_old_and_the_new_value_of_the_spreadsheet`,
+  `test_the_catalogue_examples`,
+  `test_each_line_writes_the_old_and_the_new_value_of_the_spreadsheet`. B.
+  3. The affected value changes for each setting (method E1→E2, window 4, factor
+  0.5, scenario 20 %, margin 50 %, unusual weeks E8):
+  `test_each_fr_21_variant_changes_the_value_the_spreadsheet_records`,
+  `test_the_whole_core_flow_of_sm_3_from_the_login_to_each_changed_value`,
+  `test_a_saved_change_changes_what_every_page_calculates`,
+  `test_switching_off_the_demo_product_confirms_the_old_and_the_new_value`. B,
+  and also checked by hand in Safari and on iPhone 13 on 1 Dec (QA-logg lines
+  2338 and 2419).
+  4. The row «Seasonal adjustment (Should): E14 flat → seasonal»: N, DEP(FR-9).
+  The PRD marks this row "(Should)", so the Must part does not require it.
+
+  ## FR-24 Produktoversikt: proposed «bygd»
+  Reason (no): «Oversikten viser alle bedriftens produkter i R-12-rekkefølge med
+  nummer, navn, lager, ukeprognose, mengde, uker dekning, tillitsmerke og
+  «Bestill snart»-gruppe. Et produkt uten prognose viser årsaken og «–», og en
+  tom bedrift får setningen med load-kommandoen (FR-24, E13, E23, E24).»
+
+  1. Sorted by R-12 (E13, E24):
+  `test_the_products_with_the_same_cover_are_sorted_by_product_number`,
+  `test_the_groups_come_in_the_order_of_r_12_each_by_its_own_key`,
+  `test_the_overview_positions_of_the_spreadsheet_are_the_overview_order`, `test
+  _testbedrift_a_has_the_three_groups_in_r_12_order_with_the_mockups_figures`.
+  B.
+  2. No forecast: the reason in the week-1 column, and «–» for quantity and
+  cover: `test_a_card_without_a_forecast_has_the_red_reason_dashes_and_the_dashe
+  d_border` (the text «Ingen prognose: færre enn 3 gyldige uker»,
+  tests/test_product_list.py:245),
+  `test_a_missing_value_is_the_en_dash_and_zero_is_a_number`. B.
+  3. No products gives a Norwegian message that names the command:
+  `test_a_company_without_products_is_told_to_load_the_data`,
+  `test_the_load_command_is_the_one_of_the_readme`. B.
+  4. Columns present: `test_a_card_shows_name_number_quantity_stock_forecast_cov
+  er_label_and_reason`. B. The order-soon status is the group
+  (`test_the_weeks_of_cover_and_the_order_soon_status_are_the_spreadsheets`).
+  The row has no open item.
+
+  ## FR-25 Produktside: proposed «bygd»
+  Reason (no): «Diagram med scenarioer, egne former for utsolgt, uvanlig og nytt
+  nivå med tegnforklaring, lager, sikkerhetsmargin, utregningene (FR-35 og
+  FR-12), tillitsmerke med begrunnelse, forklaringen (FR-26), varsler og endring
+  av innstillinger fra siden er bygd og testet. Mengde, tillitsmerke og varsler
+  ligger uten rulling ved 1366 × 768 (målt i hodeløs Chrome og kontrollert i
+  Safari 1. desember).»
+
+  1. Chart with sales history, week forecasts and three scenarios:
+  `test_the_chart_draws_the_values_of_the_spreadsheet`,
+  `test_the_chart_of_the_mockups_product_equals_the_mockup`,
+  `test_the_chart_is_one_image_with_a_title_and_a_summary`. B.
+  2. Three marker kinds that differ by more than colour, plus a legend:
+  `test_every_marker_of_the_product_is_in_the_picture_by_its_shape`,
+  `test_a_level_shift_is_a_diamond_and_has_no_triangle`,
+  `test_the_legend_has_every_marker_type_with_or_without_such_weeks`,
+  `test_the_kinds_and_the_words_of_the_marker_legend_are_the_worksheets_own`. B.
+  3. Stock, safety margin, FR-35 calculation, FR-12 line, label with reason,
+  explanation:
+     - Stock: `test_a_product_with_an_order_shows_the_decision_and_the_trust`.
+     - Safety margin:
+  `test_the_safety_margin_is_the_week_1_forecast_times_the_margin`,
+  `test_the_bar_follows_the_company_settings_row`.
+     - FR-12 line: `test_the_order_line_of_e4`.
+     - FR-26 explanation:
+  `test_the_explanation_is_the_last_panel_and_has_the_text_of_the_example`.
+     - FR-35 and the full worksheet:
+  `test_the_worksheet_of_the_mockups_product_equals_the_mockup`.
+     - B.
+  4. Every active warning and every note whose FR is built, and no others:
+  `test_a_rule_test_product_shows_what_the_spreadsheet_states`,
+  `test_the_note_says_that_weeks_2_and_3_repeat_week_1`. B. The PRD text says
+  "whose FR is built" and "Until FR-17b is built, an active level shift is named
+  only in the confidence label's reason". The Should notes (FR-9, FR-14, FR-33)
+  and the FR-36 warning are therefore not required.
+  5. Order quantity, label and warnings visible at 1366 × 768 without scrolling:
+  no automated test (grep for 1366 in tests/ gives nothing). BM: headless
+  Chrome measurement, and Safari at 1366 × 768 reported as "Bestått" in QA-logg
+  line 2432 (story 3.3, point 6, 1 Dec). Earlier Safari 1366 × 768 checks were
+  in the responsive view, not a real screen (QA-logg lines 1195 and 1200). The 1
+  Dec entry does not say whether it was a real screen, which is unclear. The
+  640 px content height was measured only in headless Chrome (QA-logg line
+  1200).
+  6. Settings can be changed from the screen:
+  `test_the_button_in_the_bar_carries_the_page_and_the_form_returns_there`,
+  `test_the_whole_core_flow_from_the_login`, the switch tests in
+  tests/test_unusual_weeks_switch.py. B.
+  Device checks: the Safari chart check (28 Nov) and the iPhone 13 checks (story
+  4.2, 3.2, 3.3) are reported. The table's «iPhone 13 er ikke utført» is
+  outdated.
+
+  ## FR-35 Prognoseutregning: proposed «bygd»
+  Reason (no): «Produktsiden viser linjen for glidende gjennomsnitt med verdiene
+  og ukene brukt, den siste oppdateringen og nivåtabellen for eksponentiell
+  glatting, listen over utelatte uker og avrundingsnotatet (FR-35, E1, E2, E17,
+  E20). Sesongindeksene hører til FR-9 (bør-ha, ikke bygd) og er merket «Should»
+  i kravet.»
+
+  1. Moving average line with the values and the week numbers:
+  `test_the_moving_average_line_shows_its_values_and_the_weeks_used` («(16 + 12
+  + 15) / 3 = 14,3», «Uker brukt: uke 43, 44 og 45.»),
+  `test_the_forecast_line_ends_with_the_base_forecast_of_the_spreadsheet`. B.
+  2. Exponential smoothing: last update and a table of all calculation weeks:
+  `test_exponential_smoothing_shows_its_last_update_the_note_and_every_level`,
+  `test_exponential_smoothing_shows_its_update_note_and_levels_on_the_page`,
+  `test_exponential_smoothing_skips_the_stockout_weeks_in_its_table`. B.
+  3. Weeks left out and why: `test_stockout_weeks_are_listed_with_their_reason`,
+  `test_a_stockout_week_and_an_excluded_unusual_week_are_listed_together`,
+  `test_unusual_weeks_left_out_are_told_apart_from_those_taken_in_on_the_page`.
+  B.
+  4. Seasonal indices (E14): N, DEP(FR-9). The PRD marks it "(Should)", so the
+  Must part does not require it.
+  5. Rounded per R-9, plus «Tallene er avrundet for visning.»:
+  `calculation.rounding_note` is asserted in test_worksheet (lines 101 and 442);
+  `test_the_worksheet_of_the_mockups_product_equals_the_mockup`;
+  src/explanation/worksheet.py:19. B.
+
+  ## Check of rows already «bygd»: clear contradictions
+  I found no clear contradictions between the PRD consequences and the evidence
+  for FR-1, 5, 6, 7, 10, 12, 16, 20, 26 or 27. Spot checks:
+  - FR-1: the message «Feil kundenummer eller passord.» is at
+  src/web/views.py:60.
+  - FR-5 and FR-7: E28 is in the test sweep, and README line 317 states the
+  limitation (DR-1).
+  - FR-12: the fixed sentence is covered by tests/test_worksheet.py:444 and
+  tests/test_product_screen.py:698.
+
+  Two rows say «bygd» but their last column still carries an unfulfilled
+  promise:
+  - **FR-4:** «Windows gjentas på siste commit». The restart check is logged
+  only for macOS (QA-logg 23 Nov, line 854). A story-4.4 repeat is not in
+  docs/qa-logg.md, whose last entry is the PR #74 merge. The PRD consequence
+  does not name an operating system.
+  - **FR-22:** «Omstartssjekken (SM-5) … gjentas i story 4.4». There is a test,
+  `test_the_settings_are_the_same_after_logging_out_and_in_again`, and the macOS
+  DB restart check. A restart check with settings changed through the form is
+  not in the QA log.
+  These are only stale notes. Update the last column, or log the check, so the
+  table does not contradict itself.
+
+  ## What I could not determine
+  - Whether the user's "Safari 18.6 ved 1366 × 768" check of 1 Dec (FR-25) was a
+  real 1366 × 768 screen or the responsive view. The QA log does not say.
+  - Whether the story 4.4 manual checks are in the QA log. docs/qa-logg.md ends
+  at the PR #74 entry (story 4.3). README.md lines 255-265 report story 4.4
+  checks (Safari on Mac, iPhone 13 on 10012) that I could not find in the log.
+  - Whether the Windows and macOS restart checks have been repeated on the final
+  commit.
+  - That the chart markers and the legend look right on a real device beyond
+  what the QA log reports. The log reports Safari (28 Nov) and iPhone 13
+  (stories 3.x and 4.2), not a story-4.4 entry.
+  - The VoiceOver items that remain open (the QA log lists them as
+  «uverifisert»: the warning list as a list, reading order, the method status).
+  They are not part of the FR-2, FR-3, FR-8, FR-11, FR-15, FR-17, FR-18, FR-19,
+  FR-21, FR-24, FR-25 or FR-35 consequences. They belong to NFR-11, and none of
+  those 12 rows depends on them.
+  - Whether the examiner will accept «bygd» for FR-2 despite the order-quantity
+  and combined-overview wording. That is a judgement call, which is why I
+  flagged it as borderline.
+
+⏺ Statusanalysen er ferdig og peker på to forhold: elleve rader kan settes til
+  «bygd», men FR-2 bør forbli «delvis bygd». PRD-en nevner bestillingsmengder og
+  den samlede bestillingsoversikten, og de hører til FR-29 og FR-30, som ikke
+  er bygd. To «bygd»-rader har dessuten forelderte merknader. Jeg leser radene
+  og avsnittene jeg skal endre.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Audit FR statuses against PRD" finished · 4m 21s
+
+⏺ Jeg oppdaterer statustabellen. Radene får status ved innlevering og en kort
+  begrunnelse, og de forelderte merknadene i FR-4 og FR-22 rettes. Jeg bytter
+  bare ut kolonnene Status og Grunn.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Raden for FR-21 har en annen struktur enn de andre. Ingenting er skrevet,
+  siden sjekken stoppet før lagringen. Jeg ser på raden.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ FR-21-raden mangler avsluttende rørtegn, og det er bare formatet. Strukturen
+  er den samme, så jeg tillater begge former.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Statustabellene viser 23 bygd, 1 delvis bygd (FR-2) og 14 ikke bygd, og
+  sporbarhetstestene består. Jeg legger nå inn avsnittet for Story 4.4 om kjente
+  begrensninger ved innlevering. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg har skrevet «Planleggingsfristen» der det skal stå innleveringsfristen, og
+  jeg har oppgitt testtallet for main-kjøringen uten å ha lest det. Jeg retter
+  begge.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Statusen for main-kjøringen er bekreftet: 1955 bestått. Nå
+  sporbarhetsindeksen. Jeg ser på raden for story 4.3 og avsnittene om avvikene.
+  Searched for 1 pattern, ran 5 shell commands (ctrl+o to expand)
+  ⎿  1 skill available
+
+⏺ Statustabellen og sporbarhetsindeksen for Story 4.4 er ferdige, og jeg skriver
+  nå KI-loggen og de øvrige loggene. Oppstart uten nett føres først når din
+  offline-kjøring er gjort. · summary
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Testfeilene er forventet, siden indeksraden for 4.4 peker på eksporten og
+  sesjonsloggen som lages før PR-en. Neste steg er å klassifisere de 68 åpne
+  punktene i issues.md mot det story 4.4 har vist. · summary
+
+⏺ Explore(Classify open issues after Story 4.4)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Mens agenten klassifiserer, fører jeg deferred-work.md. Alle punktene som var
+  rutet til 4.4 får utfallet sitt.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Dokumentasjonen er skrevet så langt det er mulig uten offline-resultatet. Det
+  som er ferdig: statustabellen, sporbarhetsrad 4.4, arbeidsloggen, KI-logg
+  tilfelle 65, deferred-work.md og utkastet til QA-loggen. Agenten som
+  klassifiserer de 68 åpne punktene i issues.md jobber fortsatt. Jeg venter på
+  den og på din offline-kjøring, og først etter det samler jeg QA-loggen,
+  sesjonsloggen og sprintstatusen.
+
+✻ Worked for 3m 49s · done 2:55 PM
+
+› Message from Explore
+  L16: CLOSE | løst 2026-12-04 i story 4.4: README-sekvensen er skrevet og
+  testet; ny klone av main 87cea5f med README-kommandoene ga exit 0 og
+  innlogging som 1001 på 11 s på macOS (kjørt av Claude, ikke en person; DR-1,
+  SM-2). Windows, oppstart uten nett og total oppsettstid følges i egne punkter.
+  L18: CLOSE | løst 2026-12-04 i story 4.4: utgått som avtalt 2026-11-30;
+  valgfritt arbeid utenfor kravene (semantisk kildesjekk, HTML-oppsummering,
+  språkpolering av research-rapportene) er ikke gjort, og ingen krav i PRD-en
+  avhenger av det.
+  L21: KEEP | merknad 2026-12-04 i story 4.4: står åpent (NFR-1, SM-2, D-3).
+  Oppstart uten nett på macOS er avventer brukerens kjøring, Windows er ikke
+  testet (ingen Windows x64-PC) og tidtaking med en person er ikke gjort;
+  klonekontrollen på 87cea5f ga 11 s, utført av Claude. Eier: brukeren.
+  L22: KEEP | merknad 2026-12-04 i story 4.4: valg av lokal språkmodell og
+  lisens hører til story 7.1 (FR-28, bør-ha), som ikke er bygd; grunnen står i
+  statustabellen og i README. Ingen oppfølging før story 7.1 eventuelt bygges.
+  L30: KEEP | merknad 2026-12-04 i story 4.4: gjelder brukerens egen maskin
+  utenfor repoet (Impeccable-innstillingsfila og en mulig krasjrapport fra
+  Chrome-testen); ikke noe story 4.4 kan avgjøre. Eier: brukeren.
+  L61: KEEP | merknad 2026-12-04 i story 4.4: stående regel for
+  Impeccable-kommandoer som skriver DESIGN.md (kun med godkjenning og rad i
+  endringsloggen), ikke en oppgave som kan fullføres. Brukeren eier regelen; den
+  gjelder videre hvis designarbeid tas opp igjen.
+  L69: KEEP | merknad 2026-12-04 i story 4.4: GitHub-innstillingen «Keep my
+  email addresses private» og Git-identiteten i andre kloner er brukerens egen
+  kontroll (NFR-4). Historikkskanningen av 455 commits fant 61 commits med navn
+  og lokal maskinadresse, rapportert og ikke omskrevet. Eier: brukeren.
+  L73: CLOSE | løst 2026-12-04 i story 4.4: hele Git-historikken er skannet på
+  87cea5f (455 commits, 1841 blober): ingen hemmeligheter og ingen forbudte
+  filer (NFR-4). Funnene er commit-metadata (61 commits med navn og lokal
+  adresse, 7 institusjonelle) og én gammel sti i tre versjoner av en
+  spesifikasjon; rapportert, ikke omskrevet.
+  L102: KEEP | merknad 2026-12-04 i story 4.4: stående SSH-prosedyre fordi
+  tokenet mangler workflow-rettigheten; ingen workflow er endret i story 4.4.
+  Gjelder bare hvis en workflow endres, for eksempel for pytest i
+  Windows-jobben. Eier: brukeren (token eller SSH-remote).
+  L104: KEEP | merknad 2026-12-04 i story 4.4: test i nettleser på Windows-PC
+  via LAN-modus er ikke gjort; ingen Windows x64-PC er tilgjengelig, og
+  Windows-kravet er uendret etter brukerens beslutning (NFR-6, D-3). Står som
+  ikke testet i statustabellen og README. Eier: brukeren.
+  L105: KEEP | merknad 2026-12-04 i story 4.4: workflow_dispatch av
+  Windows-jobben på siste commit er ikke kjørt; jobben var grønn i PR #76
+  (pull_request), men den tester bare oppsettet uten Docker og ikke pytest
+  (SM-2, D-3). Eier: brukeren kan starte den manuelt og føre resultatet i
+  QA-loggen.
+  L106: KEEP | merknad 2026-12-04 i story 4.4: gruppen har ingen Windows x64-PC
+  der Docker Desktop kan installeres; oppsett og oppstart uten nett på Windows
+  er ikke verifisert (D-3) og står som kjent begrensning i statustabellen og
+  README. Windows-kravet er uendret etter brukerens beslutning.
+  L107: CLOSE | løst 2026-12-04 i story 4.4: Dockers krav er sjekket og forslag
+  gitt i story 4.1; brukeren bestemte 2026-12-04 at Windows-kravet i README og
+  spinen står uendret, og Windows-versjonene står som uverifiserte i
+  statustabellen (D-3). At Windows 10 22H2 er utenfor Microsofts
+  oppdateringsperiode er ikke kontrollert mot en Microsoft-side.
+  L108: KEEP | merknad 2026-12-04 i story 4.4: tegnet «ø» i meldingene fra
+  manage.py på Windows kan ikke sjekkes uten en Windows-PC (D-3); Windows er
+  ikke verifisert og står som kjent begrensning i statustabellen og README.
+  Eier: brukeren hvis en Windows-PC blir tilgjengelig.
+  L112: KEEP | merknad 2026-12-04 i story 4.4: radioknappene (story 3.1) og
+  bryteren (story 3.3) har 44 px mål; avkrysningsboksen «Sesongjustering» hører
+  til story 5.1 (FR-9, bør-ha), som ikke er bygd, og grunnen står i
+  statustabellen. Punktet gjelder først hvis story 5.1 bygges (NFR-6, UX-DR7).
+  L115: CLOSE | løst 2026-12-04 i story 4.4: connect_timeout på 10 s er bygd i
+  env.database_config og testet (innstillingene og en socket som tar imot og
+  tier; commits 82df046 og 4c47667). En spørring som stopper etter tilkoblingen
+  har ingen grense og står som kjent begrensning i statustabellen og README
+  (NFR-10, DR-8).
+  L118: KEEP | merknad 2026-12-04 i story 4.4: ukeprognosene for E14 uten
+  sesongjustering hører til story 5.1 (FR-9, bør-ha), som ikke er bygd; grunnen
+  står i statustabellen (epic 5 ikke bygd, D-2). Oppfølging bare hvis story 5.1
+  bygges.
+  L119: KEEP | merknad 2026-12-04 i story 4.4: et eksempel som viser at
+  sesongvarselet senker tillitsmerket krever story 5.2 (FR-36, bør-ha) og en
+  PRD-endring; story 5.2 er ikke bygd, grunnen står i statustabellen. Oppfølging
+  bare hvis story 5.2 bygges.
+  L120: KEEP | merknad 2026-12-04 i story 4.4: avgjørelsen om R-17 og varselet
+  om sesongmønster for Strøsand 25 kg hører til story 5.2 (FR-36, bør-ha), som
+  ikke er bygd; grunnen står i statustabellen. Oppfølging bare hvis story 5.2
+  bygges.
+  L123: KEEP | merknad 2026-12-04 i story 4.4: pytest kjøres ikke i
+  Windows-jobben, og stifiltrene er ikke utvidet; README sier at jobben ikke
+  kjører pytest (D-3, SM-2). Krever en workflow-endring via SSH-push og er ikke
+  gjort. Eier: brukeren.
+  L127: KEEP | merknad 2026-12-04 i story 4.4: omstartssjekken (FR-4, SM-5) er
+  ikke gjentatt på siste commit, og ikke på Windows; macOS ble bestått
+  2026-11-23. Står som uverifisert i statustabellen for FR-22. Eier: brukeren.
+  L129: KEEP | merknad 2026-12-04 i story 4.4: manuell runde på iPhone 13 (iOS
+  27.0.1) meldte innlogging og oversikt, men ikke uttrykkelig at
+  innloggingsfeltene ikke zoomer ved inntasting (16 px, NFR-6). Eier: brukeren.
+  L130: KEEP | merknad 2026-12-04 i story 4.4: stående regel for hver ny rute
+  eller liste (ROUTES, eksempeladresse, never_cache); gjelder stories i epic 5
+  til 8, som ikke er bygd (statustabellen). Story 2.7 og senere er gjort; ingen
+  ny rute er lagt til i story 4.4.
+  L134: CLOSE | løst 2026-12-04 i story 4.4: BMAD Code Review kjørte fire
+  skrivebeskyttede lag (Explore-agenter uten skriveverktøy; HEAD, status og diff
+  uendret etterpå), som i story 4.1. Funnene ble rettet i egne commits
+  (29c517a, 4c47667, 2e43716).
+  L146: KEEP | merknad 2026-12-04 i story 4.4: weeks_repeat_week_1 og
+  bestillingsregelen må endres når ukeprognosene kan være ulike, som krever
+  story 5.1 (FR-9, bør-ha); story 5.1 er ikke bygd, grunnen står i
+  statustabellen. Oppfølging bare hvis story 5.1 bygges.
+  L152: KEEP | merknad 2026-12-04 i story 4.4: tekstene for nytt nivå og
+  sesongmønster i warning_texts hører til story 5.2 (FR-17b, FR-36, bør-ha), som
+  ikke er bygd; grunnen står i statustabellen. Oppfølging bare hvis story 5.2
+  bygges.
+  L154: KEEP | merknad 2026-12-04 i story 4.4: sammenligning av
+  mønsterproduktene med regnearket hører til story 5.2 (seksjonene for sesong,
+  bør-ha), som ikke er bygd; grunnen står i statustabellen. Oppfølging bare hvis
+  story 5.2 bygges.
+  L160: CLOSE | løst 2026-12-04 i story 4.4: den manuelle runden 4. desember
+  førte versjonene: Mac macOS 15.6.1 med Safari 18.6 (10012 og 10025) og iPhone
+  13 med iOS 27.0.1 (10012), ført i README (NFR-6, DR-9). Safari-versjonen på
+  iPhonen er ikke kontrollert og står slik.
+  L167: CLOSE | løst 2026-12-04 i story 4.4: runden 4. desember førte Safari
+  18.6 på macOS 15.6.1 og iOS 27.0.1, tastaturnavigasjon med synlig fokusring på
+  skip-lenke, meny, søkefelt og produktkort, 10012 og 10025 i Safari, og
+  oversikt for begge bedrifter på iPhone (NFR-6, NFR-11, DR-9). Safari-versjonen
+  på iPhonen er ikke kontrollert.
+  L174: KEEP | merknad 2026-12-04 i story 4.4: sesongindeksene og justerte
+  verdier i arbeidsarket hører til story 5.1 (FR-9, FR-35 sesongdelen, bør-ha),
+  som ikke er bygd; grunnen står i statustabellen. Oppfølging bare hvis story
+  5.1 bygges.
+  L175: KEEP | merknad 2026-12-04 i story 4.4: kolonnen «Bestillingsmengde» i
+  scenariotabellen hører til story 6.1 (FR-13, bør-ha), som ikke er bygd;
+  grunnen står i statustabellen. Oppfølging bare hvis story 6.1 bygges.
+  L176: KEEP | merknad 2026-12-04 i story 4.4: bare «uvanlige uker holdt
+  utenfor» på 10025 er sett for hånd (E8, 41,0 til 21,3); eksponentiell glatting
+  og tabellen med nivåer er ikke prøvd manuelt (FR-6, FR-35). Dekket av
+  automatiske tester og målinger i Chrome. Eier: brukeren.
+  L177: KEEP | merknad 2026-12-04 i story 4.4: runden 4. desember dekket
+  Safari-visning og tastatur, men rulling av scenariotabellen, fokusring på
+  rullerammene, bredder for fire produkter og iPhone-skjermbilder er ikke
+  uttrykkelig meldt (NFR-6, NFR-11). Eier: brukeren.
+  L179: KEEP | merknad 2026-12-04 i story 4.4: diagrammet er sett på iPhone 13
+  (rulling i egen ramme) og i Safari 18.6, og VoiceOver på Mac leste det i story
+  4.2; VoiceOver på iPhone er ikke prøvd og gjentas ikke etter brukerens
+  beslutning, så det står som uverifisert (NFR-11). Safari-versjonen på iPhonen
+  er ikke kontrollert.
+  L181: KEEP | merknad 2026-12-04 i story 4.4: sammendraget og bildetekstene til
+  diagrammet må skrives per uke når sesong gir ulike uker, som krever story 5.1
+  (FR-9, bør-ha); story 5.1 er ikke bygd, grunnen står i statustabellen. Ukene
+  er like i dag.
+  L182: KEEP | merknad 2026-12-04 i story 4.4: hule trekanter og E8 (41,0 til
+  21,3) er sett på 10025 i Safari 18.6, men tegnforklaringen og tabellen i
+  tilstanden «holdt utenfor» er ikke uttrykkelig meldt (FR-16, NFR-11). Eier:
+  brukeren.
+  L184: KEEP | merknad 2026-12-04 i story 4.4: nabotrekantene overlapper 8 px
+  ved 12 px mellom ukene (målt); ikke endret fordi det krever et designvalg.
+  Står som kjent begrensning i statustabellen og README (UX-DR26, UX-DR27).
+  Eier: brukeren, eventuelt eget designarbeid.
+  L185: CLOSE | løst 2026-12-04 i story 4.4: rutinen ble fulgt i story 4.4:
+  byggeagent, fire skrivebeskyttede reviewlag, og hver retting i egen commit
+  (29c517a, 4c47667, 2e43716); sjekkpunktet i steg 1 ble ikke holdt og er ført
+  som avvik i sesjonsloggen.
+  L190: CLOSE | løst 2026-12-04 i story 4.4: de tre testhullene fra story 2.10
+  er lukket med fire tester (asset-reserven, ABOVE_RIGHT og ABOVE, markørstiene
+  mot MARKER_RISE; commits 82df046 og 2e43716; NFR-1, NFR-2). Hele suiten gir
+  1955 bestått.
+  L201: KEEP | merknad 2026-12-04 i story 4.4: VoiceOvers leserekkefølge på
+  oversikten og produktsiden er ikke kontrollert; VoiceOver gjentas ikke etter
+  brukerens beslutning og står som uverifisert i statustabellen og README
+  (NFR-11). Eier: brukeren.
+  L206: KEEP | merknad 2026-12-04 i story 4.4: tastaturnavigasjon i Safari med
+  synlig fokusring på skip-lenke, meny, søkefelt og produktkort er meldt; Tab
+  med skriptet av, Enter fra søkefeltet og rulleposisjon etter klikk i bred
+  visning er ikke uttrykkelig meldt (NFR-6, NFR-11). Eier: brukeren.
+  L213: KEEP | merknad 2026-12-04 i story 4.4: «Forklaring» er meldt leselig på
+  iPhone 13; teksten er ikke uttrykkelig meldt sett i Safari på Mac (FR-26,
+  SM-6, DR-9). Eier: brukeren.
+  L214: KEEP | merknad 2026-12-04 i story 4.4: en enklere tekst for Strøsand 25
+  kg krever at brukeren endrer eksempelet i EXPERIENCE.md og akseptkriteriet;
+  brukeren har ikke gjort det. Enklere omskriving hører ellers til story 7.1
+  (FR-28, bør-ha), som ikke er bygd. Eier: brukeren.
+  L215: KEEP | merknad 2026-12-04 i story 4.4: fristen 8. desember kl. 23.59 er
+  ikke kontrollert mot Canvas (lærerens PRD-tilbakemelding sier 1. desember);
+  kilden står i PRD-ens endringslogg og i statustabellen (DR-5, DR-6). Eier:
+  brukeren.
+  L217: KEEP | merknad 2026-12-04 i story 4.4: README viser skjermbilder og
+  veien uten Docker, men total oppsettstid med installasjon av uv og Docker
+  Desktop er ikke målt (15 til 20 minutter ifølge veiledningen); står som kjent
+  begrensning i statustabellen og README (SM-2). Målt er 11 s fra klone til
+  innlogget.
+  L224: KEEP | merknad 2026-12-04 i story 4.4: VoiceOver på /innstillinger/
+  (feil, grått felt, «Ikke i bruk») er ikke gjentatt etter brukerens beslutning;
+  leste ugyldige data og verdiområde i story 4.2, resten er uverifisert i
+  statustabellen og README (NFR-11). Eier: brukeren.
+  L230: KEEP | merknad 2026-12-04 i story 4.4: en CompanySettings-rad skrevet
+  utenfor skjemaet og load_seed kan gi 500 på alle produktsider; føres som kjent
+  begrensning i statustabellen (FR-20, AD-9, NFR-10, DR-8). Validering på
+  modellen hører til story 8.1 (FR-23, kan-ha), som ikke er bygd.
+  L231: KEEP | merknad 2026-12-04 i story 4.4: statusregion for av/på-felt er
+  bygd; opplesing av metodestatusen og hele feilmeldingen er ikke verifisert, og
+  VoiceOver gjentas ikke etter brukerens beslutning (NFR-11, UX-DR45, UX-DR38).
+  Står som uverifisert i statustabellen. Eier: brukeren.
+  L232: KEEP | merknad 2026-12-04 i story 4.4: de eksterne grenene til gamle
+  stories er ikke slettet etter brukerens instruksjon
+  (fix/story-2-11-opprydding, story/1-6, story/2-11 og story/1-1); grenene til
+  story 4.4 ryddes etter godkjenning. Eier: brukeren.
+  L234: KEEP | merknad 2026-12-04 i story 4.4: kontrollene gjelder 87cea5f;
+  dokumentasjons-PR-en for avslutningen kommer som commits etter den (DR-7,
+  SM-2). Brukeren avgjør om klonekontroll og skriptkontroller gjentas på den
+  endelige committen etter flettingen.
+  L237: KEEP | merknad 2026-12-04 i story 4.4: iOS-versjonen for story
+  3.2-testen er ikke meldt (iOS 27.0.1 er meldt for senere runder, og brukes
+  ikke bakover); står som uverifisert i QA-loggen (DR-9). Eier: brukeren.
+  L238: KEEP | merknad 2026-12-04 i story 4.4: fokus flyttes til bekreftelsen,
+  og navnet er hørt én gang i på-tilstand; av-tilstand og fokus med VoiceOver er
+  ikke dokumentert entydig, og VoiceOver gjentas ikke etter brukerens
+  beslutning (NFR-11, SC 2.4.3, 4.1.3). Uverifisert i statustabellen. Eier:
+  brukeren.
+  L239: KEEP | merknad 2026-12-04 i story 4.4: midlertidig sidelengs bevegelse i
+  Safari er sett igjen (320 px og andre størrelser); årsaken er ikke
+  verifisert, og kontroll på en annen nettside er ikke gjort (NFR-6). Chrome
+  måler 0 px overflyt ved 320 og 390 px. Står som kjent begrensning. Eier:
+  brukeren.
+  L240: KEEP | merknad 2026-12-04 i story 4.4: bekreftelsen og bryteren er hørt
+  i story 4.2, men navnet i av-tilstand er ikke entydig dokumentert, og
+  VoiceOver gjentas ikke etter brukerens beslutning (NFR-11); står som
+  uverifisert i statustabellen og README. Eier: brukeren.
+  L245: KEEP | merknad 2026-12-04 i story 4.4: meldingen for Docker Desktop ikke
+  startet og Windows-meldingene i README er ikke gjenskapt (Docker ble ikke
+  avsluttet, og ingen Windows x64-PC finnes; D-3, SM-2). Står som uverifisert i
+  README. Eier: brukeren hvis en Windows-PC blir tilgjengelig.
+  L247: CLOSE | løst 2026-12-04 i story 4.4: det andre alternativet i punktet er
+  valgt; statustabellen og README sier at SM-2 er bekreftet bare av en KI-agent
+  (11 s fra klonen av 87cea5f til innlogget på macOS), at en person som følger
+  bare README ikke er gjort, og at installasjonen av uv og Docker Desktop ikke
+  er målt (SM-2, D-3).
+  L248: CLOSE | løst 2026-12-04 i story 4.4: dokumentasjons-PR-en for story 4.1
+  er flettet (PR #71, 2026-12-01), og grenen
+  story/4-1-set-up-and-try-prognose-from-the-readme finnes ikke lenger på origin
+  (kontrollert med git ls-remote 2026-12-04).
+  L251: KEEP | merknad 2026-12-04 i story 4.4: de valgfrie VoiceOver-kontrollene
+  (metodestatus, hele feilmeldingen, varselliste, leserekkefølge, av-tilstand,
+  iPhone) gjentas ikke etter brukerens beslutning og står som uverifisert i
+  statustabellen og README (NFR-11, UX-DR45). Eier: brukeren.
+  L252: CLOSE | løst 2026-12-04 i story 4.4: Shift+Tab etter en lagring beholdes
+  etter brukerens beslutning 2. desember (NFR-11, UX-DR7 og SC 2.4.3 er ikke
+  brutt slik det er målt), og begrensningen er ført i statustabellen og README.
+  En annen løsning krever brukerens godkjenning.
+  L253: KEEP | merknad 2026-12-04 i story 4.4: ingen synlig rullehint på
+  diagramrammen er ikke rettet etter brukerens beslutning 1. desember; føres som
+  kjent begrensning i statustabellen og README (UX-DR26, NFR-6). Eier:
+  brukeren, eventuelt eget designarbeid.
+  L254: KEEP | merknad 2026-12-04 i story 4.4: den midlertidige sidelengs
+  bevegelsen i Safari er sett igjen 4. desember (320, 360, 820 × 1180 og 1180 ×
+  820) og går tilbake av seg selv; årsaken er ikke verifisert, og kontroll på en
+  annen nettside er ikke gjort (NFR-6). Kjent begrensning i statustabellen.
+  Eier: brukeren.
+  L255: KEEP | merknad 2026-12-04 i story 4.4: den overordnede
+  sensorveiledningen og veiledningen for del 2 (refleksjonsrapporten, 30 % av
+  karakteren) er ikke tilgjengelige og ikke lest; føres som ikke tilgjengelig i
+  statustabellen. Eier: brukeren må hente veiledningen.
+  L256: CLOSE | løst 2026-12-04 i story 4.4: brukeren bestemte 2026-12-04 at
+  «gyldige uker» og «gyldige salgsuker» står som de er (SM-10), og begrensningen
+  er ført i statustabellen og README (FR-19, FR-26, UX-DR31). Samkjøring krever
+  ny godkjenning.
+  L261: CLOSE | løst 2026-12-04 i story 4.4: FR-3 er satt til «bygd» i
+  statustabellen (alle sju konsekvenser kontrollert mot navngitte tester; DR-8,
+  D-2). Ved innlevering er 23 rader bygd, 1 delvis bygd (FR-2) og 14 ikke bygd.
+  L262: CLOSE | løst 2026-12-04 i story 4.4: skriptkontrollene er gjentatt på
+  87cea5f: de samme 13 commitene uten story i emnet og ingen nye; historikk er
+  ikke omskrevet. Resultatet står i sporbarhet.md og QA-loggen (DR-5, SM-8).
+  L263: CLOSE | løst 2026-12-04 i story 4.4: 14 sesjonslogger (15 eksporter)
+  fikk et datert tillegg med permalenke til eksporten (commit 95abb70); ingen
+  eksisterende linje er endret (AG-6).
+  L264: CLOSE | løst 2026-12-04 i story 4.4: skriptkontrollene (PR-kommentarer,
+  flettecommiter, commit-emner) er gjentatt på 87cea5f, og rad 4.4 er lagt i
+  sporbarhet.md (PR #76, flettecommit 87cea5f; DR-5, DR-7, SM-8). Gjelder når
+  dokumentasjons-PR-en er flettet og tests/test_traceability.py er grønn.
+  L265: CLOSE | løst 2026-12-04 i story 4.4: utgått som avtalt; læreboken om
+  ordre-opp-til-policyen er ikke lest (valgfritt), og mangelen står slik den er
+  ført i sporbarhet.md (PRD §10 spørsmål 3).
+
+  Usikre punkter:
+  - L18 og L265: lukket som «utgått» etter punktenes egen regel (utgår hvis ikke
+  gjort ved story 4.4), ikke fordi arbeidet er gjort.
+  - L61, L130 og L102: stående regler eller prosedyrer; jeg har satt KEEP, men
+  brukeren kan velge å lukke dem som ikke relevante etter innlevering.
+  - L73 og L264: qa-logg.md er ikke endret i arbeidskopien og
+  dokumentasjonsendringene (sporbarhet.md, statustabell.md) er ikke committet
+  ennå; CLOSE forutsetter at QA-loggen og rad 4.4 faktisk føres i
+  dokumentasjons-PR-en (rad 4.4 ligger i arbeidskopien).
+  - L160, L167, L182: avhenger av hvor strengt «meldt» tolkes; Safari-versjonen
+  på iPhonen er ikke kontrollert, og tegnforklaring og tabell i tilstanden
+  «holdt utenfor» er ikke uttrykkelig meldt (derfor KEEP på L182, CLOSE på L160
+  og L167).
+  - L185 og L134: jeg lukket med bevis fra arbeidslogg og commits (fire
+  reviewlag, egen commit per retting); at bmad-build ble startet som skill er
+  ikke kontrollert.
+  - L247: lukket fordi punktet selv tillater alternativet å føre begrensningen i
+  statustabellen; hvis brukeren heller vil beholde det åpent til en person har
+  kjørt README, bør den være KEEP.
+  - L248: faktaoppgaven sier at gamle fjerngrener ikke er slettet, men git
+  ls-remote viser at story/4-1-grenen og docs-grenen ikke finnes på origin; bare
+  fire gamle grener står igjen (se L232).
+  - L107: README sier at Windows 10 22H2 er forbi Microsofts
+  oppdateringsperiode, men det er ikke kontrollert mot en Microsoft-side; lukket
+  på brukerens beslutning om at kravet står uendret.
+  - L252 (CLOSE) mot L184 og L253 (KEEP): alle tre er aksepterte begrensninger i
+  statustabellen; L252 og L256 er lukket fordi punktene selv ba story 4.4 om å
+  føre begrensningen, mens L184 og L253 er åpne designvalg. Kan lukkes likt hvis
+  ønskelig.
+  - L237: iOS 27.0.1 er ikke brukt bakover for story 3.2-testen siden det ikke
+  er dokumentert hvilken versjon som kjørte da.
+
+⏺ Klassifiseringen ser stort sett riktig ut. Jeg endrer fem punkter før jeg
+  fører dem:
+  - L134 og L185: de ba om å starte bmad-build som skill eller dokumentere at
+    det ble fulgt for hånd. Jeg startet ikke bmad-build, så notatet må si det.
+  - L21, L234 og L264: de avhenger av offline-kjøringen og av flettingen, så de
+    formuleres forsiktigere.
+
+  Resten fører jeg som foreslått.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Classify open issues after Story 4.4" finished · 3m 28s
+
+⏺ 19 av 68 punkter er lukket, og 49 står åpne med dato, eier og kravreferanse.
+  Jeg legger nå til de to punktene fra denne storyen som ikke var dekket,
+  tidsgrensen for spørringer og rutenettets kontrast. · summary
+
+  Read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Dokumentasjonen er skrevet så langt som mulig, bortsett fra det som avhenger
+  av offline-kjøringen din. Arbeidstreet på docs/avslutning-story-4-4 har ingen
+  commits ennå.
+
+  Ferdig:
+  - Statustabellen med status ved innlevering: 23 bygd, 1 delvis bygd (FR-2), 14
+    ikke bygd.
+  - Sporbarhetsrad 4.4.
+  - Arbeidsloggen.
+  - KI-logg tilfelle 65.
+  - deferred-work.md.
+  - issues.md: 19 punkter lukket med bevis, 49 åpne med datert merknad, eier og
+    kravreferanse, og to nye.
+  - Utkastet til QA-loggen.
+
+  Venter på deg:
+  - Offline-kjøringen (ca. 3 minutter). Instruksjonene står i meldingen min litt
+    oppe: avslutt Docker Desktop, slå av Wi-Fi, kjør skriptet i Terminal, og
+    lim inn utskriften her.
+  - Linjen «Nettprøve mot github.com» må vise 000. Viser den 200, teller
+    kjøringen ikke.
+
+  Etter det gjør jeg:
+  - Fører offline-resultatet i QA-loggen.
+  - Skriver sesjonsloggen og setter sprintstatusen til done.
+  - Rydder klonen og starter utviklingsdatabasen igjen.
+  - Ber deg kjøre /export, som jeg maskerer.
+  - Ber om godkjenning til lokale commits, push og PR for dokumentasjonsgrenen.
+
+✻ Sautéed for 17m 48s · done 3:00 PM
+
+※ recap: Vi avslutter Story 4.4: koden er flettet og verifisert, og dokumentasjonsgrenen er skrevet men ikke committet. Neste steg er at du kjører offline-skriptet i Terminal med Wi-Fi av og limer inn utskriften, så jeg kan fullføre QA-loggen.
+
+❯ Offline-testen er gjennomført og bestått 4. desember 2026.-Modus:             
+  offline.-macOS 15.6.1, uv 0.12.13, Docker 29.9.3.-Nettprøve mot github.com:   
+  000.-Docker Desktop var avsluttet før start.-Docker Desktop startet på 6      
+  sekunder.-Docker Compose: exit 0 (2 sekunder).-Serverstart: HTTP 200 (1       
+  sekund).-Innlogging som 1001: HTTP 200.-Logg ut» finnes:                      
+  1.-Produktkort/rader: 30.-Total tid fra start til innlogget og avsluttet: 10  
+  sekunder.Wi-Fi er slått på igjen. Dokumenter resultatene, rydd testklonen og  
+  start utviklingsdatabasen igjen. Fortsett avslutningen som planlagt, uten å   
+  gjenta beståtte tester.                                                       
+
+⏺ Offline-testen er bestått, og resultatene stemmer med det skriptet skulle
+  vise. Jeg rydder først testklonen og starter utviklingsdatabasen igjen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Klonen, containeren og volumet er fjernet, og utviklingsdatabasen er oppe og
+  frisk. Jeg bekrefter at dataene i den er urørt.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Utviklingsdatabasen er urørt med 2 bedrifter og 62 produkter, og ingen server
+  kjører. Jeg sjekker repoets ryddighet etter kriterium 7 før den samlede
+  kontrollen. · summary
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Lisensspørsmålet er allerede avgjort (punkt 220, løst 1. desember), så ingen
+  handling trengs. Nå fører jeg offline-resultatet og den samlede krav- og
+  avvikskontrollen i QA-loggen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Nå legger jeg QA-loggen inn i docs/qa-logg.md og oppdaterer FR-4-raden med
+  resultatet av omstarten.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Eneste feil er den forventede: indeksraden viser til eksporten, som ikke
+  finnes ennå. Nå sesjonsloggen etter sesjonslogg-skillen.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Loggen er committet. Jeg brukte en heredoc uten anførselstegn, så jeg
+  verifiserer at ingen backticks ble tolket som kommandoer.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Alt i dokumentasjonen er skrevet. Nå er tidspunktet for eksporten kommet, og
+  jeg leser først hvordan eksporten ble maskert i story 4.3, så jeg følger samme
+  prosedyre.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Prosedyren er klar. Nå er riktig tidspunkt for eksporten. Alt arbeidet frem
+  til dokumentasjonen er gjort, og jeg har bare dokumentasjons-PR-en, flettingen
+  og oppryddingen igjen.
+
+  Kjør dette i denne økta:
+
+  /export 4-4-2026-12-04.txt
+
+  Filen havner i prosjektroten (<prosjektmappe>/). Si fra når
+  den er skrevet, så gjør jeg følgende:
+  - Jeg maskerer prosjektstien, de midlertidige mappene, brukernavnet og bruker-
+    og økt-ID-ene.
+  - Jeg skanner den maskerte filen og kjører personvernstesten.
+  - Jeg sletter den umaskerte kopien, legger den maskerte i
+    .logs/mounia-03/sessions/4-4-2026-12-04.txt og fører det i QA-loggen.
+
+  Den dekker økta frem til eksporten, ikke avslutningen etterpå (som i story
+  4.3).
+
+  Jeg ber deretter om godkjenning til:
+  1. De lokale commitene på dokumentasjonsgrenen.
+  2. Push og opprettelse av dokumentasjons-PR-en.
+  3. En kommentar på PR #76 med permalenker til eksporten, sesjonsloggen og
+     dokumentasjons-PR-en.
+
+  Fletting, grenopprydding og slettingen av story-grenen kommer som egne
+  spørsmål etter grønn CI.
+✻ Cooked for 1m 59s · done 3:15 PM

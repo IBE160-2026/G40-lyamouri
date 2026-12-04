@@ -3,7 +3,7 @@ title: 'Story 4.4: Check the final commit before submission'
 type: 'chore'
 created: '2026-12-04'
 baseline_commit: '4cbc618ca94057c00a2164e91b8766b6da25f1ad'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
