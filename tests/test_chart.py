@@ -422,6 +422,7 @@ def test_the_units_fall_back_to_above_when_no_place_is_free():
     marker, geometry = unusual_among_squares((40, 50), (50, 40))
 
     assert marker.place == chart.ABOVE
+    assert chart.LABEL_PLACES[-1] == chart.ABOVE  # the fallback is the last place
     for place in chart.LABEL_PLACES[:-1]:
         assert blocked(marker, geometry, place)
     box = chart.label_box(marker.point, marker.place, marker.label)
@@ -439,6 +440,7 @@ def test_the_marker_drawings_of_the_template_match_marker_rise_and_the_collision
     origin = chart.Point(0, 0)
 
     triangle = re.search(r'd="M0 -(\d+) (\d+) (\d+)H-(\d+)z"', template)
+    assert triangle, "the triangle path of _chart.html was not found"
     rise, right, fall, left = (int(n) for n in triangle.groups())
     assert (-left, -rise, right, fall) == chart.marker_box(worksheet.UNUSUAL, origin)
     assert rise == chart.MARKER_RISE
@@ -449,10 +451,12 @@ def test_the_marker_drawings_of_the_template_match_marker_rise_and_the_collision
     square = re.search(
         r'class="m-out" x="(-\d+)" y="(-\d+)" width="(\d+)" height="(\d+)"', template
     )
+    assert square, "the stockout square of _chart.html was not found"
     x, y, width, height = (int(n) for n in square.groups())
     assert (x, y, x + width, y + height) == chart.marker_box(worksheet.OUT, origin)
 
     diamond = re.search(r'd="M0 -(\d+) (\d+) 0 0 (\d+)-(\d+) 0z"', template)
+    assert diamond, "the level-shift diamond of _chart.html was not found"
     top, right, bottom, left = (int(n) for n in diamond.groups())
     assert (-left, -top, right, bottom) == chart.marker_box(worksheet.SHIFT, origin)
 
@@ -460,9 +464,9 @@ def test_the_marker_drawings_of_the_template_match_marker_rise_and_the_collision
     assert 'x="{{ marker.place.dx|coord }}" y="{{ marker.place.dy|coord }}"' in template
     assert chart.ABOVE.dy == -(chart.MARKER_RISE + 4)
     # The dots and the label of the recent period use the module's numbers too.
-    assert set(re.findall(r'class="c-(?:f?dot)" [^>]*r="([\d.]+)"', template)) == {
-        str(chart.DOT_RADIUS)
-    }
+    radii = set(re.findall(r'class="c-(?:f?dot)" [^>]*r="([\d.]+)"', template))
+    assert radii, "no dot radius was found in _chart.html"
+    assert radii == {str(chart.DOT_RADIUS)}
     assert f"Siste {RECENT_WEEKS} uker" in template
 
 
