@@ -94,57 +94,83 @@ def epics_not_started(sprint_status_text):
 
 
 def ki_cases(text):
-    """The cases of the AI steering log as (number, heading, labels, body)."""
+    """The cases of the AI steering log as (number, heading, fields, body).
+
+    `fields` is a list of (label, content) for each top-level bullet that starts with a bold
+    label. The content is the text after the label on its line plus the lines that follow, up
+    to the next top-level `- **` bullet or heading.
+    """
     parts = re.split(r"^### (\d+)\. (.*)$", text, flags=re.MULTILINE)
     cases = []
     for index in range(1, len(parts), 3):
         number, heading, body = parts[index], parts[index + 1], parts[index + 2]
         # A case ends at the next level-two heading, such as the next phase of the log.
         body = re.split(r"^## ", body, flags=re.MULTILINE)[0]
-        labels = re.findall(r"^- \*\*([^*]+?)\*\*", body, flags=re.MULTILINE)
-        cases.append((int(number), heading, [label.strip() for label in labels], body))
+        fields = []
+        for line in body.splitlines():
+            bullet = re.match(r"^- \*\*([^*]+?)\*\*(.*)$", line)
+            if bullet:
+                fields.append([bullet.group(1).strip(), bullet.group(2).strip()])
+            elif fields and not line.startswith("#"):
+                fields[-1][1] = f"{fields[-1][1]} {line.strip()}".strip()
+        cases.append((int(number), heading, [tuple(f) for f in fields], body))
     return cases
 
 
-def has_label(labels, start):
-    return any(label.startswith(start) for label in labels)
+def label_problem(fields, start, case_number, name):
+    """«has no …» when no label starts with `start`, «has an empty …» when none has content."""
+    matching = [content for label, content in fields if label.startswith(start)]
+    if not matching:
+        return f"case {case_number} has no «{name}»"
+    if not any(content.strip() for content in matching):
+        return f"case {case_number} has an empty «{name}»"
+    return None
 
 
 def ki_case_problems(cases):
-    """What each case lacks: the four fields and a source, with the case number."""
+    """What each case lacks: the four fields and a source, each with content, by case number."""
     problems = []
-    for number, _heading, labels, _body in cases:
-        if not has_label(labels, "Hva KI foreslo"):
-            problems.append(f"case {number} has no «Hva KI foreslo»")
-        if not (
-            has_label(labels, "Hva som var feil")
-            or has_label(labels, "Hvorfor det hører hjemme her")
-        ):
-            problems.append(
-                f"case {number} has neither «Hva som var feil» nor «Hvorfor det hører hjemme her»"
+    for number, _heading, fields, _body in cases:
+        found = [
+            label_problem(fields, "Hva KI foreslo", number, "Hva KI foreslo"),
+            label_problem(
+                fields, "Hva gruppen bestemte", number, "Hva gruppen bestemte"
+            ),
+            label_problem(
+                fields, "Commit eller pull request", number, "Commit eller pull request"
+            ),
+        ]
+        wrong = label_problem(fields, "Hva som var feil", number, "Hva som var feil")
+        why = label_problem(
+            fields,
+            "Hvorfor det hører hjemme her",
+            number,
+            "Hvorfor det hører hjemme her",
+        )
+        if wrong and why:
+            found.append(
+                f"case {number} has neither «Hva som var feil» nor «Hvorfor det hører hjemme her» with content"
             )
-        if not has_label(labels, "Hva gruppen bestemte"):
-            problems.append(f"case {number} has no «Hva gruppen bestemte»")
-        if not has_label(labels, "Commit eller pull request"):
-            problems.append(f"case {number} has no «Commit eller pull request»")
-        if not has_label(labels, "Kilde"):
-            problems.append(f"case {number} has no source («Kilde»)")
+        source = label_problem(fields, "Kilde", number, "Kilde")
+        if source:
+            found.append(source.replace("«Kilde»", "source («Kilde»)"))
+        problems += [problem for problem in found if problem]
     return problems
 
 
 def ki_epic_problems(cases, epics):
-    """The epics with a done story and no case that names a story of the epic."""
+    """The epics with a done story and no case whose heading names a story of the epic."""
     problems = []
     for epic in epics:
         named = re.compile(rf"\b[Ss]tory {epic}\.\d")
-        if not any(named.search(heading + body) for _n, heading, _l, body in cases):
+        if not any(named.search(heading) for _n, heading, _f, _b in cases):
             problems.append(f"epic {epic} has no case that names one of its stories")
     return problems
 
 
 def test_the_ki_log_has_at_least_five_cases_and_each_has_its_fields_and_a_source():
     """DR-5, SM-8: every case has what the AI proposed, what was wrong (or why it belongs
-    here), what the group decided, the commit or pull request, and a source."""
+    here), what the group decided, the commit or pull request, and a source, each with text."""
     cases = ki_cases(read(KI_LOG))
     assert len(cases) >= MIN_KI_CASES, f"{relative(KI_LOG)} has {len(cases)} cases"
     problems = ki_case_problems(cases)
@@ -152,20 +178,32 @@ def test_the_ki_log_has_at_least_five_cases_and_each_has_its_fields_and_a_source
 
 
 def test_a_ki_case_that_lacks_a_field_or_a_source_is_found():
-    """DR-5: the check names the case, so a log with a broken case fails."""
+    """DR-5: the check names the case, so a log with a broken case fails; a label with no
+    content is found, and text on the lines after a label counts as its content."""
     broken = (
         "### 1. A case\n- **Hva KI foreslo:** a\n- **Hva som var feil:** b\n"
         "- **Hva gruppen bestemte:** c\n- **Commit eller pull request:** d\n"
         "### 2. Another\n- **Hva KI foreslo:** a\n- **Hvorfor det hører hjemme her:** b\n"
         "- **Hva gruppen bestemte:** c\n- **Commit eller pull request:** d\n- **Kilde:** e\n"
+        "### 3. Empty\n- **Hva KI foreslo:**\n- **Hva som var feil:** b\n"
+        "- **Hva gruppen bestemte:** c\n- **Commit eller pull request:** d\n- **Kilde:**\n\n"
+        "- **QA-loggen:** x\n"
+        "### 4. Indented\n- **Hva KI foreslo:** a\n- **Hva som var feil under byggingen:**\n"
+        "  - the text is on indented lines\n"
+        "- **Hva gruppen bestemte:** c\n- **Commit eller pull request:** d\n"
+        "- **Kilde:**\n  a source on the next line\n"
     )
     problems = ki_case_problems(ki_cases(broken))
-    assert problems == ["case 1 has no source («Kilde»)"]
+    assert problems == [
+        "case 1 has no source («Kilde»)",
+        "case 3 has an empty «Hva KI foreslo»",
+        "case 3 has an empty source («Kilde»)",
+    ]
 
 
 def test_the_ki_log_has_a_case_for_every_epic_with_a_done_story():
     """DR-5, D-2: an epic with a done story in `sprint-status.yaml` has at least one case
-    that names a story of the epic."""
+    whose heading names a story of the epic."""
     done = {epic for epic, _story, _key in done_stories(read(SPRINT_STATUS))}
     epics = sorted(done | set(EPICS_WITH_KI_CASES))
     problems = ki_epic_problems(ki_cases(read(KI_LOG)), epics)
@@ -173,8 +211,12 @@ def test_the_ki_log_has_a_case_for_every_epic_with_a_done_story():
 
 
 def test_an_epic_without_a_ki_case_is_found():
-    """D-2: the check names the epic."""
-    cases = ki_cases("### 1. Story 1.1 case\n- **Hva KI foreslo:** a\n")
+    """D-2: the check names the epic; a case that only cites a story of another epic in its
+    text does not count for that epic."""
+    cases = ki_cases(
+        "### 1. Story 1.1 case\n- **Hva KI foreslo:** a\n"
+        "### 2. A case about the setup\n- **Hva KI foreslo:** see Story 2.3 for it\n"
+    )
     assert ki_epic_problems(cases, ["1", "2"]) == [
         "epic 2 has no case that names one of its stories"
     ]
