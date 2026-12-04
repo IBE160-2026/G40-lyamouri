@@ -1226,7 +1226,8 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * Kildesøk: MIT ESD.260 forelesning 12 (Caplice, 2006) er lest i sin helhet og viser (R,S)-policyen; Silver, Pyke og Thomas er funnet, ikke lest; ingen kilde for en prosentmargin ble funnet. Mangelen er ført, ikke tettet.
 * BMAD Code Review via Skill-verktøyet: fire skrivebeskyttede lag (Blind Hunter 14, Edge Case Hunter 22, Verification Gap 3 og 6 merknader, Acceptance Auditor 11); sjekksum før og etter lik. 24 rader i Review Triage Log: 13 rettet i elleve commits (`8b4269c` til `d1baf04`), 10 avvist, én bekreftelse. PRD-raden om fristen er `8a2e753`.
 * Oppdatert: QA-loggen, KI-loggen (#64), statustabellen, `issues.md` (sju punkter), `deferred-work.md`, spesifikasjonen og sprintstatusen. Hele suiten etter siste retting: 1947 bestått.
-* **Ikke ferdig:** kommentarene på story-PR-ene, push, PR, CI og fletting venter på brukerens godkjenning. Story 4.4 er ikke startet, og `/clear` er ikke brukt.
+* Brukeren godkjente push og PR, og deretter kommentarene på story-PR-ene. [PR #74](https://github.com/IBE160-2026/G40-lyamouri/pull/74) ble åpnet med en BMAD Review-kommentar der alle 24 funn har dom og commit (14 permalenker kontrollert); CI-kjøring 47302714948 på `e4243f4`: 1947 bestått, Ruff grønn. Claude postet 23 kommentarer (87 permalenker kontrollert) på story-PR-ene som ikke lenket eksporten.
+* **Ikke ferdig:** fletting av PR #74, CI på `main` og avslutningen. Story 4.4 er ikke startet, og `/clear` er ikke brukt. Story 4.4 er ikke startet, og `/clear` er ikke brukt.
 
 ## 4. Videre dokumentasjon
 

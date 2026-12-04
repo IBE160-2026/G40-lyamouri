@@ -55,7 +55,7 @@ Ingen historikk er skrevet om. Avvikene under er fakta fra 4. desember 2026, med
 
 **Story 1.1 har tre spesifikasjoner.** De to første (dokumentene og kildene fra planleggingsfasen) er del B av storyen, som ble delt ut i omfangskontrollen 20. november 2026 (`deferred-work.md`). Den siste er del A, oppstarten fra en fersk klone.
 
-**Story-pull requestene lenker ikke den lagrede økta i selve pull requesten.** Story-pull requestene #10 til #72, bortsett fra #22, har ikke lenken til eksporten i beskrivelsen. #8 og #22 lenker den i beskrivelsen. For story 1.1 til 1.8 ble eksporten committet i selve story-pull requesten før flettingen. For story 2.1 til 4.2 kom eksporten i den senere dokumentasjons-pull requesten (kolonnen «Dokumentasjons-PR»). Eksporten, sesjonsloggen og dokumentasjons-PR-en er i tabellen over.
+**Story-pull requestene lenket ikke den lagrede økta i selve pull requesten.** Story-pull requestene #10 til #72, bortsett fra #22, hadde ikke lenken til eksporten i beskrivelsen; #8 og #22 lenker den i beskrivelsen. 4. desember 2026 la story 4.3 til én kommentar på hver av de 23 (permalenker til eksporten, sesjonsloggen og dokumentasjons-PR-en; kommentar-id-ene står i QA-loggen), så lenken nå finnes i alle story-PR-ene. For story 1.1 til 1.8 ble eksporten committet i selve story-pull requesten før flettingen. For story 2.1 til 4.2 kom eksporten i den senere dokumentasjons-pull requesten (kolonnen «Dokumentasjons-PR»). Eksporten, sesjonsloggen og dokumentasjons-PR-en er i tabellen over.
 
 ## Kilder for lagerreglene
 
