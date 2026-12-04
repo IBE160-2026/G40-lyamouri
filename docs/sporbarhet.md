@@ -51,7 +51,7 @@ Ingen historikk er skrevet om. Avvikene under er fakta fra 4. desember 2026, med
 | [`d1fa217`](https://github.com/IBE160-2026/G40-lyamouri/commit/d1fa217) | [#64](https://github.com/IBE160-2026/G40-lyamouri/pull/64) | Loggcommit i en dokumentasjons-PR. |
 | [`2d89baf`](https://github.com/IBE160-2026/G40-lyamouri/commit/2d89baf) | [#60](https://github.com/IBE160-2026/G40-lyamouri/pull/60) | Loggcommit i en dokumentasjons-PR. |
 
-**BMAD Code Review-kommentarene som kom etter flettingen.** Kommentarene på [#54](https://github.com/IBE160-2026/G40-lyamouri/pull/54) og [#58](https://github.com/IBE160-2026/G40-lyamouri/pull/58) ble lagt til 30. november 2026 kl. 19.21 UTC, to dager etter flettingene (28. og 29. november 2026), gjennom dokumentasjons-PR-en [#65](https://github.com/IBE160-2026/G40-lyamouri/pull/65).
+**BMAD Code Review-kommentarene som kom etter flettingen.** Kommentarene på [#54](https://github.com/IBE160-2026/G40-lyamouri/pull/54) og [#58](https://github.com/IBE160-2026/G40-lyamouri/pull/58) ble lagt til 30. november 2026 kl. 19.21 UTC, to dager etter flettingene (28. og 29. november 2026), og er ført i dokumentasjons-PR-en [#65](https://github.com/IBE160-2026/G40-lyamouri/pull/65).
 
 **Story 1.1 har tre spesifikasjoner.** De to første (dokumentene og kildene fra planleggingsfasen) er del B av storyen, som ble delt ut i omfangskontrollen 20. november 2026 (`deferred-work.md`). Den siste er del A, oppstarten fra en fersk klone.
 

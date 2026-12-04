@@ -3,7 +3,7 @@ title: 'Story 4.3: Make the process traceable for the examiner'
 type: 'chore'
 created: '2026-12-04'
 baseline_commit: 'fad71031fb7560d9c36e9c23967b76d8cbbc584e'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
@@ -74,7 +74,7 @@ context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.m
 - [x] `docs/statustabell.md` -- the unbuilt-epic section -- DR-8, D-2
 - [x] brief `brief.md` -- section 12 -- DR-5
 - [x] `docs/sporbarhet.md` and `README.md` -- the trace index, the deviations, the sources; links -- DR-5, DR-7, SM-8
-- [ ] spine and PRD rows -- only as questions 2 and 3 are answered -- DR-5
+- [x] spine and PRD rows -- only as questions 2 and 3 are answered -- DR-5
 
 **Acceptance Criteria:**
 - Given the AI steering log, when it is checked, then it holds at least five cases and at least one for each of Epics 1 to 4, each with the four fields and a source (DR-5, SM-8, D-2).
