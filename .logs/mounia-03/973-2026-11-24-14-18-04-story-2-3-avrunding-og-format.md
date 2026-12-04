@@ -25,3 +25,7 @@ Starte BMAD-arbeidet med story 2.3 («Round and format every number the same way
 ### Åpne punkter
 - Story 2.4: gulvet på 0 i koden, erstatte den lånte formelen i testen, og «–» og kolonneetiketten «Uke 1 · uke 46» i `display.py`.
 - Story 2.7 til 2.9: avgjøre om malene trenger filtre for ukeetiketter, og hvem som setter `with_year`.
+
+## Tillegg fra story 4.4 (4. desember 2026)
+
+- Sesjonseksporten av story 2.3 er [2-3-2026-11-24.txt](https://github.com/IBE160-2026/G40-lyamouri/blob/4cbc618ca94057c00a2164e91b8766b6da25f1ad/.logs/mounia-03/sessions/2-3-2026-11-24.txt). Loggen nevnte eksportfila som kode og ikke som lenke; lenken er lagt til 4. desember 2026 (story 4.4, AG-6) som permalenke til commit `4cbc618ca94057c00a2164e91b8766b6da25f1ad`, så den virker også etter at en gren er slettet. Ingenting annet i loggen er endret.

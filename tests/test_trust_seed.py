@@ -12,6 +12,7 @@ from pathlib import Path
 import answer_key
 import generate_seed
 import pytest
+from test_seed_data import pattern_table
 
 from explanation import trust as words
 from forecasting import forecast as core
@@ -73,6 +74,22 @@ def test_every_confidence_label_including_high_is_given_to_a_test_product():
         trust.SHORT_HISTORY,
         trust.ALL_CLEAR,
     }
+
+
+def test_the_products_named_for_two_patterns_get_those_results_from_the_core():
+    """FR-3, SM-7: the products that data/README.md names for «Historikk for høy» get the
+    label «høy» from the core, and the products named for «Lager som dekker neste uke» get a
+    suggested order quantity of 0; the structural test of the shapes in
+    `test_seed_data.py` alone does not run the calculation."""
+    table = pattern_table()
+    found = {product["product_number"]: result for product, result, _ in RESULTS}
+
+    assert table["Historikk for «høy»"]
+    for number in table["Historikk for «høy»"]:
+        assert found[number].confidence_label == trust.HOY, number
+    assert table["Lager som dekker neste uke"]
+    for number in table["Lager som dekker neste uke"]:
+        assert found[number].suggested_order_quantity == 0, number
 
 
 def test_a_product_is_low_because_it_has_too_few_valid_weeks_for_the_sm_10_check():

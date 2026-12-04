@@ -31,3 +31,7 @@ Starte story 1.8 («Log in and see only your own company's products») etter pro
 - Story 4.4: sjekke på nytt på den ekte iPhone 13 at feltene ikke zoomer inn ved inntasting (16 px), som ikke ble bekreftet i story 1.8.
 - Hver senere story med en rute eller liste: legge den til i `ROUTES` i `tests/test_isolation.py`, gi den en eksempeladresse i `tests/test_login.py` hvis den har en parameter, og sette `never_cache` på sider med bedriftsdata. Story 2.7 må også la et oppslag av en annen bedrifts produkt gi samme 404-side.
 - Story 2.3: la filteret for tall ta over utskriften av lageret i `products.html`, og bygge videre på `header_week_label`.
+
+## Tillegg fra story 4.4 (4. desember 2026)
+
+- Sesjonseksporten av story 1.8 er [1-8-2026-11-23.txt](https://github.com/IBE160-2026/G40-lyamouri/blob/4cbc618ca94057c00a2164e91b8766b6da25f1ad/.logs/mounia-03/sessions/1-8-2026-11-23.txt). Loggen nevnte eksportfila som kode og ikke som lenke; lenken er lagt til 4. desember 2026 (story 4.4, AG-6) som permalenke til commit `4cbc618ca94057c00a2164e91b8766b6da25f1ad`, så den virker også etter at en gren er slettet. Ingenting annet i loggen er endret.

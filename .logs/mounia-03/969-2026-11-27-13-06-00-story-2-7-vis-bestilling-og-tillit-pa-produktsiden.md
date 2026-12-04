@@ -28,3 +28,7 @@ Starte BMAD story 2.7 («Show what to order and whether to trust it on the produ
 - Story 2.9: kolonneetiketten «Uke 1 · uke 46» i `display.py` (flyttet fra 2.7).
 - Story 2.11: fremdriftslinjen og forrige/neste-lenkene på produktsiden.
 - Story 3.1: stoppe en innstillingsverdi utenfor FR-20-områdene før den lagres (utsatt EC-1: 500 på alle produktsider i bedriften).
+
+## Tillegg fra story 4.4 (4. desember 2026)
+
+- Sesjonseksporten av story 2.7 er [2-7-2026-11-27.txt](https://github.com/IBE160-2026/G40-lyamouri/blob/4cbc618ca94057c00a2164e91b8766b6da25f1ad/.logs/mounia-03/sessions/2-7-2026-11-27.txt). Loggen nevnte eksportfila som kode og ikke som lenke; lenken er lagt til 4. desember 2026 (story 4.4, AG-6) som permalenke til commit `4cbc618ca94057c00a2164e91b8766b6da25f1ad`, så den virker også etter at en gren er slettet. Ingenting annet i loggen er endret.

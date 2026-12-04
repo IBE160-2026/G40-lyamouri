@@ -34,3 +34,7 @@ Starte BMAD-arbeidet med story 2.6 («Sort the products by what needs ordering f
 - Story 2.7 og 2.8: lage «–» for manglende uker dekning (`weeks_of_cover` er `None`) og la visningen koble produktnumrene fra `build_overview` med resultatene.
 - Story 2.8: lasteren (`web/company_data.py`) gir `build_overview` resultatene og en tom `adjustments`; `adjustments` gir `ValueError` til FR-29 er bygd (Epic 8).
 - Story 5.2: mønsterproduktene i spørsmål 4 i PRD §10 (se punktet om E30 og R-17).
+
+## Tillegg fra story 4.4 (4. desember 2026)
+
+- Sesjonseksporten av story 2.6 er [2-6-2026-11-27.txt](https://github.com/IBE160-2026/G40-lyamouri/blob/4cbc618ca94057c00a2164e91b8766b6da25f1ad/.logs/mounia-03/sessions/2-6-2026-11-27.txt). Loggen nevnte eksportfila som kode og ikke som lenke; lenken er lagt til 4. desember 2026 (story 4.4, AG-6) som permalenke til commit `4cbc618ca94057c00a2164e91b8766b6da25f1ad`, så den virker også etter at en gren er slettet. Ingenting annet i loggen er endret.

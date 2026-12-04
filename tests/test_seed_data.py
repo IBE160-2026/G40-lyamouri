@@ -87,6 +87,20 @@ def test_two_runs_write_identical_files(tmp_path):
         assert content.endswith(b"}\n")
 
 
+def test_the_script_and_its_output_are_in_the_places_that_the_readmes_document():
+    """FR-3, DR-2: the root README gives the command that runs the generator, and
+    data/README.md links the script and the folder of its output, so the documented
+    places exist and hold the two company files."""
+    root = ROOT_README.read_text(encoding="utf-8")
+    data = DATA_README.read_text(encoding="utf-8")
+
+    assert "uv run python data/generate_seed.py" in root
+    assert (REPO_ROOT / "data/generate_seed.py").is_file()
+    assert "[`generate_seed.py`](generate_seed.py)" in data
+    assert "[`seed/`](seed/)" in data
+    assert sorted(path.name for path in SEED_DIR.glob("*.json")) == sorted(FILES)
+
+
 def test_the_script_runs_as_the_readme_says(tmp_path):
     """FR-3, AD-15: `python data/generate_seed.py` in its own process writes the
     committed files, wherever it is started from."""

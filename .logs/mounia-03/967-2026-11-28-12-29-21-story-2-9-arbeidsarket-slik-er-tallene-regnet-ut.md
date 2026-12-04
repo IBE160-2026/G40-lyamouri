@@ -32,3 +32,7 @@ Starte BMAD story 2.9 («Show how the forecast and the order quantity were calcu
 - Epic 3: prøv eksponentiell glatting, merket «uvanlig, holdt utenfor» og tabellen med nivåer manuelt i nettleseren når innstillingene kan endres. De er bare sjekket av de automatiske testene og i hodeløs Chrome.
 - Manglene i brukerens tester av story 2.9 (QA-loggen, «Ikke bekreftet»): Safari-visningen (vindu eller responsiv visning), bredder for de fire andre produktene enn 10012, rulling av scenariotabellen, Tab-rekkefølgen og fokusringen på rullerammene, skjermbildene fra iPhonen, og Safari-versjonen som kjørte testene.
 - Lukket 2026-11-28: sesjonseksporten er maskert og ført inn, og PR-nummeret og CI-kjøringene er ført.
+
+## Tillegg fra story 4.4 (4. desember 2026)
+
+- Sesjonseksporten av story 2.9 er [2-9-2026-11-28.txt](https://github.com/IBE160-2026/G40-lyamouri/blob/4cbc618ca94057c00a2164e91b8766b6da25f1ad/.logs/mounia-03/sessions/2-9-2026-11-28.txt). Loggen nevnte eksportfila som kode og ikke som lenke; lenken er lagt til 4. desember 2026 (story 4.4, AG-6) som permalenke til commit `4cbc618ca94057c00a2164e91b8766b6da25f1ad`, så den virker også etter at en gren er slettet. Ingenting annet i loggen er endret.

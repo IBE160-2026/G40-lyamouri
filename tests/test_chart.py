@@ -8,6 +8,7 @@ scale that the chart itself draws. The tests use no database.
 
 import ast
 import dataclasses
+import re
 from itertools import pairwise
 from pathlib import Path
 
@@ -18,6 +19,7 @@ from explanation import chart as texts
 from explanation import worksheet
 from forecasting import forecast as core
 from forecasting.settings import ForecastSettings
+from forecasting.trust import RECENT_WEEKS
 from forecasting.weeks import Week
 from web import chart
 
@@ -375,6 +377,97 @@ def test_the_units_move_to_a_free_side_when_a_stockout_square_stands_beside_the_
     assert [(m.label, m.place) for m in unusual(both_blocked)] == [
         ("40", chart.ABOVE_LEFT)
     ]
+
+
+# Stockout weeks are drawn at their recorded units, so they put squares of a chosen height
+# beside an unusual week of 40 units (week 101 of 104, 12 px between the weeks).
+def unusual_among_squares(left_two, right_two):
+    """The marker of the one unusual week and the geometry, among stockout squares at the
+    given units in the weeks 99 and 100 before it and 102 and 103 after it (`None` leaves
+    a week without a square)."""
+    units = [10] * 100 + [40] + [10] * 3
+    stockouts = []
+    for offset, value in zip((-2, -1, 1, 2), (*left_two, *right_two), strict=True):
+        if value is not None:
+            units[100 + offset] = value
+            stockouts.append(101 + offset)
+    geometry = geometry_of(result_of_units(units, stockouts=tuple(stockouts)))
+    (marker,) = [m for m in geometry.markers if m.kind == worksheet.UNUSUAL]
+    return marker, geometry
+
+
+def blocked(marker, geometry, place):
+    """Whether the units at `place` would cover another marker."""
+    box = chart.label_box(marker.point, place, marker.label)
+    others = [m for m in geometry.markers if m is not marker]
+    return any(overlaps(box, chart.marker_box(m.kind, m.point)) for m in others)
+
+
+def test_the_units_stand_above_right_when_the_three_places_before_it_are_blocked():
+    """FR-16, NFR-7 (Story 2.10, VG2-2): squares of the stockout weeks before and after
+    the triangle block the right side, the left side and above-left, so the units take
+    ABOVE_RIGHT, the first free place after them."""
+    marker, geometry = unusual_among_squares((40, 50), (None, 40))
+
+    assert marker.place == chart.ABOVE_RIGHT
+    for place in (chart.RIGHT, chart.LEFT, chart.ABOVE_LEFT):
+        assert blocked(marker, geometry, place)
+    assert not blocked(marker, geometry, chart.ABOVE_RIGHT)
+
+
+def test_the_units_fall_back_to_above_when_no_place_is_free():
+    """FR-16, NFR-7 (Story 2.10, VG2-2): when squares block all four places beside and
+    above-sideways, the units stand centred above the triangle, where VALUE_TOP leaves
+    room for them; that fallback covers the squares only where no side is free."""
+    marker, geometry = unusual_among_squares((40, 50), (50, 40))
+
+    assert marker.place == chart.ABOVE
+    assert chart.LABEL_PLACES[-1] == chart.ABOVE  # the fallback is the last place
+    for place in chart.LABEL_PLACES[:-1]:
+        assert blocked(marker, geometry, place)
+    box = chart.label_box(marker.point, marker.place, marker.label)
+    assert box[1] >= chart.HEADER_BOTTOM  # still below the labels of the header (NFR-7)
+
+
+def test_the_marker_drawings_of_the_template_match_marker_rise_and_the_collision_boxes():
+    """FR-16, FR-17, NFR-7 (Story 2.10, BH2-4): the paths, `r` and the label of the recent
+    period in `_chart.html` are the same numbers as `MARKER_RISE`, `marker_box`, the dot
+    radius and `RECENT_WEEKS`; a change of one without the other fails here, so the
+    drawing and the box in which the units look for a free place never part."""
+    template = (SRC / "web" / "templates" / "web" / "_chart.html").read_text(
+        encoding="utf-8"
+    )
+    origin = chart.Point(0, 0)
+
+    triangle = re.search(r'd="M0 -(\d+) (\d+) (\d+)H-(\d+)z"', template)
+    assert triangle, "the triangle path of _chart.html was not found"
+    rise, right, fall, left = (int(n) for n in triangle.groups())
+    assert (-left, -rise, right, fall) == chart.marker_box(worksheet.UNUSUAL, origin)
+    assert rise == chart.MARKER_RISE
+    assert chart.marker_box(worksheet.UNUSUAL_OUT, origin) == chart.marker_box(
+        worksheet.UNUSUAL, origin
+    )
+
+    square = re.search(
+        r'class="m-out" x="(-\d+)" y="(-\d+)" width="(\d+)" height="(\d+)"', template
+    )
+    assert square, "the stockout square of _chart.html was not found"
+    x, y, width, height = (int(n) for n in square.groups())
+    assert (x, y, x + width, y + height) == chart.marker_box(worksheet.OUT, origin)
+
+    diamond = re.search(r'd="M0 -(\d+) (\d+) 0 0 (\d+)-(\d+) 0z"', template)
+    assert diamond, "the level-shift diamond of _chart.html was not found"
+    top, right, bottom, left = (int(n) for n in diamond.groups())
+    assert (-left, -top, right, bottom) == chart.marker_box(worksheet.SHIFT, origin)
+
+    # The units stand at the offsets of their place, which rise by MARKER_RISE + 4.
+    assert 'x="{{ marker.place.dx|coord }}" y="{{ marker.place.dy|coord }}"' in template
+    assert chart.ABOVE.dy == -(chart.MARKER_RISE + 4)
+    # The dots and the label of the recent period use the module's numbers too.
+    radii = set(re.findall(r'class="c-(?:f?dot)" [^>]*r="([\d.]+)"', template))
+    assert radii, "no dot radius was found in _chart.html"
+    assert radii == {str(chart.DOT_RADIUS)}
+    assert f"Siste {RECENT_WEEKS} uker" in template
 
 
 def test_the_units_stand_to_the_right_when_the_weeks_are_spread():

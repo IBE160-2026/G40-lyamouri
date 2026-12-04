@@ -92,3 +92,7 @@ Etter brukerens godkjenning: committe story 2.12 (kode, tester og dokumentasjon,
 
 ### Åpne punkter
 - De to åpne punktene fra tidligere i denne loggen står fortsatt i `issues.md` (Safari/iPhone 13 og beslutningen om en enklere tekst for Strøsand).
+
+## Tillegg fra story 4.4 (4. desember 2026)
+
+- Sesjonseksporten av story 2.12 er [2-12-2026-11-29.txt](https://github.com/IBE160-2026/G40-lyamouri/blob/4cbc618ca94057c00a2164e91b8766b6da25f1ad/.logs/mounia-03/sessions/2-12-2026-11-29.txt). Loggen nevnte eksportfila som kode og ikke som lenke; lenken er lagt til 4. desember 2026 (story 4.4, AG-6) som permalenke til commit `4cbc618ca94057c00a2164e91b8766b6da25f1ad`, så den virker også etter at en gren er slettet. Ingenting annet i loggen er endret.

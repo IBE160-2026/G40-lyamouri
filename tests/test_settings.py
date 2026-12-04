@@ -7,9 +7,12 @@ so the result never depends on that machine.
 
 import importlib.util
 import os
+import socket
+import time
 import traceback
 from pathlib import Path
 
+import psycopg
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 
@@ -28,6 +31,7 @@ CUSTOM_DATABASE = {
     "PASSWORD": "p@ss",
     "HOST": "h",
     "PORT": 5433,
+    "OPTIONS": {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT},
 }
 
 
@@ -86,6 +90,7 @@ def test_defaults_need_no_variables_and_no_env_file(load_settings):
             "PASSWORD": "",
             "HOST": "127.0.0.1",
             "PORT": 15432,
+            "OPTIONS": {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT},
         }
     }
     assert settings.LANGUAGE_CODE == "nb"
@@ -297,6 +302,43 @@ def test_database_url_decodes_the_user_and_the_name():
 
     assert config["USER"] == "min@bruker"
     assert config["NAME"] == "min db"
+
+
+def test_database_connection_has_a_connect_timeout():
+    """NFR-10, AD-12: the settings of the database carry a connect timeout of a few
+    seconds (the next test shows that the driver keeps it)."""
+    config = env.database_config("postgresql://prognose@127.0.0.1/prognose")
+
+    assert config["OPTIONS"] == {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT}
+    assert 1 <= env.DATABASE_CONNECT_TIMEOUT <= 30
+
+
+def test_a_database_that_accepts_the_connection_and_stays_silent_is_given_up_on(
+    monkeypatch,
+):
+    """NFR-10, AD-12: with the options from `database_config`, the driver stops waiting
+    for a server that accepts the connection and never answers, and raises the
+    OperationalError that the error page handles. The timeout is set to one second
+    here so that the test is fast."""
+    monkeypatch.setattr(env, "DATABASE_CONNECT_TIMEOUT", 1)
+    with socket.socket() as silent:
+        silent.bind(("127.0.0.1", 0))
+        silent.listen()
+        port = silent.getsockname()[1]
+        config = env.database_config(f"postgresql://prognose@127.0.0.1:{port}/prognose")
+
+        started = time.monotonic()
+        with pytest.raises(psycopg.OperationalError):
+            psycopg.connect(
+                host=config["HOST"],
+                port=config["PORT"],
+                user=config["USER"],
+                dbname=config["NAME"],
+                **config["OPTIONS"],
+            )
+        waited = time.monotonic() - started
+
+    assert waited < 10
 
 
 def test_database_url_without_a_port_uses_5432():
