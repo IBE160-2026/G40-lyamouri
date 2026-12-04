@@ -18,6 +18,7 @@ Brukeren ba om story 4.4 («Check the final commit before submission») fra oppd
 - Klonekontroll av `87cea5f`: de fem README-kommandoene exit 0, innlogget som `1001` med 30 produkter på 11 s, 1955 tester bestått i klonen. NFR-8: under 0,07 s for 30 og 32 produkter.
 - Historikkskanning (455 commits, 1841 blober): ingen hemmeligheter og ingen forbudte filer; commit-metadata (61 + 7 commits) og én gammel sti rapportert, ikke rettet. Docker Desktop er gratis for personlig bruk og utdanning (lest 4. desember).
 - Statusene ved innlevering: 23 bygd, 1 delvis bygd (FR-2), 14 ikke bygd; FR-3 er bygd. `issues.md`: 19 punkter lukket, 49 åpne med datert merknad, 2 nye.
+- Maskert sesjonseksport: [4-4-2026-12-04.txt](sessions/4-4-2026-12-04.txt) (5 treff maskert, null treff i den maskerte filen; den dekker økta fram til eksporten).
 - Egne feil: sjekkpunktet i steg 1 av code review ble ikke holdt, kontrollen av reviewagentene var svakere enn en kontrollsum, to målefeil (HTTP 400 og en ødelagt sammenligning) ble oppdaget og trukket før de ble brukt, og `bmad-build` ble ikke startet som skill. Alt står i QA-loggen og KI-loggen (tilfelle 65).
 - Oppdatert på dokumentasjonsgrenen `docs/avslutning-story-4-4`: QA-loggen, KI-styringsloggen, arbeidsloggen, statustabellen, sporbarhetsindeksen (rad 4.4), `issues.md`, `deferred-work.md`, spesifikasjonen og sprintstatusen. Den maskerte eksporten og dokumentasjons-PR-en gjenstår.
 
