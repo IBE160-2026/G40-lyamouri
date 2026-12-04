@@ -100,7 +100,30 @@ DR-1, DR-2, DR-7, DR-8, DR-9, NFR-4, NFR-6, NFR-7, NFR-8, NFR-11, SM-2; D-2, D-3
 
 ## Review Triage Log
 
-(empty — filled by the BMAD Code Review)
+Review of the build commits `82df046` and `95abb70` (diff `4cbc618..95abb70`, 538 lines), run on 2026-12-04 with four read-only subagents (Explore type, which has no edit tools): Blind Hunter, Edge Case Hunter, Verification Gap and Acceptance Auditor. **Read-only check:** HEAD, `git status --porcelain`, the hash of `git diff HEAD` and the stash list were taken before the launch and compared after all four had reported; all were identical, and the review diff file was unchanged. **Deviation noted:** step 1 of the skill halts for a confirmation of the review scope; the user's prompt asked for the review to run independently, so the checkpoint was not held. The Verification Gap layer reported no gaps. Verdicts follow the skill: `false` and rejected `low` findings are listed with their reason.
+
+| # | Source | Finding | Verdict | Decision | Commit |
+|---|---|---|---|---|---|
+| 1 | BH, AA | The spec says «15 session logs», but 14 files change: log 965 (story 2.11) names two exports | low | Rejected: the fix edits the spec. The QA log says «14 logs, 15 exports» | – |
+| 2 | BH | The new absolute links differ from the relative links of logs 966 and 968, and no test shows that the traceability test accepts them | false | `tests/test_traceability.py` passes with the 14 addenda (1953, then 1954 passed); the permalinks are the user's instruction | – |
+| 3 | BH | Permalinks depend on a host and a fixed commit, and break offline or if the repository moves | false | By design (the user's instruction: permalinks with the full commit hash); the builder checked with `gh api` that all 15 resolve; SM-2's offline start concerns the running app, not links | – |
+| 4 | BH, AA | A double blank line before the addendum in logs 958 and 965 (MD012); the addendum text is pasted 14 times | low | Fixed (the blank line). The repeated wording is intended: each log says the same thing | `29c517a` |
+| 5 | BH | The Spec Change Log table has no header row | low | Rejected: the fix edits the spec | – |
+| 6 | BH | AC-6 asks for the README to list the unbuilt Should items, and AC-3 for the README setup time, but the README would change in the documentation PR after the clone run | medium (process) | Handled in the plan, not in the code: README changes go into the story PR before the manual round, so that the clone run on the merged code covers them; the documentation PR changes only `docs/`, `.logs/` and `_bmad-output/` | – |
+| 7 | BH | The history-scan script stays outside the repository, the deadline conflict (1 or 8 December) has no task, and design documents were not read | low | Rejected: the QA log records the method and the categories; the deadline is the user's Canvas check (`issues.md`); the build changed no design | – |
+| 8 | BH, EC, AA | The comment in `env.py` («130 seconds», «PostgreSQL refuses at once while it starts») and the test docstring were not backed by a measurement or a test; the test checked only the dict | medium (developer) | Fixed: the comment states only what was measured; a new test connects to a silent socket with the options of `database_config` and shows the driver gives up. A check without the option left the connection blocked after 8 s | `4c47667` |
+| 9 | EC | A query that stalls after the connection is made is not bounded | medium | Deferred: not caused by this change, and a `statement_timeout` could cut a legitimate query short, so it needs a decision. Listed as a known limitation in the status table (NFR-10, DR-8) | – |
+| 10 | EC | `DATABASE_URL` cannot override the timeout | low | Rejected: `database_config` ignores query parameters by design, and an override adds a branch | – |
+| 11 | BH, EC | The marker-drawing test fails with `AttributeError` on a changed template, an empty radius set reads as a mismatch, and the `LABEL_PLACES[:-1]` slice assumes `ABOVE` is last | low | Fixed: every search has an assertion with a message, and the order is asserted | `2e43716` |
+| 12 | BH, EC, AA | `test_trust_seed.py` imports `pattern_table` from another test module | false | Nine other test modules already import from test modules (for example `test_accessibility.py`, `test_core_flow.py`); the project's convention | – |
+| 13 | EC | A bare `KeyError` in `test_trust_seed.py` when the README names a product missing from the results | false | A loud failure when the README and the seed data disagree is the right behaviour | – |
+| 14 | EC | The message of `82df046` reads as nine tests, and the QA log could copy that | low | Rejected: the fix is to amend a commit. The count is seven tests in `82df046` (one timeout, four for the Story 2.10 gaps, two for FR-3) and one more in `4c47667`; the QA log gives the counts | – |
+| 15 | BH, AA | The FR-3 tests cover two of the seven consequences, and no mapping exists | false at this stage | The mapping is the status-table stage (AC-6); the builder's table shows all seven consequences verified by named tests | – |
+| 16 | BH | The spec says «my own» (AC-9), and the Verification section gives no expected test count | low | Rejected: the fix edits the spec | – |
+| 17 | VG | No verification gaps | – | – | – |
+
+After the fixes: `uv run pytest` 1954 passed and 1 skipped (exit 0; the skip is `tests/test_compose.py` because `docker` is not on PATH on this machine), `uv run ruff check` and `uv run ruff format --check` exit 0. Findings: 16 reviewed, 3 fixed in 3 commits (three different root causes, so no grouping), 1 deferred, 1 handled in the plan, 11 rejected with a reason.
+
 
 ## Verification
 
