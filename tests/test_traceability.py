@@ -18,6 +18,8 @@ import ast
 import re
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TESTS_DIR = REPO_ROOT / "tests"
 KI_LOG = REPO_ROOT / "docs/ki-styringslogg.md"
@@ -181,8 +183,13 @@ def test_an_epic_without_a_ki_case_is_found():
 # --- the status table (DR-8, D-2) ----------------------------------------------------------
 
 
+PRIORITY_WORDS = {"Must": "må-ha", "Should": "bør-ha", "Could": "kan-ha"}
+STATUS_COLUMNS = ["Krav", "Navn", "Prioritet", "Status", "Stories", "Tester", "Grunn"]
+
+
 def prd_requirements(prd_text):
     """The FR list of the PRD §8.5 table as {id: priority}; the file is the source."""
+    assert "### 8.5 " in prd_text, "the PRD has no «### 8.5» heading"
     section = (
         prd_text.split("### 8.5 ", 1)[1].split("\n## ", 1)[0].split("\n### ", 1)[0]
     )
@@ -194,34 +201,50 @@ def prd_requirements(prd_text):
 
 
 def status_rows(text):
-    """The rows `| FR-… |` and `| DR-10 |` as {id: dict of the seven columns}."""
-    columns = ["Krav", "Navn", "Prioritet", "Status", "Stories", "Tester", "Grunn"]
-    rows = {}
+    """The rows `| FR-… |` and `| DR-10 |` as ({id: dict of the seven columns}, problems).
+
+    A row with another number of cells than seven and an id that appears twice are problems;
+    the first row of an id is kept.
+    """
+    rows, problems = {}, []
     for line in text.splitlines():
-        if re.match(r"\| (FR-\d+[a-z]?|DR-10) \|", line):
-            cells = [cell.strip() for cell in line.strip().strip("|").split(" | ")]
-            if len(cells) >= len(columns):
-                rows[cells[0]] = dict(zip(columns, cells, strict=False))
-            else:
-                rows[cells[0]] = {"Krav": cells[0]}
-    return rows
+        if not re.match(r"\| (FR-\d+[a-z]?|DR-10) \|", line):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split(" | ")]
+        krav = cells[0]
+        if len(cells) != len(STATUS_COLUMNS):
+            problems.append(f"{krav} has {len(cells)} cells, not {len(STATUS_COLUMNS)}")
+            continue
+        if krav in rows:
+            problems.append(f"{krav} has more than one row")
+            continue
+        rows[krav] = dict(zip(STATUS_COLUMNS, cells, strict=True))
+    return rows, problems
+
+
+def defined_tests(tests_dir):
+    """The names of every `def test_…` in the Python files under the tests folder."""
+    names = set()
+    for path in Path(tests_dir).rglob("*.py"):
+        names.update(
+            re.findall(r"^\s*(?:async )?def (test_\w+)", read(path), re.MULTILINE)
+        )
+    return names
 
 
 def blank(value):
     return value.strip() in {"", "–", "-"}
 
 
-def status_table_problems(table_text, required_ids):
-    """Every required row exists with priority, status, stories, tests and a reason."""
-    rows = status_rows(table_text)
-    problems = []
+def status_table_problems(table_text, required_ids, priorities, tests, repo_root):
+    """Every required row exists once with seven cells, the PRD's priority, status, stories,
+    tests that exist and a reason."""
+    rows, problems = status_rows(table_text)
     for krav in required_ids:
         row = rows.get(krav)
         if row is None:
-            problems.append(f"{krav} has no row")
-            continue
-        if len(row) < 7:
-            problems.append(f"{krav} has fewer than seven columns")
+            if not any(p.startswith(f"{krav} ") for p in problems):
+                problems.append(f"{krav} has no row")
             continue
         status = row["Status"]
         if status not in STATUSES:
@@ -230,12 +253,26 @@ def status_table_problems(table_text, required_ids):
             )
         if blank(row["Prioritet"]):
             problems.append(f"{krav} has no priority")
+        elif (
+            krav in priorities and row["Prioritet"] != PRIORITY_WORDS[priorities[krav]]
+        ):
+            problems.append(
+                f"{krav} has the priority «{row['Prioritet']}», but the PRD says {priorities[krav]}"
+            )
         # DR-10 has no story on purpose: its story was removed, and the cell says why.
         no_story = blank(row["Stories"]) or row["Stories"].startswith("–")
         if no_story and krav != "DR-10":
             problems.append(f"{krav} has no story")
         if status in {"bygd", "delvis bygd", "endret"} and blank(row["Tester"]):
             problems.append(f"{krav} is «{status}» and names no tests")
+        for token in re.findall(r"`([^`]+)`", row["Tester"]):
+            if token.startswith("tests/") and token.endswith(".py"):
+                if not (Path(repo_root) / token).is_file():
+                    problems.append(
+                        f"{krav} names the file {token}, which does not exist"
+                    )
+            elif token.startswith("test_") and token not in tests:
+                problems.append(f"{krav} names the test {token}, which does not exist")
         if status in {"delvis bygd", "endret"} and blank(row["Grunn"]):
             problems.append(f"{krav} is «{status}» and has no reason")
         unbuilt_without_reason = status == "ikke bygd" and blank(row["Grunn"])
@@ -247,62 +284,134 @@ def status_table_problems(table_text, required_ids):
 
 
 def test_every_fr_and_dr_10_has_a_complete_row_in_the_status_table():
-    """DR-8, D-2: every FR of PRD §8.5 and DR-10 has a row; a built, partly built or changed
-    row names its tests; a partly built, changed or unbuilt row has a reason or, for an
-    unbuilt Should or Could item, the story that builds it."""
-    required = [*prd_requirements(read(PRD)), "DR-10"]
+    """DR-8, D-2: every FR of PRD §8.5 and DR-10 has one row with the PRD's priority; a
+    built, partly built or changed row names tests that exist; a partly built, changed or
+    unbuilt row has a reason or, for an unbuilt Should or Could item, the story that builds it."""
+    priorities = prd_requirements(read(PRD))
+    required = [*priorities, "DR-10"]
     assert len(required) > 30, "the PRD §8.5 table was not read"
-    problems = status_table_problems(read(STATUS_TABLE), required)
+    problems = status_table_problems(
+        read(STATUS_TABLE), required, priorities, defined_tests(TESTS_DIR), REPO_ROOT
+    )
     assert not problems, f"{relative(STATUS_TABLE)}: " + "; ".join(problems)
 
 
-def test_a_missing_or_incomplete_status_row_is_found():
-    """DR-8: the check names the requirement."""
+def test_a_missing_or_incomplete_status_row_is_found(tmp_path):
+    """DR-8: the check names the requirement; a test or file that does not exist, a priority
+    that differs from the PRD, a row with six cells and a duplicate row are each found."""
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests/t.py").write_text("def test_a():\n    pass\n", encoding="utf-8")
     table = (
         "| FR-1 | A | må-ha | bygd | 1.8 | `tests/t.py`: `test_a` | – |\n"
         "| FR-2 | B | må-ha | delvis bygd | 1.8 | `tests/t.py`: `test_b` | – |\n"
         "| FR-3 | C | må-ha | bygd | 1.8 | – | – |\n"
         "| FR-5 | E | bør-ha | ikke bygd | 5.1 | – | – |\n"
         "| FR-6 | F | må-ha | ikke bygd | – | – | – |\n"
+        "| FR-7 | G | må-ha | bygd | 1.8 | `tests/missing.py` | – |\n"
+        "| FR-8 | H | bør-ha | bygd | 1.8 | `test_a` | – |\n"
+        "| FR-9 | I | må-ha | bygd | 1.8 | `test_a` |\n"
+        "| FR-1 | A | må-ha | bygd | 1.8 | `test_a` | – |\n"
     )
+    priorities = dict.fromkeys(
+        ["FR-1", "FR-2", "FR-3", "FR-4", "FR-5", "FR-6", "FR-7", "FR-8", "FR-9"],
+        "Must",
+    )
+    priorities["FR-5"] = "Should"
     problems = status_table_problems(
-        table, ["FR-1", "FR-2", "FR-3", "FR-4", "FR-5", "FR-6"]
+        table, list(priorities), priorities, defined_tests(tmp_path / "tests"), tmp_path
     )
-    assert problems == [
-        "FR-2 is «delvis bygd» and has no reason",
-        "FR-3 is «bygd» and names no tests",
-        "FR-4 has no row",
-        "FR-6 has no story",
-        "FR-6 is «ikke bygd» and has no reason",
-    ]
+    assert sorted(problems) == sorted(
+        [
+            "FR-9 has 6 cells, not 7",
+            "FR-1 has more than one row",
+            "FR-2 names the test test_b, which does not exist",
+            "FR-2 is «delvis bygd» and has no reason",
+            "FR-3 is «bygd» and names no tests",
+            "FR-4 has no row",
+            "FR-6 has no story",
+            "FR-6 is «ikke bygd» and has no reason",
+            "FR-7 names the file tests/missing.py, which does not exist",
+            "FR-8 has the priority «bør-ha», but the PRD says Must",
+        ]
+    )
 
 
-def unbuilt_epic_problems(table_text, epics):
-    """Each epic whose stories are all backlog has an «ikke bygd» line of its own."""
+def test_a_prd_without_the_priority_table_is_found():
+    """DR-8: a PRD without the «### 8.5» heading gives an error that says so."""
+    with pytest.raises(AssertionError, match="no «### 8.5» heading"):
+        prd_requirements("## 8. Requirements\n")
+
+
+def expand_fr_list(text):
+    """The FR ids in a text, with «FR-31 til FR-34» written out as the four ids."""
+    ids = []
+    for first, last in re.findall(r"FR-(\d+) til FR-(\d+)", text):
+        ids += [f"FR-{n}" for n in range(int(first), int(last) + 1)]
+    ids += re.findall(r"FR-\d+[a-z]?\b", re.sub(r"FR-\d+ til FR-\d+", "", text))
+    return ids
+
+
+def unbuilt_epic_problems(table_text, epics, rows, priorities):
+    """Each epic whose stories are all backlog has a line `- **Epic N** (…): ikke bygd`, and
+    every FR named in its parenthesis exists in the PRD and has the status «ikke bygd»."""
     problems = []
     for epic in epics:
-        line = re.compile(rf"^- \*\*Epic {epic}\b.*ikke bygd", re.MULTILINE)
-        if not line.search(table_text):
-            problems.append(f"epic {epic} has no «ikke bygd» line")
+        line = re.search(
+            rf"^- \*\*Epic {epic}\*\* \(([^)]*)\): ikke bygd", table_text, re.MULTILINE
+        )
+        if not line:
+            problems.append(
+                f"epic {epic} has no line of the form «- **Epic {epic}** (…): ikke bygd»"
+            )
+            continue
+        for fr in expand_fr_list(line.group(1)):
+            if fr not in priorities:
+                problems.append(f"epic {epic} names {fr}, which is not in the PRD")
+            elif rows.get(fr, {}).get("Status") != "ikke bygd":
+                problems.append(
+                    f"epic {epic} names {fr}, which is not «ikke bygd» in the table"
+                )
     return problems
 
 
 def test_an_epic_that_is_not_built_is_marked_in_the_status_table():
     """DR-8, D-2: each epic whose stories are all `backlog` in `sprint-status.yaml` has a
-    line that marks it «ikke bygd»."""
+    line `- **Epic N** (…): ikke bygd`, and each FR in it is «ikke bygd» in the table."""
     epics = epics_not_started(read(SPRINT_STATUS))
     assert epics, (
         "no epic is all backlog, so there is nothing to mark; read the sprint status"
     )
-    problems = unbuilt_epic_problems(read(STATUS_TABLE), epics)
+    rows, _problems = status_rows(read(STATUS_TABLE))
+    problems = unbuilt_epic_problems(
+        read(STATUS_TABLE), epics, rows, prd_requirements(read(PRD))
+    )
     assert not problems, f"{relative(STATUS_TABLE)}: " + "; ".join(problems)
 
 
 def test_an_unbuilt_epic_without_a_line_is_found():
-    """D-2: the check names the epic."""
-    table = "- **Epic 5** (stories 5.1): ikke bygd.\n"
-    assert unbuilt_epic_problems(table, ["5", "6"]) == [
-        "epic 6 has no «ikke bygd» line"
+    """D-2: the check names the epic; «ikke bygd» elsewhere on the line, an FR that the PRD
+    does not have and an FR that the table calls built are each found."""
+    table = (
+        "- **Epic 5** (stories 5.1; FR-9 og FR-31 til FR-32): ikke bygd.\n"
+        "- **Epic 7** (FR-28, FR-99): ikke bygd.\n"
+        "- **Epic 8** (FR-1): ikke bygd.\n"
+        "- **Epic 9** (FR-9) er ikke bygd.\n"
+    )
+    rows = {
+        "FR-9": {"Status": "ikke bygd"},
+        "FR-31": {"Status": "ikke bygd"},
+        "FR-32": {"Status": "ikke bygd"},
+        "FR-28": {"Status": "ikke bygd"},
+        "FR-1": {"Status": "bygd"},
+    }
+    priorities = dict.fromkeys(rows, "Should")
+    assert unbuilt_epic_problems(
+        table, ["5", "6", "7", "8", "9"], rows, priorities
+    ) == [
+        "epic 6 has no line of the form «- **Epic 6** (…): ikke bygd»",
+        "epic 7 names FR-99, which is not in the PRD",
+        "epic 8 names FR-1, which is not «ikke bygd» in the table",
+        "epic 9 has no line of the form «- **Epic 9** (…): ikke bygd»",
     ]
 
 
