@@ -456,11 +456,16 @@ def test_a_spec_without_a_requirement_is_found(tmp_path):
 # --- every test names a requirement (D-10) ------------------------------------------------
 
 
-def functions_without_a_requirement(test_files):
-    """The `test_` functions whose docstring and class docstring name no requirement ID.
+FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 
-    A function counts when its own docstring or the comments inside it name an ID, or when the
-    docstring of its class does. The module docstring does not count.
+
+def functions_without_a_requirement(test_files):
+    """The `test_` functions that name no requirement ID.
+
+    What counts is the whole source of the function: its name, its decorators, its docstring,
+    its comments and the text of its body, and for a method also the docstring of its class.
+    The module docstring does not count. The check is wide on purpose: it asks that an ID
+    stands somewhere in the test, not that the docstring names it.
     """
     problems = []
     for path in test_files:
@@ -480,35 +485,51 @@ def functions_without_a_requirement(test_files):
                 )
 
         for node in tree.body:
-            if isinstance(node, ast.FunctionDef):
+            if isinstance(node, FUNCTIONS):
                 check(node, "")
             elif isinstance(node, ast.ClassDef):
                 class_text = ast.get_docstring(node) or ""
                 for child in node.body:
-                    if isinstance(child, ast.FunctionDef):
+                    if isinstance(child, FUNCTIONS):
                         check(child, class_text)
     return problems
 
 
 def test_every_test_names_a_requirement():
-    """D-10: each `test_` function names an FR-n, NFR-n, DR-n, AD-n, SM-n, UX-DR-n, R-n or
-    E-n at function or class level."""
-    files = sorted(TESTS_DIR.glob("test_*.py"))
+    """D-10: each `test_` function, in `tests/` and its subfolders, names an FR-n, NFR-n,
+    DR-n, AD-n, SM-n, UX-DR-n, R-n or E-n somewhere in its own source or in its class docstring."""
+    files = sorted(TESTS_DIR.rglob("test_*.py"))
     problems = functions_without_a_requirement(files)
     assert not problems, "; ".join(problems)
 
 
 def test_a_test_without_a_requirement_is_found(tmp_path):
-    """D-10: the check names the test, and a class docstring covers its methods."""
+    """D-10: the check names the test; a class docstring covers its methods; an ID in the body
+    alone counts (the check is wide on purpose); an async test without an ID is found."""
     file = tmp_path / "test_x.py"
     file.write_text(
         'def test_named():\n    """FR-1: x."""\n\n'
         "def test_unnamed():\n    '''Only prose.'''\n\n"
+        "def test_body_only():\n    assert 1 == 1  # NFR-4\n\n"
+        "async def test_async_unnamed():\n    pass\n\n"
+        "async def test_async_named():\n    '''AD-3.'''\n\n"
         'class TestGroup:\n    """AD-2."""\n\n    def test_inside(self):\n        pass\n',
         encoding="utf-8",
     )
     assert functions_without_a_requirement([file]) == [
-        f"{file}: test_unnamed names no requirement"
+        f"{file}: test_unnamed names no requirement",
+        f"{file}: test_async_unnamed names no requirement",
+    ]
+
+
+def test_a_test_in_a_subfolder_is_found(tmp_path):
+    """D-10: `rglob` reaches the test files of a subfolder."""
+    sub = tmp_path / "sub"
+    sub.mkdir()
+    (sub / "test_y.py").write_text("def test_z():\n    pass\n", encoding="utf-8")
+    files = sorted(tmp_path.rglob("test_*.py"))
+    assert functions_without_a_requirement(files) == [
+        f"{sub / 'test_y.py'}: test_z names no requirement"
     ]
 
 
