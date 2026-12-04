@@ -1,6 +1,6 @@
 # KI-styringslogg
 
-KI-styringsloggen oppfyller DR-5 i PRD-en. Den fører tilfeller der gruppen avklarte, avviste eller rettet det KI foreslo. Hvert tilfelle har fem felt: hva KI foreslo, hva som var feil, hva gruppen bestemte, commiten eller pull requesten, og kilden. PRD-en krever minst fem tilfeller, og minst ett for hver epic som blir bygd (D-2 i `epics.md`).
+KI-styringsloggen oppfyller DR-5 i PRD-en. Den fører tilfeller der gruppen avklarte, avviste eller rettet det KI foreslo. Hvert tilfelle har fem felt: hva KI foreslo, hva som var feil, hva gruppen bestemte, commiten eller pull requesten, og kilden. Et tilfelle der KI la fram et valg og ingen feil ble funnet, har «Hvorfor det hører hjemme her» i stedet for «Hva som var feil». PRD-en krever minst fem tilfeller, og minst ett for hver epic som blir bygd (D-2 i `epics.md`).
 
 **Rutinen for KI-økter.** Brukeren godkjente rutinen 18. november 2026. Den står i `epics.md` (linje 598–604 i `d8674ad`) og gjelder for hver story:
 - En Claude Code-økt for en story begynner med å nevne storyen.
@@ -724,6 +724,7 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Sesjonen:** [eksport av økta](../.logs/mounia-03/sessions/4-2-2026-12-03.txt), maskert (se arbeidsloggen og `issues.md`); dekker økta fram til eksporten, ikke avslutningen etterpå.
 - **Commit eller pull request:** første vurdering `82d9471`; korreksjonen i den påfølgende dokumentasjonscommiten på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; PR #72, flettet som `7862b5f`, CI på `main` (kjøring 47079393804) grønn med 1915 bestått.
 - **QA-loggen:** [SM-10, runde 1](qa-logg.md#2026-12-03--sm-10-runde-1-to-personer-utenfor-gruppen-forklarer-lav-på-10040-1-av-2-bestått-sm-10-ikke-bestått-sm-10-fr-19-fr-25-nfr-4-dr-9).
+- **Kilde:** avsnittet «SM-10 (2026-12-03, user)» i [spesifikasjonen til story 4.2](../_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md) og sesjonsloggen [`958-2026-12-02-12-56-30-story-4-2-tillitsmerket-og-designgjennomgang.md`](../.logs/mounia-03/958-2026-12-02-12-56-30-story-4-2-tillitsmerket-og-designgjennomgang.md).
 
 ### 63. Protokollen for SM-10 var strengere enn lærerens krav, og kriteriet ble presisert etter at resultatene var kjent, i story 4.2 (3. desember 2026)
 
@@ -738,3 +739,14 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Kilde:** [QA-loggen, SM-10: runde 2 og presiseringen](qa-logg.md).
 
 Hver epic som bygges, skal gi minst ett tilfelle (D-2 i `epics.md`, linje 45–47).
+
+### 64. En falsk grunn i statustabellen, en heredoc som kjørte kommandoer og en spesifikasjon som motsa seg selv, i story 4.3 (4. desember 2026)
+
+- **Hva KI foreslo:** Byggeagenten skrev i FR-3-raden i statustabellen at ingen grunn til «delvis bygd» er ført i noe dokument. Claude skrev notatene til byggeagenten med en heredoc uten anførselstegn og lot spesifikasjonen si at briefens nye tabell skulle ha tre kolonner, mens den frosne delen krever dato, endring, grunn og commit. Byggeagenten skrev også i `docs/sporbarhet.md` at tabellen var kontrollert med skript og at metoden står i QA-loggen, før en slik oppføring fantes.
+- **Hva som var feil:** Statusnotatet 23. november over tabellen sier grunnen (kontrollen av produktene mot kjernen hørte til epic 2), så påstanden var usann. Skallet kjørte kommandoene i backticks i notatene, blant annet `uv run pytest`; prosessen ble stoppet, og `git status` viste at ingenting i repoet var endret. Spesifikasjonen motsa seg selv, og byggingen fulgte den delen som var feil. Metoden var ikke ført.
+- **Hva gruppen bestemte:** Claude leste diffen selv og erstattet grunnen med den statusnotatet gir før byggecommiten (`686f229`); radens status er uendret og avgjøres i story 4.4. Notatene ble skrevet på nytt med en heredoc med anførselstegn. BMAD Code Review (fire skrivebeskyttede lag) fant motsigelsen i briefens tabell, og den ble rettet i `16bd8ea`. Metoden og kommandoene står i QA-loggen. Rettingen av notatene i spesifikasjonen ble avvist etter regelen om at en retting som endrer spesifikasjonen avvises, og avviket er ført i QA-loggen.
+- **Hvorfor det hører hjemme her:** En KI som skriver «ingen grunn er ført» uten å lese statusnotatet, og som beskriver en kontroll som ikke er ført, lager akkurat den typen dokumentasjon en sensor ikke kan stole på. Det som reddet det, var at hovedøkta leste diffen i stedet for rapporten, og at reviewlagene leste spesifikasjonen mot koden.
+- **KI-bruk:** Planlegging og diffkontroll i hovedøkta (Sonnet 5.5, `claude-sonnet-5-5`); bygging av en `general-purpose`-underagent uten modellovertyring; reviewen av fire `general-purpose`-underagenter som bare leste (kontrollsummen av alle filer var lik før og etter).
+- **Commit eller pull request:** `686f229` (bygget og FR-3-grunnen), `16bd8ea` (briefens kolonner) og de ti andre reviewrettingene `8b4269c` til `d1baf04`; pull requesten føres inn etter at den er åpnet.
+- **Kilde:** «Review Triage Log» i [spesifikasjonen for story 4.3](../_bmad-output/implementation-artifacts/spec-4-3-make-the-process-traceable-for-the-examiner.md).
+- **QA-loggen:** [oppføringen for story 4.3](qa-logg.md#2026-12-04--story-43-sporbarhet-for-sensor-kontroll-av-hvert-akseptkriterium-review-og-avvik-dr-5-dr-7-dr-8-ag-6-sm-8-nfr-4-d-2-d-10-prd-10-spørsmål-3).

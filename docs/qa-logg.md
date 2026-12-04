@@ -3025,3 +3025,110 @@ Spesifikasjonen var satt til `done` før flettingen (alle obligatoriske krav opp
 **Opprydding av grener.** Brukeren godkjente 3. desember 2026 at den eksterne story-grenen `story/4-2-check-the-confidence-label-and-review-the-design` slettes; den er slettet fra GitHub etter at PR #72 var flettet (commit-ene er bevart i `main`), og den lokale ble slettet med `git branch -d`.
 
 **Sesjonseksport og personvernkontroll (DR-5, NFR-4).** Brukeren kjørte `/export 4-2-2026-12-03.txt`; filen havnet i prosjektroten først etter at den første eksporten ikke fantes der (Claude leter bare i prosjektmappen). Claude maskerte stien til prosjektet (`<prosjektmappe>`), midlertidige mapper (`<midlertidig-mappe>`, en feilskrevet sti som `<feil-sti>`) og brukernavnet (`<bruker>`) i 8 treff (2 203 linjer etter at en brutt sti er slått sammen), skannet den maskerte filen etter brukernavn, absolutte stier, midlertidige mapper, e-postadresser, private IP-adresser, UUID-er, agent-ID-er, nøkler og token (null treff), slettet den umaskerte kopien i prosjektroten og la den maskerte i `.logs/mounia-03/sessions/4-2-2026-12-03.txt`. Eksporten dekker økta fram til eksporten, ikke avslutningen etterpå. Skanningen av alle tilføyde linjer i `main...HEAD` etter lokale stier, kontonavn, e-post, private IP-adresser og hemmeligheter ga ingen treff 3. desember 2026; dokumentene i avslutnings-PR-en er skannet på samme måte.
+
+
+## 2026-12-04 – Story 4.3: sporbarhet for sensor, kontroll av hvert akseptkriterium, review og avvik (DR-5, DR-7, DR-8, AG-6, SM-8, NFR-4, D-2, D-10; PRD §10 spørsmål 3)
+
+**Kilder.** Lest 3. og 4. desember 2026: `epics.md` (story 4.3, epic 4, reglene for hver story, D-2, D-8, D-10), `epic-4-context.md`, PRD (§10, §12, DR-5, DR-7, DR-8, AG-6, SM-8, NFR-4), addendum §7, Product Brief og lærerens tilbakemelding på den, sensorveiledningen del 1 (PDF, 7 sider, lest i sin helhet), `sprint-status.yaml`, `sprint-plan.md`, `issues.md`, `deferred-work.md`, spesifikasjonene til story 4.1 og 4.2, statustabellen, KI-styringsloggen og denne loggens overskrifter. **Ikke tilgjengelig og ikke lest:** den overordnede sensorveiledningen, veiledningen for del 2 (refleksjonsrapporten, 30 % av karakteren), den offisielle fristen på Canvas, og lærerens tilbakemelding utover filene i repoet. Ingenting om innholdet i disse er antatt, og ingenting er bygd for rapporten. `epic-4-context.md` er fra 1. desember og eldre enn flere planleggingsfiler (SM-10-presiseringen 3. desember er lest direkte fra `epics.md`); den ble ikke kompilert på nytt, som i story 4.2.
+
+**Metode (kommandoene som ligger bak tallene; ingen av dem skriver noe).**
+- Pull requester: `gh pr list --state merged --limit 100 --json number,headRefName,mergeCommit,comments,mergedAt,title`, filtrert på `story/`-grenene #8 til #72. Kommentar-id-ene, flettecommitene og om kommentaren inneholder «BMAD Code Review» kommer derfra.
+- Commit-emner: `git log --no-merges --format='%h|%ad|%s' --date=short | grep -viE '[Ss]tory[ -][0-9]'`, og for hver treffer `git log --merges --ancestry-path <commit>..origin/main --reverse` for å finne pull requesten som flettet den.
+- Sesjonseksporter: `git log --diff-filter=A --format=%h -- <eksport>` og samme `--ancestry-path` for å finne pull requesten som la eksporten til.
+- Endringslogger: for hver commit som rørte PRD-en, spinen, `EXPERIENCE.md`, `DESIGN.md` og `epics.md` (`git log --follow`) ble det sjekket om hashen står i en av endringsloggene, og de som ikke sto der ble sammenlignet med radene etter dato og emne.
+- Testnavn, spesifikasjoner, KI-logg, statustabell og personvern: `tests/test_traceability.py` (se under) og et skript med Python-modulen `ast` over `tests/` før testen fantes.
+- Kildesøk: to nettsøk 4. desember 2026 (periodic review order-up-to, Silver/Pyke/Thomas), og hentingen av MIT ESD.260 forelesning 12 til en egen mappe utenfor repoet, lest som tekst.
+
+### Resultat per akseptkriterium
+
+| Kriterium | Funnet 4. desember (før rettingene) | Etter rettingene |
+|---|---|---|
+| KI-styringsloggen: minst fem tilfeller, minst ett per epic som er bygd, hvert med hva KI foreslo, hva som var feil, hva gruppen bestemte, commit eller PR | 63 tilfeller. Overskriftene nevner en story i epic 1: 9, epic 2: 13, epic 3: 5, epic 4: 4. Sju tilfeller (47 til 53) har «Hvorfor det hører hjemme her» i stedet for «Hva som var feil», fordi KI la fram et valg og ingen feil ble funnet; tilfelle 62 hadde ingen «Kilde»-linje | Innledningen forklarer de sju; «Kilde» er lagt til i tilfelle 62 (`686f229`); testen krever feltene og innhold i dem (`c0e104f`) |
+| Statustabellen: hver FR og DR-10 har prioritet, status, stories, tester og grunn ved avvik; epic som ikke er bygd er markert; README lenker den | 38 rader (FR-1 til FR-36, FR-17b, DR-10), alle med prioritet, status, stories og tester der de er bygd. **FR-3** var «delvis bygd» med «–» som grunn. Ingen epic-markering. README lenket tabellen | FR-3 har nå grunnen fra statusnotatet 23. november (se avvik). Epic 5 til 8 står som «ikke bygd» (`686f229`). Testen sjekker at hvert testnavn finnes, at prioriteten er PRD-ens og at epic-linjene stemmer med FR-radene (`e73ebef`) |
+| Sporet fra krav til kode: hver story nevner FR-n, hver test nevner FR-n, E-n eller NFR-, DR-, AD-n, hver commit nevner storyen, hver story er flettet gjennom en PR med BMAD Code Review-kommentar | 29 spesifikasjonsfiler, alle nevner et krav. 855 `test_`-funksjoner; to (`test_the_specificity_helper_counts_what_the_stylesheet_uses`, `test_a_list_of_weeks_for_the_explanation_needs_a_week`) nevner ingen ID i funksjonen. 25 story-PR-er (#8 til #72) er flettet, alle har en BMAD Code Review-kommentar (#52 har to); kommentarene på #54 og #58 ble lagt til 30. november, to dager etter flettingen. Av 251 commits siden 20. november (uten flettecommits) nevner **13** ingen story i emnet | De to testene har fått ID (`686f229`). De 13 commitene er **ikke rettet** (historikk skrives ikke om) og står i `docs/sporbarhet.md` med PR og grunn |
+| Product Brief har endringene i addendum §7 | Briefen sa fortsatt «Confirm the final submission deadline» | Avsnitt 12 med de 13 punktene i §7, dato og commit for hvert, og de fire åpne spørsmålene besvart ved henvisning (`686f229`, `16bd8ea`). Godkjent tekst i avsnitt 1 til 11 er uendret |
+| Lærebokkilder for ordre-opp-til-policyen og prosentmarginen, ellers at mangelen står i prosessdokumentasjonen | Forskningsrapport B sa at ingen lærebok var lest | Se «Kilder for lagerreglene» under |
+| Beslutningsloggene, sesjonsloggene og de lagrede KI-øktene: viser BMAD og Claude Code, lenket fra README, ingen personopplysninger eller lokale stier; hver implementert story har eksport, lenket fra PR og sesjonslogg; hver endring etter godkjenning er i endringsloggene | 25 ferdige stories, 26 eksporter (story 2.11 har to), alle finnes. Fem sesjonslogger (2.8, 2.10, 3.2, 3.3, 4.1) nevnte ikke eksporten sin. README lenket ikke `sessions/`. Ingen **story-PR** lenker eksporten i selve PR-en bortsett fra #8 og #22 | Se «Eksporter og lenker» og «Personvern» under |
+
+### Kilder for lagerreglene (PRD §10 spørsmål 3)
+
+- **Lest i sin helhet:** MIT ESD.260/15.770/1.260 Logistics Systems, forelesningen «Inventory Management: More Probabilistic Demand» av Chris Caplice, oktober 2006 (7 sider), [`ocw.mit.edu`](https://ocw.mit.edu/courses/esd-260j-logistics-systems-fall-2006/bc18dd1b2543535a61f826d00a8c6e42_lect12.pdf). Side 5 viser omregningen fra `(s,Q)` til den periodiske policyen `(R,S)` (bestill opp til S hver R-te periode), og side 6 regner `S = x(R+L) + k·σ(R+L)` med sikkerhetslager `k·σ`. Det er en universitetsforelesning og ikke en lærebok, og sikkerhetslageret er en sikkerhetsfaktor ganger et standardavvik, ikke en prosent.
+- **Funnet, ikke lest:** Silver, Pyke og Thomas, *Inventory and Production Management in Supply Chains* (fjerde utgave, Taylor & Francis, 2017), som en katalogpost i søket viser. Teksten er ikke lest, så den er et spor og ikke en kilde. Tre andre forelesningsnotater fra samme søk (MIT 15.762J, Stanford MS&E 262, MIT 15.761) er ikke lest; adressen til MIT 15.762J ga en nettside og ikke PDF-en ved henting.
+- **Ikke funnet:** en kilde for en fast prosent som sikkerhetsmargin. R-8 beholder marginen som prosjektdefinert (PRD §11). Leverandørsidene i addendum §6 er fortsatt kildene til R-8 ellers.
+- Kopien av PDF-en ligger ikke i repoet.
+
+### Eksporter og lenker
+
+26 eksportfiler for 25 ferdige stories finnes og er nevnt i sesjonsloggen til storyen etter at fem logger har fått et daterte tillegg («Tillegg fra story 4.3», `686f229`). **15 logger nevner eksporten som kode og ikke som en markdown-lenke** (1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.9, 2.11 ×2, 2.12, 4.2); det er ikke rettet (review 7, EC-7, avvist: det ville ha endret 15 historiske logger), og `docs/sporbarhet.md` lenker alle eksportene.
+
+**Kommentarer på story-PR-ene (4. desember 2026).** Brukeren godtok dette i prinsipp og ga en siste godkjenning etter at utkastene var vist (23 stykker, alle 87 lenker i dem kontrollert med `gh api` før postingen). Claude postet én kommentar på hver story-PR som ikke lenket eksporten, med permalenker til commit `e4243f4` (eksporten, sesjonsloggen, dokumentasjons-PR-en og indeksen): #10 (`7406884282`), #12 (`7406885065`), #14 (`7406885901`), #16 (`7406886786`), #18 (`7406887828`), #20 (`7406888897`), #24 (`7406889803`), #28 (`7406890661`), #31 (`7406891319`), #34 (`7406892142`), #37 (`7406893159`), #40 (`7406893786`), #44 (`7406894441`), #47 (`7406895399`), #50 (`7406896257`), #52 (`7406897078`), #54 (`7406897968`), #58 (`7406898753`), #61 (`7406899562`), #66 (`7406900488`), #68 (`7406901441`), #70 (`7406902144`), #72 (`7406902918`). #8 og #22 lenker eksporten i beskrivelsen og fikk ingen. Hver PR er telt på nytt med `gh pr view` etterpå (to kommentarer, #52 tre). Kriteriet «lenket fra pull requesten» er dermed oppfylt for alle story-PR-ene; kommentarene kan bare angres ved å slettes.
+
+### Personvern (NFR-4)
+
+`tests/test_traceability.py` skanner README, `docs/`, `.logs/` (også sesjonseksportene), `_bmad-output/` og `.env.example` etter lokale stier (`/Users/<navn>`, `/home/<navn>`, `X:\Users\<navn>`), e-postadresser og nøkkelblokker. Et manuelt søk 4. desember etter brukernavnet og `/Users/` ga ingen ekte treff (bare tekster som omtaler stien, og `<bruker>`). **To treff ble funnet av den utvidede skanningen:** `C:\Users\runneradmin\prognose` i `.logs/mounia-03/sessions/1-3-2026-11-22.txt` (linje 2815) og i denne loggen (Windows-testen i story 1.3). Det er hjemmemappen til GitHubs Windows-runner, ikke en person; unntaket `RUNNER_HOMES` i testen er bevisst og har en negativ test. `git@github.com` (SSH-adressen til GitHub) og `noreply@anthropic.com` (medforfatterlinja) er tillatt av samme grunn. **Skanningen av hele Git-historikken er ikke gjort her; den hører til story 4.4.**
+
+### BMAD Code Review (4. desember 2026)
+
+Fire skrivebeskyttede lag over `fad7103..686f229` (16 filer, +893/−10, 119 614 byte): Blind Hunter 14, Edge Case Hunter 22, Verification Gap 3 og 6 andre merknader, Acceptance Auditor 11. Kontrollsummen av alle filer var `eb9175e32ebea763` før og etter, og `git status` var ren. 24 rader i Review Triage Log i spesifikasjonen: 13 rettet i elleve commits (`8b4269c`, `e73ebef`, `b2434aa`, `6b7bf44`, `c0e104f`, `9581f25`, `064ac7c`, `27cf343`, `64d5876`, `16bd8ea`, `d1baf04`), 10 avvist (fem `false`, to `low` og tre der rettingen ville ha endret spesifikasjonen eller den godkjente teksten i briefen; i tillegg er EC-7 i rad 7 avvist fordi en lenkekrav ville ha endret 15 logger), én bekreftelse. Ingen `intent_gap`, `bad_spec` eller utsatt funn. Hovedfunnene: sporbarhetsindeksen koblet ikke en rad til sin egen story; statustabell-testen sjekket ikke at testnavnene finnes; personvernskanningen ville ha oversett stier uten avsluttende skråstrek og Windows-stier; briefens tabell manglet dato- og commit-kolonnene; Krav-kolonnen var en delmengde av storyenes Requirements-linjer; teksten om PR #22 motsa seg selv.
+
+### AI-feil i denne storyen (DR-9)
+
+1. Byggeagenten skrev i FR-3-raden at ingen grunn til «delvis bygd» er ført i noe dokument. Statusnotatet 23. november over tabellen sier grunnen (kontrollen mot kjernen hørte til epic 2). Hovedøkta erstattet teksten før commit (`686f229`); radens status er uendret og avgjøres i story 4.4.
+2. Claude brukte en heredoc uten anførselstegn rundt notatene til byggeagenten, så skallet kjørte kommandoene i backticks, blant annet `uv run pytest`. Prosessen ble stoppet, `git status` viste at ingenting i repoet var endret, og notatene ble skrevet på nytt med Write-verktøyet og en heredoc med anførselstegn.
+3. Spesifikasjonen sa i Implementation Notes at briefens tabell skulle ha tre kolonner, mens den frosne delen krever dato, endring, grunn og commit. Byggingen fulgte notatene; reviewen fant motsigelsen (rad 11), og tabellen er rettet i `16bd8ea`. Rettingen av notatene i spesifikasjonen er avvist etter regelen om at en retting som endrer spesifikasjonen avvises; avviket står her.
+4. Byggeagenten skrev i `docs/sporbarhet.md` at tabellen var kontrollert med skript og at metoden står i QA-loggen, før en slik oppføring fantes. Metoden står nå her (se «Metode»), og setningen er riktig fra denne oppføringen.
+5. Testene fra bygget var svakere enn det de påsto (se «BMAD Code Review»): rettet i elleve commits, hver med en negativ test.
+
+### Avvik fra spesifikasjonen (ført åpent)
+
+- **FR-3-raden i statustabellen er endret** selv om spesifikasjonen sier at ingen rad skal endres; kriteriet (DR-8) krever en grunn for hvert avvik, og testen krever den. Teksten er nå den som statusnotatet 23. november gir. Punktet om statusen er ført i `issues.md`.
+- **Fem sesjonslogger er endret** (959, 960, 961, 966, 968) med et daterte tillegg som lenker eksporten; omfanget lister dem ikke, men AG-6-testen krever lenken.
+- **README-linja om sesjonsloggene er skrevet om til to lenker** (ikke bare lagt til).
+- **`RUNNER_HOMES`** tillater `C:\Users\runneradmin` og `/home/runner` (se «Personvern»).
+- **Byggeagenten fikk rettegruppene i én melding med en kopi av filene etter hver gruppe** (en utvidelse av BMADs standardmelding) slik at hver gruppe kunne bli en egen commit.
+
+### Testresultater
+
+| Kjøring | Resultat |
+|---|---|
+| Byggets egen test (`tests/test_traceability.py`), fem kjøringer, 4. desember | 20 bestått hver gang |
+| Hele suiten etter bygget (`686f229`), `docker` i PATH | 1935 bestått, ingen hoppet over (1915 før) |
+| Testfilen etter reviewrettingene, fem kjøringer | 32 bestått hver gang |
+| Hele suiten etter reviewrettingene (`2cd66c9`) | 1947 bestått, ingen hoppet over |
+| `uv run ruff check`, `uv run ruff format --check`, `makemigrations --check` | rene, ingen endringer |
+
+Testene bruker ikke Git, nettverk eller klokke. Sjekkene som trenger GitHub (commit-emner, review-kommentarer, flettecommiter) er kjørt som skript og står i `docs/sporbarhet.md`; story 4.4 gjentar dem på siste commit.
+
+### Ikke verifisert
+
+PR-numre, hasher og kommentar-id-er i `docs/sporbarhet.md` har ingen test (de krever GitHub); de ble hentet fra `gh` 4. desember. Hele Git-historikken er ikke skannet for personopplysninger (story 4.4). Frist og refleksjonsrapport: se «Kilder». Lenkene i BMAD Review-kommentaren på PR #74 (14) og i de 23 kommentarene (87) er kontrollert med `gh api` 4. desember; lenkene i PR-beskrivelsen er kontrollert på samme måte.
+
+### Samlet krav- og avvikskontroll før PR (4. desember 2026)
+
+**Akseptkriteriene (story 4.3).**
+
+| Akseptkriterium | Status | Grunnlag |
+|---|---|---|
+| KI-styringsloggen: minst fem tilfeller, minst ett per epic som er bygd, hvert med de fire feltene (DR-5, SM-8, D-2) | **Oppfylt** | 64 tilfeller; epic 1 til 4 har 9, 13, 5 og 5 med story i overskriften (tilfelle 64 er nytt i denne storyen); `tests/test_traceability.py` krever feltene og innhold i dem |
+| Statustabellen: hver FR og DR-10 med prioritet, status, stories, tester og grunn ved avvik; epic som ikke er bygd er markert; README lenker den (DR-8, D-2) | **Oppfylt** | 38 rader testet mot PRD §8.5; epic 5 til 8 markert; **FR-3-raden står fortsatt som «delvis bygd»**, nå med grunnen fra statusnotatet 23. november, og story 4.4 avgjør statusen ved innlevering |
+| Sporet fra krav til kode: story → FR-n, test → ID, commit → story, story → PR med BMAD Code Review-kommentar (DR-5, DR-7, SM-8, D-8, D-10) | **Delvis oppfylt, avvik ført** | Alle 29 spesifikasjoner og 855 testfunksjoner nevner et krav; alle 25 story-PR-er har kommentaren. **13 commits siden 20. november nevner ingen story i emnet** (ikke rettet, historikk skrives ikke om; listet med PR og grunn i `docs/sporbarhet.md`), og kommentarene på #54 og #58 kom to dager etter flettingen |
+| Product Brief har endringene i addendum §7 (DR-5) | **Oppfylt** | Avsnitt 12 (`686f229`, `16bd8ea`) |
+| Lærebokkilder, ellers mangelen i prosessdokumentasjonen (PRD §10 spørsmål 3) | **Oppfylt som mangel** | Ingen lærebok er lest og ingen kilde for en prosentmargin er funnet; MIT-forelesningen er lest; alt står i `docs/sporbarhet.md` og her |
+| Beslutningslogger, sesjonslogger og lagrede KI-økter: lenket fra README, ingen personopplysninger eller lokale stier, eksport per story lenket fra PR og sesjonslogg, endringslogger (AG-6, DR-5, NFR-4) | **Oppfylt** (15 sesjonslogger nevner eksporten som kode, ikke som lenke; ført som avvik) | README lenker alt; personvernskanningen er grønn; endringsloggene er sjekket (plassholdertest og manuell sammenligning); eksport finnes for alle 25 stories og er nevnt i sesjonsloggen; 23 story-PR-er fikk en kommentar med permalenker 4. desember (#8 og #22 lenket allerede) |
+
+**BMAD og læreren.** Bygget er committet først (`686f229`) og hver retting har egen commit (`8b4269c` til `d1baf04`, elleve commits, grupper bare ved samme rotårsak); reviewen er kjørt av fire skrivebeskyttede lag og alle 24 funn har dom og begrunnelse i spesifikasjonen; spesifikasjonen er `done` og sprintstatusen `review`. Lærerens tilbakemelding på briefen («oppdater briefen i repoet slik at historikken viser hvordan planen utviklet seg») er oppfylt med avsnitt 12 og uendret godkjent tekst. Fristkilden (issues.md 2026-11-30) er ført i PRD §12; selve datoen er ikke kontrollert mot Canvas.
+
+**Sensorveiledningen del 1.** Kriterium 1 (prosess og KI-styring): `docs/sporbarhet.md` knytter plan, spesifikasjon, PR, review, commit og lagret økt per story, og avvikene fra planen er listet; kriterium 6 og 7 er berørt bare gjennom README-lenkene og at ingenting er lagt i rota. Varseltegnet «dokumentasjonen av KI-bruk kan ikke knyttes til konkrete endringer» er møtt av KI-loggens commit- og PR-felt og av indeksen. Sensorveiledningen nevner ikke SM-10 (søkt 3. desember).
+
+**Utsatt eller ikke gjort, med begrunnelse og oppfølging.**
+
+| Punkt | Begrunnelse | Oppfølging |
+|---|---|---|
+| 13 commits uten story i emnet | Historikk skrives ikke om (brukerens regel) | Listet i `docs/sporbarhet.md`; story 4.4 gjentar kontrollen på siste commit |
+| 15 sesjonslogger nevner eksporten som kode | Rettingen ville ha endret 15 historiske logger; indeksen lenker alle | Story 4.4 kan beslutte |
+| FR-3 «delvis bygd» | Statusen ved innlevering settes i story 4.4 (D-2, DR-8) | `issues.md` (opprettes i sesjonsloggen), story 4.4 |
+| Frist ikke kontrollert mot Canvas | Bare brukeren kan kontrollere | `issues.md` (åpent punkt fra 30. november) |
+| Hele Git-historikken skannet for personopplysninger | Hører til story 4.4 (NFR-4) | Story 4.4 |
+| Refleksjonsrapporten (del 2) og den overordnede veiledningen | Ikke i repoet, ikke lest, ingenting antatt | `issues.md` (åpent punkt fra 2. desember) |
+| PR-kommentarer med lenker til eksportene | Skriver til GitHub; krevde brukerens siste godkjenning | **Gjort 4. desember** (23 kommentarer, se «Kommentarer på story-PR-ene») |
+| Punktene fra story 4.2 som er rutet til 4.4 (SM-10 i to lesninger, Shift+Tab, uverifiserte manuelle kontroller, «gyldige uker»/«gyldige salgsuker», Windows, SM-2 med en person) | Ikke obligatoriske for 4.3 | Uendret i story 4.4 |

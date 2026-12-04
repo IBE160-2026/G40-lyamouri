@@ -27,3 +27,7 @@ Starte BMAD story 2.8 («List the products in R-12 order») med Sonnet 5.5 på n
 - Story 2.11: flytte listen inn i tokolonneskallet ved siden av «Denne uken» (til da er `/produkter/` én kolonne), og legge til søk, tastaturhintet, pilene og rulleposisjonen i listen (UX-DR16, UX-DR19, UX-DR36).
 - Epic 3: knappen «Endre innstillinger» i innstillingslinjen, som story 2.8 bevisst bygde uten (UX-DR15).
 - Utsatt fra reviewen: setningen for en bedrift uten produkter peker på `load_seed`, som stopper på en database som ikke er tom, og avgjøres ved neste endring av meldingskatalogen (`deferred-work.md`).
+
+## 2026-12-04 — Tillegg fra story 4.3
+
+- Sesjonseksporten av story 2.8 er [2-8-2026-11-27.txt](sessions/2-8-2026-11-27.txt). Loggen lenket ikke eksportfila før; lenken er lagt til 4. desember 2026 fordi sporbarhetskontrollen (`tests/test_traceability.py`, AG-6) krever at loggen til hver ferdige story lenker eksporten. Ingenting annet i loggen er endret.

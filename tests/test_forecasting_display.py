@@ -209,5 +209,6 @@ def test_the_explanation_names_a_year_only_on_a_week_of_another_year(
 
 
 def test_a_list_of_weeks_for_the_explanation_needs_a_week():
+    """FR-27, UX-DR31: an empty list of weeks raises a ValueError that says at least one week is needed."""
     with pytest.raises(ValueError, match="at least one week"):
         display.week_list_marking_year([], 2026)
