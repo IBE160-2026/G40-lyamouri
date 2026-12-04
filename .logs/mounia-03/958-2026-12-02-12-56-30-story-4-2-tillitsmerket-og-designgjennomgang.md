@@ -115,7 +115,6 @@ Fullføre avslutningen av story 4.2 etter BMAD: flettingen etter godkjenning, gr
 - Valgfrie retester er uverifisert (skip-lenken i Safari, VoiceOver på bryterens av-tilstand, metodestatus, feilmelding, varselliste, leserekkefølge og iPhone). Dokumenterte begrensninger for story 4.4 (Shift+Tab, rullehint, rutenettets kontrast, nabotrekantene, ordlyden «gyldige uker», elastisk bevegelse ved 320 px i Safari). Refleksjonsrapportens veiledning (del 2) mangler.
 - Story 4.3 er ikke startet, og `/clear` er ikke brukt.
 
-
 ## Tillegg fra story 4.4 (4. desember 2026)
 
 - Sesjonseksporten av story 4.2 er [4-2-2026-12-03.txt](https://github.com/IBE160-2026/G40-lyamouri/blob/4cbc618ca94057c00a2164e91b8766b6da25f1ad/.logs/mounia-03/sessions/4-2-2026-12-03.txt). Loggen nevnte eksportfila som kode og ikke som lenke; lenken er lagt til 4. desember 2026 (story 4.4, AG-6) som permalenke til commit `4cbc618ca94057c00a2164e91b8766b6da25f1ad`, så den virker også etter at en gren er slettet. Ingenting annet i loggen er endret.
