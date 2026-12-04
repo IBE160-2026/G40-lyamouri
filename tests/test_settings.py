@@ -28,6 +28,7 @@ CUSTOM_DATABASE = {
     "PASSWORD": "p@ss",
     "HOST": "h",
     "PORT": 5433,
+    "OPTIONS": {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT},
 }
 
 
@@ -86,6 +87,7 @@ def test_defaults_need_no_variables_and_no_env_file(load_settings):
             "PASSWORD": "",
             "HOST": "127.0.0.1",
             "PORT": 15432,
+            "OPTIONS": {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT},
         }
     }
     assert settings.LANGUAGE_CODE == "nb"
@@ -297,6 +299,16 @@ def test_database_url_decodes_the_user_and_the_name():
 
     assert config["USER"] == "min@bruker"
     assert config["NAME"] == "min db"
+
+
+def test_database_connection_has_a_connect_timeout():
+    """NFR-10, AD-12: every database connection attempt gives up after a few
+    seconds, so a database that accepts the connection and then does not answer
+    ends in the error page and not in a wait of two minutes."""
+    config = env.database_config("postgresql://prognose@127.0.0.1/prognose")
+
+    assert config["OPTIONS"] == {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT}
+    assert 1 <= env.DATABASE_CONNECT_TIMEOUT <= 30
 
 
 def test_database_url_without_a_port_uses_5432():

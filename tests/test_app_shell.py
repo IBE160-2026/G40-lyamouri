@@ -588,6 +588,16 @@ def test_a_static_file_has_its_modification_time_in_its_url(monkeypatch, tmp_pat
     )
 
 
+def test_a_static_file_that_is_not_found_has_its_plain_url_without_a_version():
+    """AD-11, NFR-1 (Story 2.10, BH2-6): when `finders.find` finds nothing, the `asset` tag
+    gives the unversioned static URL and does not fail, so a page still renders; the
+    file is then fetched by its plain address, as before the version was added."""
+    from web.templatetags import prognose
+
+    assert finders.find("web/missing.css") is None
+    assert prognose.asset("web/missing.css") == "/static/web/missing.css"
+
+
 def test_the_pages_ask_for_the_current_script_and_stylesheet_of_the_files(client):
     """AD-11 (the Safari test of Story 2.10): the login page links the stylesheet with the
     version of the file on disk."""

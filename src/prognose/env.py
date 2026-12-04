@@ -17,6 +17,12 @@ from django.core.exceptions import ImproperlyConfigured
 # AD-13: the database from compose.yaml, which has no password.
 DEFAULT_DATABASE_URL = "postgresql://prognose@127.0.0.1:15432/prognose"
 DEFAULT_POSTGRESQL_PORT = 5432
+# NFR-10, AD-12: seconds that one connection attempt may take. Without it psycopg
+# waits up to 130 seconds when the port answers but PostgreSQL does not, for
+# example while the container is paused, and the user sees no error page. Ten
+# seconds is long enough for a database that is still starting: PostgreSQL
+# refuses at once while it starts, so a slow start is retried by the next request.
+DATABASE_CONNECT_TIMEOUT = 10
 POSTGRESQL_SCHEMES = frozenset({"postgres", "postgresql"})
 
 LOCAL_HOSTS = ("127.0.0.1", "localhost")
@@ -152,6 +158,7 @@ def database_config(url: str) -> dict:
         "PASSWORD": unquote(parts.password or ""),
         "HOST": parts.hostname,
         "PORT": port or DEFAULT_POSTGRESQL_PORT,
+        "OPTIONS": {"connect_timeout": DATABASE_CONNECT_TIMEOUT},
     }
 
 
