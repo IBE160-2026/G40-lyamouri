@@ -1,0 +1,1161 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/G40-lyamouri
+
+
+❯ /clear                                                                        
+
+❯ Gjennomfør Story 4.3 fra oppdatert main med full BMAD-prosess fra start til   
+  avslutning.Les først prosjektets styringsdokumenter, lærerfeedback, original  
+  sensorveiledning, PRD, arkitektur, DESIGN.md, EXPERIENCE.md, epics.md,        
+  epic-4-context.md dersom den finnes, sprintstatus, issues.md,                 
+  deferred-work.md og relevante læringspunkter fra tidligere stories. Marker    
+  eventuelle utilgjengelige eller uverifiserte kilder.-Verifiser ren og         
+  synkronisert main, og opprett riktig story-gren.-Gjennomfør alle              
+  obligatoriske BMAD-steg med full sporbarhet.-Utarbeid storyspesifikasjonen    
+  med samtlige relevante krav, akseptkriterier, avhengigheter og                
+  testplan.-Implementer Story 4.3 innenfor avtalt scope, inkludert relevante    
+  utsatte punkter.-Gjennomfør nødvendige funksjons-, regresjons-, sikkerhets-   
+  og tilgjengelighetstester. Automatiser mest mulig. Samle nødvendige manuelle  
+  tester i én omgang.-Følg lærerens commit-kriterium: Bygg committes før        
+  reviewrettinger. Hver retting får egen commit; grupper bare ved samme         
+  rotårsak dersom BMAD tillater det. Be om samlet godkjenning ved nødvendige    
+  commit-steg.-Gjennomfør faktisk BMAD Code Review og triage. Dokumenter alle   
+  funn, beslutninger, begrunnelser og commit-hasher.-Kontroller ustabile        
+  testmønstre, personvern, sikkerhet og sporbarhet.-Oppdater QA-logg,           
+  arbeidslogg, KI-styringslogg, sesjonslogg, README, spesifikasjon, issues.md,  
+  deferred-work.md og øvrige relevante dokumenter fortløpende med faktiske      
+  resultater.-Før PR og merge: Gjennomfør samlet krav- og avvikskontroll mot    
+  BMAD, lærerfeedback og sensorveiledning. Løs nødvendige avvik og begrunn      
+  eventuelle utsettelser med kravreferanse og oppfølgingsstory.-Fullfør PR med  
+  BMAD Review-kommentar og fungerende permanente lenker. Verifiser grønn CI før 
+  merge.-Etter godkjent merge: Verifiser grønn CI på main, oppdater status og   
+  logger, gjennomfør maskert sesjonseksport og avslutningsdokumentasjon samlet. 
+  Sikre ren, synkronisert lokal main og trygg grenopprydding.Oppfølging fra     
+  Story 4.2:-PR #72 og #73 er flettet, CI på main er grønn, og lokal main er    
+  ren og synkronisert på fad7103.-Lukk det utdaterte punktet i issues.md om at  
+  avslutnings-PR #73 venter på fletting, ved neste relevante                    
+  dokumentasjonsoppdatering.-Behold begge dokumenterte vurderingene av SM-10 og 
+  alle faktiske testresultater.-Kontroller eksisterende sesjonseksporter mot    
+  kravene i Story 4.3. Ikke konstruer manglende eksporter eller                 
+  dokumentasjon.-Behold dokumenterte begrensninger og uverifiserte punkter fra  
+  Story 4.2 til planlagt oppfølging i Story 4.4, med mindre de er obligatoriske 
+  for Story 4.3.-Veiledningen for refleksjonsrapporten (del 2, 30 %) er         
+  fortsatt en uverifisert kilde. Ikke anta innholdet.-La gamle grener fra       
+  tidligere stories stå urørt.Arbeid selvstendig og effektivt. Samle nødvendige 
+  spørsmål og godkjenninger. Ikke gjenta beståtte tester uten relevant grunn.   
+  Ikke konstruer dokumentasjon eller testresultater. Ikke les utenfor           
+  prosjektmappen, omskriv historikk eller svekk sikkerheten.Ikke erklær storyen 
+  ferdig før alle obligatoriske krav er verifisert og alle avvik er håndtert    
+  eller begrunnet. Ikke bruk /clear eller start Story 4.4.                      
+
+⏺ Jeg starter med å verifisere main og kartlegge prosjektets styringsdokumenter.
+
+  Searched for 2 patterns, read 2 files, listed 1 directory, ran 2 shell commands, recalled 1 memory (ctrl+o to expand)
+
+⏺ Jeg leser styringsdokumentene. Jeg har lest epics-teksten for Story 4.3 og
+  forrige spec, og trekker nå ut de åpne punktene i issues.md og
+  deferred-work.md.
+
+  Searched for 1 pattern, read 1 file, ran 1 shell command (ctrl+o to expand)
+  ⎿  You've hit your weekly limit · resets 5am (Europe/Oslo)
+     /upgrade or /usage-credits to finish what you’re working on.
+
+⏺ Usage limit reached · continuing automatically at 5am · esc to cancel
+
+✻ Cogitated for 26s · done Thursday 11:13 AM
+
+⏺ Usage limit reset · Continuing automatically
+
+⏺ API Error: Your computer went to sleep mid-response. The response 
+  above may be incomplete.
+
+✻ Cogitated for 17m 18s · done 5:34 AM
+
+❯ Fortsett Story 4.3 fra der du stoppet. Kontroller faktisk status etter        
+  avbruddet, og følg den opprinnelige samlede prompten med alle BMAD-steg og    
+  krav. Gjenbruk arbeidet som allerede er utført, og unngå dobbeltarbeid.❯      
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Status etter avbruddet: main er ren og synkronisert på fad7103, ingen gren
+  eller endring er opprettet ennå (jeg hadde bare lest dokumenter). Jeg leser
+  resten av kildene som Story 4.3 trenger.
+
+  Searched for 2 patterns, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Jeg er fortsatt i kartleggingen. Statustabellen og KI-loggen er allerede godt
+  fylt ut. Jeg måler nå de faktiske sporbarhetshullene: commit-navn, story-FR,
+  testnavn og PR-kommentarer.
+
+  Searched for 1 pattern, read 1 file, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Alle kildene er gjennomgått, og ingen filer er endret. Neste steg er å starte
+  BMAD-flyten for Story 4.3 via bmad-build. · summary
+
+⏺ Skill(bmad-build)
+  ⎿  Successfully loaded skill
+
+  Read 3 files, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Jeg er i BMAD-steg 2 (planlegging og undersøkelse). Jeg måler nå de faktiske
+  sporbarhetshullene i repoet, så specen bygger på målte fakta og ikke
+  antakelser.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Jeg måler nå om hver PR og hver sesjonslogg lenker til sin sesjonseksport, og
+  om endringsloggene dekker alle endringer i planleggingsdokumentene.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ Jeg undersøker treffene i personvernskanningen (mulige lokale stier eller
+  brukernavn) for å skille ekte funn fra skannekommandoer som står i
+  dokumentene.
+
+  Searched for 2 patterns, ran 1 shell command (ctrl+o to expand)
+
+⏺ Web Search("periodic review order-up-to policy safety stock textbook open
+            access lecture notes (R,S) policy base stock")
+  ⎿  Did 1 search in 8s
+
+⏺ Web Search("Silver Pyke Thomas Inventory and Production Management in Supply
+            Chains periodic review order-up-to-level safety stock")
+  ⎿  Did 1 search in 5s
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg leser nå en universitetskilde (MIT OCW-forelesning) for
+  ordre-opp-til-policyen, for å se om den kan brukes som kilde i stedet for bare
+  å oppgi mangelen.
+
+  Searched for 1 pattern, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Jeg har nå kartlagt sporbarhetshullene og kildene. Neste: samler PR-data
+  (flettecommit, review-kommentar) for sporbarhetstabellen og leser
+  dokumentstrukturene som skal endres.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+⏺ Jeg skriver nå storyspesifikasjonen (steg 2) med målte funn, kilder som ikke
+  er tilgjengelige og åpne spørsmål som krever dine avgjørelser.
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-4-3-make-the-process-traceabl
+       e-for-the-examiner.md)
+  ⎿  Wrote 110 lines to _bmad-output/implementation-artifacts/spec-4-3-make
+     -the-process-traceable-for-the-examiner.md
+      1 ---
+      2 title: 'Story 4.3: Make the process traceable for the examiner'
+      3 type: 'chore'
+      4 created: '2026-12-04'
+      5 status: 'draft'
+      6 route: 'dispatch'
+      7 review_loop_iteration: 0
+      8 context: ['{project-root}/_bmad-output/implementation-artifacts/e
+        pic-4-context.md']
+      9 ---
+     … +101 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · Skal bygging og de tre skrivebeskyttede reviewene i Story 4.3 kjøres som 
+     subagenter, slik du bestemte i Story 4.1? → Ja, subagenter (Anbefalt)
+     · AD-12 i arkitekturspinen (punkt fra 22. nov., sendt til 4.3): skal spinen
+     presiseres med én setning om at den ytterste mellomvaren får vite om 
+     databasefeilen gjennom signalet got_request_exception? → Ja, presiser 
+     (Anbefalt)
+     · Fristen 8. desember kl. 23.59 er bare meldt av deg og ikke kontrollert 
+     mot Canvas. Skal PRD-ens endringslogg (§12) få en rad om kilden? → Ja, ny 
+     rad (Anbefalt)
+     · Story-PR-ene #8 til #72 lenker ikke selv til sesjonseksporten (lenken 
+     står i sesjonsloggene og i de senere dokumentasjons-PR-ene). Skal jeg etter
+     din godkjenning legge én kommentar på hver PR med permanente lenker? → Ja,
+     kommenter PR-ene (Anbefalt)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · Specen for Story 4.3 er skrevet (ca. 3 600 tokens, over rammen på 1 600; 
+     én samlet målsetting, så jeg foreslår å beholde den full lengde slik 4.1 og
+     4.2 var). Godkjenner du den og lar meg fortsette til bygging? → Godkjenn 
+     og fortsett (Anbefalt)
+     · Samlet godkjenning av lokale commits på story-grenen (ingen push, PR 
+     eller kommentar på GitHub): spec-commit, byggecommit, én commit per 
+     reviewretting og loggcommits? → Ja, lokale commits (Anbefalt)
+
+  Read 1 file, ran 9 shell commands (ctrl+o to expand)
+
+⏺ Stop Task
+  ⎿  S=<midlertidig mappe>
+     <økt-id>/scratchpad && python3 - <<EOF
+     f='_bmad-output/implementation-art… · stopped
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Jeg brukte en heredoc uten anførselstegn, så skallet kjørte kommandoene i
+  backticks i notatteksten, og repoet er uendret. Jeg skriver notatene på nytt
+  med Write-verktøyet. · summary
+
+  Made 1 scratchpad edit +23, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Spec og sprintstatus er committet lokalt (dd650c1). Nå dispatches byggingen
+  til en subagent med bare spec-stien, slik BMAD steg 3 krever.
+
+⏺ Agent(Build Story 4.3 from spec)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Byggeagenten kjører i bakgrunnen. Jeg venter på meldingen om at den er ferdig,
+  og leser diffen selv før jeg stoler på rapporten.
+
+✻ Cogitated for 12m 18s · done 9:24 AM
+
+› Message from general-purpose
+  Story 4.3 is built per the spec and left uncommitted in the working tree. `uv
+  run pytest` gives 1935 passed (none skipped). The new test file passed five
+  runs in a row. `ruff check`, `ruff format --check` and `makemigrations
+  --check` are clean. I used no Git commands beyond `git status` and `git diff
+  --stat`, and no network or `gh`. I did not touch `src/`, `.github/`,
+  dependencies, migrations or DESIGN.md. I did not write the QA log, work log,
+  `issues.md`, `deferred-work.md`, sprint status or the PRD row, as the spec
+  says.
+
+  ## What I changed
+  - **`tests/test_traceability.py` (new):** 20 tests, covering every row of the
+  I/O matrix. Each check is a module-level function with a negative test on a
+  broken input in `tmp_path`. It was written first and run against the repo, and
+  these were the failures:
+    - KI case 62 had no «Kilde».
+    - FR-3 was «delvis bygd» with no reason.
+    - Epics 5 to 8 had no «ikke bygd» line.
+    - Two tests named no ID.
+    - Five session logs did not link their export.
+    - The README did not link the session folder.
+    - `docs/sporbarhet.md` did not exist.
+  - **Two tests given an ID:** `tests/test_app_shell.py` (NFR-6, UX-DR7) and
+  `tests/test_forecasting_display.py` (FR-27, UX-DR31). The test also flags
+  exactly these two.
+  - **`docs/ki-styringslogg.md`:** one sentence in the introduction about
+  «Hvorfor det hører hjemme her», and a «Kilde» line on case 62. Nothing else
+  changed.
+  - **`docs/statustabell.md`:** a section «Epics som ikke er bygd (D-2)» with
+  one line each for Epics 5 to 8. See the first deviation below for the FR-3
+  row.
+  - **Product Brief:** `updated: 2026-12-04`, status still `final`, and a new
+  section 12 «Changes after approval» with the 13 items of addendum §7. §11 is
+  answered by reference.
+  - **`docs/sporbarhet.md` (new):** the 25-row trace table (generated from the
+  spec's data table, links to specs, exports and logs, GitHub links for PRs,
+  merge commits and review comments), the known deviations (a to d), «Kilder for
+  lagerreglene» and «Ikke verifisert».
+  - **`README.md`:** a link to `docs/sporbarhet.md`, a note on brief section 12,
+  and a link to `.logs/mounia-03/sessions/`.
+  - **`ARCHITECTURE-SPINE.md`:** the AD-12 sentence and a change-log row dated
+  2026-12-04. Its commit column says «not committed yet (Story 4.3)», so the
+  main session must fill in the hash.
+
+  ## Deviations from the spec
+  - **FR-3 row changed.** The row was «delvis bygd» with «–» as reason, so the
+  check failed on it. The spec says not to change a row, but its own criteria
+  require a reason.
+    - I wrote a reason that invents no cause. It says no document records why
+  the row is «delvis bygd», lists what the tests cover, and says Story 4.4
+  decides the status.
+    - It also says the point goes into `issues.md`. The main session must add
+  it, or edit the cell.
+    - You may prefer to decide the FR-3 status yourself.
+  - **Five session logs edited.** The logs for 2.8, 2.10, 3.2, 3.3 and 4.1
+  (numbers 968, 966, 961, 960, 959) did not link their export, which the AG-6
+  check requires.
+    - I appended a dated «Tillegg fra story 4.3» section with a relative link to
+  each export. No existing text was changed.
+    - These sit under «Records», so the main session may want to revert them or
+  keep them.
+
+  ## Judgement calls in the test
+  - **Privacy check allowlist:** real hits were zero after allowing known benign
+  forms. Those are `git@github.com`, `noreply@anthropic.com`, `@127.0.0.1`
+  database URLs, a package version and `@pytest.`. A key block counts only as a
+  real `-----BEGIN … -----` header line. The spec's own prose mention of
+  `-----BEGIN` therefore does not match.
+  - **What counts as an ID in a test:** I accept the function's whole text
+  (docstring, comments, decorators) or its class docstring. A
+  function-docstring-only rule would flag many tests, so I used the wider
+  reading.
+  - **Done stories need a row:** the trace-index test requires a row for every
+  `done` story in `sprint-status.yaml`.
+  - **Session export test:** it requires an export and a session log for every
+  `done` story. When the main session sets 4-3 to `done`, it must first add the
+  export, the session-log link and the row for 4.3 in `docs/sporbarhet.md`, or
+  the tests fail.
+
+  ## Not done or risky
+  - The `docs/sporbarhet.md` introduction says the PR numbers, hashes and
+  comment IDs were checked by script on 2026-12-04 and that the method is in the
+  QA log. I did not run `gh` and did not write the QA log. The main session
+  must write that entry, or soften the sentence.
+  - The IDs, hashes, comment IDs and the commit list come from the spec's data
+  and deviation list. I did not re-verify them on GitHub.
+  - I did not post any GitHub comments. They wait for the user's approval.
+  - I wrote the brief's "Why" column only from addendum and PRD wording. Where
+  the addendum gives no reason, the cell points to the PRD requirement.
+
+  Files: `<prosjektmappe>/tests/test_traceability.py`,
+  `<prosjektmappe>/docs/sporbarhet.md`,
+  `<prosjektmappe>/docs/statustabell.md`,
+  `<prosjektmappe>/docs/ki-styringslogg.md`,
+  `<prosjektmappe>/README.md`,
+  `<prosjektmappe>/_bmad-output/planning-artifacts/briefs/brie
+  f-G40-lyamouri-2026-09-18/brief.md`,
+  `<prosjektmappe>/_bmad-output/planning-artifacts/architectur
+  e/architecture-G40-lyamouri-2026-11-17/ARCHITECTURE-SPINE.md`, and the five
+  session logs in `<prosjektmappe>/.logs/mounia-03/` (959,
+  960, 961, 966, 968).
+
+⏺ Byggerapporten er bare modellutdata, så jeg verifiserer diffen selv før jeg
+  stoler på den.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build Story 4.3 from spec" finished · 8m 22s
+
+  Read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Diffen ser riktig ut. Jeg erstattet FR-3-grunnen, siden den subagenten skrev
+  ikke stemte med det statusnotatet 23. november faktisk sier. Nå kjører jeg
+  hele verifiseringen selv.
+
+  Searched for 1 pattern, read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Background command "Run the full test suite" completed (exit code 0)
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Byggecommit 686f229 er på plass lokalt. Nå steg 4: BMAD Code Review. Jeg leser
+  steg-filen.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Skill(bmad-code-review)
+  ⎿  Successfully loaded skill
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Hei Mounia-03. Jeg starter BMAD Code Review for Story 4.3 og leser stegfilene.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · BMAD Code Review, kontrollpunkt: diffen er 16 filer, +893 / −10 linjer (1
+     075 linjer, 120 kB) fra baseline fad7103 til byggecommit 686f229, modus 
+     «full» med spec og kontekstfilen epic-4-context.md. Fire skrivebeskyttede 
+     subagenter (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance 
+     Auditor) leser bare og rapporterer. Starter jeg reviewen? → Start reviewen 
+     (Anbefalt)
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ 4 background agents launched (↓ to manage)
+   ├ Blind Hunter review of Story 4.3
+   ├ Edge Case Hunter review of Story 4.3
+   ├ Verification Gap review of Story 4.3
+   └ Acceptance Auditor review of Story 4.3
+
+⏺ Alle fire reviewlag kjører nå parallelt og skrivebeskyttet. Jeg venter på at
+  de rapporterer, og starter ikke triage før alle er ferdige.
+
+✻ Cogitated for 1m 56s · done 9:39 AM
+
+› Message from general-purpose
+  I read the instruction file and the whole diff (1076 lines). Nearly all of it
+  is static documentation, which is skipped under Step 1: the brief, the spine
+  sentence, the KI-log text, `sporbarhet.md` prose and the README. The
+  behavioral surface is `tests/test_traceability.py` plus the `statustabell.md`
+  and KI-log edits those tests pin. I could not run
+  `tests/test_traceability.py`, because `python3 -m pytest` has no pytest module
+  here. Everything below comes from reading the code and from read-only greps
+  and ad hoc Python one-liners over repo files. Nothing was edited.
+
+  ### The trace-index test accepts a row whose spec, log or export belong to
+  another story
+
+  - **Changed surface:** `tests/test_traceability.py:949-975`
+  (`trace_index_problems`) checks the new `docs/sporbarhet.md`. For each row it
+  requires at least one link containing `spec-`, one containing `sessions/`, and
+  one under `.logs/`. It then checks that each linked file exists. It never
+  compares the file names to the row's own story number.
+  - **Impacted consumer or site:** the table rows in `docs/sporbarhet.md`, for
+  example row 2.4 with its `spec-2-4-…`, `2-4-2026-11-27.txt` and
+  `972-…story-2-4-…` links. The sources are `sporbarhet.md` rows 1.1 to 4.2 and
+  the Spec Implementation Notes.
+  - **Existing test evidence (Regression gap):**
+    - I read
+  `test_the_trace_index_names_only_files_that_exist_and_covers_every_done_story`
+  (lines 978-985). I also read the negative test
+  `test_a_trace_row_that_names_a_missing_file_is_found` (lines 988-1003).
+    - The negative test covers only a missing file and a missing row. Its "good"
+  row `| 1.1 | spec-1-1-a.md …` is the only case where the names match.
+    - A grep for `sporbarhet` across `tests/` finds only constants in this file.
+  No other test reads the index.
+    - I checked the current rows with a script: every spec, export and log link
+  carries the row's own story number. So the table is correct today, but no test
+  pins that.
+  - **Missing verification:** an assertion that, for row `E.S`, the spec file
+  starts with `spec-E-S-`, each export starts with `E-S-`, and the log contains
+  `story-E-S-`.
+  - **Demonstration:** a later edit, or a regeneration of the table, points row
+  2.5 at the spec, export or log of story 2.6. Every linked file still exists,
+  the row still has all three link kinds, and every done story still has a row.
+  The test stays green. The examiner then follows the wrong story from the
+  index, which is the thing this story exists to prevent.
+  - **Consequence:** the trace index can ship with a row that leads to the wrong
+  story's artifacts, and no check fails.
+  - **Disposition:** `patch`. Add a prefix check inside `trace_index_problems`,
+  plus a negative case in `test_a_trace_row_that_names_a_missing_file_is_found`,
+  using the same `tmp_path` pattern.
+
+  ### The status-table check never confirms that the tests it names exist
+
+  - **Changed surface:** `tests/test_traceability.py:687-719`
+  (`status_table_problems`), together with the edited FR-3 "Grunn til avvik"
+  cell in `docs/statustabell.md`. The check only requires that the "Tester" cell
+  is not blank for «bygd», «delvis bygd» and «endret» rows.
+  - **Impacted consumer or site:** the `Tester` column of every FR row in
+  `docs/statustabell.md`. This is the DR-8 claim that each status is backed by
+  named tests.
+  - **Existing test evidence (Regression gap):**
+    - I read `test_every_fr_and_dr_10_has_a_complete_row_in_the_status_table`
+  (lines 722-729) and `test_a_missing_or_incomplete_status_row_is_found` (lines
+  732-750). Neither resolves the names.
+    - I grepped the tests and found no other check against `statustabell.md`.
+  The only test that opens it is `test_the_readme_links_the_status_table`, which
+  checks the README link, not the table.
+    - Ad hoc check: all 292 `test_…` names and all `tests/…py` paths in the
+  table resolve today, so nothing is wrong now.
+  - **Missing verification:** a check that every backticked `test_*` name and
+  every `tests/*.py` path in the table exists, and that the named test is in the
+  named file.
+  - **Demonstration:** rename or delete
+  `test_each_company_sees_only_its_own_data`. The FR-2 row still has a non-blank
+  Tester cell, so the status-table test passes, and the table now names a test
+  that does not exist. The examiner, who "checks that the documents fit the
+  code", finds this directly.
+  - **Consequence:** the status table can drift from the code without any check
+  failing.
+  - **Disposition:** `patch`. This is a small addition to
+  `status_table_problems`, with a negative test that adds a fake name. Deferring
+  is also reasonable, since the PRD does not require it.
+
+  ### `test_every_test_names_a_requirement` can pass on an incidental match
+
+  - **Changed surface:** `tests/test_traceability.py:823-854`, the D-10 check,
+  with the regex at lines 516-518.
+  - **Impacted consumer or site:** every `test_` function under `tests/`,
+  including the two docstrings edited in `tests/test_app_shell.py` and
+  `tests/test_forecasting_display.py`.
+  - **Existing test evidence (Broken-verification gap):**
+    - I read the check and its negative test
+  `test_a_test_without_a_requirement_is_found` (lines 865-876).
+    - The check matches the regex against the function's whole source,
+  `lines[start-1 : function.end_lineno]`, not only the docstring or a comment.
+  The pattern also includes the bare forms `R-n`, `D-n` and `E\d{1,2}`.
+    - The negative test uses a body that is only a docstring of prose, so it
+  does not exercise body-text matches.
+    - The loop handles only `ast.FunctionDef` at module or first-level class
+  scope. Async tests and nested classes are not visited.
+  - **Missing verification:** a negative case with a body that holds a stray
+  ID-shaped string (for example `x = "E5"` or `# R-1`) and no ID in the
+  docstring. The check should either reject it or, if body text is meant to
+  count, the docstring of `functions_without_a_requirement` should say so.
+  - **Demonstration:** a new test with no requirement in its docstring but a
+  string such as `"E10"` or a comment `# D-1` in its body is accepted. The check
+  says it covers "function or class level", but it passes on incidental body
+  matches.
+  - **Consequence:** D-10 is enforced more weakly than its docstring claims.
+  - **Disposition:** `defer`. This is real but low impact, because the check
+  currently has to pass on the whole suite.
+
+  ## Other findings
+
+  - **Date ordering with the done-story check.**
+  `test_every_done_story_has_its_session_export_and_the_session_log_links_it`
+  and
+  `test_the_trace_index_names_only_files_that_exist_and_covers_every_done_story`
+  read `done_stories(sprint-status.yaml)`. In this diff `4-3` is `in-progress`.
+  Once the sprint status marks 4.3 done, the same change must add the 4.3
+  export, a session log that links it, and a 4.3 row in `docs/sporbarhet.md`. If
+  the status flip lands first, as in the earlier "later documentation PR"
+  pattern described in `sporbarhet.md`, CI fails. The same applies to story 4.4.
+  - **A record referenced but not in this diff.** `docs/sporbarhet.md` says the
+  PR numbers, hashes and comment IDs were checked by script on 4 December 2026
+  and that "the method is in the QA log". The diff contains no change to
+  `docs/qa-logg.md`, so that statement has no record behind it yet. The Spec
+  Implementation Notes assign the QA log to the main session, but the sentence
+  is false until that entry exists.
+  - **Hashes, PR numbers and comment IDs have no check.** These are the values
+  in `sporbarhet.md` that need Git or the network. They are checked by neither
+  CI nor a committed script, only by an ad hoc script that is not in the repo.
+  The Design Notes accept this deliberately, so I list it only so triage knows
+  it is a known, accepted gap.
+  - **The README link to `docs/sporbarhet.md` is unpinned.** `tests/test_readme.
+  py::test_every_relative_link_and_anchor_in_the_readme_resolves` only checks
+  that existing links resolve. `tests/test_traceability.py::test_the_readme_link
+  s_the_logs_the_exports_and_the_issue_list` checks the logs and the issue list,
+  not `sporbarhet.md`. Removing the new README line would fail nothing. This is
+  low value, since it only guards static text.
+  - **The AD-12 spine sentence is already covered.** The claim about
+  `got_request_exception` matches `src/web/middleware.py:1-22` and
+  `src/web/apps.py:12`. `tests/test_error_pages.py:155-163` exercises the 503
+  path in middleware, so no gap there.
+  - **Spec task list.** The task "spine and PRD rows" is still `[ ]` in the
+  spec, and the diff has no PRD §12 row for decision 3. The spine row is in the
+  diff. The PRD row is not, so the deadline note is not in the PRD yet.
+
+⏺ Verification Gap-laget har rapportert. Jeg venter på Blind Hunter, Edge Case
+  Hunter og Acceptance Auditor før jeg starter triage.
+
+✻ Sautéed for 2s · done 9:41 AM
+
+⏺ Agent "Verification Gap review of Story 4.3" finished · 1m 37s
+
+› Message from general-purpose
+  ## Acceptance audit of the Story 4.3 build diff
+
+  The diff covers the spec, the tests, the status table, the brief, the
+  sporbarhet index, the README, the AD-12 sentence and five session logs. It has
+  no PRD change, no QA log, no work log, no `issues.md` and no
+  `deferred-work.md` change. I read the whole patch against the spec,
+  `epic-4-context.md` and the PRD. I checked priorities, the DR-5 text and the
+  `Requirements` lines in `epics.md` with grep.
+
+  **Findings, most severe first**
+
+  - **Existing status-table row changed (FR-3).**
+    - Violates: Implementation Notes, "Status table … Do not change a row of the
+  table".
+    - Evidence: the `docs/statustabell.md` hunk replaces the FR-3 row's "Grunn
+  til avvik" cell. It was "–" at `fad7103` and now holds a multi-sentence
+  reason. This was probably done to make the new status-row test pass for a
+  "delvis bygd" row. The spec said to show each gap by a failing test and fix
+  it, but it also forbade row edits. The FR-3 text is also unrequested prose
+  that makes a new claim: "føres i `issues.md`, 4. desember 2026, story 4.3". No
+  `issues.md` change is in the diff, so that reference points at nothing.
+
+  - **PRD §12 deadline row is missing.**
+    - Violates: frozen decision (3), and the unchecked task "spine and PRD rows
+  … DR-5".
+    - Evidence: no `prd.md` hunk exists. The spine row and the AD-12 sentence
+  are present. The brief and `sporbarhet.md` both say the deadline was "not
+  checked on Canvas", but the PRD §12 row that is meant to carry this is absent.
+
+  - **Dangling references to records that are not in the diff.**
+    - Violates: Boundaries "Records" (QA log, work log, `issues.md`,
+  `deferred-work.md`, session log) and the last AC (AG-6, DR-5, NFR-4).
+    - Evidence: `docs/sporbarhet.md` says the pull request numbers, hashes and
+  comment IDs "ble kontrollert med skript 4. desember 2026, og metoden står i
+  QA-loggen". `docs/qa-logg.md` has no 2026-12-04 entry in this diff. The spec
+  says the main session writes these records after the build, so this may be
+  expected. It is still a claim of a check that has no record yet.
+
+  - **The last AC has no check or record in the diff.**
+    - Violates: the last AC, "every change to the PRD, the spine, the UX spines
+  and `epics.md` after approval has a row in its change log".
+    - Evidence: `tests/test_traceability.py` has no change-log check, and the
+  I/O matrix has no row for it. Only the spine row for AD-12 is added. Nothing
+  in the diff verifies the other documents, so it must be done by script and
+  recorded in the QA log. No such record is present.
+
+  - **"Names a requirement" check is looser than the spec.**
+    - Violates: the I/O row "Test names no ID … at function or class level", and
+  the docstring of `functions_without_a_requirement`.
+    - Evidence: `own = "\n".join(lines[start - 1 : function.end_lineno])` scans
+  the whole function source, including code, strings and local names. The
+  docstring says it only counts "its own docstring or the comments inside it". A
+  body containing "E5", "D-10" or "R-8" in a literal passes. `REQUIREMENT_ID`
+  also accepts bare `E\d{1,2}`, `R-n`, `D-n`, `UJ`, `SM` and `AG` in code. The
+  two fixed tests are covered. The check is weaker than DR-5, which names only
+  FR-n or E-n.
+
+  - **Privacy allow-list is wider than the spec.**
+    - Violates: the Privacy matrix row, which allows only
+  `@users.noreply.github.com`, `/Users/<bruker>` and a bare `/Users/`.
+    - Evidence: `ALLOWED_ADDRESS` also allows `git@github.com`,
+  `noreply@anthropic.com` and `@pytest.`. `@pytest.` is not an address, so this
+  is a filter for false positives. The spec said real hits should be reported
+  and left to the main session. The wider list may hide real hits in the future.
+  It is not recorded as a spec deviation.
+
+  - **Session logs of five stories edited, outside the build scope.**
+    - Violates: the Scope of the build, which lists no session logs.
+    - Evidence: the 4.1, 3.3, 3.2, 2.10 and 2.8 session logs each get a "Tillegg
+  fra story 4.3" section that links the export. The edit is minimal and needed
+  for
+  `test_every_done_story_has_its_session_export_and_the_session_log_links_it`.
+  But the spec's Problem statement said "the link sits in the logs", which is
+  only true for the other stories. The scope was not renegotiated and the
+  deviation is not noted in `sporbarhet.md`.
+
+  - **Deviation (d) is copied with an internal contradiction.**
+    - Violates: the Known deviations section as a statement of fact.
+    - Evidence: `docs/sporbarhet.md` says "Pull requestene #10 til #72 har ikke
+  lenken … og #8 og #22 lenker den i beskrivelsen". #22 lies inside #10–#72, so
+  the two statements conflict. The spec's note has the same wording. The index
+  should say "#10 to #72 except #22".
+
+  - **Brief section 12 table lacks the date and commit columns the frozen block
+  names.**
+    - Violates: frozen Boundaries, "change table (date, change, reason,
+  commit)".
+    - Evidence: the brief table has the columns Change, Why and Where it is
+  recorded, which is what the Implementation Notes ask for. The two spec
+  passages conflict. The frozen text is the human-owned one, and the build
+  followed the notes. No row carries a date or commit hash, which is the history
+  the AC "history shows both versions" relies on.
+
+  - **"Requirements" column is shortened for some stories.**
+    - Violates: Implementation Notes (2), which say the column takes the FRs
+  "from the `Requirements` line of the story in `epics.md`".
+    - Evidence: Story 4.1 in `epics.md` lists "DR-1, DR-2, DR-4, DR-7, DR-9,
+  DR-10, SM-2, NFR-1, NFR-2, NFR-3, NFR-6; D-1, D-3". The index row shows only
+  "DR-1, DR-2, DR-4, DR-7, DR-9, DR-10 (ingen FR)". Story 4.2 lists "SM-10,
+  FR-19, FR-25, NFR-4, NFR-6, NFR-7, NFR-11, DR-9". The row drops NFR-6, NFR-7
+  and NFR-11. Stories 1.1 to 1.3 appear to be copied in full.
+
+  - **README edit goes beyond "add only".**
+    - Violates: README note, "Do not rewrite other parts".
+    - Evidence: the existing line "Sesjonsloggene og de lagrede KI-øktene i
+  `.logs/mounia-03/`" is reworded into two links. This is needed for the
+  README-links-exports test and is a small change.
+
+  **Checked and found conforming**
+  - KI log: the two edits (the intro sentence and the case 62 Kilde line) are
+  exactly as specified, and nothing else changed.
+  - Unbuilt epics: Epics 5 to 8 each have an "ikke bygd" line, with the FR lists
+  and the Should/Could priorities matching PRD §8.5.
+  - Brief section 12: it has all 13 addendum §7 items in order, answers the four
+  §11 questions by reference, sets `updated: 2026-12-04` and keeps `status:
+  final`.
+  - AD-12: the sentence is added with a change-log row, and the requirement is
+  unchanged.
+  - `docs/sporbarhet.md`: the sources section matches the spec's wording on what
+  was read and not read, and says no percentage-margin source was found. The
+  "Ikke verifisert" section is present. The 13 commits are listed with their
+  PRs.
+  - Tests: each matrix row has a real test and a negative test, and no test uses
+  Git, the network or the clock.
+  - Matrix coverage: the "Trace index row names a missing file" and "Session
+  export" rows are covered.
+  - No application code, dependency, workflow or migration changes.
+
+⏺ Acceptance Auditor har rapportert. Jeg venter på Blind Hunter og Edge Case
+  Hunter.
+
+✻ Brewed for 1s · done 9:41 AM
+
+⏺ Agent "Acceptance Auditor review of Story 4.3" finished · 1m 40s
+
+› Message from general-purpose
+  Floor: the patch is 119,614 bytes, about 117-120 kB. N = min(floor(sqrt(119.6)
+  + 1), 10) = min(11, 10) = 10. I list 14 findings. I read the whole patch and
+  checked the ruff config in `pyproject.toml`. I did not execute the tests.
+
+  - **Brief section 12 has no date column and no commit column.** The frozen
+  Approach says the change table has "date, change, reason, commit". The built
+  table has only Change / Why / Where it is recorded. The brief's purpose is to
+  show how the plan developed, and the table cannot be placed in time. The notes
+  in the spec (columns Change/Why/Where) contradict its own frozen block, and
+  nobody resolved that.
+
+  - **Several "Why" cells in the brief's section 12 are not reasons, or do not
+  fit the change.**
+    - Data and User interface say only "See PRD FR-1" and "See PRD FR-12, FR-25
+  and FR-35".
+    - The Trust row explains only the 12-week warning window (R-16), not why
+  trust features were added.
+    - The Deadline row says "recorded during sprint planning on 2026-11-19".
+  That implies a firmer source than decision (3) allows, which says it is the
+  user's report and was not checked on Canvas.
+
+  - **The PRD §12 deadline row (decision 3) is not in the diff, and the spec
+  task "spine and PRD rows" is still `[ ]`.**
+    - PRD §10 question 3 (sources) is not marked answered or pointed at
+  `docs/sporbarhet.md`. The open question stays open in the PRD.
+    - The spine's new change-log row ends with the placeholder "not committed
+  yet (Story 4.3)". Nothing enforces that the hash gets filled in.
+    - The QA log, work log, `issues.md`, `deferred-work.md` and the 4.3 session
+  log are also absent from the diff. The row-by-row QA results required by the
+  acceptance criteria are therefore not visible here.
+
+  - **`docs/sporbarhet.md` contradicts itself on the pull request links.**
+    - "Kjente avvik" says pull requests #10 to #72 do not link the export in
+  their description, and that "#8 og #22 lenker den i beskrivelsen".
+    - #22 lies inside the range #10-#72, and #8 lies outside it.
+    - The same claim is in the spec's deviation (d). The range or the exception
+  list is wrong, and as written it misstates a fact in a document meant to be
+  examined.
+
+  - **The FR-3 row of `docs/statustabell.md` was rewritten, against the spec.**
+  The spec says "Do not change a row of the table".
+    - The new "Grunn" text points to an `issues.md` entry of "4. desember 2026,
+  story 4.3" that is not in this change.
+    - It also says the status was "not updated since" and defers the decision to
+  Story 4.4, so the row still reports "delvis bygd" for work its own text calls
+  complete.
+    - The rewrite looks like it was made so the new test passes.
+
+  - **The unbuilt-epic section of the status table is hard-coded and never
+  cross-checked.**
+    - The Epic 5-8 lines list FRs and Bør-ha/Kan-ha priorities by hand.
+  `unbuilt_epic_problems` only regex-matches `- **Epic N … ikke bygd`.
+    - Nothing verifies that the listed FRs exist in PRD §8.5, that their per-FR
+  rows say "ikke bygd", or that the priority matches. For example, Epic 8 mixes
+  FR-23 (settings per product) and FR-31 to FR-34 under a single "Kan-ha".
+    - The stated reason, "ikke startet, fordi Must-omfanget kom først", is the
+  same boilerplate on every line and does not say why the work was not reached
+  before the deadline.
+
+  - **The status-table check is shallower than the acceptance criteria imply.**
+    - `prd_requirements` reads each FR's priority (Must/Should/Could) but only
+  the keys are used. The table's `Prioritet` column is never compared with the
+  PRD.
+    - The tests named in the `Tester` column are never checked to exist in
+  `tests/`. A renamed test leaves a stale reference and the check stays green.
+    - `status_rows` splits on `" | "`, so a cell that contains that sequence
+  silently shifts the columns.
+
+  - **The trace-index test does not check several things it could.**
+    - The `Krav` column is never compared with the spec or `epics.md`.
+    - A row's exports are not compared with the `sessions/<epic>-<story>-*.txt`
+  glob. Story 2.11 has two exports, and a row could drop one without failing.
+    - PR, hash and comment-ID cells are not format-checked, although a regex
+  would need no network.
+    - Circularity: `trace_index_problems` requires a row for every `done` story.
+  Marking 4.3 `done` therefore needs a row with a merge commit and a
+  documentation PR that cannot exist before the merge, so the test either fails
+  or forces a placeholder row.
+
+  - **`functions_without_a_requirement` is more permissive than its docstring
+  says.**
+    - It tests `REQUIREMENT_ID` against the whole function source, including the
+  body. Any `E8`, `R-8` or `D-2` appearing in code or in a string literal
+  counts as "naming a requirement".
+    - It ignores `AsyncFunctionDef` and nested classes.
+    - The negative test uses trivial bodies, so it cannot catch this.
+
+  - **The privacy test (NFR-4) is narrow.**
+    - `LOCAL_PATH` requires `/Users/<name>/` with a trailing slash. It misses
+  `/Users/<navn>` at the end of a line or before a space, `/home/<name>/` and
+  `C:\Users\<navn>\`.
+    - It scans only README, `docs/*.md`, `.logs` and `_bmad-output/**/*.md`. It
+  does not scan `src/`, `tests/`, YAML, `.github/` or `.env.example`.
+    - `@pytest\.` is allowed anywhere in an e-mail-like match, which is a
+  loophole.
+    - The negative test covers only one local-path form.
+
+  - **The KI-log checks are weak.**
+    - `ki_epic_problems` passes when any case's heading or body mentions "Story
+  N.x". An epic-3 case that merely cites story 2.1 counts as an epic-2 case.
+    - The checked epics are hard-coded to `("1","2","3","4")`.
+    - `ki_case_problems` checks that the field labels exist, not that they have
+  content. An empty `- **Kilde:**` passes.
+
+  - **`docs/sporbarhet.md` overclaims, and its provenance cannot be repeated.**
+    - The intro says it lets the examiner follow history "fra et krav til koden
+  og testene". The table goes only story → spec → PR → commit → export. The
+  requirement → test mapping lives in `statustabell.md`, with no link between
+  them.
+    - The table was "laget … med et skript", but the script or the `gh` commands
+  are not committed or recorded. Story 4.4 is told to "repeat" the check with
+  nothing to run, so the PR numbers, hashes and comment IDs stay unverifiable.
+
+  - **The "Kilder for lagerreglene" and "Ikke verifisert" sections are loosely
+  written.**
+    - "Funnet, ikke lest" for Silver/Pyke/Thomas gives no ISBN or catalogue URL.
+  The other lecture notes have no URLs or titles, only "MIT 15.762J, Stanford
+  MS&E 262, MIT 15.761".
+    - "Lest i sin helhet" cannot be verified from the repo. The OCW link is a
+  hashed PDF path, with no archived copy or quoted passage as evidence.
+    - "Ikke verifisert" first bullet repeats its own phrase in quotes: "Den
+  overordnede sensorveiledningen («den overordnede sensorveiledningen»)".
+
+  - **Brief sections 1-11 are unchanged, with no pointer from the top.** They
+  still say things section 12 supersedes, such as "suggested planning quantity",
+  a 1 December deadline and the open questions. There is no banner or note near
+  the top of the brief that says "see section 12". Section 12's own wording can
+  be missed by anyone who stops reading at the first sections. A related small
+  point: the new docstring in `tests/test_forecasting_display.py` is a single
+  line of about 107 characters, and the IDs added to `test_app_shell.py`
+  ("NFR-6, UX-DR7") are not shown to match the module's own IDs.
+
+⏺ Blind Hunter har rapportert (14 funn). Jeg venter på Edge Case Hunter, siste
+  lag.
+
+✻ Cogitated for 2s · done 9:42 AM
+
+⏺ Agent "Blind Hunter review of Story 4.3" finished · 2m 14s
+
+⏺ Agent "Edge Case Hunter review of Story 4.3" finished · 2m 16s
+
+› Message from general-purpose
+  [
+  {"location":"tests/test_traceability.py:functions_without_a_requirement (lines
+  823-854)","trigger_condition":"An `async def test_...` function
+  (ast.AsyncFunctionDef), or a test in a nested class or conditional block,
+  names no requirement","guard_snippet":"isinstance(node, (ast.FunctionDef,
+  ast.AsyncFunctionDef)) and walk nested ClassDef bodies via
+  ast.walk","potential_consequence":"Async or nested tests escape the D-10 check
+  silently; none exist today, so it fails open later."},
+  {"location":"tests/test_traceability.py:838-842","trigger_condition":"Test has
+  no docstring but its code, decorator or parametrize ids contain a string like
+  'E5' or 'FR-3'","guard_snippet":"search only ast.get_docstring(function) plus
+  tokenize COMMENT tokens, not the whole source
+  slice","potential_consequence":"A test whose body merely mentions an ID passes
+  D-10 without naming a requirement."},
+  {"location":"tests/test_traceability.py:823-828 (docstring) vs
+  838-841","kind":"claim","confidence":"medium","trigger_condition":"Helper
+  docstring: a function counts when its own docstring or comments inside it name
+  an ID","guard_snippet":"Code searches the full source text of the function
+  (name, decorators, body, string literals), not only docstring and
+  comments","potential_consequence":"Reader trusts D-10 as a documentation
+  check; it is a loose text match."},
+  {"location":"tests/test_traceability.py:glob(\"test_*.py\") in
+  test_every_test_names_a_requirement","trigger_condition":"Test files placed in
+  a subfolder of tests/ or named *_test.py","guard_snippet":"sorted(TESTS_DIR.r
+  glob(\"test_*.py\"))","potential_consequence":"Tests added in subfolders are
+  never checked for a requirement ID."},
+  {"location":"tests/test_traceability.py:trace_index_problems
+  (949-975)","trigger_condition":"A row links existing spec, log or export files
+  that belong to a different story","guard_snippet":"assert
+  f\"spec-{epic}-{story}-\" in spec target, f\"story-{epic}-{story}-\" in log
+  target, f\"/{epic}-{story}-\" in export
+  target","potential_consequence":"Copy-paste errors in the trace index pass
+  while sending the examiner to the wrong story."},
+  {"location":"tests/test_traceability.py:trace_index_problems
+  (949-975)","trigger_condition":"A story row has an empty or missing Story-PR,
+  merge commit or review comment link (http links
+  skipped)","guard_snippet":"require one github.com/.../pull/N, /commit/<hash>
+  and #issuecomment- link per row","potential_consequence":"A done story can sit
+  in the index without PR, merge commit or review comment."},
+  {"location":"tests/test_traceability.py:session_problems
+  (882-901)","trigger_condition":"Export file name appears in the session log
+  only as plain text or in a comment, not as a link","guard_snippet":"require a
+  markdown link: re.search(r\"\\]\\([^)]*\" + re.escape(export.name) + r\"\\)\",
+  log_text)","potential_consequence":"The 'log links the export' check (AG-6)
+  passes with no clickable link."},
+  {"location":"tests/test_traceability.py:LOCAL_PATH
+  (1009)","trigger_condition":"Local path with no trailing slash (`/Users/<navn>`
+  at end of line or before a space or quote), a 1-2 char name, or a Windows
+  `C:\\Users\\name\\` path","guard_snippet":"LOCAL_PATH =
+  re.compile(r\"/Users/([A-Za-z0-9._-]+)(?![A-Za-z0-9._-])|[A-Za-z]:\\\\Users\\\
+  \\\w+\")","potential_consequence":"A home directory name leaks into logs and
+  documents while the NFR-4 scan stays green."},
+  {"location":"tests/test_traceability.py:1026-1027","trigger_condition":"`found
+  .group(1) != \"<bruker>\"` is the allowance for the placeholder, but the
+  character class excludes `<` and `>`","guard_snippet":"remove the dead branch,
+  or add < > to the class and test that /Users/<bruker>/ is
+  allowed","potential_consequence":"Dead allow-branch; the 'allowed' test passes
+  only because the placeholder never matches the pattern."},
+  {"location":"tests/test_traceability.py:documents_to_scan
+  (1036-1041)","trigger_condition":"Personal data in `.yaml`, `.json`, `.html`,
+  `.py` or `.txt` files under `_bmad-output/` and `docs/` is not
+  scanned","guard_snippet":"extend the globs with _bmad-output/**/*.yaml, *.txt,
+  docs/**/*","potential_consequence":"Privacy scan covers only md/txt in listed
+  folders; other published files are unchecked."},
+  {"location":"tests/test_traceability.py:status_rows
+  (669-680)","trigger_condition":"A table cell (for example Tester) contains ' |
+  ' or an escaped pipe, shifting columns; surplus cells dropped by
+  strict=False","guard_snippet":"assert len(cells) == len(columns),
+  f\"{cells[0]} has {len(cells)} cells\"","potential_consequence":"Columns shift
+  silently, so a Grunn or Tester value is read from the wrong cell."},
+  {"location":"tests/test_traceability.py:status_rows
+  (669-680)","trigger_condition":"Two rows with the same FR id (duplicate or
+  stale row)","guard_snippet":"if cells[0] in rows: record a duplicate
+  problem","potential_consequence":"The later row overwrites the earlier one; a
+  bad duplicate is hidden."},
+  {"location":"tests/test_traceability.py:prd_requirements (657-666) and
+  test_every_fr_and_dr_10_has_a_complete_row","trigger_condition":"PRD priority
+  (Must/Should/Could) differs from the table's Prioritet, or `### 8.5 ` heading
+  is missing","guard_snippet":"compare map[PRD priority] to row['Prioritet'];
+  guard split with `if '### 8.5 ' not in prd_text: raise
+  AssertionError(...)`","potential_consequence":"A Must row mislabelled bør-ha
+  escapes the reason rule; a missing heading gives a bare IndexError."},
+  {"location":"tests/test_traceability.py:ki_epic_problems
+  (606-613)","trigger_condition":"A case of one epic merely mentions a story of
+  another epic in its text","guard_snippet":"match only the case heading, or the
+  story named in the commit/PR field","potential_consequence":"An epic with no
+  case of its own passes the D-2 check via a cross-reference."},
+  {"location":"tests/test_traceability.py:ki_case_problems
+  (584-603)","trigger_condition":"A required label is present with empty
+  content, or appears as an indented sub-bullet","guard_snippet":"capture the
+  text after each label and require non-empty
+  content","potential_consequence":"A case with empty fields counts as complete
+  for DR-5 and SM-8."},
+  {"location":"tests/test_traceability.py:unbuilt_epic_problems
+  (753-760)","trigger_condition":"Epic line contains 'ikke bygd' only in negated
+  or unrelated wording, or epic has partial backlog","guard_snippet":"require
+  `: ikke bygd` directly after the epic's
+  parenthesis","potential_consequence":"An unbuilt epic can be marked with a
+  line that does not state its status."},
+  {"location":"tests/test_traceability.py:done_stories / epics_not_started
+  (538-561)","trigger_condition":"A sprint-status line has a trailing YAML
+  comment (`done # note`) or different casing","guard_snippet":"allow
+  `\\s*(?:#.*)?$` and assert the parsed story count equals the number of story
+  keys","potential_consequence":"Stories silently drop out of the done set or
+  the all-backlog set, so checks are skipped."},
+  {"location":"tests/test_traceability.py:test_every_done_story_... and
+  trace-index test (story 4.3 itself)","trigger_condition":"Story 4.3 flips to
+  `done` in sprint-status before its export, session log link and row 4.3 in
+  docs/sporbarhet.md exist","guard_snippet":"add the 4.3 export, session-log
+  link and trace row in the same change that sets
+  `done`","potential_consequence":"Three checks fail on the commit that closes
+  the story; the index has no row 4.3."},
+  {"location":"_bmad-output/planning-artifacts/architecture/architecture-G40-lya
+  mouri-2026-11-17/ARCHITECTURE-SPINE.md change-log row
+  2026-12-04","trigger_condition":"Commit column holds the placeholder 'not
+  committed yet (Story 4.3)'; no test checks AG-6 change-log
+  rows","guard_snippet":"fill the hash after commit; add a test that no
+  change-log row holds 'not committed yet'","potential_consequence":"The
+  placeholder can ship, and the AG-6 criterion (change-log rows after approval)
+  is unverified."},
+  {"location":"docs/sporbarhet.md:403 (Kjente avvik, last paragraph)","kind":"cl
+  aim","confidence":"medium","trigger_condition":"Story-PRs #10 to #72 do not
+  link the export in the pull request; #8 and #22 link it in their
+  description","guard_snippet":"The text says #10 to #72 never link it, then
+  says #22 (inside that range) does; the same contradiction is in the spec's
+  deviation (d)","potential_consequence":"Examiner cannot tell whether #22 links
+  the export; the stated count of deviating PRs is wrong."},
+  {"location":"docs/sporbarhet.md:350 and tests/test_traceability.py module
+  docstring","kind":"claim","confidence":"low","trigger_condition":"A test
+  checks that the spec, session log and export in each row
+  exist","guard_snippet":"The test checks that the linked files exist only; not
+  that they match the row's story, nor that PR, hash or comment IDs are
+  valid","potential_consequence":"Reader may take a green test as proof the row
+  is correct for its story."}
+  ]
+
+⏺ Alle fire lag har rapportert. Jeg kontrollerer først at ingen av dem endret
+  prosjektfiler, så triagerer jeg.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Kontrollsummen er identisk før og etter (eb9175e32ebea763), og git status er
+  ren, så lagene har bare lest. Jeg leser triage-steget.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Alle lag er inne. Før jeg gir hvert funn en dom, sjekker jeg noen påstander
+  mot koden og dokumentene (privacy-regex, Krav-kolonnen, KI-epic-sjekken og PRD
+  §12-radene).
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Jeg har nå verifisert påstandene. Jeg skriver triage-loggen i specen (alle
+  funn får en dom, ingen droppes) og sender så rettingene til byggeagenten.
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Resuming agent a396eb5
+
+⏺ Byggeagenten er gjenopptatt med alle elleve rettegrupper. Mens den jobber,
+  forbereder jeg PRD-raden (beslutning 3) som hovedøkta skal skrive. Jeg leser
+  radformatet først.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Beslutning 3 er ført i PRD §12 (ikke committet ennå). Nå venter jeg på at
+  byggeagenten melder at alle elleve grupper er ferdige.
+
+✻ Baked for 4m 12s · done 9:46 AM
+
+› Message from general-purpose
+  All eleven groups (G1 to G11) are done, in order. After each I ran only
+  `tests/test_traceability.py`, plus `tests/test_readme.py` where `README.md` or
+  `docs/sporbarhet.md` changed. The last run was 57 passed, and `ruff check`
+  and `ruff format --check` on `tests/` are clean. No commit, push, network or
+  `gh`. Snapshots are in `<midlertidig mappe>
+  <økt-id>/scratchpad/snap/G1` to `G11`,
+  cumulative, with repository-relative paths.
+
+  Every new check has a negative test on a small broken input in `tmp_path`.
+
+  **One thing needs your decision (G4).** The wider path scan found two real
+  hits. I did not edit either file.
+  - `.logs/mounia-03/sessions/1-3-2026-11-22.txt:2815`
+  - `docs/qa-logg.md:557`
+
+  Both hold `C:\Users\runneradmin\prognose`, which is the home folder of the
+  Windows runner on GitHub, not a person. Your spec allowed only `/home/runner`.
+  I added `C:\Users\runneradmin` to the allowed list as well, so the test
+  passes. The allowance is the `RUNNER_HOMES` mapping in
+  `tests/test_traceability.py`, and a negative test pins it. If you want it
+  strict, remove that entry and the two files will fail the scan as listed. The
+  `.yaml`, `.yml`, `.json`, `.html`, `.toml` and `.env.example` scan found
+  nothing else.
+
+  **G7:** no other file holds «not committed yet» in a table row. The spine row
+  now ends `` `686f229` (Story 4.3) ``.
+
+  **What changed, by group:**
+  - **G1:** each trace row is now tied to its own story `E.S`. The spec file
+  name must start `spec-E-S-`. The log name must contain `story-E-S-`. The row
+  must link exactly the exports `sessions/E-S-*.txt`, no more and no fewer. The
+  pull request, merge-commit and review-comment links are required, and the
+  review comment must belong to the same pull request. The row must have nine
+  cells. A new test pins the `docs/sporbarhet.md` link in the README.
+  - **G2:**
+    - Every backticked `test_…` token must be a `def` somewhere under `tests/`,
+  and every backticked `tests/…py` path must exist.
+    - `Prioritet` must equal the PRD.
+    - Each row must have seven cells, with no duplicate ids.
+    - A missing `### 8.5` gives an AssertionError that says so.
+    - Each epic line must read `- **Epic N** (…): ikke bygd`. Every FR in its
+  parenthesis, including «FR-31 til FR-34», must be in the PRD and «ikke bygd»
+  in the table.
+    - The real table passes all of this.
+  - **G3:** the docstring now says what counts. `async def` tests are visited
+  and `rglob` is used. The wide check was not narrowed, and a negative test
+  documents that an ID in the body alone counts.
+  - **G4:** the local-path pattern now matches `/Users/<name>`, `/home/<name>`
+  and `X:\Users\<name>`. `@pytest.` is allowed only as `+@pytest.mark…`,
+  `+@pytest.fixture…` or `+@pytest.parametrize…`. The reasons for
+  `git@github.com` and `noreply@anthropic.com` are in the comment and the
+  negative test. The dead `<bruker>` branch is gone, and a test still checks
+  that `/Users/<bruker>/x` and a bare `/Users/` pass.
+  - **G5:** an epic counts only when a case heading names its story. Each
+  required label needs content, including text on following lines, so case 47
+  passes. Only `Kilde` is checked for source content.
+  - **G6:** a trailing YAML comment after the status is accepted, and the parse
+  asserts that the number of lines parsed equals the number of story keys.
+  - **G8:** the deviation paragraph is rewritten as you specified.
+  - **G9:** the `Krav` cell of every row is rebuilt from the story's
+  `**Requirements:**` line in `epics.md`, with «(ingen FR)» kept for stories
+  1.1, 1.2, 1.3, 1.4, 2.3 and 4.1. A new test checks that every FR id (FR-17b
+  too) of the line is in the row.
+  - **G10:** the brief's section 12 table now has the columns Date, Change, Why,
+  Where it is recorded and Commit. Rows carry 2026-11-03 and `d938baa`, and the
+  deadline row carries 2026-11-19 and `67694f7`. A sentence above the table
+  explains this. The Data, User interface, Trust and Deadline cells are reworded
+  as you gave. Sections 1 to 11 are untouched.
+  - **G11:** `docs/sporbarhet.md` now sends the reader to `statustabell.md` for
+  the path from a requirement to its stories and tests. It adds the three
+  addresses, names slide 5 and slide 6 with the quote, says no PDF copy is in
+  the repository, and drops the repeated quoted phrase in «Ikke verifisert».
+
+  **Files edited:**
+  - `tests/test_traceability.py`
+  - `docs/sporbarhet.md`
+  - `_bmad-output/planning-artifacts/architecture/architecture-G40-lyamouri-2026
+  -11-17/ARCHITECTURE-SPINE.md`
+  - `_bmad-output/planning-artifacts/briefs/brief-G40-lyamouri-2026-09-18/brief.
+  md`
+
+⏺ Byggeagenten er ferdig. Jeg leser de to treffene den ikke ville redigere, og
+  sjekker at arbeidstreet samsvarer med siste snapshot.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build Story 4.3 from spec" finished · 5m 3s
+⏺ Snapshot G11 stemmer med arbeidstreet; treffene er runnerens hjemmemappe, ikke
+  personopplysninger, så jeg fører unntaket i QA-loggen. Nå committer jeg
+  gruppene én etter én med test og Ruff før hver. · summary
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Full verifisering etter rettingene: 1947 bestått (1935 før + 12 nye), Ruff og
+  makemigrations --check rene. Neste er steg 5 i bmad-build.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Rettingene er verifisert og committet. Nå skriver jeg postene (QA-logg,
+  KI-logg, issues, deferred-work, statustabell, arbeidslogg) med faktiske tall.
+  Først QA-loggen.
+
+  Made 1 scratchpad edit +78, searched for 1 pattern, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Alt som kan gjøres lokalt er gjort. Før jeg ber om push og PR, fører jeg den
+  samlede krav- og avvikskontrollen mot BMAD, lærerfeedback og
+  sensorveiledningen i QA-loggen.
+
+  Made 1 scratchpad edit +31, ran 2 shell commands (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · Story 4.3 er ferdig lokalt: 17 commits, 21 filer, 1947 tester bestått, 
+     Ruff rent, BMAD Code Review gjennomført (24 funn, 13 rettet i elleve 
+     commits). Kriteriet om lenker fra story-PR-ene er ikke oppfylt før 
+     kommentarene er postet. Godkjenner du push av story-grenen og åpning av PR 
+     mot main (ingen workflow-endringer, så HTTPS holder)? → Ja, push og åpne PR
+     (Anbefalt)
+
+  Pushed to story/4-3-make-the-process-traceable-for-the-examiner, created PR #74, ran 3 shell commands (ctrl+o to expand)
+
+⏺ PR #74 er åpnet. Jeg legger inn BMAD Review-kommentaren og kontrollerer at
+  permalenkene svarer.
+
+  Commented on PR #74, edited PR #74, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Alle 87 lenker i de 23 utkastene svarer. Dette er siste godkjenning før jeg
+  skriver til GitHub, som avtalt.
+
+⏺ User answered Claude's questions:
+  ⎿  · PR #74 er åpen, CI er grønn (1947 bestått), og BMAD Review-kommentaren er
+     postet med 14 kontrollerte permalenker. Skal jeg nå poste de 23 
+     kommentarene på story-PR-ene (#10, #12, #14, …, #72; #8 og #22 lenker 
+     eksporten allerede)? Hver har lenker til eksporten, sesjonsloggen og 
+     dokumentasjons-PR-en som permalenker til commit e4243f4; alle 87 lenker 
+     svarer. Kan bare angres ved å slette kommentaren. Eksempel på #40 (story 
+     2.6) vist i meldingen over. → Ja, post de 23 kommentarene (Anbefalt)
+
+  Commented on PR #14 (ctrl+o to expand)
+
+⏺ Alle 23 kommentarer er postet. Jeg fører det nå i indeksen, QA-loggen,
+  statustabellen og arbeidsloggen, så ingenting står som «ikke postet».
+
+  Pushed to story/4-3-make-the-process-traceable-for-the-examiner, edited PR #74, edited PR #74, ran 3 shell commands (ctrl+o to expand)
+
+⏺ User answered Claude's questions:
+  ⎿  · PR #74 er klar: CI-kjøring 47303895811 på siste commit b20f17b er grønn 
+     (1947 bestått, Ruff grønn), PR-en er MERGEABLE/CLEAN, BMAD 
+     Review-kommentaren er postet, og de 23 kommentarene på story-PR-ene er 
+     postet. Merk at jeg pushet én ekstra commit (b20f17b) for å føre de postede
+     kommentarene før flettingen. Godkjenner du flettingen (Create a merge 
+     commit)? Hele story-historikken blir bevart. → Ja, flett PR #74 (Anbefalt)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Tidligere GitHub-flettinger bruker noreply-adressen, så det er trygt. Jeg
+  fletter med merge commit.
+
+  Merged PR #74, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Flettingen er gjort som b7d1795, og CI på main er grønn. Neste steg er å rydde
+  den lokale story-grenen før jeg forbereder avslutningen i en egen
+  dokumentasjonsgren. · summary
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Story 4.3 er flettet (b7d1795), og CI på main er grønn (1947 bestått).
+  Avslutningen er forberedt på grenen docs/avslutning-story-4-3, men tre ting
+  gjenstår som bare du kan gjøre eller godkjenne.
+
+  1. Sesjonseksport. Jeg kan ikke kjøre /export selv. Kjør dette i denne økta,
+  fra prosjektmappen:
+
+  /export 4-3-2026-12-04.txt
+
+  Jeg maskerer og skanner filen når den ligger i prosjektroten, og legger den i
+  .logs/mounia-03/sessions/. Den dekker økta fram til eksporten, ikke
+  avslutningen etterpå (slik som for 4.2).
+
+  2. Når eksporten ligger der skriver jeg sesjonsloggen (med de nye åpne
+  punktene i issues.md), rad 4.3 i docs/sporbarhet.md og tester, og ber deg
+  deretter om godkjenning til push og dokumentasjons-PR, og til å slette den
+  eksterne story-grenen. De gamle grenene fra tidligere stories lar jeg stå.
+
+  3. Det jeg ikke gjør uten deg: start Story 4.4 og bruk /clear.
+
+  Status så langt, med faktiske tall: 1947 tester bestått lokalt og i CI, 24
+  reviewfunn (13 rettet i elleve commits, 10 avvist, 1 bekreftelse), 23
+  story-PR-er har fått kommentar med permalenker til eksport og sesjonslogg.
+  Ikke oppfylt eller uverifisert, og ført åpent: 13 eldre commits uten story i
+  emnet (historikk skrives ikke om), 15 sesjonslogger som nevner eksporten som
+  kode og ikke som lenke, FR-3-statusen (avgjøres i 4.4), fristen mot Canvas, og
+  refleksjonsrapporten (del 2), hvis veiledning fortsatt ikke er lest.
+
+✻ Sautéed for 1h 7m 17s · done 10:15 AM
