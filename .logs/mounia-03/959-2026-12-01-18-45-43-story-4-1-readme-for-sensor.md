@@ -25,3 +25,7 @@ Brukeren ba om Story 3.4 fra oppdatert `main` med full BMAD-prosess fra start ti
 - `bmad-code-review`-skillen lot seg ikke rendre; avgjør om reviewfremgangsmåten er godkjent.
 - Dokumentasjons-PR-en for avslutningen (grenen `docs/avslutning-story-4-1`) venter på godkjenning og fletting, og den eksterne story-grenen er ikke slettet.
 - Story 4.2 (lesere, designgjennomgang og NFR-11-sjekklisten) og 4.3 er ikke startet.
+
+## 2026-12-04 — Tillegg fra story 4.3
+
+- Sesjonseksporten av story 4.1 er [4-1-2026-12-01.txt](sessions/4-1-2026-12-01.txt). Loggen lenket ikke eksportfila før; lenken er lagt til 4. desember 2026 fordi sporbarhetskontrollen (`tests/test_traceability.py`, AG-6) krever at loggen til hver ferdige story lenker eksporten. Ingenting annet i loggen er endret.

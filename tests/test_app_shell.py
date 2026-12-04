@@ -323,8 +323,8 @@ def test_the_touch_rule_for_the_size_of_a_field_is_as_specific_as_every_base_rul
 
 
 def test_the_specificity_helper_counts_what_the_stylesheet_uses():
-    """The helper of the test above: elements, ids, classes, attributes, pseudo-classes,
-    pseudo-elements, descendants and `:not(…)` with a list inside."""
+    """NFR-6, UX-DR7: the helper of the test above: elements, ids, classes, attributes,
+    pseudo-classes, pseudo-elements, descendants and `:not(…)` with a list inside."""
     assert specificity("input") == (0, 0, 1)
     assert specificity('input[type="search"]') == (0, 1, 1)
     assert specificity('input:not([type="radio"], [type="checkbox"])') == (0, 1, 1)

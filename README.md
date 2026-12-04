@@ -299,10 +299,11 @@ Repoet har ingen lisensfil. Rota har bare README, konfigurasjonsfiler og mappene
 
 Dokumentene:
 
-- [PRD-en](_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md) og [Product Brief](_bmad-output/planning-artifacts/briefs/brief-G40-lyamouri-2026-09-18/brief.md)
+- [PRD-en](_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md) og [Product Brief](_bmad-output/planning-artifacts/briefs/brief-G40-lyamouri-2026-09-18/brief.md); briefen har et avsnitt 12, «Changes after approval», med endringene etter godkjenningen
 - [Arkitekturen](_bmad-output/planning-artifacts/architecture/architecture-G40-lyamouri-2026-11-17/ARCHITECTURE-SPINE.md) og [epics og stories](_bmad-output/planning-artifacts/epics.md)
 - [Arbeidsloggen](docs/arbeidslogg.md), [KI-styringsloggen](docs/ki-styringslogg.md), [QA-loggen](docs/qa-logg.md) og [statustabellen](docs/statustabell.md)
-- Sesjonsloggene og de lagrede KI-øktene i [`.logs/mounia-03/`](.logs/mounia-03/)
+- Sesjonsloggene i [`.logs/mounia-03/`](.logs/mounia-03/) og de lagrede KI-øktene i [`.logs/mounia-03/sessions/`](.logs/mounia-03/sessions/)
+- [Sporbarhet](docs/sporbarhet.md): fra hver story til kravene, spesifikasjonen, pull requesten, BMAD Code Review-kommentaren, flettecommiten og den lagrede økta, avvikene som er kjent, og hva som er funnet og ikke funnet av kilder for lagerreglene
 
 ## Åpne punkter
 

@@ -1,6 +1,6 @@
 # KI-styringslogg
 
-KI-styringsloggen oppfyller DR-5 i PRD-en. Den fører tilfeller der gruppen avklarte, avviste eller rettet det KI foreslo. Hvert tilfelle har fem felt: hva KI foreslo, hva som var feil, hva gruppen bestemte, commiten eller pull requesten, og kilden. PRD-en krever minst fem tilfeller, og minst ett for hver epic som blir bygd (D-2 i `epics.md`).
+KI-styringsloggen oppfyller DR-5 i PRD-en. Den fører tilfeller der gruppen avklarte, avviste eller rettet det KI foreslo. Hvert tilfelle har fem felt: hva KI foreslo, hva som var feil, hva gruppen bestemte, commiten eller pull requesten, og kilden. Et tilfelle der KI la fram et valg og ingen feil ble funnet, har «Hvorfor det hører hjemme her» i stedet for «Hva som var feil». PRD-en krever minst fem tilfeller, og minst ett for hver epic som blir bygd (D-2 i `epics.md`).
 
 **Rutinen for KI-økter.** Brukeren godkjente rutinen 18. november 2026. Den står i `epics.md` (linje 598–604 i `d8674ad`) og gjelder for hver story:
 - En Claude Code-økt for en story begynner med å nevne storyen.
@@ -724,6 +724,7 @@ Planleggingsfasen ga 26 tilfeller fra 14. oktober til 18. november 2026, og de s
 - **Sesjonen:** [eksport av økta](../.logs/mounia-03/sessions/4-2-2026-12-03.txt), maskert (se arbeidsloggen og `issues.md`); dekker økta fram til eksporten, ikke avslutningen etterpå.
 - **Commit eller pull request:** første vurdering `82d9471`; korreksjonen i den påfølgende dokumentasjonscommiten på grenen `story/4-2-check-the-confidence-label-and-review-the-design`; PR #72, flettet som `7862b5f`, CI på `main` (kjøring 47079393804) grønn med 1915 bestått.
 - **QA-loggen:** [SM-10, runde 1](qa-logg.md#2026-12-03--sm-10-runde-1-to-personer-utenfor-gruppen-forklarer-lav-på-10040-1-av-2-bestått-sm-10-ikke-bestått-sm-10-fr-19-fr-25-nfr-4-dr-9).
+- **Kilde:** avsnittet «SM-10 (2026-12-03, user)» i [spesifikasjonen til story 4.2](../_bmad-output/implementation-artifacts/spec-4-2-check-the-confidence-label-and-review-the-finished-design.md) og sesjonsloggen [`958-2026-12-02-12-56-30-story-4-2-tillitsmerket-og-designgjennomgang.md`](../.logs/mounia-03/958-2026-12-02-12-56-30-story-4-2-tillitsmerket-og-designgjennomgang.md).
 
 ### 63. Protokollen for SM-10 var strengere enn lærerens krav, og kriteriet ble presisert etter at resultatene var kjent, i story 4.2 (3. desember 2026)
 

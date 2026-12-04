@@ -1,0 +1,602 @@
+"""The process is traceable for the examiner (Story 4.3; DR-5, DR-7, DR-8, D-2, D-10, AG-6, NFR-4).
+
+The examiner reads the history and the process documents and checks that they fit the code. A
+document that cannot be checked is a claim, so these tests read the repository as text and
+check what a file can settle: the AI steering log has its cases, the status table has its rows
+and marks the epics that are not built, every story spec names the requirement it serves,
+every test names a requirement, every done story has its saved session, the trace index names
+files that exist, and no document holds personal data. What needs Git or GitHub (commit
+subjects, review comments, merge commits) is checked by script and recorded in the QA log; it
+is not here, because a shallow clone or a missing token would fail it for the wrong reason.
+
+No test uses Git, the network or the clock. A check is a function at module level, and each
+check has a test of a small broken input in `tmp_path`, so that a check that cannot fail is
+caught. A failure names the file and the item.
+"""
+
+import ast
+import re
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+TESTS_DIR = REPO_ROOT / "tests"
+KI_LOG = REPO_ROOT / "docs/ki-styringslogg.md"
+STATUS_TABLE = REPO_ROOT / "docs/statustabell.md"
+TRACE_INDEX = REPO_ROOT / "docs/sporbarhet.md"
+README = REPO_ROOT / "README.md"
+ARTIFACTS = REPO_ROOT / "_bmad-output/implementation-artifacts"
+SPRINT_STATUS = ARTIFACTS / "sprint-status.yaml"
+PRD = (
+    REPO_ROOT
+    / "_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md"
+)
+LOG_DIR = REPO_ROOT / ".logs/mounia-03"
+SESSIONS = LOG_DIR / "sessions"
+
+STATUSES = {"bygd", "delvis bygd", "ikke bygd", "endret"}
+PRIORITIES_WITH_A_STORY = {"bør-ha", "kan-ha"}
+MIN_KI_CASES = 5
+EPICS_WITH_KI_CASES = ("1", "2", "3", "4")
+
+# What a requirement ID looks like: FR-3, FR-17b, NFR-4, DR-5, AD-12, SM-10, UX-DR33, UJ-1, R-8,
+# D-10, and the reference examples written E8.
+REQUIREMENT_ID = re.compile(
+    r"\b(?:FR|NFR|DR|AD|SM|UJ|R|D|AG)-\d+[a-z]?\b|\bUX-DR\d+\b|\bE\d{1,2}\b"
+)
+# A story spec names the requirement it serves: an FR, an NFR or a DR.
+SPEC_REQUIREMENT = re.compile(r"\b(?:FR|NFR|DR)-\d+[a-z]?\b")
+
+
+# --- helpers that read the files -----------------------------------------------------------
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
+
+
+def relative(path):
+    path = Path(path)
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def done_stories(sprint_status_text):
+    """The story keys with the status `done`, as (epic, story, key)."""
+    found = []
+    for match in re.finditer(
+        r"^\s+(\d+)-(\d+)-([a-z0-9-]+):\s*done\s*$", sprint_status_text, re.MULTILINE
+    ):
+        found.append(
+            (match.group(1), match.group(2), match.group(0).split(":")[0].strip())
+        )
+    return found
+
+
+def epics_not_started(sprint_status_text):
+    """The epics whose stories are all `backlog`."""
+    stories = {}
+    for match in re.finditer(
+        r"^\s+(\d+)-(\d+)-[a-z0-9-]+:\s*(\S+)\s*$", sprint_status_text, re.MULTILINE
+    ):
+        stories.setdefault(match.group(1), []).append(match.group(3))
+    return sorted(
+        epic
+        for epic, statuses in stories.items()
+        if statuses and all(status == "backlog" for status in statuses)
+    )
+
+
+# --- the AI steering log (DR-5, SM-8, D-2) -------------------------------------------------
+
+
+def ki_cases(text):
+    """The cases of the AI steering log as (number, heading, labels, body)."""
+    parts = re.split(r"^### (\d+)\. (.*)$", text, flags=re.MULTILINE)
+    cases = []
+    for index in range(1, len(parts), 3):
+        number, heading, body = parts[index], parts[index + 1], parts[index + 2]
+        # A case ends at the next level-two heading, such as the next phase of the log.
+        body = re.split(r"^## ", body, flags=re.MULTILINE)[0]
+        labels = re.findall(r"^- \*\*([^*]+?)\*\*", body, flags=re.MULTILINE)
+        cases.append((int(number), heading, [label.strip() for label in labels], body))
+    return cases
+
+
+def has_label(labels, start):
+    return any(label.startswith(start) for label in labels)
+
+
+def ki_case_problems(cases):
+    """What each case lacks: the four fields and a source, with the case number."""
+    problems = []
+    for number, _heading, labels, _body in cases:
+        if not has_label(labels, "Hva KI foreslo"):
+            problems.append(f"case {number} has no «Hva KI foreslo»")
+        if not (
+            has_label(labels, "Hva som var feil")
+            or has_label(labels, "Hvorfor det hører hjemme her")
+        ):
+            problems.append(
+                f"case {number} has neither «Hva som var feil» nor «Hvorfor det hører hjemme her»"
+            )
+        if not has_label(labels, "Hva gruppen bestemte"):
+            problems.append(f"case {number} has no «Hva gruppen bestemte»")
+        if not has_label(labels, "Commit eller pull request"):
+            problems.append(f"case {number} has no «Commit eller pull request»")
+        if not has_label(labels, "Kilde"):
+            problems.append(f"case {number} has no source («Kilde»)")
+    return problems
+
+
+def ki_epic_problems(cases, epics):
+    """The epics with a done story and no case that names a story of the epic."""
+    problems = []
+    for epic in epics:
+        named = re.compile(rf"\b[Ss]tory {epic}\.\d")
+        if not any(named.search(heading + body) for _n, heading, _l, body in cases):
+            problems.append(f"epic {epic} has no case that names one of its stories")
+    return problems
+
+
+def test_the_ki_log_has_at_least_five_cases_and_each_has_its_fields_and_a_source():
+    """DR-5, SM-8: every case has what the AI proposed, what was wrong (or why it belongs
+    here), what the group decided, the commit or pull request, and a source."""
+    cases = ki_cases(read(KI_LOG))
+    assert len(cases) >= MIN_KI_CASES, f"{relative(KI_LOG)} has {len(cases)} cases"
+    problems = ki_case_problems(cases)
+    assert not problems, f"{relative(KI_LOG)}: " + "; ".join(problems)
+
+
+def test_a_ki_case_that_lacks_a_field_or_a_source_is_found():
+    """DR-5: the check names the case, so a log with a broken case fails."""
+    broken = (
+        "### 1. A case\n- **Hva KI foreslo:** a\n- **Hva som var feil:** b\n"
+        "- **Hva gruppen bestemte:** c\n- **Commit eller pull request:** d\n"
+        "### 2. Another\n- **Hva KI foreslo:** a\n- **Hvorfor det hører hjemme her:** b\n"
+        "- **Hva gruppen bestemte:** c\n- **Commit eller pull request:** d\n- **Kilde:** e\n"
+    )
+    problems = ki_case_problems(ki_cases(broken))
+    assert problems == ["case 1 has no source («Kilde»)"]
+
+
+def test_the_ki_log_has_a_case_for_every_epic_with_a_done_story():
+    """DR-5, D-2: an epic with a done story in `sprint-status.yaml` has at least one case
+    that names a story of the epic."""
+    done = {epic for epic, _story, _key in done_stories(read(SPRINT_STATUS))}
+    epics = sorted(done | set(EPICS_WITH_KI_CASES))
+    problems = ki_epic_problems(ki_cases(read(KI_LOG)), epics)
+    assert not problems, f"{relative(KI_LOG)}: " + "; ".join(problems)
+
+
+def test_an_epic_without_a_ki_case_is_found():
+    """D-2: the check names the epic."""
+    cases = ki_cases("### 1. Story 1.1 case\n- **Hva KI foreslo:** a\n")
+    assert ki_epic_problems(cases, ["1", "2"]) == [
+        "epic 2 has no case that names one of its stories"
+    ]
+
+
+# --- the status table (DR-8, D-2) ----------------------------------------------------------
+
+
+def prd_requirements(prd_text):
+    """The FR list of the PRD §8.5 table as {id: priority}; the file is the source."""
+    section = (
+        prd_text.split("### 8.5 ", 1)[1].split("\n## ", 1)[0].split("\n### ", 1)[0]
+    )
+    return dict(
+        re.findall(
+            r"^\| (FR-\d+[a-z]?) \| (Must|Should|Could) \|", section, re.MULTILINE
+        )
+    )
+
+
+def status_rows(text):
+    """The rows `| FR-… |` and `| DR-10 |` as {id: dict of the seven columns}."""
+    columns = ["Krav", "Navn", "Prioritet", "Status", "Stories", "Tester", "Grunn"]
+    rows = {}
+    for line in text.splitlines():
+        if re.match(r"\| (FR-\d+[a-z]?|DR-10) \|", line):
+            cells = [cell.strip() for cell in line.strip().strip("|").split(" | ")]
+            if len(cells) >= len(columns):
+                rows[cells[0]] = dict(zip(columns, cells, strict=False))
+            else:
+                rows[cells[0]] = {"Krav": cells[0]}
+    return rows
+
+
+def blank(value):
+    return value.strip() in {"", "–", "-"}
+
+
+def status_table_problems(table_text, required_ids):
+    """Every required row exists with priority, status, stories, tests and a reason."""
+    rows = status_rows(table_text)
+    problems = []
+    for krav in required_ids:
+        row = rows.get(krav)
+        if row is None:
+            problems.append(f"{krav} has no row")
+            continue
+        if len(row) < 7:
+            problems.append(f"{krav} has fewer than seven columns")
+            continue
+        status = row["Status"]
+        if status not in STATUSES:
+            problems.append(
+                f"{krav} has the status «{status}», which is not one of {sorted(STATUSES)}"
+            )
+        if blank(row["Prioritet"]):
+            problems.append(f"{krav} has no priority")
+        # DR-10 has no story on purpose: its story was removed, and the cell says why.
+        no_story = blank(row["Stories"]) or row["Stories"].startswith("–")
+        if no_story and krav != "DR-10":
+            problems.append(f"{krav} has no story")
+        if status in {"bygd", "delvis bygd", "endret"} and blank(row["Tester"]):
+            problems.append(f"{krav} is «{status}» and names no tests")
+        if status in {"delvis bygd", "endret"} and blank(row["Grunn"]):
+            problems.append(f"{krav} is «{status}» and has no reason")
+        unbuilt_without_reason = status == "ikke bygd" and blank(row["Grunn"])
+        if unbuilt_without_reason and (
+            row["Prioritet"] not in PRIORITIES_WITH_A_STORY or blank(row["Stories"])
+        ):
+            problems.append(f"{krav} is «ikke bygd» and has no reason")
+    return problems
+
+
+def test_every_fr_and_dr_10_has_a_complete_row_in_the_status_table():
+    """DR-8, D-2: every FR of PRD §8.5 and DR-10 has a row; a built, partly built or changed
+    row names its tests; a partly built, changed or unbuilt row has a reason or, for an
+    unbuilt Should or Could item, the story that builds it."""
+    required = [*prd_requirements(read(PRD)), "DR-10"]
+    assert len(required) > 30, "the PRD §8.5 table was not read"
+    problems = status_table_problems(read(STATUS_TABLE), required)
+    assert not problems, f"{relative(STATUS_TABLE)}: " + "; ".join(problems)
+
+
+def test_a_missing_or_incomplete_status_row_is_found():
+    """DR-8: the check names the requirement."""
+    table = (
+        "| FR-1 | A | må-ha | bygd | 1.8 | `tests/t.py`: `test_a` | – |\n"
+        "| FR-2 | B | må-ha | delvis bygd | 1.8 | `tests/t.py`: `test_b` | – |\n"
+        "| FR-3 | C | må-ha | bygd | 1.8 | – | – |\n"
+        "| FR-5 | E | bør-ha | ikke bygd | 5.1 | – | – |\n"
+        "| FR-6 | F | må-ha | ikke bygd | – | – | – |\n"
+    )
+    problems = status_table_problems(
+        table, ["FR-1", "FR-2", "FR-3", "FR-4", "FR-5", "FR-6"]
+    )
+    assert problems == [
+        "FR-2 is «delvis bygd» and has no reason",
+        "FR-3 is «bygd» and names no tests",
+        "FR-4 has no row",
+        "FR-6 has no story",
+        "FR-6 is «ikke bygd» and has no reason",
+    ]
+
+
+def unbuilt_epic_problems(table_text, epics):
+    """Each epic whose stories are all backlog has an «ikke bygd» line of its own."""
+    problems = []
+    for epic in epics:
+        line = re.compile(rf"^- \*\*Epic {epic}\b.*ikke bygd", re.MULTILINE)
+        if not line.search(table_text):
+            problems.append(f"epic {epic} has no «ikke bygd» line")
+    return problems
+
+
+def test_an_epic_that_is_not_built_is_marked_in_the_status_table():
+    """DR-8, D-2: each epic whose stories are all `backlog` in `sprint-status.yaml` has a
+    line that marks it «ikke bygd»."""
+    epics = epics_not_started(read(SPRINT_STATUS))
+    assert epics, (
+        "no epic is all backlog, so there is nothing to mark; read the sprint status"
+    )
+    problems = unbuilt_epic_problems(read(STATUS_TABLE), epics)
+    assert not problems, f"{relative(STATUS_TABLE)}: " + "; ".join(problems)
+
+
+def test_an_unbuilt_epic_without_a_line_is_found():
+    """D-2: the check names the epic."""
+    table = "- **Epic 5** (stories 5.1): ikke bygd.\n"
+    assert unbuilt_epic_problems(table, ["5", "6"]) == [
+        "epic 6 has no «ikke bygd» line"
+    ]
+
+
+def test_the_readme_links_the_status_table():
+    """DR-8: the README links `docs/statustabell.md`."""
+    assert "(docs/statustabell.md" in read(README), (
+        f"{relative(README)} does not link the status table"
+    )
+
+
+# --- the story specs (DR-5, DR-7) ----------------------------------------------------------
+
+
+def spec_problems(spec_files):
+    """The spec files that name no FR-n, NFR-n or DR-n."""
+    return [
+        f"{relative(path)} names no FR-n, NFR-n or DR-n"
+        for path in spec_files
+        if not SPEC_REQUIREMENT.search(read(path))
+    ]
+
+
+def test_every_story_spec_names_the_requirement_it_serves():
+    """DR-5, DR-7: each `spec-<epic>-<story>-*.md` names an FR-n, an NFR-n or a DR-n."""
+    specs = sorted(ARTIFACTS.glob("spec-[0-9]*-[0-9]*-*.md"))
+    assert len(specs) >= 29, (
+        f"only {len(specs)} story specs found in {relative(ARTIFACTS)}"
+    )
+    problems = spec_problems(specs)
+    assert not problems, "; ".join(problems)
+
+
+def test_a_spec_without_a_requirement_is_found(tmp_path):
+    """DR-7: the check names the file."""
+    good = tmp_path / "spec-1-1-a.md"
+    good.write_text("Serves FR-3.", encoding="utf-8")
+    bad = tmp_path / "spec-1-2-b.md"
+    bad.write_text("Serves nothing.", encoding="utf-8")
+    assert spec_problems([good, bad]) == [f"{bad} names no FR-n, NFR-n or DR-n"]
+
+
+# --- every test names a requirement (D-10) ------------------------------------------------
+
+
+def functions_without_a_requirement(test_files):
+    """The `test_` functions whose docstring and class docstring name no requirement ID.
+
+    A function counts when its own docstring or the comments inside it name an ID, or when the
+    docstring of its class does. The module docstring does not count.
+    """
+    problems = []
+    for path in test_files:
+        source = read(path)
+        tree = ast.parse(source)
+        lines = source.splitlines()
+
+        def check(function, class_text, path=path, lines=lines):
+            if not function.name.startswith("test_"):
+                return
+            start = min([function.lineno, *[d.lineno for d in function.decorator_list]])
+            own = "\n".join(lines[start - 1 : function.end_lineno])
+            text = f"{own} {class_text}"
+            if not REQUIREMENT_ID.search(text):
+                problems.append(
+                    f"{relative(path)}: {function.name} names no requirement"
+                )
+
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef):
+                check(node, "")
+            elif isinstance(node, ast.ClassDef):
+                class_text = ast.get_docstring(node) or ""
+                for child in node.body:
+                    if isinstance(child, ast.FunctionDef):
+                        check(child, class_text)
+    return problems
+
+
+def test_every_test_names_a_requirement():
+    """D-10: each `test_` function names an FR-n, NFR-n, DR-n, AD-n, SM-n, UX-DR-n, R-n or
+    E-n at function or class level."""
+    files = sorted(TESTS_DIR.glob("test_*.py"))
+    problems = functions_without_a_requirement(files)
+    assert not problems, "; ".join(problems)
+
+
+def test_a_test_without_a_requirement_is_found(tmp_path):
+    """D-10: the check names the test, and a class docstring covers its methods."""
+    file = tmp_path / "test_x.py"
+    file.write_text(
+        'def test_named():\n    """FR-1: x."""\n\n'
+        "def test_unnamed():\n    '''Only prose.'''\n\n"
+        'class TestGroup:\n    """AD-2."""\n\n    def test_inside(self):\n        pass\n',
+        encoding="utf-8",
+    )
+    assert functions_without_a_requirement([file]) == [
+        f"{file}: test_unnamed names no requirement"
+    ]
+
+
+# --- the saved sessions (AG-6, DR-5) ------------------------------------------------------
+
+
+def session_problems(done, sessions_dir, log_dir):
+    """A done story has an export `<epic>-<story>-*.txt` and a session log that names it."""
+    problems = []
+    for epic, story, _key in done:
+        label = f"story {epic}.{story}"
+        exports = sorted(Path(sessions_dir).glob(f"{epic}-{story}-*.txt"))
+        if not exports:
+            problems.append(f"{label} has no export in {sessions_dir}")
+            continue
+        logs = sorted(Path(log_dir).glob(f"*story-{epic}-{story}-*.md"))
+        if not logs:
+            problems.append(f"{label} has no session log in {log_dir}")
+            continue
+        log_text = "\n".join(read(log) for log in logs)
+        for export in exports:
+            if export.name not in log_text:
+                problems.append(
+                    f"the session log of {label} does not link {export.name}"
+                )
+    return problems
+
+
+def test_every_done_story_has_its_session_export_and_the_session_log_links_it():
+    """AG-6, DR-5: a story with the status `done` has an export in `sessions/` and its
+    session log names the export."""
+    done = done_stories(read(SPRINT_STATUS))
+    assert len(done) >= 20, "the done stories were not read from the sprint status"
+    problems = session_problems(done, SESSIONS, LOG_DIR)
+    assert not problems, "; ".join(problems)
+
+
+def test_a_story_without_an_export_or_a_link_is_found(tmp_path):
+    """AG-6: the check names the story."""
+    sessions = tmp_path / "sessions"
+    sessions.mkdir()
+    (sessions / "1-1-2026-11-21.txt").write_text("x", encoding="utf-8")
+    (sessions / "1-2-2026-11-22.txt").write_text("x", encoding="utf-8")
+    (tmp_path / "983-2026-11-20-story-1-1-a.md").write_text(
+        "[export](sessions/1-1-2026-11-21.txt)", encoding="utf-8"
+    )
+    (tmp_path / "982-2026-11-22-story-1-2-b.md").write_text("no link", encoding="utf-8")
+    done = [("1", "1", "k"), ("1", "2", "k"), ("1", "3", "k")]
+    assert session_problems(done, sessions, tmp_path) == [
+        "the session log of story 1.2 does not link 1-2-2026-11-22.txt",
+        f"story 1.3 has no export in {sessions}",
+    ]
+
+
+def test_the_readme_links_the_logs_the_exports_and_the_issue_list():
+    """AG-6, DR-5: the README links the logs, the session exports and the issue list."""
+    text = read(README)
+    for needle in ("docs/qa-logg.md", "docs/arbeidslogg.md", "docs/ki-styringslogg.md"):
+        assert needle in text, f"{relative(README)} does not link {needle}"
+    assert ".logs/mounia-03/sessions" in text, (
+        f"{relative(README)} does not link the session exports"
+    )
+    assert ".logs/mounia-03/issues.md" in text, (
+        f"{relative(README)} does not link the issue list"
+    )
+
+
+# --- the trace index (DR-5, DR-7, SM-8) ---------------------------------------------------
+
+
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+
+
+def trace_index_problems(text, base, done):
+    """Each table row that starts with a story number names files that exist: a spec file,
+    a session log and an export; and every done story has a row."""
+    problems = []
+    seen = set()
+    for line in text.splitlines():
+        match = re.match(r"\| (\d+\.\d+) \|", line)
+        if not match:
+            continue
+        story = match.group(1)
+        seen.add(story)
+        targets = [
+            t.split("#")[0] for t in LINK.findall(line) if not t.startswith("http")
+        ]
+        if not any("spec-" in t for t in targets):
+            problems.append(f"row {story} names no spec file")
+        if not any("sessions/" in t for t in targets):
+            problems.append(f"row {story} names no session export")
+        if not any(".logs/" in t and "sessions/" not in t for t in targets):
+            problems.append(f"row {story} names no session log")
+        for target in targets:
+            if not (Path(base) / target).exists():
+                problems.append(f"row {story} names {target}, which does not exist")
+    for epic, story, _key in done:
+        if f"{epic}.{story}" not in seen:
+            problems.append(f"story {epic}.{story} has no row")
+    return problems
+
+
+def test_the_trace_index_names_only_files_that_exist_and_covers_every_done_story():
+    """DR-5, DR-7, SM-8: every row of `docs/sporbarhet.md` names a spec file, a session log
+    and an export that exist. The pull request numbers and the hashes are not checked here."""
+    assert TRACE_INDEX.exists(), f"{relative(TRACE_INDEX)} does not exist"
+    problems = trace_index_problems(
+        read(TRACE_INDEX), TRACE_INDEX.parent, done_stories(read(SPRINT_STATUS))
+    )
+    assert not problems, f"{relative(TRACE_INDEX)}: " + "; ".join(problems)
+
+
+def test_a_trace_row_that_names_a_missing_file_is_found(tmp_path):
+    """DR-5: the check names the row and the file."""
+    (tmp_path / "spec-1-1-a.md").write_text("x", encoding="utf-8")
+    sessions = tmp_path / "sessions"
+    sessions.mkdir()
+    (sessions / "1-1-2026.txt").write_text("x", encoding="utf-8")
+    logs = tmp_path / ".logs"
+    logs.mkdir()
+    (logs / "983-story-1-1-a.md").write_text("x", encoding="utf-8")
+    good = "| 1.1 | [spec](spec-1-1-a.md) | [log](.logs/983-story-1-1-a.md) | [x](sessions/1-1-2026.txt) |"
+    bad = "| 1.2 | [spec](spec-1-2-b.md) | [log](.logs/983-story-1-1-a.md) | [x](sessions/1-1-2026.txt) |"
+    problems = trace_index_problems(good + "\n" + bad, tmp_path, [("1", "3", "k")])
+    assert problems == [
+        "row 1.2 names spec-1-2-b.md, which does not exist",
+        "story 1.3 has no row",
+    ]
+
+
+# --- no personal data, no local path, no secret (NFR-4) -----------------------------------
+
+
+LOCAL_PATH = re.compile(r"/Users/([A-Za-z0-9._-]{3,})/")
+# The domain starts with a letter: `prognose@127.0.0.1` in a database URL and
+# `eslint-config-next@16.4.0` in a package version are not addresses.
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+")
+KEY_BLOCK = re.compile(r"-----BEGIN [A-Z ]+-----")
+# Addresses that hold no personal data: the GitHub noreply addresses, the SSH remote of
+# GitHub, the co-author line of Claude Code, and the decorator `@pytest.mark.…`.
+ALLOWED_ADDRESS = re.compile(
+    r"@users\.noreply\.github\.com$|^git@github\.com$|^noreply@anthropic\.com$|@pytest\."
+)
+
+
+def privacy_hits(path):
+    """(line number, what) for each local path, e-mail address or key block in the file."""
+    hits = []
+    for number, line in enumerate(read(path).splitlines(), start=1):
+        for found in LOCAL_PATH.finditer(line):
+            if found.group(1) != "<bruker>":
+                hits.append((number, "a local path under /Users/"))
+        for found in EMAIL.finditer(line):
+            if not ALLOWED_ADDRESS.search(found.group(0)):
+                hits.append((number, "an e-mail address"))
+        if KEY_BLOCK.search(line):
+            hits.append((number, "a key block"))
+    return hits
+
+
+def documents_to_scan():
+    files = [README, *REPO_ROOT.glob("docs/*.md")]
+    files += REPO_ROOT.glob(".logs/**/*.md")
+    files += REPO_ROOT.glob(".logs/**/*.txt")
+    files += REPO_ROOT.glob("_bmad-output/**/*.md")
+    return sorted({path for path in files if path.is_file()})
+
+
+def test_no_document_holds_personal_data_a_local_path_or_a_secret():
+    """NFR-4: the README, the documents, the logs, the session exports and the BMAD output
+    hold no `/Users/<name>/` path, no e-mail address other than a GitHub noreply address,
+    and no key block. `/Users/<bruker>` and a bare `/Users/` in prose are allowed."""
+    files = documents_to_scan()
+    assert len(files) > 100, "the documents to scan were not found"
+    problems = [
+        f"{relative(path)}:{number} holds {what}"
+        for path in files
+        for number, what in privacy_hits(path)
+    ]
+    assert not problems, "; ".join(problems)
+
+
+def test_a_local_path_an_address_and_a_key_are_found_and_allowed_forms_pass(tmp_path):
+    """NFR-4: the check finds each kind and names the line; the allowed forms pass."""
+    bad = tmp_path / "bad.md"
+    bad.write_text(
+        "ok\nSee /Users/anna/prosjekt/x\nWrite to anna@example.com\n-----BEGIN PRIVATE KEY-----\n",
+        encoding="utf-8",
+    )
+    assert privacy_hits(bad) == [
+        (2, "a local path under /Users/"),
+        (3, "an e-mail address"),
+        (4, "a key block"),
+    ]
+    good = tmp_path / "good.md"
+    good.write_text(
+        "/Users/<bruker>/x and a bare /Users/ in prose, 1+x@users.noreply.github.com\n",
+        encoding="utf-8",
+    )
+    assert privacy_hits(good) == []

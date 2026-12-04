@@ -3,7 +3,7 @@ title: 'Story 4.3: Make the process traceable for the examiner'
 type: 'chore'
 created: '2026-12-04'
 baseline_commit: 'fad71031fb7560d9c36e9c23967b76d8cbbc584e'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
@@ -69,11 +69,11 @@ context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.m
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `tests/test_traceability.py` -- the checks of the I/O matrix, written first and run against the repository so each gap is shown by a failing test before it is fixed -- DR-5, DR-7, DR-8, D-2, D-10, AG-6, NFR-4
-- [ ] two existing tests -- add the requirement ID -- D-10
-- [ ] `docs/statustabell.md` -- the unbuilt-epic section -- DR-8, D-2
-- [ ] brief `brief.md` -- section 12 -- DR-5
-- [ ] `docs/sporbarhet.md` and `README.md` -- the trace index, the deviations, the sources; links -- DR-5, DR-7, SM-8
+- [x] `tests/test_traceability.py` -- the checks of the I/O matrix, written first and run against the repository so each gap is shown by a failing test before it is fixed -- DR-5, DR-7, DR-8, D-2, D-10, AG-6, NFR-4
+- [x] two existing tests -- add the requirement ID -- D-10
+- [x] `docs/statustabell.md` -- the unbuilt-epic section -- DR-8, D-2
+- [x] brief `brief.md` -- section 12 -- DR-5
+- [x] `docs/sporbarhet.md` and `README.md` -- the trace index, the deviations, the sources; links -- DR-5, DR-7, SM-8
 - [ ] spine and PRD rows -- only as questions 2 and 3 are answered -- DR-5
 
 **Acceptance Criteria:**

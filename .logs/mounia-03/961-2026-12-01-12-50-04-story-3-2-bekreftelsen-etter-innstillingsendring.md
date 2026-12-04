@@ -24,3 +24,7 @@ Gjennomføre Story 3.2 fra oppdatert `main` med full BMAD-prosess: lese styrings
 - Håndsjekk i Safari av FR-25 ved 1366 × 768 med bekreftelsen, og at oversikten bare viser setningen (story 3.3 og 4.2).
 - VoiceOver på bekreftelsen og listesemantikken (story 4.2 og 4.4).
 - iOS-versjonen og startverdiene for testen med fire endringer er ikke oppgitt.
+
+## 2026-12-04 — Tillegg fra story 4.3
+
+- Sesjonseksporten av story 3.2 er [3-2-2026-12-01.txt](sessions/3-2-2026-12-01.txt). Loggen lenket ikke eksportfila før; lenken er lagt til 4. desember 2026 fordi sporbarhetskontrollen (`tests/test_traceability.py`, AG-6) krever at loggen til hver ferdige story lenker eksporten. Ingenting annet i loggen er endret.

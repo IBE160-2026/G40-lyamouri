@@ -25,3 +25,7 @@ Gjennomføre Story 3.3 fra oppdatert `main` med full BMAD-prosess: lese styrings
 - Årsaken til at oversikten kan forskyves mot høyre ved 820 × 820 i Safaris responsive visning er ikke bekreftet (Safaris tilbakesveip er arbeidshypotesen). Kontrolltest til story 4.4s sjekkliste: åpne kontrollsiden etter en annen side (med historikk), og en Prognose-side i en ny fane uten historikk. Brukeren har ikke bekreftet uttrykkelig at 320 × 820 og 390 × 820 er uten sidelengs rulling i Safari, bare at bryteren er lesbar.
 - iOS-versjonen for story 3.2-testen er ikke meldt (iOS 27.0.1 er meldt for story 3.3-testen).
 - VoiceOver på bekreftelsen og på bryteren (story 4.2 og 4.4).
+
+## 2026-12-04 — Tillegg fra story 4.3
+
+- Sesjonseksporten av story 3.3 er [3-3-2026-12-01.txt](sessions/3-3-2026-12-01.txt). Loggen lenket ikke eksportfila før; lenken er lagt til 4. desember 2026 fordi sporbarhetskontrollen (`tests/test_traceability.py`, AG-6) krever at loggen til hver ferdige story lenker eksporten. Ingenting annet i loggen er endret.

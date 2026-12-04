@@ -145,3 +145,7 @@ Flette PR #52 dersom alle påkrevde CI-kontroller var grønne på siste commit `
 - Eksporten ble først lagret med et feil filnavn (skråstreker i navnet ga en dyp mappestruktur); det er rettet og beskrevet i QA-loggen.
 - iPhone 13 og VoiceOver for diagrammet er ikke testet.
 - Utsatt fra andre review (uendret): tester for `asset`-taggens reserve, for `ABOVE_RIGHT` og `ABOVE`, og en test som knytter markørstiene i malen til konstantene; sammendraget og bildetekstene leser bare uke 1 (story 5.1).
+
+## 2026-12-04 — Tillegg fra story 4.3
+
+- Sesjonseksporten av story 2.10 er [2-10-2026-11-28.txt](sessions/2-10-2026-11-28.txt). Loggen lenket ikke eksportfila før; lenken er lagt til 4. desember 2026 fordi sporbarhetskontrollen (`tests/test_traceability.py`, AG-6) krever at loggen til hver ferdige story lenker eksporten. Ingenting annet i loggen er endret.
