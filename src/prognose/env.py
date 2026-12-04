@@ -17,11 +17,11 @@ from django.core.exceptions import ImproperlyConfigured
 # AD-13: the database from compose.yaml, which has no password.
 DEFAULT_DATABASE_URL = "postgresql://prognose@127.0.0.1:15432/prognose"
 DEFAULT_POSTGRESQL_PORT = 5432
-# NFR-10, AD-12: seconds that one connection attempt may take. Without it psycopg
-# waits up to 130 seconds when the port answers but PostgreSQL does not, for
-# example while the container is paused, and the user sees no error page. Ten
-# seconds is long enough for a database that is still starting: PostgreSQL
-# refuses at once while it starts, so a slow start is retried by the next request.
+# NFR-10, AD-12: seconds that one connection attempt may take, so a database that
+# accepts the connection and never answers ends in the error page. Story 4.4 measured
+# that a socket that accepts and stays silent raised OperationalError after 10.0
+# seconds with this value. It limits the attempt to connect only, not a query that
+# stalls after the connection is made.
 DATABASE_CONNECT_TIMEOUT = 10
 POSTGRESQL_SCHEMES = frozenset({"postgres", "postgresql"})
 
