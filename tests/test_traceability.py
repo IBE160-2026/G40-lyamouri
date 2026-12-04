@@ -1013,3 +1013,53 @@ def test_the_scan_reaches_yaml_json_html_toml_and_env_example(tmp_path):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("x", encoding="utf-8")
     assert documents_to_scan(tmp_path) == sorted(tmp_path / name for name in names)
+
+
+# --- the change logs hold no placeholder (AG-6, DR-5) --------------------------------------
+
+PLANNING = REPO_ROOT / "_bmad-output/planning-artifacts"
+CHANGE_LOG_FILES = [
+    PRD,
+    PLANNING
+    / "architecture/architecture-G40-lyamouri-2026-11-17/ARCHITECTURE-SPINE.md",
+    PLANNING / "ux-designs/ux-G40-lyamouri-2026-11-15/EXPERIENCE.md",
+    PLANNING / "epics.md",
+]
+PLACEHOLDER = re.compile(r"not committed yet", re.IGNORECASE)
+
+
+def placeholder_problems(files):
+    """The table rows of the files that still say «not committed yet», with file and line."""
+    problems = []
+    for path in files:
+        for number, line in enumerate(read(path).splitlines(), start=1):
+            if line.lstrip().startswith("|") and PLACEHOLDER.search(line):
+                problems.append(f"{relative(path)}:{number} holds «not committed yet»")
+    return problems
+
+
+def test_no_change_log_row_holds_a_placeholder_for_its_commit():
+    """AG-6, DR-5: a row of a change log names its commit; «not committed yet» (any case) in
+    a table row of the PRD, the spine, the experience document or `epics.md` is a placeholder
+    that was never filled in."""
+    for path in CHANGE_LOG_FILES:
+        assert path.is_file(), f"{relative(path)} does not exist"
+    problems = placeholder_problems(CHANGE_LOG_FILES)
+    assert not problems, "; ".join(problems)
+
+
+def test_a_placeholder_in_a_change_log_row_is_found(tmp_path):
+    """AG-6: the check finds the phrase in any case in a table row, names file and line, and
+    leaves prose and a filled row alone."""
+    file = tmp_path / "log.md"
+    file.write_text(
+        "| 2026-12-04 | a | b | `686f229` |\n"
+        "| 2026-12-04 | a | b | Not Committed Yet (Story 9.9) |\n"
+        "Prose says not committed yet.\n"
+        "| 2026-12-05 | a | b | not committed yet |\n",
+        encoding="utf-8",
+    )
+    assert placeholder_problems([file]) == [
+        f"{file}:2 holds «not committed yet»",
+        f"{file}:4 holds «not committed yet»",
+    ]
