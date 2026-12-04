@@ -3102,3 +3102,33 @@ Testene bruker ikke Git, nettverk eller klokke. Sjekkene som trenger GitHub (com
 ### Ikke verifisert
 
 PR-numre, hasher og kommentar-id-er i `docs/sporbarhet.md` har ingen test (de krever GitHub); de ble hentet fra `gh` 4. desember. Hele Git-historikken er ikke skannet for personopplysninger (story 4.4). Frist og refleksjonsrapport: se «Kilder». Kriteriet om lenker fra story-PR-ene er ikke oppfylt før kommentarene er postet. En kontroll av at lenkene i PR-kommentaren virker, gjøres etter at PR-en er åpnet.
+
+### Samlet krav- og avvikskontroll før PR (4. desember 2026)
+
+**Akseptkriteriene (story 4.3).**
+
+| Akseptkriterium | Status | Grunnlag |
+|---|---|---|
+| KI-styringsloggen: minst fem tilfeller, minst ett per epic som er bygd, hvert med de fire feltene (DR-5, SM-8, D-2) | **Oppfylt** | 64 tilfeller; epic 1 til 4 har 9, 13, 5 og 5 med story i overskriften (tilfelle 64 er nytt i denne storyen); `tests/test_traceability.py` krever feltene og innhold i dem |
+| Statustabellen: hver FR og DR-10 med prioritet, status, stories, tester og grunn ved avvik; epic som ikke er bygd er markert; README lenker den (DR-8, D-2) | **Oppfylt** | 38 rader testet mot PRD §8.5; epic 5 til 8 markert; **FR-3-raden står fortsatt som «delvis bygd»**, nå med grunnen fra statusnotatet 23. november, og story 4.4 avgjør statusen ved innlevering |
+| Sporet fra krav til kode: story → FR-n, test → ID, commit → story, story → PR med BMAD Code Review-kommentar (DR-5, DR-7, SM-8, D-8, D-10) | **Delvis oppfylt, avvik ført** | Alle 29 spesifikasjoner og 855 testfunksjoner nevner et krav; alle 25 story-PR-er har kommentaren. **13 commits siden 20. november nevner ingen story i emnet** (ikke rettet, historikk skrives ikke om; listet med PR og grunn i `docs/sporbarhet.md`), og kommentarene på #54 og #58 kom to dager etter flettingen |
+| Product Brief har endringene i addendum §7 (DR-5) | **Oppfylt** | Avsnitt 12 (`686f229`, `16bd8ea`) |
+| Lærebokkilder, ellers mangelen i prosessdokumentasjonen (PRD §10 spørsmål 3) | **Oppfylt som mangel** | Ingen lærebok er lest og ingen kilde for en prosentmargin er funnet; MIT-forelesningen er lest; alt står i `docs/sporbarhet.md` og her |
+| Beslutningslogger, sesjonslogger og lagrede KI-økter: lenket fra README, ingen personopplysninger eller lokale stier, eksport per story lenket fra PR og sesjonslogg, endringslogger (AG-6, DR-5, NFR-4) | **Delvis oppfylt** | README lenker alt; personvernskanningen er grønn; endringsloggene er sjekket (plassholdertest og manuell sammenligning); eksport finnes for alle 25 stories og er nevnt i sesjonsloggen (15 som kode). **Ikke oppfylt ennå:** eksporten er ikke lenket fra selve story-PR-en for #10 til #72 unntatt #22; kommentarene venter på brukerens siste godkjenning, og kriteriet er oppfylt først etter at de er postet og permalenkene er kontrollert |
+
+**BMAD og læreren.** Bygget er committet først (`686f229`) og hver retting har egen commit (`8b4269c` til `d1baf04`, elleve commits, grupper bare ved samme rotårsak); reviewen er kjørt av fire skrivebeskyttede lag og alle 24 funn har dom og begrunnelse i spesifikasjonen; spesifikasjonen er `done` og sprintstatusen `review`. Lærerens tilbakemelding på briefen («oppdater briefen i repoet slik at historikken viser hvordan planen utviklet seg») er oppfylt med avsnitt 12 og uendret godkjent tekst. Fristkilden (issues.md 2026-11-30) er ført i PRD §12; selve datoen er ikke kontrollert mot Canvas.
+
+**Sensorveiledningen del 1.** Kriterium 1 (prosess og KI-styring): `docs/sporbarhet.md` knytter plan, spesifikasjon, PR, review, commit og lagret økt per story, og avvikene fra planen er listet; kriterium 6 og 7 er berørt bare gjennom README-lenkene og at ingenting er lagt i rota. Varseltegnet «dokumentasjonen av KI-bruk kan ikke knyttes til konkrete endringer» er møtt av KI-loggens commit- og PR-felt og av indeksen. Sensorveiledningen nevner ikke SM-10 (søkt 3. desember).
+
+**Utsatt eller ikke gjort, med begrunnelse og oppfølging.**
+
+| Punkt | Begrunnelse | Oppfølging |
+|---|---|---|
+| 13 commits uten story i emnet | Historikk skrives ikke om (brukerens regel) | Listet i `docs/sporbarhet.md`; story 4.4 gjentar kontrollen på siste commit |
+| 15 sesjonslogger nevner eksporten som kode | Rettingen ville ha endret 15 historiske logger; indeksen lenker alle | Story 4.4 kan beslutte |
+| FR-3 «delvis bygd» | Statusen ved innlevering settes i story 4.4 (D-2, DR-8) | `issues.md` (opprettes i sesjonsloggen), story 4.4 |
+| Frist ikke kontrollert mot Canvas | Bare brukeren kan kontrollere | `issues.md` (åpent punkt fra 30. november) |
+| Hele Git-historikken skannet for personopplysninger | Hører til story 4.4 (NFR-4) | Story 4.4 |
+| Refleksjonsrapporten (del 2) og den overordnede veiledningen | Ikke i repoet, ikke lest, ingenting antatt | `issues.md` (åpent punkt fra 2. desember) |
+| PR-kommentarer med lenker til eksportene | Skriver til GitHub; venter på brukerens siste godkjenning | Postes etter at branchen er pushet, så permalenkene finnes |
+| Punktene fra story 4.2 som er rutet til 4.4 (SM-10 i to lesninger, Shift+Tab, uverifiserte manuelle kontroller, «gyldige uker»/«gyldige salgsuker», Windows, SM-2 med en person) | Ikke obligatoriske for 4.3 | Uendret i story 4.4 |
