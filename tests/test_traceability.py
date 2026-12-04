@@ -471,11 +471,68 @@ def test_the_readme_links_the_logs_the_exports_and_the_issue_list():
 
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+GITHUB = "github.com/IBE160-2026/G40-lyamouri"
+TRACE_COLUMNS = (
+    9  # story, requirements, spec, PR, merge commit, review, doc PRs, export, log
+)
 
 
-def trace_index_problems(text, base, done):
-    """Each table row that starts with a story number names files that exist: a spec file,
-    a session log and an export; and every done story has a row."""
+def table_cells(line):
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def trace_row_problems(story, cells, base, sessions_dir):
+    """What one row of the trace index lacks, tied to the row's own story `E.S`."""
+    epic, number = story.split(".")
+    problems = []
+    if len(cells) != TRACE_COLUMNS:
+        return [f"row {story} has {len(cells)} cells, not {TRACE_COLUMNS}"]
+    _s, _krav, spec, pr, merge, review, _docs, export, log = cells
+    spec_targets = [t.split("#")[0] for t in LINK.findall(spec)]
+    export_targets = [t.split("#")[0] for t in LINK.findall(export)]
+    log_targets = [t.split("#")[0] for t in LINK.findall(log)]
+    if not spec_targets:
+        problems.append(f"row {story} names no spec file")
+    for target in spec_targets:
+        if not Path(target).name.startswith(f"spec-{epic}-{number}-"):
+            problems.append(f"row {story} names the spec {target} of another story")
+    if not log_targets:
+        problems.append(f"row {story} names no session log")
+    for target in log_targets:
+        if f"story-{epic}-{number}-" not in Path(target).name:
+            problems.append(
+                f"row {story} names the session log {target} of another story"
+            )
+    linked = {Path(t).name for t in export_targets}
+    on_disk = {p.name for p in Path(sessions_dir).glob(f"{epic}-{number}-*.txt")}
+    if not export_targets:
+        problems.append(f"row {story} names no session export")
+    for name in sorted(on_disk - linked):
+        problems.append(f"row {story} does not link the export {name}")
+    for name in sorted(linked - on_disk):
+        problems.append(
+            f"row {story} links the export {name}, which is not an export of the story"
+        )
+    for target in [*spec_targets, *export_targets, *log_targets]:
+        if not (Path(base) / target).exists():
+            problems.append(f"row {story} names {target}, which does not exist")
+    pull = re.search(rf"{re.escape(GITHUB)}/pull/(\d+)\)", pr)
+    if not pull:
+        problems.append(f"row {story} has no link to its pull request")
+    if not re.search(rf"{re.escape(GITHUB)}/commit/[0-9a-f]{{7,40}}\)", merge):
+        problems.append(f"row {story} has no link to its merge commit")
+    comment = re.search(rf"{re.escape(GITHUB)}/pull/(\d+)#issuecomment-\d+\)", review)
+    if not comment:
+        problems.append(f"row {story} has no link to its review comment")
+    elif pull and comment.group(1) != pull.group(1):
+        problems.append(f"row {story} has a review comment of another pull request")
+    return problems
+
+
+def trace_index_problems(text, base, done, sessions_dir):
+    """Each table row that starts with a story number is tied to its own story: its spec,
+    session log and every export of the story exist and are linked, and it links its pull
+    request, merge commit and review comment; and every done story has a row."""
     problems = []
     seen = set()
     for line in text.splitlines():
@@ -484,18 +541,7 @@ def trace_index_problems(text, base, done):
             continue
         story = match.group(1)
         seen.add(story)
-        targets = [
-            t.split("#")[0] for t in LINK.findall(line) if not t.startswith("http")
-        ]
-        if not any("spec-" in t for t in targets):
-            problems.append(f"row {story} names no spec file")
-        if not any("sessions/" in t for t in targets):
-            problems.append(f"row {story} names no session export")
-        if not any(".logs/" in t and "sessions/" not in t for t in targets):
-            problems.append(f"row {story} names no session log")
-        for target in targets:
-            if not (Path(base) / target).exists():
-                problems.append(f"row {story} names {target}, which does not exist")
+        problems += trace_row_problems(story, table_cells(line), base, sessions_dir)
     for epic, story, _key in done:
         if f"{epic}.{story}" not in seen:
             problems.append(f"story {epic}.{story} has no row")
@@ -503,30 +549,115 @@ def trace_index_problems(text, base, done):
 
 
 def test_the_trace_index_names_only_files_that_exist_and_covers_every_done_story():
-    """DR-5, DR-7, SM-8: every row of `docs/sporbarhet.md` names a spec file, a session log
-    and an export that exist. The pull request numbers and the hashes are not checked here."""
+    """DR-5, DR-7, SM-8: every row of `docs/sporbarhet.md` is tied to its own story: it names
+    the spec, the session log and every export of the story, and links its pull request,
+    merge commit and review comment. The numbers and hashes are not checked against GitHub."""
     assert TRACE_INDEX.exists(), f"{relative(TRACE_INDEX)} does not exist"
     problems = trace_index_problems(
-        read(TRACE_INDEX), TRACE_INDEX.parent, done_stories(read(SPRINT_STATUS))
+        read(TRACE_INDEX),
+        TRACE_INDEX.parent,
+        done_stories(read(SPRINT_STATUS)),
+        SESSIONS,
     )
     assert not problems, f"{relative(TRACE_INDEX)}: " + "; ".join(problems)
 
 
-def test_a_trace_row_that_names_a_missing_file_is_found(tmp_path):
-    """DR-5: the check names the row and the file."""
-    (tmp_path / "spec-1-1-a.md").write_text("x", encoding="utf-8")
-    sessions = tmp_path / "sessions"
-    sessions.mkdir()
-    (sessions / "1-1-2026.txt").write_text("x", encoding="utf-8")
-    logs = tmp_path / ".logs"
-    logs.mkdir()
-    (logs / "983-story-1-1-a.md").write_text("x", encoding="utf-8")
-    good = "| 1.1 | [spec](spec-1-1-a.md) | [log](.logs/983-story-1-1-a.md) | [x](sessions/1-1-2026.txt) |"
-    bad = "| 1.2 | [spec](spec-1-2-b.md) | [log](.logs/983-story-1-1-a.md) | [x](sessions/1-1-2026.txt) |"
-    problems = trace_index_problems(good + "\n" + bad, tmp_path, [("1", "3", "k")])
+def test_the_readme_links_the_trace_index():
+    """DR-5, SM-8: the README links `docs/sporbarhet.md`."""
+    assert "(docs/sporbarhet.md" in read(README), (
+        f"{relative(README)} does not link the trace index"
+    )
+
+
+def trace_fixture(tmp_path, exports=("1-1-2026.txt",)):
+    """A small repository for the trace checks: docs/ as base, the specs, one log, exports."""
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    specs = tmp_path / "_bmad-output"
+    specs.mkdir()
+    for name in ("spec-1-1-a.md", "spec-1-2-b.md"):
+        (specs / name).write_text("x", encoding="utf-8")
+    sessions = tmp_path / ".logs/mounia-03/sessions"
+    sessions.mkdir(parents=True)
+    for name in exports:
+        (sessions / name).write_text("x", encoding="utf-8")
+    (tmp_path / ".logs/mounia-03/983-story-1-1-a.md").write_text("x", encoding="utf-8")
+    return docs, sessions
+
+
+def trace_row(
+    story="1.1",
+    spec="spec-1-1-a.md",
+    pr=f"[#8](https://{GITHUB}/pull/8)",
+    exports=("1-1-2026.txt",),
+    log="983-story-1-1-a.md",
+):
+    export_cell = "<br>".join(f"[e](../.logs/mounia-03/sessions/{e})" for e in exports)
+    return (
+        f"| {story} | FR-1 | [s](../_bmad-output/{spec}) | {pr} "
+        f"| [`abc1234`](https://{GITHUB}/commit/abc1234) "
+        f"| [k](https://{GITHUB}/pull/8#issuecomment-1) | [#9](https://{GITHUB}/pull/9) "
+        f"| {export_cell} | [l](../.logs/mounia-03/{log}) |"
+    )
+
+
+def test_a_good_trace_row_passes_and_a_row_of_another_story_is_found(tmp_path):
+    """DR-5, SM-8: a row is tied to its own story: the spec and the log of another story,
+    an unknown export and a row that is missing are each found and named."""
+    docs, sessions = trace_fixture(tmp_path)
+    assert trace_index_problems(trace_row(), docs, [("1", "1", "k")], sessions) == []
+    wrong_spec = trace_row(spec="spec-1-2-b.md")
+    assert trace_index_problems(wrong_spec, docs, [], sessions) == [
+        "row 1.1 names the spec ../_bmad-output/spec-1-2-b.md of another story"
+    ]
+    wrong_log = trace_row(log="983-story-1-2-a.md")
+    problems = trace_index_problems(wrong_log, docs, [("1", "3", "k")], sessions)
     assert problems == [
-        "row 1.2 names spec-1-2-b.md, which does not exist",
+        "row 1.1 names the session log ../.logs/mounia-03/983-story-1-2-a.md of another story",
+        "row 1.1 names ../.logs/mounia-03/983-story-1-2-a.md, which does not exist",
         "story 1.3 has no row",
+    ]
+
+
+def test_a_trace_row_that_misses_an_export_of_its_story_is_found(tmp_path):
+    """DR-5, AG-6: a story with two exports must link both, and no export of another story."""
+    docs, sessions = trace_fixture(tmp_path, ("1-1-a.txt", "1-1-b.txt", "1-2-c.txt"))
+    one = trace_row(exports=("1-1-a.txt",))
+    assert trace_index_problems(one, docs, [], sessions) == [
+        "row 1.1 does not link the export 1-1-b.txt"
+    ]
+    other = trace_row(exports=("1-1-a.txt", "1-1-b.txt", "1-2-c.txt"))
+    assert trace_index_problems(other, docs, [], sessions) == [
+        "row 1.1 links the export 1-2-c.txt, which is not an export of the story"
+    ]
+    both = trace_row(exports=("1-1-a.txt", "1-1-b.txt"))
+    assert trace_index_problems(both, docs, [], sessions) == []
+
+
+def test_a_trace_row_without_a_pull_request_link_is_found(tmp_path):
+    """DR-7, SM-8: the row needs the links to its pull request, merge commit and review."""
+    docs, sessions = trace_fixture(tmp_path)
+    no_pr = trace_row(pr="#8")
+    assert trace_index_problems(no_pr, docs, [], sessions) == [
+        "row 1.1 has no link to its pull request"
+    ]
+    row = trace_row().replace(
+        f"https://{GITHUB}/commit/abc1234", "https://example.org/x"
+    )
+    assert trace_index_problems(row, docs, [], sessions) == [
+        "row 1.1 has no link to its merge commit"
+    ]
+    row = trace_row().replace("#issuecomment-1", "")
+    assert trace_index_problems(row, docs, [], sessions) == [
+        "row 1.1 has no link to its review comment"
+    ]
+    row = trace_row().replace("pull/8#issuecomment", "pull/9#issuecomment")
+    assert trace_index_problems(row, docs, [], sessions) == [
+        "row 1.1 has a review comment of another pull request"
+    ]
+    row = trace_row().replace("| FR-1 |", "| FR-1 | extra |")
+    assert trace_index_problems(row, docs, [], sessions) == [
+        "row 1.1 has 10 cells, not 9"
     ]
 
 
