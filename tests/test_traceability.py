@@ -64,30 +64,65 @@ def relative(path):
         return str(path)
 
 
+STORY_KEY_LINE = re.compile(r"^\s+(\d+)-(\d+)-[a-z0-9-]+:", re.MULTILINE)
+STORY_LINE = re.compile(
+    r"^\s+(\d+)-(\d+)-([a-z0-9-]+):\s*(\S+)\s*(?:#.*)?$", re.MULTILINE
+)
+
+
+def story_entries(sprint_status_text):
+    """Every story line of the sprint status as (epic, story, key, status).
+
+    A trailing YAML comment is allowed. The number of lines parsed must equal the number of
+    story keys in the text, whatever their status, so that a line the pattern does not
+    understand fails the parse and is not silently left out.
+    """
+    keys = len(STORY_KEY_LINE.findall(sprint_status_text))
+    entries = [
+        (m.group(1), m.group(2), f"{m.group(1)}-{m.group(2)}-{m.group(3)}", m.group(4))
+        for m in STORY_LINE.finditer(sprint_status_text)
+    ]
+    assert len(entries) == keys, (
+        f"the sprint status has {keys} story keys, but {len(entries)} were parsed"
+    )
+    return entries
+
+
 def done_stories(sprint_status_text):
     """The story keys with the status `done`, as (epic, story, key)."""
-    found = []
-    for match in re.finditer(
-        r"^\s+(\d+)-(\d+)-([a-z0-9-]+):\s*done\s*$", sprint_status_text, re.MULTILINE
-    ):
-        found.append(
-            (match.group(1), match.group(2), match.group(0).split(":")[0].strip())
-        )
-    return found
+    return [
+        (epic, story, key)
+        for epic, story, key, status in story_entries(sprint_status_text)
+        if status == "done"
+    ]
 
 
 def epics_not_started(sprint_status_text):
     """The epics whose stories are all `backlog`."""
     stories = {}
-    for match in re.finditer(
-        r"^\s+(\d+)-(\d+)-[a-z0-9-]+:\s*(\S+)\s*$", sprint_status_text, re.MULTILINE
-    ):
-        stories.setdefault(match.group(1), []).append(match.group(3))
+    for epic, _story, _key, status in story_entries(sprint_status_text):
+        stories.setdefault(epic, []).append(status)
     return sorted(
         epic
         for epic, statuses in stories.items()
         if statuses and all(status == "backlog" for status in statuses)
     )
+
+
+def test_the_sprint_status_is_read_with_a_trailing_comment_and_never_loses_a_line():
+    """AG-6, D-2: a story line with a YAML comment after the status is read; a line that the
+    pattern cannot read fails the parse instead of being left out."""
+    text = (
+        "development_status:\n"
+        "  epic-1: in-progress\n"
+        "  1-1-a: done # merged\n"
+        "  1-2-b: done\n"
+        "  5-1-c: backlog  # not started\n"
+    )
+    assert done_stories(text) == [("1", "1", "1-1-a"), ("1", "2", "1-2-b")]
+    assert epics_not_started(text) == ["5"]
+    with pytest.raises(AssertionError, match="4 story keys, but 3 were parsed"):
+        story_entries(text + "  1-3-d: done and more\n")
 
 
 # --- the AI steering log (DR-5, SM-8, D-2) -------------------------------------------------
