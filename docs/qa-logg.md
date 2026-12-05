@@ -3378,11 +3378,26 @@ Dette er et datert tillegg til oppføringen for story 4.4 over. Ingen eldre teks
 
 ### Historikkskanning: metode og antall (utfyller «Historikkskanning» over)
 
-**Utført 5. desember 2026 av hovedøkta i Forbedring 1, med et skript utenfor repoet; ikke gjentatt av byggeagenten; bare antall.** 461 revisjoner og 1 tagg ble skannet med et mønster for passord i en URL, over alle skjemaer. Resultat: 7 unike treff, alle oppdiktede eksempler (plassholdere for bruker og vert) i `tests/test_settings.py`, to spesifikasjoner, `prognose/tests.py` (på en eldre gren) og to eksporter fra story 1.1. Ingen er en ekte tilkoblingsadresse. De andre mønstrene (nøkler, tokens, `.env` og `.secret_key`) ble skannet tidligere over alle revisjoner uten funn (se «Historikkskanning (NFR-4, AC-4)» over). Antallet revisjoner er ikke sammenlignet med de 455 commitene i skanningen 4. desember, som ble gjort på en eldre commit. Metoden er beskrevet, ingen treffverdi er gjengitt, og skriptet ligger utenfor repoet.
+**Utført 5. desember 2026 av hovedøkta i Forbedring 1, med et skript utenfor repoet, og senere gjentatt av byggeagenten med samme resultat; bare antall.** 461 revisjoner og 1 tagg ble skannet med et mønster for passord i en URL, over alle skjemaer. Resultat: 7 unike treff, alle oppdiktede eksempler (plassholdere for bruker og vert) i `tests/test_settings.py`, to spesifikasjoner, `prognose/tests.py` (på en eldre gren) og to eksporter fra story 1.1. Ingen er en ekte tilkoblingsadresse. De andre mønstrene (nøkler, tokens, `.env` og `.secret_key`) ble skannet tidligere over alle revisjoner uten funn (se «Historikkskanning (NFR-4, AC-4)» over). Ingen treffverdi er gjengitt.
+
+**Metoden.** Alle revisjoner fra `git rev-list --all` (461 revisjoner og 1 tagg). For hver revisjon ble `git grep -I -h -o -E` kjørt med mønsteret `[A-Za-z][A-Za-z0-9+.-]*://[^/[:space:]:@"']+:[^/[:space:]@"']+@`, det vil si hvilket som helst skjema, en bruker, et kolon, et passord og en krøllalfa. Teksten som traff, ble samlet og klassifisert ved å maskere passordet og lese bruker, vert og linjen rundt, aldri ved å skrive ut passordet. Skanningen ble gjort av hovedøkta 5. desember 2026 med et skript utenfor repoet, og den samme kommandolinjen kan gjentas av hvem som helst.
+
+**Resultatet.** 7 unike treff. Alle er oppdiktede eksempler med brukernavnene `u` eller `min%40bruker` og verten `h` (eller ordet «password» som passord); ingen er en ekte tilkoblingsadresse. Filene som har dem (ingen verdier): tre på `main` (`tests/test_settings.py`, spesifikasjonen til story 1.1 «start-prognose-locally-from-a-fresh-clone» og eksporten `sessions/1-1-2026-11-21.txt`) og tre som bare finnes i eldre revisjoner (den eldre spesifikasjonen «project-skeleton-running-locally-and-on-vercel», `prognose/tests.py` og eksporten `sessions/1-1-2026-11-20.txt`). Byggeagenten gjentok skanningen med kommandolinjen over 5. desember 2026 og fikk samme tall: 461 revisjoner (`main` og de andre grenene og taggen, uten commitene som er lagt til på dokumentasjonsgrenen etterpå) og 7 unike treff.
+
+**Antall revisjoner.** `main` har 453 commits, og alle refs har 461 (8 på andre grener eller taggen). De 455 commitene i skanningen 4. desember («Historikkskanning (NFR-4, AC-4)» over) er ikke avstemt mot 453 eller 461, fordi den oppføringen ikke sier hvilken ref og hvilken commit som ble talt.
 
 ### Commits med en lokal e-postadresse: 53, 61 og 7
 
 **Verifisert 5. desember 2026, bare antall** (talt med `git log` på forfatteradressen, sortert etter domene; ingen adresse er skrevet ut). 53 commits på `main` og 61 på alle refs (alle grener og taggen) har forfatterens navn med en e-postadresse fra den lokale maskinen. Tallet 61 i «Historikkskanning» over gjelder derfor alle refs, og på `main` er det 53. 7 commits har institusjonelle adresser; det er en egen kategori og er ikke regnet med i 53 eller 61. Historikken er ikke omskrevet (NFR-4; brukerens regel).
+
+**Metoden.** `git log <ref> --format=%ae` for `main` og for `--all`. Hver adresse ble sortert i tre kategorier etter domenet: GitHub noreply, institusjonell og den lokale maskinen. Kategoriene ble talt, og adressene ble aldri skrevet ut.
+
+| Ref | Commits | GitHub noreply | Lokal maskin | Institusjonell |
+|---|---|---|---|---|
+| `main` | 453 | 393 | 53 | 7 |
+| alle refs | 461 | 393 | 61 | 7 |
+
+Byggeagenten talte på nytt 5. desember 2026, og hovedøkta kontrollerte tallene, med kommandoer som bare skriver tall. `main` ga de samme tallene som tabellen. For `--all` ga `git log --all` nå 468 commits (400 GitHub noreply, 61 lokal maskin, 7 institusjonell), fordi dokumentasjonsgrenen for Forbedring 1 har 7 commits som `main` ikke har, alle med GitHub noreply. Uten dem er det 461 = 393 + 61 + 7, som i tabellen; de 8 commitene på andre grener og taggen er de 8 lokale som skiller 53 fra 61.
 
 ### Antall tester: CI og lokalt
 
