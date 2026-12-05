@@ -77,5 +77,5 @@ Søket 4. desember 2026 gjaldt kilder for den periodiske bestillingsregelen (ord
 ## Ikke verifisert
 
 - Den overordnede sensorveiledningen og veiledningen for del 2, refleksjonsrapporten (30 % av karakteren), finnes ikke i repoet og er ikke lest. Ingenting er sagt om rapporten.
-- Den offisielle fristen på Canvas er ikke kontrollert. 8. desember 2026 kl. 23.59 kommer fra brukerens melding i sprintplanleggingen, og lærerens tilbakemelding på PRD-en sier 1. desember.
+- Den offisielle fristen på Canvas er ikke kontrollert. 8. desember 2026 kl. 23.59 kommer fra brukerens melding i sprintplanleggingen, og lærerens tilbakemelding på PRD-en sier 1. desember. **Tillegg 5. desember 2026:** Den offisielle fristen er 15. desember 2026 kl. 23.59 og planlagt innlevering er 13. desember (oppgitt av brukeren 2026-12-05, ikke kontrollert mot Canvas av KI). 8. desember var arbeidsfristen. Fristen er fortsatt uverifisert mot Canvas.
 - Lærerens tilbakemeldinger finnes bare som filene i repoet.

@@ -2,7 +2,7 @@
 name: 'Prognose'
 status: final
 created: '2026-11-15'
-updated: '2026-11-19'
+updated: '2026-12-05'
 sources:
   - '_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md'
   - '_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/tilbakemelding-prd.md'
@@ -371,6 +371,14 @@ No open questions remain. On 2026-11-16 the user approved the five assumptions t
 The user also decided that the demo for UJ-1 step 4 uses the rule test product built from E8 (DR-1, Flow 1), and that the chart shows the whole sales history.
 
 **Mockup differences (the spine wins):** the approved mockup still shows the old sentences for product 10040, «Lav: ingen prognose, færre enn 3 gyldige uker.» and «Produktet har 2 gyldige uker. Prognose regner ut en prognose når produktet har minst 3 gyldige uker.»; the Message Catalogue has the sentences of SM-10 round 1. The mockup's chart shows only the last 12 weeks, while the chart shows the whole sales history. The legend icons in the mockup may render larger than 14 and 24 px, because the chart's `width: 100%` rule also matches them. Two mockup values cannot occur under the rules: Skruer's week-1 forecast of 21,5, because a 3-week moving average of whole units gives 21,3 or 21,7 (the seed uses 21,3, and the suggestion 4 and the weeks of cover 0,9 stay), and Kabelstrips' weeks of cover of 3,7, because 25 ÷ 6,667 gives 3,8 under R-9. The mockup's «Denne uken» counts 3 products with warnings; with the E8 demo product in Testbedrift A it is 4 (Flow 1).
+
+## Version 1 scope (note of 2026-12-05)
+
+This spine describes the whole experience, including parts that version 1 does not contain. The status per requirement is in `docs/statustabell.md` (23 of 38 rows «bygd» at submission; FR-2 «delvis bygd»; 14 «ikke bygd»); the reasons are there. No flow, message or rule above was changed by this note.
+
+- **Built:** Flow 1 (UJ-1) up to and including the unusual-weeks demo of step 4 (E8), Flow 2 (the examiner checks a forecast by hand) and Flow 3 (SM-10, the confidence label explained by people outside the group; the result and its two readings are in `docs/qa-logg.md`), the login, the product list and the review sequence, the product screen, the settings form and the confirmation, and the error pages.
+- **Described, not built:** the wireframe «Samlet bestillingsoversikt» (FR-30) with adjusted quantities (FR-29, FR-31), the seasonal parts of the calculation display and the warnings (FR-9, FR-36), the level-shift warning text (FR-17b), the order quantity per scenario and the overstock note (FR-13, FR-14), and the optional language model for the explanation (FR-28). The Message Catalogue holds rows for some of these; a row without a built screen is not evidence that the feature exists.
+- **Known limitations of what is built** are in `docs/statustabell.md` and the README, among them Shift+Tab after a saved change and the unverified VoiceOver checks.
 
 ## Change Log
 

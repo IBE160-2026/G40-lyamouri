@@ -24,7 +24,7 @@ Statustabellen oppfyller DR-8 i PRD-en. Den viser hvert funksjonskrav (FR) og DR
 - **Ordlyden:** tillitspanelet sier «gyldige salgsuker», mens listekortet og «Forklaring» sier «gyldige uker» (FR-19, FR-26, UX-DR31; brukerens beslutning 4. desember 2026).
 - **Databasen:** tilkoblingen gir opp etter 10 sekunder, men en spørring som stopper etterpå har ingen tidsgrense (NFR-10); en innstilling skrevet utenfor skjemaet og `load_seed` kan gi 500 på alle produktsider (FR-20, AD-9, NFR-10).
 - **NFR-8:** målt til under 0,07 s for 30 og 32 produkter à 104 uker på serveren; 50 produkter og tiden i nettleseren er ikke målt.
-- **Innleveringsfristen:** 8. desember 2026 kl. 23.59 er ikke kontrollert mot Canvas; den overordnede sensorveiledningen og veiledningen for del 2 (refleksjonsrapporten) er ikke tilgjengelige og ikke lest.
+- **Innleveringsfristen:** 8. desember 2026 kl. 23.59 er ikke kontrollert mot Canvas; den overordnede sensorveiledningen og veiledningen for del 2 (refleksjonsrapporten) er ikke tilgjengelige og ikke lest. **Tillegg 5. desember 2026:** Den offisielle fristen er 15. desember 2026 kl. 23.59 og planlagt innlevering er 13. desember (oppgitt av brukeren 2026-12-05, ikke kontrollert mot Canvas av KI). 8. desember var arbeidsfristen. Fristen er fortsatt **uverifisert** mot Canvas; raden over står som den var 4. desember.
 - **Historikken:** 61 commits har forfatterens navn med en e-postadresse fra den lokale maskinen, 7 har institusjonelle adresser for to personer, og én eldre sti står i tre versjoner av en spesifikasjon; ikke rettet (historikk skrives ikke om, NFR-4).
 
 **Tillegg 5. desember 2026 (Forbedring 1). Ingen status i tabellen er endret.** Tre presiseringer til tallene og punktene over; teksten over står uendret.

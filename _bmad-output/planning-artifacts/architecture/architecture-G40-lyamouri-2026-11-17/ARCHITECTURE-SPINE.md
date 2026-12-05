@@ -7,7 +7,7 @@ paradigm: 'server-rendered Django monolith with a functional core and an imperat
 scope: 'Prognose v1: one web application for weekly forecasts, order quantities and purchase planning, with PostgreSQL locally in Docker Compose; not published in v1'
 status: final
 created: '2026-11-17'
-updated: '2026-11-21'
+updated: '2026-12-05'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-17b, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-35, FR-36, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9, NFR-10, NFR-11, AG-1, AG-2, AG-3, AG-4, AG-5, AG-6, DR-1, DR-2, DR-3, DR-4, DR-5, DR-6, DR-7, DR-8, DR-9, DR-10]
 sources:
   - '_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md'
@@ -309,6 +309,7 @@ erDiagram
 - **Setup tests from Story 1.3** (recorded in `docs/qa-logg.md`): the offline start passed on macOS on 2026-11-22, also with Docker Desktop quit first. The README setup with Docker Desktop and the offline start are not tested on Windows x64, because nothing may be installed on the Windows x64 PC at work and the group has no other one; the README and the status table say so (D-3). `.github/workflows/windows-setup.yml` runs the setup without Docker, with the runner's own PostgreSQL, on GitHub's Windows Server 2025 x64 runner for every pull request that changes the code or the dependencies. Both run again on the final commit (DR-9, SM-2).
 - **Publishing (removed from v1):** Vercel with Neon was planned as Story 1.9 until 2026-11-19, when the teacher's clarification on Canvas made it optional and the user removed it (AD-16, PRD DR-10). Story 1.2 still checks that GitHub Actions is allowed in the organization.
 - **Docker Desktop's terms:** re-checked before submission: Docker Desktop is free for personal use and education.
+- **Version 1 scope (note of 2026-12-05):** the spine describes more than version 1 contains. Status per requirement: `docs/statustabell.md` (23 of 38 rows «bygd»; FR-2 «delvis bygd»; 14 «ikke bygd»). Not built: `web/adjustments.py` (the storage of AD-10 for FR-29 and FR-31) and `web/rephrase` (the seam of AD-5 for FR-28) do not exist in `src/web/`; seasonal adjustment and the seasonal-pattern warning (FR-9, FR-36), the combined order overview (FR-30) and the Could items; AD-16 (publishing) was removed from version 1. No decision above was changed by this note.
 
 ## Change Log
 

@@ -18,6 +18,7 @@ companions:
 ## Basis
 
 - **Deadline:** 8 December 2026 at 23:59 (DR-6).
+- **Deadline note, 2026-12-05:** the official deadline is 15 December 2026 at 23:59 and the planned submission is 13 December (stated by the user on 2026-12-05, not checked against Canvas by the AI). 8 December was the working deadline. The dates in this plan stay as they were when it was approved on 2026-11-19; the deadline remains **unverified** against Canvas.
 - **Capacity:** one person, about 5 to 6 hours a day, weekends included.
 - **Scope:** all 27 Must stories are planned. Should stories start only after M4, and Could stories (Epic 8) are not planned.
 - **Fixed dates:** the Windows x64 PC is available on 2026-11-25 and 2026-12-07, and the two people for SM-10 on 2026-12-03 and 2026-12-04.

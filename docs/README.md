@@ -8,7 +8,7 @@ Denne siden peker bare videre. Den gjentar ikke noe fra loggene, og den påstår
 2. [Statustabellen](statustabell.md): hvert funksjonskrav med statusen ved innlevering, og hva som ikke er bygd, med grunn. Over tabellen står «Kjente begrensninger og det som er uverifisert ved innlevering».
 3. [Begrensninger](../README.md#begrensninger) og [Ikke testet](../README.md#testede-skjermer-og-nettlesere) i README: det gruppen ikke har prøvd.
 4. [Ikke verifisert](sporbarhet.md#ikke-verifisert) og [Kjente avvik](sporbarhet.md#kjente-avvik) i sporbarhetsfila.
-5. [`issues.md`](../.logs/mounia-03/issues.md): listen over åpne og lukkede punkter, som gruppen bruker i stedet for GitHub Issues (se [Åpne punkter](../README.md#åpne-punkter) i README).
+5. [`issues.md`](../.logs/mounia-03/issues.md): listen over åpne og lukkede punkter, som gruppen bruker i stedet for GitHub Issues (se [Åpne punkter](../README.md#åpne-punkter) i README). Hvert åpent punkt har en klassifisering, og den manuelle kontrollen som gjenstår, står samlet og prioritert i [Manuell runde](../.logs/mounia-03/issues.md#manuell-runde).
 
 Sensorveiledningen for del 1 ligger ikke i repoet. Gruppen har bare en lokal kopi som ikke er versjonert, og [QA-loggen](qa-logg.md#2026-11-30--kravkontroll-mot-den-originale-sensorveiledningen-og-begge-lærertilbakemeldingene-dr-5-dr-9-nfr-4) forklarer hvorfor og gir tittel, sidetall, størrelse og SHA-256. Kriterienavnene og vektene under står i [`review-sensorveiledning.md`](../_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/review-sensorveiledning.md), som QA-loggen kontrollerte mot originalen 30. november 2026.
 
@@ -21,6 +21,7 @@ Gruppen har ett medlem (se [Medlemmer](../README.md#medlemmer)).
 - [QA-loggen](qa-logg.md): hver kontroll, hver testkjøring og feilene i KI-generert kode og tekst, med dato, versjoner og utfall.
 - [Statustabellen](statustabell.md): status per krav ved innlevering.
 - [Sporbarhet](sporbarhet.md): fra hver story til kravene, spesifikasjonen, pull requesten, flettecommiten og den lagrede økta.
+- I tillegg: [BMAD-gjennomføringen per story](bmad-gjennomforing.md): om `bmad-build` og `bmad-code-review` ble startet som skills, hvem som bygde, og hvordan reviewene ble kontrollert, med kilde eller UNCERTAIN for hver celle.
 
 ## De sju kriteriene
 
@@ -30,9 +31,10 @@ Rekkefølgen og vektene er de i sensorveiledningen for del 1.
 
 - Endringslogger etter godkjenning: [briefens §12](../_bmad-output/planning-artifacts/briefs/brief-G40-lyamouri-2026-09-18/brief.md#12-changes-after-approval) og [PRD-ens §12](../_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md#12-change-log).
 - [Sporbarhet](sporbarhet.md): story, pull request, BMAD Code Review-kommentar, flettecommit og lagret økt, og [de kjente avvikene](sporbarhet.md#kjente-avvik).
+- [BMAD-gjennomføringen per story](bmad-gjennomforing.md): hvilke BMAD-steg som ble gjennomført for hver story, og hvilke som ikke ble det.
 - KI-styringsloggen, fire tilfeller: [24, GitHub Issues og funn A5](ki-styringslogg.md#24-github-issues-og-funn-a5-18-november-2026), [56, rutinen om én commit per retting](ki-styringslogg.md#56-rutinen-om-én-commit-per-retting-ble-ikke-fulgt-i-flere-stories-og-er-nå-et-krav-i-story-32-30-november-2026), [62, SM-10](ki-styringslogg.md#62-claude-vurderte-et-grensesvar-i-sm-10-som-bestått-og-brukeren-korrigerte-mot-det-opprinnelige-kriteriet-i-story-42-3-desember-2026) og [65, story 4.4](ki-styringslogg.md#65-påstander-som-ikke-var-målt-et-sjekkpunkt-som-ikke-ble-holdt-og-feil-i-claudes-egne-målinger-i-story-44-4-desember-2026).
 - [Arbeidsloggen](arbeidslogg.md#3-arbeidslogg), datert per dag.
-- [`issues.md`](../.logs/mounia-03/issues.md): den tilsvarende issue-listen.
+- [`issues.md`](../.logs/mounia-03/issues.md): den tilsvarende issue-listen, med en klassifisering av hvert åpent punkt og [den manuelle runden](../.logs/mounia-03/issues.md#manuell-runde).
 
 ### 2. Funksjonalitet og omfang (20 %)
 
