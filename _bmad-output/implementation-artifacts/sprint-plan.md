@@ -18,6 +18,7 @@ companions:
 ## Basis
 
 - **Deadline:** 8 December 2026 at 23:59 (DR-6).
+- **Deadline note, 2026-12-05:** the official deadline is 15 December 2026 at 23:59 (15. desember 2026 kl. 23.59) and the planned submission is 13 December (13. desember) (stated by the user on 2026-12-05, not checked against Canvas by the AI). 8 December was the working deadline. The dates in this plan stay as they were when it was approved on 2026-11-19; the deadline remains **unverified** against Canvas.
 - **Capacity:** one person, about 5 to 6 hours a day, weekends included.
 - **Scope:** all 27 Must stories are planned. Should stories start only after M4, and Could stories (Epic 8) are not planned.
 - **Fixed dates:** the Windows x64 PC is available on 2026-11-25 and 2026-12-07, and the two people for SM-10 on 2026-12-03 and 2026-12-04.
@@ -81,3 +82,4 @@ Every change to this plan is recorded here with the date, the reason and the com
 | Date | Change | Reason | Commit |
 |---|---|---|---|
 | 2026-11-19 | Plan created: milestones M0 to M6, test dates, order and fallback order. | Sprint planning with the user on 2026-11-19, after the implementation-readiness check and the new deadline of 8 December 2026 at 23:59. | `67694f7` (PR #6) |
+| 2026-12-05 | Deadline note in the section «Basis»: the official deadline is 15 December 2026 at 23:59 (15. desember 2026 kl. 23.59) and the planned submission is 13 December; 8 December was the working deadline. The plan, its dates and its milestones are unchanged, because they were set on 2026-11-19. | The user's statement of 2026-12-05, not checked against Canvas by the AI, so the deadline stays unverified. The note's Norwegian wording was added in the review fix RC4 of the improvement phase 1. | `6eab1c1208df9e64ce57992efd78b81c5bf0eddb` (the note, G3) and `754842557c5987cc5e932789fcbd94c95878d817` (wording, review fix RC4) |

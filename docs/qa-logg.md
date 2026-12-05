@@ -3363,3 +3363,64 @@ Kjørt 4. desember 2026 mot `main` = `87cea5f` med `gh pr list --state merged` o
 ### Sesjonseksport og personvernkontroll (DR-5, NFR-4)
 
 Brukeren kjørte `/export 4-4-2026-12-04.txt`; filen havnet i prosjektroten. Claude telte treffene før maskeringen uten å skrive ut verdiene: tre stier til den midlertidige mappen (to av dem brutt over to linjer), én sti til prosjektmappen med brukernavnet og én privat IPv4-adresse fra telefontesten; ingen e-postadresser utenom `git@github.com`, ingen UUID-er, ingen agent-ID-er og ingen Windows-stier. De ble maskert som `<midlertidig-mappe>`, `<prosjektmappe>` og `<privat-adresse>` (5 treff; de brutte stiene er slått sammen, så filen har 2 381 linjer). Resten av eksporten er uendret, så promptene er originale. Den maskerte filen er skannet på nytt etter kontonavnet, hjemmemapper, kontoens ID i stier, midlertidige stier, private IP-adresser, e-postadresser, UUID-fragmenter og utdatafiler (null treff), den umaskerte kopien i prosjektroten er slettet, og den maskerte ligger i `.logs/mounia-03/sessions/4-4-2026-12-04.txt`. Eksporten dekker økta fram til eksporten, ikke dokumentasjons-PR-en, flettingen og oppryddingen etterpå. Eksportene til story 1.1 til 4.3 er ikke endret.
+
+## 2026-12-05 – Tillegg til story 4.4 og til dokumentasjonen: presisering, permalenker, historikkskanning og tallene (Forbedring 1; DR-5, DR-9, NFR-4)
+
+Dette er et datert tillegg til oppføringen for story 4.4 over. Ingen eldre tekst er endret. Tillegget er laget i Forbedring 1 ([spesifikasjonen](../_bmad-output/implementation-artifacts/spec-improvement-1-documentation-and-traceability.md)) etter den uavhengige kvalitetsgjennomgangen 5. desember 2026 av `main` (`37df4ad`). Hvert resultat står som verifisert, delvis oppfylt, uverifisert eller utsatt, og med kilde.
+
+### Presisering av oppdraget til story 4.4 og av årsaken til avviket
+
+**Sitatene er verifisert mot eksporten (linjeskift og punktmarkører er normalisert); presiseringen er brukerens instruksjon 5. desember 2026.** Eksporten er [`4-4-2026-12-04.txt`](../.logs/mounia-03/sessions/4-4-2026-12-04.txt). Tabellen «Egne feil og avvik i story 4.4» over begrunner at sjekkpunktet i steg 1 av `bmad-code-review` ikke ble holdt med at «oppdraget ba om selvstendig kjøring». Det er Claudes tolkning, ikke noe oppdraget sa. Oppdraget krevde «alle obligatoriske BMAD-steg med full sporbarhet» (linje 39–40) og «faktisk BMAD Code Review med skrivebeskyttede reviewagenter» (linje 45–47), og «Arbeid selvstendig» (linje 79) var ikke tillatelse til å hoppe over steg. Den motsatte lesingen: linje 79–81 («Unngå unødvendige kontroller, gjentakelser, dobbeltarbeid og tokenbruk») handler om unødvendige kontroller og gjentakelser, mens linje 82–84 sier at storyen ikke skal erklæres ferdig før alle obligatoriske krav er verifisert. Linjene 8–9, 58, 79–84 og 293–299 er sitert i [`bmad-gjennomforing.md`](bmad-gjennomforing.md#story-44-hva-oppdraget-sa-og-hva-som-er-claudes-tolkning). Det samme gjelder at `bmad-build` ikke ble startet som skill: byggingen gikk til en byggeagent, som oppdraget ba om (linje 40), men skillen ble ikke lastet. Tilfelle 65 i [KI-styringsloggen](ki-styringslogg.md) har samme tillegg.
+
+### Permalenkekontrollen i story 4.4
+
+**Uverifisert i repoet.** Kontrollen ble gjort 4. desember 2026, og resultatet ble gitt i sluttrapporten i chatten: 40 unike permalenker ble kontrollert før og etter slettingen av grenen, null feil, identisk resultat før og etter, og lenkene har full commit-hash. Kilden er sluttrapporten, som ikke er lagret i repoet, og eksporten av story 4.4 slutter før kontrollen (den slutter med forberedelsen til eksporten, før dokumentasjons-PR-en). Kontrollen er ikke gjentatt i Forbedring 1. Ingen lenke eller hash er gjengitt her.
+
+### Historikkskanning: metode og antall (utfyller «Historikkskanning» over)
+
+**Utført 5. desember 2026 av hovedøkta i Forbedring 1, med et skript utenfor repoet, og senere gjentatt av byggeagenten med samme resultat; bare antall.** 461 revisjoner og 1 tagg ble skannet med et mønster for passord i en URL, over alle skjemaer. Resultat: 7 unike treff, alle oppdiktede eksempler (plassholdere for bruker og vert) i `tests/test_settings.py`, to spesifikasjoner, `prognose/tests.py` (på en eldre gren) og to eksporter fra story 1.1. Ingen er en ekte tilkoblingsadresse. De andre mønstrene (nøkler, tokens, `.env` og `.secret_key`) ble skannet tidligere over alle revisjoner uten funn (se «Historikkskanning (NFR-4, AC-4)» over). Ingen treffverdi er gjengitt.
+
+**Metoden.** Alle revisjoner fra `git rev-list --all` (461 revisjoner og 1 tagg). For hver revisjon ble `git grep -I -h -o -E` kjørt med mønsteret `[A-Za-z][A-Za-z0-9+.-]*://[^/[:space:]:@"']+:[^/[:space:]@"']+@`, det vil si hvilket som helst skjema, en bruker, et kolon, et passord og en krøllalfa. Teksten som traff, ble samlet og klassifisert ved å maskere passordet og lese bruker, vert og linjen rundt, aldri ved å skrive ut passordet. Skanningen ble gjort av hovedøkta 5. desember 2026 med et skript utenfor repoet, og den samme kommandolinjen kan gjentas av hvem som helst.
+
+**Resultatet.** 7 unike treff. Alle er oppdiktede eksempler med brukernavnene `u` eller `min%40bruker` og verten `h` (eller ordet «password» som passord); ingen er en ekte tilkoblingsadresse. Filene som har dem (ingen verdier): tre på `main` (`tests/test_settings.py`, spesifikasjonen til story 1.1 «start-prognose-locally-from-a-fresh-clone» og eksporten `sessions/1-1-2026-11-21.txt`) og tre som bare finnes i eldre revisjoner (den eldre spesifikasjonen «project-skeleton-running-locally-and-on-vercel», `prognose/tests.py` og eksporten `sessions/1-1-2026-11-20.txt`). Byggeagenten gjentok skanningen med kommandolinjen over 5. desember 2026 og fikk samme tall: 461 revisjoner (`main` og de andre grenene og taggen, uten commitene som er lagt til på dokumentasjonsgrenen etterpå) og 7 unike treff.
+
+**Antall revisjoner.** `main` har 453 commits, og alle refs har 461 (8 på andre grener eller taggen). De 455 commitene i skanningen 4. desember («Historikkskanning (NFR-4, AC-4)» over) er ikke avstemt mot 453 eller 461, fordi den oppføringen ikke sier hvilken ref og hvilken commit som ble talt.
+
+### Commits med en lokal e-postadresse: 53, 61 og 7
+
+**Verifisert 5. desember 2026, bare antall** (talt med `git log` på forfatteradressen, sortert etter domene; ingen adresse er skrevet ut). 53 commits på `main` og 61 på alle refs (alle grener og taggen) har forfatterens navn med en e-postadresse fra den lokale maskinen. Tallet 61 i «Historikkskanning» over gjelder derfor alle refs, og på `main` er det 53. 7 commits har institusjonelle adresser; det er en egen kategori og er ikke regnet med i 53 eller 61. Historikken er ikke omskrevet (NFR-4; brukerens regel).
+
+**Metoden.** `git log <ref> --format=%ae` for `main` og for `--all`. Hver adresse ble sortert i tre kategorier etter domenet: GitHub noreply, institusjonell og den lokale maskinen. Kategoriene ble talt, og adressene ble aldri skrevet ut.
+
+| Ref | Commits | GitHub noreply | Lokal maskin | Institusjonell |
+|---|---|---|---|---|
+| `main` | 453 | 393 | 53 | 7 |
+| alle refs | 461 | 393 | 61 | 7 |
+
+Byggeagenten talte på nytt 5. desember 2026, og hovedøkta kontrollerte tallene, med kommandoer som bare skriver tall. `main` ga de samme tallene som tabellen. For `--all` ga `git log --all` nå 468 commits (400 GitHub noreply, 61 lokal maskin, 7 institusjonell), fordi dokumentasjonsgrenen for Forbedring 1 har 7 commits som `main` ikke har, alle med GitHub noreply. Uten dem er det 461 = 393 + 61 + 7, som i tabellen; de 8 commitene på andre grener og taggen er de 8 lokale som skiller 53 fra 61.
+
+### Antall tester: CI og lokalt
+
+**Verifisert** mot «Testresultater (DR-2, DR-7)» over. 1955 bestått er tallet fra CI og fra en ny klone, der `docker` finnes og `tests/test_compose.py` kjører. Lokalt, uten `docker` i PATH, hoppes den testen over: 1954 bestått og 1 hoppet over, exit 0. Begge tallene er riktige for hvert sitt miljø, og det er samme suite.
+
+### Fordelingen av commits over tid
+
+**Verifisert 5. desember 2026** (`git log` på `main` ved `37df4ad`, 453 commits, talt etter ISO-uke på forfatterdatoen).
+
+| ISO-uke | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Commits | 1 | 1 | 0 | 0 | 2 | 3 | 0 | 6 | 22 | 9 | 111 | 144 | 154 |
+
+Det som allerede er dokumentert, står i oppføringen om sensorveiledningen (`qa-logg.md:2092`): 299 commits på 25 dager fra 7. september til 29. november, 262 av dem (88 %) fra 15. november, etter planleggingen, og at fordelingen er ujevn uten å være «alt rett før fristen». Gruppen har ett medlem (se under). Hvorfor uke 39, 40 og 43 ikke har noen commits, er **ikke dokumentert**: [arbeidsloggen](arbeidslogg.md) starter 13. oktober 2026 og har ingen oppføringer mellom 14. og 31. oktober, men sier ikke hvorfor. Ingen forklaring er lagt til.
+
+### Planleggingsfasen: promptene
+
+**Delvis oppfylt.** Eksportene av øktene dekker bare story 1.1 til 4.4. For planleggingsfasen finnes sesjonsloggene 985 til 990 og 993 til 999, 11 `.memlog.md`-filer (brainstorming 1, brief 1, PRD 1, research 4, UX 2 og arkitektur 2, hvorav én UX og én arkitektur i arkivet; talt med `git ls-files` 5. desember 2026) og arkivet i `_bmad-output/planning-artifacts/archive/`; ordlyden i promptene derfra er ikke lagret, og ingen promptekst er rekonstruert. Se [`bmad-gjennomforing.md`](bmad-gjennomforing.md#planleggingsfasen-hva-som-finnes-og-hva-som-ikke-finnes).
+
+### Gruppens størrelse
+
+Gruppen har ett medlem. Læreren skrev i tilbakemeldingen på briefen (linje 16) at avgrensningen «gjør et vanskelig forslag mulig å gjennomføre for én person». Det er lærerens vurdering av avgrensningen, ikke en godkjenning av gruppens sammensetning.
+
+### BMAD per story
+
+[`bmad-gjennomforing.md`](bmad-gjennomforing.md) viser for hver story om `bmad-build` og `bmad-code-review` ble startet som skills, hvem som bygde, om steg 1 ble holdt og hvordan reviewagentene ble kontrollert, med linje i en eksport eller en logg eller UNCERTAIN. PR #54 og #58 (kommentarene som kom etter flettingen) er beholdt som dokumenterte historiske avvik.

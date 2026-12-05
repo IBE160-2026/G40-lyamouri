@@ -3,7 +3,7 @@ name: 'Prognose'
 description: 'Visual identity for Prognose v1: a calm, cool workbench in navy, blue, turquoise and green, where the decision comes first, every number can be checked, and every warning has a shape and a word.'
 status: final
 created: '2026-11-15'
-updated: '2026-11-18'
+updated: '2026-12-05'
 sources:
   - '_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md'
   - '_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/tilbakemelding-prd.md'
@@ -476,3 +476,10 @@ Visual specs. Behavior is in EXPERIENCE.md (Component Patterns). Names match acr
 | Keep the switch, icons and markers at their own sizes | Let a rule meant for the chart (`width: 100%`) reach other SVGs |
 | Use system fonts and inline assets only | Load web fonts or anything from a CDN (NFR-1) |
 | Let wide tables and the chart scroll inside their own frame on a narrow screen | Let the page scroll sideways, or shrink chart labels to make the chart fit a phone |
+
+## Version 1 scope (note of 2026-12-05)
+
+This file describes the whole design, including parts that version 1 does not contain. The status per requirement is in `docs/statustabell.md` (23 of 38 rows «bygd» at submission; FR-2 «delvis bygd»; 14 «ikke bygd»); the reasons are there. No token, component or rule above was changed by this note.
+
+- **Built and in use:** the login panel, the header and navigation, the product list with search and the review sequence, the product screen with the decision, the trust label and warnings, the chart with its text, the worksheet, the explanation, the settings form with its confirmation, the unusual-weeks switch and the error pages.
+- **Described here, not built:** the combined order table (FR-30) and the «Justert av deg» marking of an adjusted quantity (FR-29, FR-31), the order quantity column per scenario (FR-13) and the overstock note (FR-14), the seasonal values and the seasonal-pattern warning (FR-9, FR-36), the level-shift warning text (FR-17b), and the optional local language model (FR-28). Dark mode was never designed.

@@ -2,7 +2,7 @@
 name: 'Prognose'
 status: final
 created: '2026-11-15'
-updated: '2026-11-19'
+updated: '2026-12-05'
 sources:
   - '_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md'
   - '_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/tilbakemelding-prd.md'
@@ -372,6 +372,14 @@ The user also decided that the demo for UJ-1 step 4 uses the rule test product b
 
 **Mockup differences (the spine wins):** the approved mockup still shows the old sentences for product 10040, «Lav: ingen prognose, færre enn 3 gyldige uker.» and «Produktet har 2 gyldige uker. Prognose regner ut en prognose når produktet har minst 3 gyldige uker.»; the Message Catalogue has the sentences of SM-10 round 1. The mockup's chart shows only the last 12 weeks, while the chart shows the whole sales history. The legend icons in the mockup may render larger than 14 and 24 px, because the chart's `width: 100%` rule also matches them. Two mockup values cannot occur under the rules: Skruer's week-1 forecast of 21,5, because a 3-week moving average of whole units gives 21,3 or 21,7 (the seed uses 21,3, and the suggestion 4 and the weeks of cover 0,9 stay), and Kabelstrips' weeks of cover of 3,7, because 25 ÷ 6,667 gives 3,8 under R-9. The mockup's «Denne uken» counts 3 products with warnings; with the E8 demo product in Testbedrift A it is 4 (Flow 1).
 
+## Version 1 scope (note of 2026-12-05)
+
+This spine describes the whole experience, including parts that version 1 does not contain. The status per requirement is in `docs/statustabell.md` (23 of 38 rows «bygd» at submission; FR-2 «delvis bygd»; 14 «ikke bygd»); the reasons are there. No flow, message or rule above was changed by this note.
+
+- **Built:** Flow 1 (UJ-1) up to and including the unusual-weeks demo of step 4 (E8), Flow 2 (the examiner checks a forecast by hand) and Flow 3 (SM-10, the confidence label explained by people outside the group; the result and its two readings are in `docs/qa-logg.md`), the login, the product list and the review sequence, the product screen, the settings form and the confirmation, and the error pages.
+- **Described, not built:** the wireframe «Samlet bestillingsoversikt» (FR-30) with adjusted quantities (FR-29, FR-31), the seasonal parts of the calculation display and the warnings (FR-9, FR-36), the level-shift warning text (FR-17b), the order quantity per scenario and the overstock note (FR-13, FR-14), and the optional language model for the explanation (FR-28). The Message Catalogue holds rows for some of these; a row without a built screen is not evidence that the feature exists.
+- **Known limitations of what is built** are in `docs/statustabell.md` and the README, among them Shift+Tab after a saved change and the unverified VoiceOver checks.
+
 ## Change Log
 
 The spine pair (DESIGN.md and EXPERIENCE.md) was set to `final` on 2026-11-16. Every later change to either file is recorded here with the date, the reason and the commit, as PRD §12 and DR-5 require.
@@ -403,3 +411,4 @@ The spine pair (DESIGN.md and EXPERIENCE.md) was set to `final` on 2026-11-16. E
 | 2026-12-02 | Unusual-weeks switch row and Accessibility Floor: the description of the switch is the action and the scope only; the state sentence stays on screen and is not part of the description. | Story 4.2 manual test with VoiceOver: the state sentence began with the name and VoiceOver said «Uvanlige uker» twice in both states. | the commit of this fix `87905e2` (Story 4.2) |
 | 2026-12-03 | Message Catalogue: «Confidence label reason» for too few valid weeks is «Lav: ingen prognose, fordi produktet har for få gyldige salgsuker (2 av minst 3).», and the warning «Insufficient data, few weeks» is «Produktet har bare [2] gyldige salgsuker. Prognose trenger minst 3 for å lage en prognose.» (with one: «bare [1] gyldig salgsuke», with none: «[0] gyldige salgsuker» without «bare»). Flow 3 step 2 quotes the new sentences, and Mockup differences says that the approved mockup still has the old ones. The list text «Ingen prognose: færre enn 3 gyldige uker», the «Forklaring» paragraph, the window variants and the legend are unchanged. | SM-10 round 1: one of the two readers of 10040 explained «Lav» as «no data basis» and did not name too few valid sales weeks. The user approved wording A on 2026-12-03. | `22328f0` (Story 4.2) |
 | 2026-12-03 | Flow 3, step 3: Jonas «explains why the label follows from the data», instead of «names the deciding condition». The Message Catalogue is unchanged. | SM-10 clarified in PRD §12 of the same date after the first two rounds, on the teacher's original requirement (point 4.5), approved by the user on 2026-12-03. | `3589d73` |
+| 2026-12-05 | A dated note «Version 1 scope (note of 2026-12-05)» is added at the end of DESIGN.md and before this change log in EXPERIENCE.md. Each lists what version 1 has built against what is described and not built, and refers to `docs/statustabell.md`; `updated` in both files is 2026-12-05. No token, component, flow, message or rule changes. | The independent quality review of 2026-12-05 found that the design and the experience describe parts that version 1 does not contain (the combined order table, adjusted quantities, seasonal values, the language model) without saying so. This log also covers DESIGN.md, which has no change log of its own. | `6eab1c1208df9e64ce57992efd78b81c5bf0eddb` (improvement phase 1, G3) |

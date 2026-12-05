@@ -23,6 +23,24 @@ uv run python src/manage.py runserver --insecure
 
 **Versjon 1 er ikke publisert på nett.** Læreren avklarte 19. november 2026 på Canvas at publisering ikke er obligatorisk og at applikasjonen kan kjøres lokalt, så lenge README forklarer hvordan den startes og hvilke API-nøkler som trengs ([avklaringen](_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/avklaring-publisering-2026-11-19.md) er et sammendrag av beskjeden, ikke et sitat). Publiseringen på Vercel ble derfor tatt ut av versjon 1 (DR-10). Appen trenger ingen API-nøkkel (se [Nøkler og hemmeligheter](#nøkler-og-hemmeligheter)).
 
+**Innhold**
+
+- [Hva Prognose er og hvem det er for](#hva-prognose-er-og-hvem-det-er-for)
+- [Avgrensning](#avgrensning)
+- [Nøkler og hemmeligheter](#nøkler-og-hemmeligheter)
+- [Dette trenger du](#dette-trenger-du)
+- [Oppsett](#oppsett)
+- [Testbedrifter](#testbedrifter)
+- [Prøv selv](#prøv-selv)
+- [Testproduktene](#testproduktene)
+- [Tester](#tester)
+- [Testede skjermer og nettlesere](#testede-skjermer-og-nettlesere)
+- [Mapper og dokumenter](#mapper-og-dokumenter)
+- [Åpne punkter](#åpne-punkter)
+- [Begrensninger](#begrensninger)
+- [Medlemmer](#medlemmer)
+- [Veiviser for sensor: bevis for hvert av de sju kriteriene](docs/README.md)
+
 ## Hva Prognose er og hvem det er for
 
 Prognose er for innkjøpsansvarlig i en liten bedrift som skal bestemme hva som skal bestilles før ukemøtet på mandag. Etter innlogging med kundenummer og passord ser bedriften bare sine egne produkter. For hvert produkt regner Prognose ut en prognose for de neste tre ukene med glidende gjennomsnitt eller eksponentiell glatting, viser et optimistisk, et normalt og et pessimistisk scenario, og gjør den normale prognosen om til en foreslått bestillingsmengde: prognosen pluss sikkerhetsmargin minus lager. Prognose foreslår, og innkjøpsansvarlig bestemmer. Appen bestiller ingenting.
@@ -233,7 +251,7 @@ uv run ruff check
 uv run ruff format --check
 ```
 
-- `uv run pytest` kjører alle testene. Forventet resultat er at siste linje bare melder `passed`, uten `failed`, `error` eller `skipped`. En test hoppes bare over når den mangler et verktøy: testen av `compose.yaml` hvis `docker` ikke finnes i PATH, og testene av `.gitignore` og av mappene i denne README utenfor en git-klone. Da melder siste linje også `skipped`, og den sjekken er ikke gjort på den maskinen.
+- `uv run pytest` kjører alle testene. Forventet resultat er at siste linje bare melder `passed`, uten `failed`, `error` eller `skipped`. En test hoppes bare over når den mangler et verktøy: testen av `compose.yaml` hvis `docker` ikke finnes i PATH, og testene av `.gitignore` og av mappene i denne README utenfor en git-klone. Da melder siste linje også `skipped`, og den sjekken er ikke gjort på den maskinen. Uten `docker` i PATH hoppes altså testen av `compose.yaml` over: ved story 4.4 ga en lokal kjøring uten `docker` i PATH 1954 `passed` og 1 `skipped`, mens GitHub Actions ga 1955 `passed` og ingen `skipped` (se [Testresultater](docs/qa-logg.md#testresultater-dr-2-dr-7) i QA-loggen).
 - `uv run ruff check` sjekker kodestilen i alle Python-filene i repoet, unntatt de genererte migreringene og skriptene som BMAD (`_bmad/`) og Claude Code (`.claude/`) har med seg, og skal svare `All checks passed!`.
 - `uv run ruff format --check` sjekker formateringen av de samme filene og skal svare at alle er formatert (`files already formatted`).
 
@@ -243,26 +261,35 @@ GitHub Actions kjører de samme kommandoene på Linux for hver pull request og h
 
 ## Testede skjermer og nettlesere
 
-Tabellen viser bare det [QA-loggen](docs/qa-logg.md) fører. Hver rad er merket som en ekte enhet, en ekte nettleser eller nettleserens responsive visning (NFR-6), og med versjonene brukeren oppga.
+Tabellene viser bare det [QA-loggen](docs/qa-logg.md) fører, samlet etter typen miljø (NFR-6): ekte enhet, ekte nettleser og nettleserens responsive visning, som ikke er en enhet. Versjonene er de brukeren oppga. Der en versjon står som ikke oppgitt eller ikke kontrollert, er den ikke kjent. Siste kolonne lenker til avsnittene i QA-loggen som har de fulle resultatene.
 
-| Enhet og nettleser | Type | Hva er sjekket |
+**Ekte enheter**
+
+| Enhet og versjoner | Hva er sjekket | Fullt resultat |
 |---|---|---|
-| Mac, macOS 15.6.1, Safari 18.6 | ekte nettleser | innstillingssiden, bekreftelsen og bryteren (story 3.1 til 3.3), tastaturnavigasjon, bryteren med skript slått av, FR-25 ved 1366 × 768 |
-| iPhone 13, iOS 27.0.1, Safari (Safari-versjon ikke oppgitt) | ekte enhet, over lokalnettet | innstillingssiden og bryteren (story 3.1 og 3.3) |
-| iPhone 13, iOS 27.0.1, Safari over lokalnettet (Safari-versjon ikke oppgitt) | ekte enhet | innloggingen for begge testbedriftene med egne produkter og egen siste uke, og Tilbake etter utlogging (story 1.8), og de fem produktene 10012, 10025, 10040, 20005 og 20002 med arbeidsarket «Slik er tallene regnet ut» (story 2.9) |
-| iPhone 13, iOS 27.0.1, Safari over lokalnettet (Safari-versjon ikke oppgitt), med den nye startkommandoen på den private adressen | ekte enhet | innlogging og produktoversikt (story 4.1); på Macen, Safari 18.6, svarte ikke `127.0.0.1:8000` mens serveren lyttet på den adressen |
-| iPhone 13 (iOS- og Safari-versjon ikke oppgitt) | ekte enhet | innlogging, søk og produktsiden (story 2.11), bekreftelsen (story 3.2) |
-| Mac, Safari (versjon ikke oppgitt) | ekte nettleser | diagrammet på produktsiden (story 2.10), oversikt og søk (story 2.11) |
-| Safari på Mac ved 320, 390 og 820 px bredde | responsiv visning, ikke enhet | bryteren er lesbar. Ved 820 × 820 kunne oversikten forskyves sidelengs. Ingen horisontal overflyt er målt, og årsaken er ikke bekreftet |
-| Chrome 120 uten vindu, ved 1366 × 640 (innholdet på en skjerm på 1366 × 768), 1180 × 820, 901 × 900, 900 × 900, 820 × 1180 (iPad-størrelsen), 390 × 844 (iPhone 13-størrelsen), 360 × 800 (Android-størrelsen) og 320 × 640 | responsiv visning, ikke en ekte iPad, iPhone eller Android-telefon | utseende og mål på sidene (story 2.8 til 3.3) |
-| Safari på Mac i responsiv visning ved 1366 × 768, 820 × 1180, 390 × 844 og 320 × 844 | responsiv visning, ikke enhet | oversikten og produktlisten (story 2.8) og arbeidsarket til produkt 10012 (story 2.9) |
-| Mac, macOS 15.6.1, Safari 18.6, med VoiceOver | ekte nettleser | story 4.2 (2. desember 2026): søk med antall treff, bekreftelsen og bryteren (VoiceOver leser bekreftelsen, bryterens navn og tilstand, søkeresultatet og diagrammet; tabellen under diagrammet kan åpnes og leses), Innstillinger med metodebytte og avvist verdi, fokus etter lagring |
-| Safari på Mac i responsiv visning ved 320 × 800, 360 × 800, 390 × 844, 820 × 1180 og 1180 × 820 | responsiv visning, ikke enhet | story 4.2: ingen vedvarende layoutproblemer; ved 320 × 800 beveger siden seg midlertidig mot høyre og går tilbake av seg selv når styreflaten slippes (også i en ny fane uten historikk); det tyder på elastisk rulling i Safari, men årsaken er ikke bekreftet |
-| iPhone 13, iOS 27.0.1 (ikke kontrollert på nytt 2. desember 2026), Safari over lokalnettet | ekte enhet | story 4.2: innlogging, søk, oversikt, 10012, 10025 og 10040, bryteren og bekreftelsen, fokusramme, desimaltastatur uten synlig zoom, diagrammet som ruller i egen ramme |
-| Chrome 120 uten vindu, ved 320 × 640, 360 × 800, 390 × 844, 820 × 1180, 1180 × 820 og 1366 × 768 | responsiv visning, ikke enhet | story 4.2: måling av sidelengs rulling, berøringsmål, felttekst, diagramtekster, kontrast og FR-25 (se [QA-loggen](docs/qa-logg.md)) |
-| Mac, macOS 15.6.1, Safari 18.6, over lokalnettet | ekte nettleser | story 4.4 (4. desember 2026): tastaturnavigasjon ved 1366 × 768 med synlig fokusring på skip-lenke, meny, søkefelt og produktkort; diagrammet på 10012 (trekant, firkanter og tegnforklaring); bryteren på 10025 (hule trekanter, grunnprognosen 41,0 → 21,3) |
-| Safari på Mac i responsiv visning ved 820 × 1180, 1180 × 820, 360 × 800 og 320 × 800 | responsiv visning, ikke enhet | story 4.4: innholdet er leselig; midlertidig sidelengs bevegelse er observert, og siden går automatisk tilbake; ved 320 px både i en ny fane uten historikk og etter navigasjon til 10012; årsaken er ikke verifisert, og kontrollen på en annen nettside er ikke gjort |
-| iPhone 13, iOS 27.0.1, Safari (Safari-versjon ikke kontrollert) over lokalnettet | ekte enhet | story 4.4: innlogging og oversikt for begge testbedriftene; produkt 10012 i Testbedrift A (diagrammet åpner ved nyeste uker og ruller i egen ramme uten at resten av siden beveger seg), bryteren og statusteksten, og «Forklaring» er leselig uten zoom |
+| iPhone 13, iOS 27.0.1, Safari over lokalnettet (Safari-versjon ikke oppgitt) | story 1.8: innloggingen for begge testbedriftene med egne produkter og egen siste uke, og Tilbake etter utlogging. Story 2.9: de fem produktene 10012, 10025, 10040, 20005 og 20002 med arbeidsarket «Slik er tallene regnet ut». Story 3.1 og 3.3: innstillingssiden og bryteren. Story 4.1, med den nye startkommandoen på den private adressen: innlogging og produktoversikt | [1.8](docs/qa-logg.md#2026-11-23--manuelle-tester-av-innlogging-og-isolasjon-story-18-fr-1-fr-2-nfr-6-nfr-10-sm-4), [2.9](docs/qa-logg.md#2026-11-28--arbeidsarket-slik-er-tallene-regnet-ut-i-hodeløs-chrome-story-29-fr-7-fr-10-fr-12-fr-35-nfr-6-ux-dr7-ux-dr28-til-ux-dr30), [3.1](docs/qa-logg.md#2026-11-30--manuelle-tester-av-story-31-i-safari-og-på-iphone-13-og-kontroll-mot-kravene-fr-20-fr-22-nfr-6-nfr-11-dr-9), [3.3](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-33-i-safari-og-på-iphone-13-og-avviket-ved-820--820-fr-16-fr-21-fr-25-nfr-6-nfr-10-dr-9), [4.1](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-41-og-forskjellen-mellom-claudes-klonetest-og-en-uavhengig-test-dr-1-dr-9-sm-2-nfr-6-ad-13) |
+| iPhone 13 (iOS- og Safari-versjon ikke oppgitt) | story 2.11: innlogging, søk og produktsiden. Story 3.2: bekreftelsen | [2.11](docs/qa-logg.md#2026-11-29--manuelle-kontroller-på-iphone-13-og-status-for-avslutning-av-story-211-fr-24-nfr-6-nfr-11-dr-9), [3.2](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-32-i-safari-og-på-iphone-13-og-sammenligning-med-testplanen-fr-21-fr-25-nfr-6-dr-9) |
+| iPhone 13, iOS 27.0.1 (ikke kontrollert på nytt 2. desember 2026), Safari over lokalnettet | story 4.2: innlogging, søk, oversikt, 10012, 10025 og 10040, bryteren og bekreftelsen, fokusramme, desimaltastatur uten synlig zoom, diagrammet som ruller i egen ramme | [4.2](docs/qa-logg.md#2026-12-02--story-42-tilgjengelighet-tekster-måling-designgjennomgang-review-og-manuell-runde-sm-10-fr-19-fr-25-nfr-4-nfr-6-nfr-7-nfr-11-ux-dr7-ux-dr45-dr-9) |
+| iPhone 13, iOS 27.0.1, Safari (Safari-versjon ikke kontrollert) over lokalnettet | story 4.4: innlogging og oversikt for begge testbedriftene. Produkt 10012 i Testbedrift A: diagrammet åpner ved nyeste uker og ruller i egen ramme uten at resten av siden beveger seg, bryteren og statusteksten, og «Forklaring» er leselig uten zoom | [4.4](docs/qa-logg.md#manuell-runde-dr-9-nfr-6-nfr-7-nfr-11) |
+
+**Ekte nettlesere**
+
+| Nettleser og versjoner | Hva er sjekket | Fullt resultat |
+|---|---|---|
+| Mac, macOS 15.6.1, Safari 18.6 | story 3.1 til 3.3: innstillingssiden, bekreftelsen og bryteren, tastaturnavigasjon, bryteren med skript slått av, FR-25 ved 1366 × 768. Story 4.1: `127.0.0.1:8000` svarte ikke mens serveren lyttet på den private adressen. Story 4.4 (4. desember 2026), over lokalnettet: tastaturnavigasjon ved 1366 × 768 med synlig fokusring på skip-lenke, meny, søkefelt og produktkort; diagrammet på 10012 (trekant, firkanter og tegnforklaring); bryteren på 10025 (hule trekanter, grunnprognosen 41,0 → 21,3) | [3.1](docs/qa-logg.md#2026-11-30--manuelle-tester-av-story-31-i-safari-og-på-iphone-13-og-kontroll-mot-kravene-fr-20-fr-22-nfr-6-nfr-11-dr-9), [3.2](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-32-i-safari-og-på-iphone-13-og-sammenligning-med-testplanen-fr-21-fr-25-nfr-6-dr-9), [3.3](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-33-i-safari-og-på-iphone-13-og-avviket-ved-820--820-fr-16-fr-21-fr-25-nfr-6-nfr-10-dr-9), [4.1](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-41-og-forskjellen-mellom-claudes-klonetest-og-en-uavhengig-test-dr-1-dr-9-sm-2-nfr-6-ad-13), [4.4](docs/qa-logg.md#manuell-runde-dr-9-nfr-6-nfr-7-nfr-11) |
+| Mac, macOS 15.6.1, Safari 18.6, med VoiceOver | story 4.2 (2. desember 2026): søk med antall treff, bekreftelsen og bryteren (VoiceOver leser bekreftelsen, bryterens navn og tilstand, søkeresultatet og diagrammet; tabellen under diagrammet kan åpnes og leses), Innstillinger med metodebytte og avvist verdi, fokus etter lagring | [4.2](docs/qa-logg.md#2026-12-02--story-42-tilgjengelighet-tekster-måling-designgjennomgang-review-og-manuell-runde-sm-10-fr-19-fr-25-nfr-4-nfr-6-nfr-7-nfr-11-ux-dr7-ux-dr45-dr-9), [VoiceOver-retest](docs/qa-logg.md#2026-12-02--story-42-voiceover-retest-av-bryteren-etter-rettingen-87905e2-nfr-11-dr-9) |
+| Mac, Safari (versjon ikke oppgitt) | story 2.10: diagrammet på produktsiden. Story 2.11: oversikt og søk | [2.10](docs/qa-logg.md#2026-11-28--manuelle-kontroller-av-diagrammet-i-safari-story-210-fr-15-til-fr-17-fr-25-nfr-6-nfr-7-nfr-11-dr-9), [2.11](docs/qa-logg.md#2026-11-28--manuelle-kontroller-av-story-211-i-safari-og-voiceover-fr-24-nfr-6-nfr-11-ux-dr9-ux-dr19-ux-dr34-til-ux-dr36-ux-dr44-dr-9) |
+
+**Responsiv visning (ikke enhet)**
+
+| Nettleser og bredder | Hva er sjekket | Fullt resultat |
+|---|---|---|
+| Safari på Mac ved 320, 390 og 820 px bredde | story 3.3: bryteren er lesbar. Ved 820 × 820 kunne oversikten forskyves sidelengs. Ingen horisontal overflyt er målt, og årsaken er ikke bekreftet | [3.3](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-33-i-safari-og-på-iphone-13-og-avviket-ved-820--820-fr-16-fr-21-fr-25-nfr-6-nfr-10-dr-9) |
+| Safari på Mac ved 1366 × 768, 820 × 1180, 390 × 844 og 320 × 844 | story 2.8: oversikten og produktlisten. Story 2.9: arbeidsarket til produkt 10012 | [2.8](docs/qa-logg.md#2026-11-27--produktlisten-innstillingslinjen-og-2-sekundersmålet-i-hodeløs-chrome-story-28-fr-24-nfr-6-nfr-8-ux-dr7-ux-dr15-til-ux-dr18), [2.9](docs/qa-logg.md#2026-11-28--arbeidsarket-slik-er-tallene-regnet-ut-i-hodeløs-chrome-story-29-fr-7-fr-10-fr-12-fr-35-nfr-6-ux-dr7-ux-dr28-til-ux-dr30) |
+| Safari på Mac ved 320 × 800, 360 × 800, 390 × 844, 820 × 1180 og 1180 × 820 | story 4.2: ingen vedvarende layoutproblemer. Ved 320 × 800 beveger siden seg midlertidig mot høyre og går tilbake av seg selv når styreflaten slippes (også i en ny fane uten historikk). Det tyder på elastisk rulling i Safari, men årsaken er ikke bekreftet | [4.2](docs/qa-logg.md#2026-12-02--story-42-tilgjengelighet-tekster-måling-designgjennomgang-review-og-manuell-runde-sm-10-fr-19-fr-25-nfr-4-nfr-6-nfr-7-nfr-11-ux-dr7-ux-dr45-dr-9) |
+| Safari på Mac ved 820 × 1180, 1180 × 820, 360 × 800 og 320 × 800 | story 4.4: innholdet er leselig. Midlertidig sidelengs bevegelse er observert, og siden går automatisk tilbake; ved 320 px både i en ny fane uten historikk og etter navigasjon til 10012. Årsaken er ikke verifisert, og kontrollen på en annen nettside er ikke gjort | [4.4](docs/qa-logg.md#manuell-runde-dr-9-nfr-6-nfr-7-nfr-11) |
+| Chrome 120 uten vindu, ved 1366 × 640 (innholdet på en skjerm på 1366 × 768), 1180 × 820, 901 × 900, 900 × 900, 820 × 1180 (iPad-størrelsen), 390 × 844 (iPhone 13-størrelsen), 360 × 800 (Android-størrelsen) og 320 × 640. Ikke en ekte iPad, iPhone eller Android-telefon | story 2.8 til 3.3: utseende og mål på sidene | [2.8](docs/qa-logg.md#2026-11-27--produktlisten-innstillingslinjen-og-2-sekundersmålet-i-hodeløs-chrome-story-28-fr-24-nfr-6-nfr-8-ux-dr7-ux-dr15-til-ux-dr18), [2.9](docs/qa-logg.md#2026-11-28--arbeidsarket-slik-er-tallene-regnet-ut-i-hodeløs-chrome-story-29-fr-7-fr-10-fr-12-fr-35-nfr-6-ux-dr7-ux-dr28-til-ux-dr30), [2.10](docs/qa-logg.md#2026-11-28--diagrammet-hva-skjer-med-salget-i-hodeløs-chrome-story-210-fr-15-til-fr-17-fr-25-nfr-1-nfr-6-nfr-7-nfr-11-ux-dr5-ux-dr7-ux-dr26-ux-dr27), [2.11](docs/qa-logg.md#2026-11-28--denne-uken-fremdriftslinjen-og-søket-i-headless-chrome-story-211-fr-2-fr-24-nfr-6-nfr-11-ux-dr7-ux-dr9-ux-dr19-ux-dr32-til-ux-dr36-ux-dr43-til-ux-dr45), [3.1](docs/qa-logg.md#2026-11-30--story-31-innstillingssiden-bygging-review-og-rettelser-fr-20-fr-22-nfr-10-nfr-11-dr-9), [3.2](docs/qa-logg.md#2026-11-30--story-32-bekreftelsen-etter-en-innstillingsendring-bygging-review-og-rettelser-fr-21-fr-25-sm-3-ad-2-ad-4-ad-17-dr-7-dr-9), [3.3](docs/qa-logg.md#2026-12-01--manuelle-tester-av-story-33-i-safari-og-på-iphone-13-og-avviket-ved-820--820-fr-16-fr-21-fr-25-nfr-6-nfr-10-dr-9) |
+| Chrome 120 uten vindu, ved 320 × 640, 360 × 800, 390 × 844, 820 × 1180, 1180 × 820 og 1366 × 768 | story 4.2: måling av sidelengs rulling, berøringsmål, felttekst, diagramtekster, kontrast og FR-25 | [4.2](docs/qa-logg.md#2026-12-02--story-42-tilgjengelighet-tekster-måling-designgjennomgang-review-og-manuell-runde-sm-10-fr-19-fr-25-nfr-4-nfr-6-nfr-7-nfr-11-ux-dr7-ux-dr45-dr-9) |
 
 **Ikke testet:**
 
@@ -285,7 +312,7 @@ Mapper og filer i rota:
 - [`.impeccable/`](.impeccable/): innstillingene til Impeccable.
 - [`.logs/`](.logs/): sesjonslogger, de lagrede Claude Code-øktene og [`issues.md`](.logs/mounia-03/issues.md), åpne punkter per bruker.
 - [`data/`](data/): generatoren for testdataene og testdataene i `data/seed/`.
-- [`docs/`](docs/): loggene, statustabellen, skjermbildene (`docs/skjermbilder/`), `PRODUCT.md`, sensorveiledningen som PDF og en lenke, `docs/DESIGN.md`, til [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-G40-lyamouri-2026-11-15/DESIGN.md).
+- [`docs/`](docs/): [`docs/README.md`](docs/README.md) (veiviser for sensor), loggene, statustabellen, sporbarheten, skjermbildene (`docs/skjermbilder/`), `PRODUCT.md` og en lenke, `docs/DESIGN.md`, til [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-G40-lyamouri-2026-11-15/DESIGN.md). Sensorveiledningen for del 1 ligger ikke i repoet. Gruppen har bare en lokal kopi som ikke er versjonert, og [QA-loggen](docs/qa-logg.md#2026-11-30--kravkontroll-mot-den-originale-sensorveiledningen-og-begge-lærertilbakemeldingene-dr-5-dr-9-nfr-4) forklarer hvorfor og gir tittel, sidetall, størrelse og SHA-256.
 - [`reference/`](reference/): referanseregnearket og leseren som testene og generatoren bruker.
 - [`src/`](src/): applikasjonen: `prognose/` (Django-prosjektet), `web/` (sider, modeller og kommandoer), `forecasting/` (beregningene) og `explanation/` (tekstene).
 - [`tests/`](tests/): testene.
@@ -331,3 +358,5 @@ Gruppen bruker ikke GitHub Issues. Åpne punkter og avvik føres i [`.logs/mouni
 ## Medlemmer
 
 - Flesche Mounia Lyamouri
+
+Gruppen har ett medlem. Læreren skrev i [tilbakemeldingen på briefen](_bmad-output/planning-artifacts/briefs/brief-G40-lyamouri-2026-09-18/tilbakemelding-product-brief.md) at avgrensningen «gjør et vanskelig forslag mulig å gjennomføre for én person». Det er lærerens vurdering av avgrensningen (se [Avgrensning](#avgrensning)), ikke en godkjenning av gruppens sammensetning.

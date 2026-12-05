@@ -78,7 +78,7 @@ def load_company_data(company):
         )
         for product in products
     }
-    # No adjustments until FR-29 (Epic 8).
+    # No adjustments until FR-29 (Epic 6).
     return CompanyData(
         product_list=products,
         results=results,
