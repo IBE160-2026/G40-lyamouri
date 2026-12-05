@@ -114,6 +114,7 @@ Sections 1 to 11 above are the text approved on 2026-10-14. They are left unchan
 | 2026-11-03 | **Data.** The data is read-only in the app; only settings and adjusted order quantities change. | Addendum §7 states the change without a separate reason; the requirements are PRD FR-1, FR-3 and FR-4. | PRD FR-1, FR-3 and FR-4; addendum §7 | `d938baa` |
 | 2026-11-03 | **User interface.** Norwegian, with the visible forecast calculation and order calculation line. | Addendum §7 states the change without a separate reason; the requirements are PRD FR-12, FR-25 and FR-35. | PRD FR-12, FR-25 and FR-35; addendum §7 | `d938baa` |
 | 2026-11-19 | **Deadline.** 8 December 2026 at 23:59 (earlier 1 December 2026). | The new date is the user's report during sprint planning on 2026-11-19; it was not checked on Canvas (PRD §12). | PRD DR-6 and §12; addendum §7 | `67694f7` |
+| 2026-12-05 | **Deadline note.** The official deadline is 15 December 2026 at 23:59 (15. desember 2026 kl. 23.59) and the planned submission is 13 December 2026; 8 December 2026 was the working deadline. | The user's statement of 2026-12-05; it has not been checked against Canvas by the AI, so the deadline stays unverified (PRD §12). | PRD §12 (row of 2026-12-05); `docs/statustabell.md` | `6eab1c1208df9e64ce57992efd78b81c5bf0eddb` |
 
 The four open questions of section 11 are answered by reference, not by rewriting them:
 
