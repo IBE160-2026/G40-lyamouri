@@ -3,7 +3,7 @@ title: 'Improvement phase 1: documentation and traceability package'
 type: 'chore'
 created: '2026-12-05'
 baseline_commit: '37df4ad151a0a3157df24e2ce1f0259dd83b5e50'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
@@ -71,6 +71,52 @@ context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.m
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review of 2026-12-05 on `docs/forbedring-1-dokumentasjon-og-sporbarhet` (baseline `37df4ad151a0a3157df24e2ce1f0259dd83b5e50`, head `6eab1c1208df9e64ce57992efd78b81c5bf0eddb`). Four read-only layers (Explore agents); tree checksum before and after identical (`7bc8ae91…8a77`). Layer ids: BH blind-hunter, EC edge-case-hunter, VG verification-gap, AA acceptance-auditor. G4 was not part of this review and is checked separately after it is built.
+
+| # | Layer | Finding | Verdict | Route | Evidence or refutation |
+|---|---|---|---|---|---|
+| 1 | BH, AA, EC | Tally «22 inline» contradicts the UNCERTAIN cells of 3.1–3.3 | medium | patch RC1 | `docs/bmad-gjennomforing.md` tally sentence counts 3.1–3.3 as inline and calls them UNCERTAIN in the same sentence |
+| 2 | BH | «Tabellen legger ikke til nye» avvik is false | medium | patch RC2 | line 49 says so; the table shows step 1 not held in 1.5, 1.8 and 2.11 and the skill not found in 15 stories, none of them in the earlier deviation list |
+| 3 | BH | No own KI case for the BMAD pattern | low | rejected | case 65 and its addendum cover it; the closing PR adds KI cases for this phase's own errors |
+| 4 | BH | «layers still started as subagents» only partly cited | medium | patch RC1 | the sentence has no per-story cite for 2.3, 2.5, 2.6, 2.8, 3.x |
+| 5 | BH | «Verifisert» label on the 4.4 clarification too strong; quotes normalised | low | patch RC1 | quotes are verified against the export but wrapped lines and list markers are normalised; the clarification itself is the user's instruction. The spec's 563–564 is wrong (export has 562–563, docs are right); the fix would edit the spec, so that part is rejected |
+| 6 | BH | «8 desember var arbeidsfristen» unsourced; living 8 December text remains; plan not re-planned | false | rejected, G4 | source is `qa-logg.md:2104` (user decision of 2026-11-30); PRD, brief and epics rows are G4; arbeidslogg and QA log lines are historical; the sprint plan is a historical plan and says so |
+| 7 | BH | Epics 1–4 `done` without a rationale where readers look | low | patch RC4 | no comment in `sprint-status.yaml` |
+| 8 | BH | Manual round not actionable (no order, owner, schedule) | low | patch RC4 | no numbering inside groups and no owner line; times and dates would be invented, so only numbering and owner are added |
+| 9 | BH | Permalink check not re-run | false | rejected | the user's instruction is not to repeat it without a professional reason; the QA log says it was not repeated |
+| 10 | BH | History scan and counts not reproducible | medium | patch RC3 | pattern, method, file list and reconciliation of 453, 455 and 461 are missing in the QA-log addendum |
+| 11 | BH, VG, EC | About 100 line pins will drift | low | rejected | `qa-logg.md` and `issues.md` are append-only, exports are fixed, and the docs name the date; rewriting every pin is more than a direct correction |
+| 12 | BH | «De fem dokumentene» lists six bullets | low | patch RC4 | `docs/README.md` has 6 bullets under that heading |
+| 13 | BH | ToC link text promises proof | false | rejected | the user asked for concrete evidence per criterion; the page points to it |
+| 14 | BH | Spec logs empty | false | rejected | triage log is filled now; the spec's own status is part of this process |
+| 15 | BH, VG | No test guards the new links, counts and epic status | medium | defer | the frozen boundaries exclude changes to tests; next improvement phase |
+| 16 | VG | Epic `done` not checked against its stories | low | defer | data is correct today |
+| 17 | BH | Windows PC on 7 December in the sprint plan against «no Windows PC» | low | defer | pre-existing difference, not caused by this change |
+| 18 | AA | 12 evidence links under criterion 1 against 3–6 | low | rejected | no named harm; the AC asks for working links |
+| 19 | AA | Read-only check for 3.1 and 3.2 more cautious than the Design Notes | low | rejected | the cautious reading is what the evidence supports |
+| 20 | AA | Fourth section «Etter siste forbedringsfase» in the manual round | low | patch RC4 | the final-commit check is a manual check; move it into «Nødvendig» |
+| 21 | AA | Spine note lists only what is not built | low | patch RC4 | G3(e) asks for built against not built |
+| 22 | AA | Sprint-plan note has no «15. desember» wording | low | patch RC4 | G3(h) |
+| 23 | AA | «Ni» memlogs is wrong | medium | patch RC1 | 11 tracked `.memlog.md` files; the count is repeated in three files |
+| 24 | AA, EC | README Chrome row links only part of its stories | low | patch RC4 | row says 2.8 to 3.3 and links 2.8, 2.9 and 3.3 |
+| 25 | AA | PDF statement repeated in three files | low | rejected | README and docs/README point to the QA log; no log text is copied |
+| 26 | EC | Items 179 and 237 stay open | false | rejected | the user's rule forbids closing to lower the count; the remainder is optional or a limitation, and the section says so |
+| 27 | EC | PRD, brief and epics still say 8 December; `updated:` bumped before change-log rows; commit message wording | low | G4, rejected | by design waits for G4 (rows need the build commits' hash); the G3 commit message cannot be changed without rewriting a commit; G4 is checked after it is built |
+| 28 | EC | «Ingen eldre tekst er endret» while two lines were appended to | false | rejected | original wording is kept verbatim in both lines and the addenda say so |
+| 29 | VG | Figures 23/1/14 duplicated in four documents | low | rejected | consistent today (23 + 1 + 14 = 38); a guard needs a test (see 15) |
+
+**Fix groups (one commit each, common root cause):** RC1 prose stronger than the evidence (1, 4, 5, 23); RC2 omitted new deviations (2); RC3 missing reproducibility details (10); RC4 build deviations from the G1–G3 task text (7, 8, 12, 20, 21, 22, 24).
+
+### Review Findings
+
+- [ ] [Review][Patch] RC1 prose stronger than the evidence: tally, layers claim, «Verifisert» label, memlog count [docs/bmad-gjennomforing.md, docs/qa-logg.md, deferred-work.md]
+- [ ] [Review][Patch] RC2 the overview must list the deviations it surfaces and drop «ikke til nye» [docs/bmad-gjennomforing.md]
+- [ ] [Review][Patch] RC3 record pattern, method, file list and reconciliation for the history scan and the 53/61/7 count [docs/qa-logg.md]
+- [ ] [Review][Patch] RC4 G1–G3 task text not fully met: epic comment, manual-round numbering and owner, fourth section, spine built list, sprint-plan wording, «fem dokumentene», README row links [various]
+- [x] [Review][Defer] Tests for the links of `docs/README.md`, `docs/bmad-gjennomforing.md` and `issues.md`, counts and epic status — deferred: frozen boundary excludes tests; next phase
+- [x] [Review][Defer] Epic `done` against its stories not tested — deferred: data correct today
+- [x] [Review][Defer] Sprint plan says a Windows PC is available 7 December, README says none — deferred: pre-existing, not caused by this change
 
 ## Design Notes
 

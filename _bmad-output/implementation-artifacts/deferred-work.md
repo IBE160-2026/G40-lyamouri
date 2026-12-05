@@ -171,3 +171,9 @@
   - The prompts of the planning phase were not stored; only the session logs 985 to 990 and 993 to 999, nine memlogs and the archive exist (`qa-logg.md` addendum of 2026-12-05). No prompt text is reconstructed.
   - The final report of Story 4.4 (permalink check of 40 links) was given in chat and is not stored in the repository; the record in the QA log of 2026-12-05 is the only trace and names that source.
   - The deadline notes of 2026-12-05 in the PRD §12, the Product Brief §12 and the `epics.md` change log, and rows for the «Version 1 scope» notes in the change logs of the spine and `EXPERIENCE.md`, wait for the final fourth commit of Forbedring 1 (group G4), because a row needs the full hash of the build commits and no row may carry a placeholder.
+
+## Deferred from: code review of spec-improvement-1-documentation-and-traceability (2026-12-05)
+
+- Tests that resolve every relative link and anchor in `docs/README.md`, `docs/bmad-gjennomforing.md` and `.logs/mounia-03/issues.md` (reuse `anchors_of` and the symlink guard of `tests/test_readme.py:171`), check that each «Linje N» of the manual round is an open line, and check the 215 and 50 counts. The frozen boundaries of the spec exclude changes to tests; next improvement phase. Severity medium.
+- A test that an epic marked `done` in `sprint-status.yaml` has every story `done` (`tests/test_traceability.py` reads only story lines). Data is correct today. Severity low.
+- `sprint-plan.md` says a Windows x64 PC is available on 2026-11-25 and 2026-12-07; README and `issues.md` say the group has none. Pre-existing difference, not caused by this change. Severity low.
