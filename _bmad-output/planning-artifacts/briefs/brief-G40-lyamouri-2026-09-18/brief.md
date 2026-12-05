@@ -2,7 +2,7 @@
 title: Product Brief — Prognose (G40-lyamouri)
 status: final
 created: 2026-09-18
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Product Brief: Prognose (G40-lyamouri)
@@ -97,7 +97,7 @@ Use synthetic datasets with known results. The teacher must be able to run the w
 
 ## 12. Changes after approval
 
-Sections 1 to 11 above are the text approved on 2026-10-14. They are left unchanged so that the Git history shows how the plan developed; the teacher's feedback of 2026-10-06 (`tilbakemelding-product-brief.md`) asked for exactly this. The changes that BMAD planning made to the brief's plan are listed below in the order of PRD addendum §7 (`prds/prd-G40-lyamouri-2026-11-02/addendum.md`), which is the source of each sentence. The PRD was finalised on 2026-11-03 (commit `d938baa`; its first draft was `4ada86d`), so every change except the deadline carries that date and commit; the deadline moved on 2026-11-19 (commit `67694f7`). The brief itself was last changed on 2026-12-04, when this section was added; the change dates of the plan are in PRD §12.
+Sections 1 to 11 above are the text approved on 2026-10-14. They are left unchanged so that the Git history shows how the plan developed; the teacher's feedback of 2026-10-06 (`tilbakemelding-product-brief.md`) asked for exactly this. The changes that BMAD planning made to the brief's plan are listed below in the order of PRD addendum §7 (`prds/prd-G40-lyamouri-2026-11-02/addendum.md`), which is the source of each sentence. The PRD was finalised on 2026-11-03 (commit `d938baa`; its first draft was `4ada86d`), so every change except the deadline carries that date and commit; the deadline moved on 2026-11-19 (commit `67694f7`). The brief itself was last changed on 2026-12-05, when a deadline row was added to this section (the section itself was added on 2026-12-04); the change dates of the plan are in PRD §12.
 
 | Date | Change | Why | Where it is recorded | Commit |
 |---|---|---|---|---|
