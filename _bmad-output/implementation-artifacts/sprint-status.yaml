@@ -35,6 +35,7 @@ project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 development_status:
+  # 2026-12-05: epics 1 to 4 were set to done because every story in them is done. The retrospectives are optional and were not run (see deferred-work.md).
   epic-1: done
   1-1-start-prognose-locally-from-a-fresh-clone: done
   1-2-check-every-pull-request-automatically: done

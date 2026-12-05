@@ -14,7 +14,7 @@ Sensorveiledningen for del 1 ligger ikke i repoet. Gruppen har bare en lokal kop
 
 Gruppen har ett medlem (se [Medlemmer](../README.md#medlemmer)).
 
-## De fem dokumentene
+## Dokumentene
 
 - [Arbeidsloggen](arbeidslogg.md): fremdriften i prosjektet fra 13. oktober 2026, med beslutninger og bruk av KI.
 - [KI-styringsloggen](ki-styringslogg.md): tilfeller der gruppen avklarte, avviste eller rettet det KI foreslo.
