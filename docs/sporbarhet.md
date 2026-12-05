@@ -74,6 +74,19 @@ Søket 4. desember 2026 gjaldt kilder for den periodiske bestillingsregelen (ord
 - **Funnet, ikke lest:** andre forelesningsnotater søket listet: MIT 15.762J, notatene om lager ([`inventory_notes.pdf`](https://dspace.mit.edu/bitstream/handle/1721.1/71720/15-762j-spring-2005/contents/lecture-notes/inventory_notes.pdf); adressen ga en nettside og ikke PDF-en), Stanford MS&E 262 ([`LectureNotes_14April2004.pdf`](https://web.stanford.edu/class/msande262/coursework/LectureNotes_14April2004.pdf)) og MIT 15.761 ([`lec11newsboy.pdf`](https://dspace.mit.edu/bitstream/handle/1721.1/79632/15-761-summer-2002/contents/lecture-notes/lec11newsboy.pdf)).
 - **Resultat:** ingen kilde for en sikkerhetsmargin i prosent er funnet. R-8 beholder marginen som prosjektets egen regel (PRD §11). Nettsider fra leverandører er fortsatt de andre kildene for R-8 (addendum §6). PRD-en er ikke endret for dette.
 
+## Forbedring 1: forbedringsfasen etter kvalitetsgjennomgangen 5. desember 2026
+
+Dette er ikke en story i epics, så den har ingen rad i tabellen over. Sporet fra spesifikasjon til flettet kode:
+
+- Spesifikasjon med triageloggen: [`spec-improvement-1-documentation-and-traceability.md`](../_bmad-output/implementation-artifacts/spec-improvement-1-documentation-and-traceability.md).
+- Pull request: [PR #78](https://github.com/IBE160-2026/G40-lyamouri/pull/78), flettet som [`14e4d3871935f1a5a991acc214fa971f30c6834c`](https://github.com/IBE160-2026/G40-lyamouri/commit/14e4d3871935f1a5a991acc214fa971f30c6834c). De 12 commitene (spesifikasjon, G1 til G4, triage, fire reviewrettinger, rettelsen etter kontrollen av G4 og de ferdige notatene) står med hele hasher i PR-beskrivelsen.
+- BMAD Code Review: [kommentaren på PR #78](https://github.com/IBE160-2026/G40-lyamouri/pull/78#issuecomment-7440162962).
+- CI: [kjøringen på PR-en](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47534429573) (1955 bestått) og [kjøringen på `main`](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47535467113) (1955 bestått).
+- Lagret økt: [`forbedring-1-2026-12-05.txt`](../.logs/mounia-03/sessions/forbedring-1-2026-12-05.txt) (maskert).
+- Sesjonslogg: [`955-2026-12-05-16-30-41-forbedring-1-dokumentasjon-og-sporbarhet.md`](../.logs/mounia-03/955-2026-12-05-16-30-41-forbedring-1-dokumentasjon-og-sporbarhet.md).
+- Kontroller og avvik: [QA-loggen](qa-logg.md#2026-12-05--forbedring-1-kvalitetsgjennomgang-bygging-review-pr-78-fletting-lenkekontroll-og-eksport-dr-5-dr-7-dr-9-nfr-4) og [tilfelle 66 i KI-styringsloggen](ki-styringslogg.md#66-påstander-sterkere-enn-beviset-i-bmad-oversikten-og-loggtilleggene-funnet-av-reviewlagene-i-forbedring-1-5-desember-2026).
+- BMAD-gjennomføringen per story: [`bmad-gjennomforing.md`](bmad-gjennomforing.md).
+
 ## Ikke verifisert
 
 - Den overordnede sensorveiledningen og veiledningen for del 2, refleksjonsrapporten (30 % av karakteren), finnes ikke i repoet og er ikke lest. Ingenting er sagt om rapporten.
