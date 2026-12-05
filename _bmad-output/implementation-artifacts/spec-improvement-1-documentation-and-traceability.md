@@ -3,7 +3,7 @@ title: 'Improvement phase 1: documentation and traceability package'
 type: 'chore'
 created: '2026-12-05'
 baseline_commit: '37df4ad151a0a3157df24e2ce1f0259dd83b5e50'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
@@ -67,6 +67,10 @@ context: ['{project-root}/_bmad-output/implementation-artifacts/epic-4-context.m
 - Given the privacy tests, when run, then they pass with no e-mail, local path or secret in new text.
 
 ## Implementation Notes
+
+Built 2026-12-05 by four fresh build subagents (G1, G2, G3, G4), each dispatched with the spec only, each leaving the tree uncommitted; the main session verified every diff, ran `uv run pytest`, `uv run ruff check` and `uv run ruff format --check` with exit status read, scanned the added text for personal data, and committed. Build commits: G1 `d7d9563a343f4698f44f1383abb89aae202b5113`, G2 `5042877a01db29dcbb787052ccef0e9bce18cc9c`, G3 `6eab1c1208df9e64ce57992efd78b81c5bf0eddb`, G4 `f3f4251b858dab2dc58cb7f71757d4d6d328c2db`. BMAD Code Review (skill `bmad-code-review`, step 1 held and confirmed by the user, four read-only Explore layers, tree checksum identical before and after) gave four patch groups, each its own commit by the resumed build subagent: RC1 `e1e38d422d3daca3ee323ecb166a138ba10eb454`, RC2 `cc879d13179dda4c2a2fbf0943d5695e0fac07dc`, RC3 `f714cdd929042d53c5cbb14091df63a7ae898272`, RC4 `754842557c5987cc5e932789fcbd94c95878d817`; the triage commit is `53b85567dcbe9fbbc0a74ae66be2d0f143a6999a`. The check of G4 found one stale sentence in `brief.md` §12 (commit `6a81f4f0a622e5d452067102d7b49bbce0aabd01`). Decisions: the BMAD overview is a separate file `docs/bmad-gjennomforing.md` so that the `| E.S |` rows of `docs/sporbarhet.md` stay untouched; the history scan for passwords in URLs was done by the main session (461 revisions and 1 tag, 7 unique matches, all invented examples); the 21 manual checks were grouped as necessary, already passed and optional; line 234 of `issues.md` stays open because README and one comment changed after `87cea5f`; the permalink check of Story 4.4 is recorded from the user's final report of 2026-12-04, which is not stored in the repository.
+
+Not done here, by design: the session log, the masked session export and the closing documentation PR (after merge); the deferred review findings (tests for the new links, epic status test, Windows PC date in the sprint plan) are in `deferred-work.md`.
 
 ## Spec Change Log
 
