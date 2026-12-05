@@ -46,7 +46,7 @@ Denne filen samler på ett sted hvordan BMAD-stegene ble gjennomført for hver s
 
 ## Avvik som allerede var ført
 
-Dette er avvikene som loggene hadde ført før tabellen ble laget. Tabellen legger ikke til nye.
+Dette er avvikene som loggene hadde ført før tabellen ble laget. Avvikene som tabellen viser og som ikke var samlet, står i neste seksjon.
 
 - **BMAD Code Review-kommentarene på [PR #54](https://github.com/IBE160-2026/G40-lyamouri/pull/54) (story 2.11) og [PR #58](https://github.com/IBE160-2026/G40-lyamouri/pull/58) (story 2.12)** kom to dager etter flettingen. Dette er ført som et dokumentert historisk avvik i [«Kjente avvik» i sporbarhetsfila](sporbarhet.md#kjente-avvik) og i QA-loggen (oppføringen «BMAD-kommentarer for PR #54 og #58», `qa-logg.md:2274`). Ingenting er endret.
 - **Story 2.1:** en gransker endret en fil i arbeidstreet (`qa-logg.md:991`).
@@ -54,6 +54,18 @@ Dette er avvikene som loggene hadde ført før tabellen ble laget. Tabellen legg
 - **Story 4.1:** `bmad-code-review` lot seg ikke rendre (`qa-logg.md:2544`); i 4.2 er feilen forklart med at `render_skill.py` ble kjørt manuelt på en skill uten `workflow.md` (4-2:102–104).
 - **Story 4.4:** `bmad-build` ble ikke startet som skill, steg 1 ble ikke holdt, og kontrollen av reviewagentene var svakere enn i story 4.3 (`qa-logg.md:3301`–`3302`, `3345`).
 - **Opprydningen i story 2.11 ([PR #56](https://github.com/IBE160-2026/G40-lyamouri/pull/56))** har ingen BMAD Code Review-kommentar (sporbarhetsfila, «Kontrollene gjentatt på siste commit»).
+
+## Avvik som tabellen viser og som ikke var samlet før
+
+Disse er bygd bare fra cellene i tabellen over, med de samme kildene. Det som allerede var ført, er sagt for hvert punkt.
+
+- **(a) Steg 1 i reviewen ble ikke holdt** i 1.5 (1-5:1552–1588), 1.8 (1-8:232–234) og 2.11, begge kjøringer (2-11a:389–394; 2-11b:1997–1998). Det står ikke noe notat om det i loggene. For 2.10 (`qa-logg.md:1616`) og 4.4 (`qa-logg.md:3301`) var det ført.
+- **(b) `bmad-build` ble ikke startet som skill** i 2.9 og 4.2. Arbeidsloggen har byggeren riktig (`arbeidslogg.md:957` og `1208`), men sier ikke at skillen mangler. For 2.10 og 4.4 var det ført.
+- **(c) `bmad-code-review` er ikke funnet som skill** i 15 stories: 1.6, 2.1 til 2.9, 2.12, 3.1 til 3.3 og 4.1. Eksportene skjuler verktøykall, så «ikke funnet» beviser ikke at skillen ikke ble brukt. For 4.1 var det ført (skillen lot seg ikke rendre, `qa-logg.md:2544`).
+- **(d) Tre review-lag i stedet for fire** i 2.1, 2.12, 3.1, 3.2, 3.3 og 4.1, slik cellene i tabellen viser («tre lag»).
+- **(e) Metoden for den skrivebeskyttede kontrollen er UNCERTAIN** for 1.1 til 1.8, 2.12, 3.1 og 3.2: eksportene viser ingen kontrollsum eller et fingeravtrykk, eller bare et utsagn uten metode.
+
+Dette er funn fra tabellen 5. desember 2026, ikke en vurdering av kvaliteten på reviewene. Der tabellen viser reviewagenter og sporbarhetsfila har en BMAD Code Review-kommentar på story-PR-en, ble den uavhengige reviewen likevel gjennomført.
 
 ## Story 4.4: hva oppdraget sa, og hva som er Claudes tolkning
 
