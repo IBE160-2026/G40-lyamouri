@@ -170,13 +170,23 @@ def test_the_script_accepts_only_a_database_named_for_the_measurement():
     default_name = env.database_config(env.DEFAULT_DATABASE_URL)["NAME"]
 
     with pytest.raises(SystemExit) as refused:
-        measure_nfr8.check_database_name(default_name)
+        measure_nfr8.check_database_name(default_name, "127.0.0.1")
     assert default_name in str(refused.value)
     for name in ("prognose", "postgres", "test_prognose", "my_prognose_nfr8", ""):
         with pytest.raises(SystemExit):
-            measure_nfr8.check_database_name(name)
+            measure_nfr8.check_database_name(name, "127.0.0.1")
     for name in ("prognose_nfr8", "prognose_nfr8_2"):
-        measure_nfr8.check_database_name(name)
+        measure_nfr8.check_database_name(name, "127.0.0.1")
+    measure_nfr8.check_database_name("prognose_nfr8", "localhost")
+
+
+def test_the_script_refuses_a_measurement_database_on_another_server():
+    """NFR-8: a name that fits is still refused on a host that is not this computer, since
+    the script creates and drops the database; the refusal names the host."""
+    for host in ("db.example.com", "192.168.1.20", "", "127.0.0.2"):
+        with pytest.raises(SystemExit) as refused:
+            measure_nfr8.check_database_name("prognose_nfr8", host)
+        assert "verten" in str(refused.value)
 
 
 def test_the_script_stops_on_the_default_database_before_it_connects():

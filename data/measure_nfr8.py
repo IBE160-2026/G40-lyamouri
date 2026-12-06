@@ -46,9 +46,10 @@ TARGET_SECONDS = 2
 MEASUREMENT_CUSTOMER = "9001"
 
 
-def check_database_name(name):
+def check_database_name(name, host):
     """Stop (SystemExit with the reason) unless `name` is a database made for this
-    measurement: its name starts with `prognose_nfr8` and is not the default database."""
+    measurement on this computer: its name starts with `prognose_nfr8`, it is not the
+    default database, and the host is one of env.LOCAL_HOSTS."""
     default_name = env.database_config(env.DEFAULT_DATABASE_URL)["NAME"]
     if name == default_name or not name.startswith(MEASUREMENT_PREFIX):
         raise SystemExit(
@@ -56,6 +57,12 @@ def check_database_name(name):
             f"en egen database med navn som begynner med {MEASUREMENT_PREFIX}, aldri mot "
             f"utviklingsdatabasen «{default_name}». Sett for eksempel "
             f"DATABASE_URL=postgresql://prognose@127.0.0.1:15432/{MEASUREMENT_PREFIX}."
+        )
+    if host not in env.LOCAL_HOSTS:
+        raise SystemExit(
+            f"Stopper: DATABASE_URL peker på verten «{host}». Målingen lager og sletter en "
+            f"database og kjører bare mot denne maskinen ({' eller '.join(env.LOCAL_HOSTS)}), "
+            "aldri mot en annen server."
         )
 
 
@@ -117,6 +124,7 @@ def maintenance_connection(database):
 def create_database_if_missing(database):
     from psycopg import sql
 
+    check_database_name(database["NAME"], database["HOST"])
     with maintenance_connection(database) as connection:
         exists = connection.execute(
             "SELECT 1 FROM pg_database WHERE datname = %s", [database["NAME"]]
@@ -130,7 +138,7 @@ def create_database_if_missing(database):
 def drop_database(database):
     from psycopg import sql
 
-    check_database_name(database["NAME"])
+    check_database_name(database["NAME"], database["HOST"])
     with maintenance_connection(database) as connection:
         connection.execute(
             sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(
@@ -146,7 +154,9 @@ def build_company():
     from web.models import Company
 
     # The second check of the name, right before the only delete in the script.
-    check_database_name(connection.settings_dict["NAME"])
+    check_database_name(
+        connection.settings_dict["NAME"], connection.settings_dict["HOST"]
+    )
     Company.objects.all().delete()
     company = Company(customer_number=MEASUREMENT_CUSTOMER, name="Måling NFR-8")
     company.set_unusable_password()
@@ -276,11 +286,12 @@ def main(argv=None):
         env.config_value("DATABASE_URL", os.environ, dotenv) or env.DEFAULT_DATABASE_URL
     )
     database = env.database_config(url)
-    check_database_name(database["NAME"])
+    check_database_name(database["NAME"], database["HOST"])
 
     os.environ["DATABASE_URL"] = url
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "prognose.settings")
     import django
+    import psycopg
     from django.core.management import call_command
     from django.db import connections
     from django.test import Client
@@ -302,8 +313,16 @@ def main(argv=None):
     finally:
         connections.close_all()
         if not options.keep:
-            drop_database(database)
-            print(f"Måledatabasen {database['NAME']} er slettet.")
+            # A failure here must not replace the error that is already on its way out.
+            try:
+                drop_database(database)
+                print(f"Måledatabasen {database['NAME']} er slettet.")
+            except (psycopg.Error, SystemExit) as error:
+                print(
+                    f"Advarsel: måledatabasen {database['NAME']} er ikke slettet og står "
+                    f"igjen på serveren ({type(error).__name__}). Slett den selv.",
+                    file=sys.stderr,
+                )
 
 
 if __name__ == "__main__":
