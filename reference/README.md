@@ -1,15 +1,15 @@
 # Referanseregnearket
 
-[`reference-examples.xlsx`](reference-examples.xlsx) er fasiten for Prognose (DR-3, AD-17). Testene leser inndata og forventede verdier herfra med openpyxl, så ingen forventet verdi står i testkoden. Seed-generatoren [`data/generate_seed.py`](../data/generate_seed.py) leser også seriene og lagerbeholdningen til regeltestproduktene herfra (AD-15, story 1.6). Sensor kan sammenligne tallene på skjermen med det samme regnearket.
+[`reference-examples.xlsx`](reference-examples.xlsx) er fasiten for Prognose (DR-3, AD-17). Testene av referanseeksemplene, regeltestproduktene og FR-21-variantene leser inndata og forventede verdier herfra med openpyxl, så ingen forventet verdi for dem står i testkoden. Enhetstestene av enkeltregler har noen få håndregnede verdier i selve testen, for eksempel vindu 2 og vindu 12 i `test_the_moving_average_takes_the_last_n_calculation_weeks` og vindu 2 og 3 i `test_three_valid_weeks_are_enough_for_both_methods` (begge i [`tests/test_forecast.py`](../tests/test_forecast.py)). De er ikke hentet fra regnearket. Seed-generatoren [`data/generate_seed.py`](../data/generate_seed.py) leser også seriene og lagerbeholdningen til regeltestproduktene herfra (AD-15, story 1.6). Sensor kan sammenligne tallene på skjermen med det samme regnearket.
 
-Denne fila beskriver arkene, kolonnene og notasjonen. [`answer_key_reader.py`](answer_key_reader.py) i denne mappa leser regnearket slik det står her, og både testene og generatoren bruker den. [`tests/answer_key.py`](../tests/answer_key.py) leser PRD-en og mockupen til testene. [`tests/test_reference_spreadsheet.py`](../tests/test_reference_spreadsheet.py) feiler hvis et tilfelle, en variant, et produkt, en forventet verdi eller en kontroll mangler eller er feil. Testene sammenligner også seriene og innstillingene med PRD §5.7, Strøsand 25 kg med mockupen og tallene i kontrollformlene med inndataene.
+Denne fila beskriver arkene, kolonnene og notasjonen. [`answer_key_reader.py`](answer_key_reader.py) i denne mappa leser regnearket slik det står her, og både testene og generatoren bruker den. [`tests/answer_key.py`](../tests/answer_key.py) leser PRD-en og mockupen til testene. [`independent_check.py`](independent_check.py) er en kontroll av reglene R-1 til R-4 og R-6 til R-11 som ikke importerer noe fra `forecasting`; se «Den uavhengige kontrollen» under. [`tests/test_reference_spreadsheet.py`](../tests/test_reference_spreadsheet.py) feiler hvis et tilfelle, en variant, et produkt, en forventet verdi eller en kontroll mangler eller er feil. Testene sammenligner også seriene og innstillingene med PRD §5.7, Strøsand 25 kg med mockupen og tallene i kontrollformlene med inndataene.
 
 ## Arkene
 
 | Ark | Innhold |
 |---|---|
 | `about` | En kort forklaring på norsk. |
-| `cases` | Ett tilfelle per rad: referanseeksemplene E1–E30 i PRD §5.7, med E11 a og b, E18 a og b og E29 a–g, og de fire variantene som FR-21 nevner i tillegg. |
+| `cases` | Ett tilfelle per rad: referanseeksemplene E1–E30 i PRD §5.7, med E11 a og b, E18 a og b og E29 a–g, de fire variantene som FR-21 nevner i tillegg, og seks håndregnede tilfeller (`example` HAND). |
 | `products` | Regeltestproduktene, bygd av seriene i E1–E4, E7–E10 og E15–E19, og demoproduktet Strøsand 25 kg (FR-3, UX-DR46). |
 | `checks` | Kontrollen: hver forventet verdi regnet ut på nytt med en synlig formel. |
 | `check_log` | Når kontrollen ble gjort, av hvem, hva den dekket, hvordan og med hvilket resultat. |
@@ -18,9 +18,14 @@ Rad 1 i `cases`, `products`, `checks` og `check_log` har kolonnenavnene. I `chec
 
 ## Tilfellene
 
-- Et tilfelle er én salgsserie med ett sett innstillinger. Et eksempel i PRD §5.7 som sammenligner innstillinger, serier eller produkter, har én rad per variant, med varianten i parentes: «E8 (included)» og «E8 (excluded)», «E12 (95)» og «E12 (96)», «E13 (E4)» og «E13 (E6)», «E24 (A)» og «E24 (B)», og «E30 (off)» og «E30 (on)». E9, E15, E16, E18 b og E19 har også én rad for hver innstilling for uvanlige uker. Til sammen er det 52 tilfeller.
+- Et tilfelle er én salgsserie med ett sett innstillinger. Et eksempel i PRD §5.7 som sammenligner innstillinger, serier eller produkter, har én rad per variant, med varianten i parentes: «E8 (included)» og «E8 (excluded)», «E12 (95)» og «E12 (96)», «E13 (E4)» og «E13 (E6)», «E24 (A)» og «E24 (B)», og «E30 (off)» og «E30 (on)». E9, E15, E16, E18 b og E19 har også én rad for hver innstilling for uvanlige uker. Til sammen er det 58 tilfeller: 52 fra PRD-en og FR-21, og de seks håndregnede som beskrives under.
 - `case` er tilfellets navn. `example` er ID-en i PRD §5.7, og `rule` og `priority` er regelen og prioriteten der. `prd_input` og `prd_result` siterer inndata og forventet resultat i PRD-tabellen ordrett. Testene sammenligner dem med PRD-en, så et eksempel som endres der, må også endres her.
 - FR-21-variantene heter «FR-21 a» til «FR-21 d» og har `example` «FR-21». `prd_input` siterer eksempelet i tabellen i FR-21, for eksempel «E1 with window 4 instead of 3». PRD-en gir ikke verdiene, så de er regnet ut for hånd og kontrollert i `checks`. Story 3.2 leser dem herfra.
+- De håndregnede tilfellene har `example` «HAND» og står ikke i PRD §5.7. PRD-eksemplene bruker bare glattingsfaktoren 0,3 og vinduene 3, 4 og 12, så faktorene 0,1 og 0,9 og vinduet 2 var ikke festet av fasiten. `prd_input` beskriver serien og innstillingene, og `prd_result` viser utregningen for hånd. Verdiene er regnet ut for hånd fra PRD-reglene før noe program ble kjørt, og de er kontrollert i `checks`:
+  - «H1 alpha 0.1»: «10, 20, 30, 40, 50», eksponentiell glatting, faktor 0,1. Uke 4 er nøyaktig 2 × grunnlinjen 20 og er derfor ikke uvanlig. Grunnprognose 19,049.
+  - «H2 alpha 0.9»: «8, 12, 10, 14, 9, 11», faktor 0,9. Grunnprognose 10,84616.
+  - «H3 window 2 (included)» og «(excluded)»: «20, 22, S, 21, 50, 23», glidende gjennomsnitt med vindu 2. Uke 5 er uvanlig (grunnlinje 21, og 50 er mer enn 42). Med uvanlige uker 36,5, uten dem 22.
+  - «H4 alpha 0.9 unusual week (included)» og «(excluded)»: «10, 12, 11, 40, 13, 12», faktor 0,9. Uke 4 er uvanlig (grunnlinje 11, og 40 er mer enn 22). Med uvanlige uker 12,34108, uten dem 12,0808.
 - Der PRD §5.7 ikke gir en konkret serie, er serien valgt slik:
   - E5 og E6: «100, 100, 100», som gir ukeprognosen 100.
   - E11 b: «10, 10, 10, 30, 10, 10, 10, 30, 10, 10, 10, 10», der uke 4 og 8 er uvanlige.
@@ -131,10 +136,24 @@ Hvert produkt bruker standardinnstillingene i FR-20, slik de er etter `load_seed
   - `method`: hvordan kontrollen ble gjort;
   - `result`: resultatet. Den siste raden må si «N of N checks match», med N som antall kontroller i `checks`, og testene sjekker det.
 - Kontrollene i `check_log`:
-  1. Claude Code regnet ut hvert tilfelle på nytt med et uavhengig skript for R-1 til R-17. Formlene i `checks` ble regnet ut med avrundingen i Excel. Skriptet er ikke committet, fordi regnearket er den eneste fasiten. Ingen verdi avvek fra PRD §5.7.
+  1. Claude Code regnet ut hvert tilfelle på nytt med et uavhengig skript for R-1 til R-17. Formlene i `checks` ble regnet ut med avrundingen i Excel. Dette skriptet ble ikke committet, og det kan ikke gjenskapes fra repoet. Ingen verdi avvek fra PRD §5.7. Det committede skriptet [`independent_check.py`](independent_check.py) (se under) erstatter ikke dette skriptet, men gir en kontroll som kan kjøres på nytt.
   2. Brukeren Mounia-03 åpnet regnearket i Excel for Mac 16.78 23. november 2026 og lukket det uten å lagre. Excel regnet ut formlene selv, og sammendraget viste at alle 376 kontrollene stemmer.
   3. Etter BMAD Code Review ble `checks` utvidet med radene «other» og formlene for R-11. Claude Code regnet ut alle 401 kontrollene på nytt på samme måte, og ingen verdi avvek fra PRD §5.7.
   4. Mounia-03 åpnet den nye versjonen i Excel for Mac 16.78 samme dag og lukket den uten å lagre. Sammendraget viste at alle 401 kontrollene stemmer.
+  5. Claude Code la til de seks håndregnede tilfellene (HAND) og kontrollene deres 6. desember 2026. Formlene i de nye radene i `checks` ble regnet ut i Python med avrundingen i Excel, og alle stemte. Excel har ikke åpnet denne versjonen, så sammendraget (K1 til K3) er ikke lest. Raden i `check_log` sier det, og brukerens kontroll i Excel kommer som en egen rad etterpå.
+  6. Mounia-03 åpnet den endrede versjonen i Microsoft Excel 6. desember 2026 (versjonen ble ikke oppgitt) og lukket den uten å lagre. Sammendraget i `checks` viste K1 483, K2 483 og K3 SANN: 483 av 483 kontroller stemmer.
+
+## Den uavhengige kontrollen
+
+- [`independent_check.py`](independent_check.py) er skrevet av gruppen fra ordlyden i PRD-en, med bare standardbiblioteket og eksakte brøker. Den importerer ingenting fra `forecasting`, `web` eller `explanation`, og `tests/test_independent_check.py` sjekker det med `ast`. Den dekker R-1 til R-4 og R-6 til R-11 (uvanlige uker, nytt nivå, glidende gjennomsnitt, eksponentiell glatting, minstekravet, scenarioene, bestillingsmengden og avrundingen). Sesongjusteringen (R-14) og varslene og tillitsmerket (R-15 og R-16) er ikke med.
+- `uv run python reference/independent_check.py` sammenligner hvert tilfelle i regnearket uten sesongjustering med kontrollen og skriver antall forskjeller.
+- `tests/test_independent_check.py` sammenligner kontrollen med regnearket (hvert tilfelle) og med kjernen på 2400 tilfeldige serier (frø 20261206), hver kjørt med seks innstillinger (glidende gjennomsnitt med vindu 2, 3 og 12, og eksponentiell glatting med glattingsfaktor 0,1, 0,5 og 0,9, siden vindu og faktor hører til hver sin metode), hver med uvanlige uker med og uten, altså 12 kjøringer per serie. Det er 28 800 sammenligninger, og testen krever 0 forskjeller.
+- **Grensen:** kontrollen er uavhengig i kode, ikke i tolkningen av PRD-en. Den er skrevet av samme gruppe fra samme tekst, så en regel som begge leser feil, ville bestå begge. Regnearket, regnet ut for hånd, er kontrollen på selve reglene, og en forskjell mellom kontrollen og regnearket er et funn og ikke en grunn til å endre en test.
+
+## Hva læreren har sagt og hva PRD-en definerer
+
+- Lærerens dokumenterte tilbakemeldinger ber om at regelen for uvanlige uker og scenarioene defineres, og at resultatene stemmer med håndregning (briefens tilbakemeldingsfil og PRD-ens tilbakemeldingsfil). De inneholder ingen periodelengde, ingen regel om «de tre første periodene» og ingen terskel på 2 × medianen.
+- Reglene i denne mappa kommer fra PRD-en: R-1 til R-17, FR-5 til FR-8, FR-16 og FR-24. Grunnlinjen på tre uker og terskelen på 2 × medianen står i PRD-ens R-10, som kaller regelen prosjektdefinert: terskelen kommer fra produktbriefen, og forskningen fant ingen kilde for den. De er ikke lærerens.
 
 ## Slik endres regnearket
 

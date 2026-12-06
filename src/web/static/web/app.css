@@ -1243,6 +1243,12 @@ kbd {
   overflow-x: auto;
 }
 
+/* The hint to scroll sideways: hidden in the page and shown by the script only while the
+   frame overflows, so it takes no room otherwise (the global [hidden] rule hides it). */
+.chart-hint {
+  margin: var(--space-2) 0 0;
+}
+
 .chart-plot {
   display: block;
   width: 100%;

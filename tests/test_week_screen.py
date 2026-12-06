@@ -809,6 +809,9 @@ SETTINGS_HOOKS = {
 }
 # The hooks of the unusual-weeks switch, which only the product screen has (Story 3.3).
 SWITCH_HOOKS = {"data-unusual-switch", "data-switch-box", "data-switch-save"}
+# The hooks of the chart, which only the product screen has: the frame and the scroll hint
+# (Improvement 2, G3). The frame was exempt before; it is now checked like the hint.
+CHART_HOOKS = {"data-chart-frame", "data-chart-hint"}
 
 
 @pytest.mark.parametrize("path", ["/produkter/", "/produkter/10012/"])
@@ -834,12 +837,16 @@ def test_every_hook_that_the_script_finds_is_on_the_rendered_page(seeded_a, path
     )
     source = app_js()
     for hook in re.findall(r"\[(data-[a-z-]+)\]", source):
-        # The chart frame is on the product screen only, and the settings hooks are on
+        # The chart hooks are on the product screen only, and the settings hooks are on
         # Innstillinger (test_settings_page.py). The switch hooks are on the product screen
         # only, where they must all be.
         if hook in SWITCH_HOOKS:
             assert (hook in html) == (path != "/produkter/"), hook
-        elif hook != "data-chart-frame" and hook not in SETTINGS_HOOKS:
+        elif hook in CHART_HOOKS:
+            # The chart hooks are on the product screen only, and only when the product has
+            # sales weeks (the seeded product 10012 has).
+            assert (hook in html) == (path != "/produkter/"), hook
+        elif hook not in SETTINGS_HOOKS:
             assert hook in html, hook
 
 

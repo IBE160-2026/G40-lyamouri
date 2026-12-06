@@ -20,8 +20,13 @@ from forecasting.weeks import Week
 
 # The examples that state a scenario, an unrounded order or a suggested order quantity
 # without seasonal adjustment, as the spreadsheet names them (PRD §5.7). The seasonal
-# E14 and E25 to E27 are Epic 5.
+# E14 and E25 to E27 are Epic 5. The HAND cases, derived by hand in Improvement 2, state
+# the scenarios and the order of the factors 0.1 and 0.9 and the window 2, so they are listed.
 LISTED_EXAMPLES = {
+    "H1 alpha 0.1",
+    "H2 alpha 0.9",
+    "H3 window 2 (included)",
+    "H3 window 2 (excluded)",
     "E3",
     "E4",
     "E5",

@@ -3438,3 +3438,71 @@ Gruppen har ett medlem. Læreren skrev i tilbakemeldingen på briefen (linje 16)
 **Sesjonseksport og personvernkontroll (DR-5, NFR-4).** Brukeren kjørte `/export forbedring-1-2026-12-05.txt`; filen havnet i prosjektroten. Claude telte treffene før maskeringen uten å skrive ut verdiene: 22 stier til prosjektmappa med brukernavnet, 4 som allerede var plassholdere, tre eksempelsegmenter (som `/Users/<navn>`), én privat IPv4-adresse fra README-eksemplet, én omtale av en nøkkelblokk-overskrift i en reviewrapport, og to e-postadresser fra tillatte domener (`git@github.com` og `noreply@anthropic.com`); ingen midlertidige mapper, UUID-er eller agent-ID-er. De ble maskert som `<prosjektmappe>`, `<navn>`, `<privat-adresse>` og `<nøkkelblokk-overskrift>`. Den maskerte filen er skannet på nytt etter brukernavn, hjemmemapper, `/home`, Windows-stier, midlertidige stier, UUID-er, agent-ID-er, private IP-adresser, nøkkelmønstre og e-postadresser (null treff), personvern- og README-testene er grønne (57 bestått), den umaskerte kopien er slettet, og den maskerte ligger i `.logs/mounia-03/sessions/forbedring-1-2026-12-05.txt` (5 183 linjer). Eksporten dekker økta fram til flettingen og grenoppryddingen, ikke avslutningen etterpå.
 
 **Verifisert, delvis oppfylt, uverifisert, utsatt.** Verifisert: tallene og lenkene over, testene og CI. Delvis oppfylt: manuelle kontroller (21 punkter samlet i `issues.md`, ingen gjort i denne fasen). Uverifisert: fristen 15. desember er brukerens opplysning og ikke kontrollert mot Canvas av KI; SM-2 med en uavhengig person; Windows; VoiceOver på iPhone. Utsatt: rullehint, `statement_timeout`, numeriske fasittester, NFR-8 med 50 produkter, tester av lenkene i de nye dokumentene og de andre punktene i `deferred-work.md` og `issues.md`.
+
+## 2026-12-06 – Forbedring 2, G4: NFR-8 avstemt, måleskript, lenkekontroll og rettede utsagn (NFR-8, NFR-10, DR-5, DR-9)
+
+**Hva gruppen gjør.** G4 i spesifikasjonen for Forbedring 2 samler dokumentene med bygget fra G1 til G3 og legger til et måleskript og to tester. Teksten i eldre oppføringer er ikke endret; utsagnene som ikke lenger stemmer, er rettet her som et dagsdatert tillegg, og de korte merknadene i README og statustabellen peker hit.
+
+### NFR-8: de tre postene avstemt
+
+Postene sa ulikt fordi de målte ulikt. Hver måling står her med det den faktisk er, og de skal leses hver for seg.
+
+| Måling | Dato og kilde | Hva den måler | Resultat |
+|---|---|---|---|
+| Serveren, Djangos testklient, 50 produkter à 104 uker | 27. november 2026, [story 2.8](#2026-11-27--produktlisten-innstillingslinjen-og-2-sekundersmålet-i-hodeløs-chrome-story-28-fr-24-nfr-6-nfr-8-ux-dr7-ux-dr15-til-ux-dr18), Claudes egen måling på pytests testdatabase | Server og laster, 12 forespørsler til oversikten og til en produktside | Median 26 ms for begge, høyest 48 ms, 6 spørringer |
+| Serveren over HTTP mot utviklingsserveren, samme 50 produkter, egen database `prognose_nfr8` (slettet etterpå) | 27. november 2026, samme oppføring, Claudes egen måling | Server og laster, 8 forespørsler til hver side | Oversikten 32 til 43 ms, en produktside 32 til 34 ms |
+| Safari på Mac, samme 50 produkter à 104 uker, isolert testdatabase | 27. november 2026, samme oppføring, meldt av brukeren i chatten | Tid i nettleseren; hvilken måling i Safari tallet kommer fra, er ikke oppgitt | 123 ms for `/produkter/` og 142 ms totalt |
+| Serveren, Djangos testklient, Testbedrift A (30 produkter) og B (32 produkter) à 104 uker, siste commit | 4. desember 2026, [story 4.4](#2026-12-04--story-44-sluttkontroll-før-innlevering-dr-1-dr-2-dr-7-dr-8-dr-9-nfr-4-nfr-6-nfr-7-nfr-8-nfr-11-sm-2-d-2-d-3-ux-dr7), fem målinger per side | Server og laster mot utviklingsdatabasen, bare lesing | 17 til 63 ms for oversikten og produktsidene, 4 til 6 ms for innstillingssiden |
+
+**Hva som er sant samtidig.** Oppføringen for story 4.4 sier at «50 produkter er ikke målt» og at «50 produkter à 104 uker (NFR-8) og tid i nettleseren» står som «Ikke målt». Det gjelder siste commit: der er bare de to testbedriftene (30 og 32 produkter) målt. 50 produkter à 104 uker er målt 27. november, på serveren og i Safari (se tabellen), men ikke på siste commit. Begge utsagnene stemmer for hver sin commit. Tabellens tall er ikke slått sammen til ett tall.
+
+**Ikke målt, og står uendret som ikke målt.**
+- Tiden i nettleseren på siste commit, og Safari-målingen av 50 produkter etter Forbedring 2 (den hører til den manuelle runden som brukeren gjør).
+- Andre nettlesere, Windows og en ekte telefon.
+- Lagring av innstillinger og omlasting av siden i nettleseren. Serveren er ikke målt for dette før måleskriptet under er kjørt.
+- En kald oppstart av serveren og flere samtidige brukere.
+
+**Måleskriptet.** [`data/measure_nfr8.py`](../data/measure_nfr8.py) gjør 27. novembers måling gjentakbar. Det bygger én bedrift med 50 produkter à 104 uker fra heltallsregning (alltid de samme dataene) i en egen database, og skriver ut median, minste og største tid for Djangos testklient for oversikten, en produktside og en lagring av innstillinger med omlasting av siden den sender videre til, med antallet spørringer. Det nekter å kjøre når `DATABASE_URL` peker på standarddatabasen, eller på en database med et navn som ikke begynner med `prognose_nfr8`, og kontrollerer navnet en gang til rett før det sletter noe. Utviklingsdatabasen leses og skrives aldri. Det måler serveren, ikke nettleseren.
+- **Verifisert:** at skriptet stopper på standarddatabasen før det kobler til, at dataene er 50 produkter à 104 uker uten hull og de samme hver gang, og at oversikten, produktsiden og lagringen med omlasting gir `200` og `302` mot disse dataene, kjørt på pytests egen database med én forespørsel per rad (`tests/test_links_and_status.py`).
+- **Ikke gjort:** selve kjøringen mot en egen database. Å lage og slette en database på Docker-serveren ble ikke tillatt i byggeøkta, så skriptet er ikke kjørt ferdig, og det finnes ingen nye tall fra det. Kommandoen står øverst i skriptet; tallene føres her når kjøringen er gjort.
+
+### Rettede utsagn
+
+| Utsagn (kilden og stedet) | Status 6. desember 2026 |
+|---|---|
+| «En spørring som stopper etter at tilkoblingen er opprettet, har ingen tidsgrense» (README, «Begrensninger»; statustabellen, «Databasen» under kjente begrensninger; denne loggen, story 4.4: linje 3284, 3324 og 3358) | **Rettet i Forbedring 2, G2** (`6d96d1571321294a38a82126d8c2197d99536839`): `statement_timeout` på 30 000 ms står i `src/prognose/env.py`. En spørring over grensen avbrytes av databasen (`QueryCanceled` er en `OperationalError`), siden gir 503-siden, og neste forespørsel virker; en `pg_sleep`-test i `tests/test_error_pages.py` og en test av valget i `tests/test_settings.py` kontrollerer det. Beslutningen i linje 3284 om å vente med `statement_timeout` er byttet ut av brukerens beslutning 6. desember 2026 |
+| «50 produkter à 104 uker (NFR-8) og tid i nettleseren: ikke målt» og «Spesifikasjonens 50 produkter er ikke målt» (denne loggen, story 4.4: linje 3205 og 3326; statustabellen, NFR-8) | **Avstemt over.** Gjelder siste commit. 50 produkter à 104 uker er målt 27. november 2026 på serveren og i Safari |
+| «Utsatt: rullehint, `statement_timeout`, numeriske fasittester, NFR-8 med 50 produkter, tester av lenkene i de nye dokumentene» (denne loggen, Forbedring 1: linje 3440) | Rullehint bygd (G3, `6f513f5c7172a66fa89b248d7d65514daec4e5cb`), `statement_timeout` bygd (G2, `6d96d1571321294a38a82126d8c2197d99536839`), numeriske fasittester og uavhengig kontrollskript (G1, `0fb0fa95be02fb77feaf48c16f366d07dca0ab7e`), måleskript og lenketester (G4). NFR-8 med 50 produkter: skriptet finnes, kjøringen gjenstår |
+| «Diagrammet gir ikke noe synlig hint om at rammen kan rulles sidelengs» (README, «Begrensninger»; statustabellen, «Diagrammet») | Rettet i G3: setningen vises bare når rammen kan rulles. Ikke kontrollert i Safari ennå |
+| «Windows x64-PC-en er tilgjengelig 2026-11-25 og 2026-12-07» (sprint-planen, «Basis», «Test Dates») | Planen er uendret, men PC-en fantes aldri for gruppen: gruppen har ingen Windows x64-PC der Docker Desktop kan installeres (D-3, [oppsettet på Windows](#2026-11-22--oppsettet-på-windows-story-13-sm-2-nfr-1-dr-1-d-3)). Bare Windows-jobben i GitHub Actions er kjørt. Et dagsdatert avsnitt i planen sier det |
+
+### Lenkekontroll og status
+
+`tests/test_links_and_status.py` leser alle relative lenker og lenker med ankere i `docs/README.md`, `docs/bmad-gjennomforing.md` og `.logs/mounia-03/issues.md` og kontrollerer at filen, mappa og overskriften finnes (README har sin egen test). Alle tre filer bestod uten at noen lenke måtte rettes. Testen sjekker også at hver epic som står som `done` i `sprint-status.yaml`, bare har stories som er `done`, og at kontrollen selv finner en lenke til en manglende fil og et manglende anker.
+
+## 2026-12-06 – Forbedring 2: manuell runde i Safari og Excel (NFR-6, NFR-8, DR-5, DR-9)
+
+**Hva dette er.** Den ene manuelle runden for Forbedring 2, gjort av brukeren 6. desember 2026 i Safari på Mac og i Microsoft Excel mot en isolert testdatabase på grenen `forbedring/2-kvalitetssikring-og-stabilitet` (HEAD `dbafbdd6480eef73e5929ac6b4bded7ac32936d7`). Resultatene er meldt i chatten av brukeren; ingen skjermbilder eller loggfiler følger med. Safari-, macOS- og Excel-versjonene ble ikke oppgitt og står ikke som oppgitt. Kontroller som allerede var bestått tidligere er ikke gjentatt.
+
+**Oppsett (av Claude Code).** En egen database `prognose_manual` på samme PostgreSQL-server som utviklingsdatabasen, med frølastet data (Testbedrift A og B, 62 produkter, 5016 salgsuker) og en tredje bedrift med 50 produkter à 104 uker (varenummer 10001 til 10050). En enkel referanseside utenfor repoet ble servert på en annen port. Etterpå ble begge serverne stoppet og bare `prognose_manual` slettet. Utviklingsdatabasen ble ikke åpnet av serveren; en skrivebeskyttet telling etterpå ga 2 bedrifter, 62 produkter og 5016 salgsuker, som frødataene.
+
+| Kontroll | Resultat (meldt av brukeren) |
+|---|---|
+| Rullehint, Testbedrift A, produkt 10012 ved 320 × 800 | Hintet vises. **Bestått.** |
+| Rullehint, produkt 10040 ved 320 × 800 | Diagrammet kan rulles og hintet vises. **Bestått.** |
+| Rullehint, produkt 10040 ved 1366 × 800 | Diagrammet kan ikke rulles og hintet er borte. **Bestått.** |
+| Rullehint, produkt 10025 ved 1366 × 800 | Hintet er borte. **Bestått.** |
+| Sidelengs bevegelse i Safari (`issues.md` linje 239, NFR-6): produktoversikten og referanseside ved 820 × 1180 med samme gest | Begge beveger seg mot høyre og går automatisk tilbake når fingrene slippes. Ingen vedvarende forskyvning. **Tyder på atferd i Safari, ikke i appen.** |
+| NFR-8 i Safari, 50 produkter à 104 uker: produktoversikt | 86 ms |
+| NFR-8, produktside for produkt 10001 | 199 ms |
+| NFR-8, scenarioprosent endret fra 10 til 20 prosent: lagring, bekreftelse og innlasting etterpå | Lagring og bekreftelse virket; innlasting etter lagring 130 ms |
+| Excel, `reference/reference-examples.xlsx`, arket `checks`, lukket uten lagring | K1 483, K2 483, K3 SANN: 483 av 483 kontroller stemmer. **Bestått.** |
+
+**Hvordan NFR-8 ble lest.** Tallene er lest med `performance.getEntriesByType('navigation')[0].loadEventEnd`, altså nettleserens navigasjonstid for innlastingen. De er ikke en måling av hele brukerinteraksjonen. Hver måling ble gjort én gang. Alle tre er under 2000 ms (kravet i NFR-8 er 2 s). Serverens tid for samme data er ført i oppføringen for G4 over (median 27, 29 og 34 ms).
+
+**Begrensninger og det som ikke er kontrollert.**
+- Sidelengs bevegelse er bare kontrollert ved 820 × 1180, og bare for produktoversikten og referansesiden. Ved 320 px og de andre størrelsene fra tidligere kontroller er den ikke gjentatt. Betingelsene med og uten historikk i Safari (punkt 239) er ikke kontrollert hver for seg. Årsaken er derfor ikke bekreftet; resultatet er en indikasjon.
+- Rullehintet er ikke kontrollert med VoiceOver, i andre nettlesere eller på en ekte telefon.
+- NFR-8 er målt i Safari på Mac, i én kjøring per side, uten kald oppstart og uten flere samtidige brukere. Andre nettlesere, Windows og en ekte telefon er ikke målt.
+- Excel-sammendraget gjelder regnearket etter G1; `check_log` har fått en rad om det (brukeren, ikke Claude Code, åpnet fila). Versjonen av Excel ble ikke oppgitt.
+- SM-2 med en uavhengig person, ny kloning, oppstart uten nett, omstartskontroll og innleveringstag er ikke gjort i denne runden.

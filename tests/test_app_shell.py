@@ -622,8 +622,10 @@ function run(steps) {
     scrollWidth: 1000,
     addEventListener: (name, fn) => { frameListeners[name] = fn; },
   };
+  // The script now has two listeners for «load» (the scroll and the hint), so the fake keeps
+  // them all and calls them in the order they were added, as a browser does.
   const window = {
-    addEventListener: (name, fn) => { windowListeners[name] = fn; },
+    addEventListener: (name, fn) => { (windowListeners[name] = windowListeners[name] || []).push(fn); },
     location: { reload() {} },
   };
   const document = {
@@ -635,7 +637,7 @@ function run(steps) {
   for (const step of steps) {
     if (step === "grow") frame.scrollWidth = 1500;
     else if (step.startsWith("frame:")) frameListeners[step.slice(6)] && frameListeners[step.slice(6)]();
-    else windowListeners[step] && windowListeners[step]();
+    else (windowListeners[step] || []).forEach((fn) => fn());
     seen.push(frame.scrollLeft);
   }
   return seen;
@@ -675,6 +677,108 @@ def test_the_script_scrolls_a_chart_frame_to_its_right_edge_unless_the_reader_ha
     assert seen["chartTouched"] == [1000, 1000, 1000, 1000]
     # A scroll of the page is not a touch of the chart, so the late scroll still happens.
     assert seen["pageScrolled"] == [1000, 1000, 1000, 1500]
+
+
+# Runs the real app.js against a minimal document with one chart frame and the hint under it.
+HINT_DRIVER = """
+const vm = require("vm");
+const fs = require("fs");
+const source = fs.readFileSync(process.argv[1], "utf8");
+// widths are [scrollWidth, clientWidth] of the frame at the start, after the page has loaded
+// and after the window has changed size.
+function run(options) {
+  const windowListeners = {};
+  const attributes = {};
+  const frame = {
+    scrollLeft: 0,
+    scrollWidth: options.start[0],
+    clientWidth: options.start[1],
+    addEventListener() {},
+    setAttribute: (name, value) => { attributes[name] = value; },
+    removeAttribute: (name) => { delete attributes[name]; },
+  };
+  const hint = { id: "chart-scroll-hint", hidden: true };
+  const document = {
+    querySelectorAll: (selector) => (selector === "[data-chart-frame]" && !options.noFrame ? [frame] : []),
+    querySelector: (selector) => (selector === "[data-chart-hint]" && !options.noHint ? hint : null),
+  };
+  // The script has several listeners for «load», so the fake keeps them all, in order.
+  const window = {
+    addEventListener: (name, fn) => { (windowListeners[name] = windowListeners[name] || []).push(fn); },
+    location: { reload() {} },
+  };
+  vm.runInNewContext(source, { window, document });
+  const state = () => ({ hidden: hint.hidden, describedby: attributes["aria-describedby"] || null });
+  const fire = (name, widths) => {
+    [frame.scrollWidth, frame.clientWidth] = widths;
+    (windowListeners[name] || []).forEach((fn) => fn());
+    return state();
+  };
+  const atStart = state();
+  // A browser may lay the frame out later: the page has loaded and the widths are not the first ones.
+  const afterLoad = fire("load", options.load);
+  // The window changes size: the frame now fits (or no longer fits) its content.
+  const afterResize = fire("resize", options.resize);
+  return { atStart, afterLoad, afterResize };
+}
+console.log(JSON.stringify({
+  overflows: run({ start: [1500, 600], load: [600, 600], resize: [1500, 600] }),
+  fits: run({ start: [600, 600], load: [1500, 600], resize: [600, 900] }),
+  noFrame: run({ start: [1500, 600], load: [1500, 600], resize: [1500, 600], noFrame: true }),
+  noHint: run({ start: [1500, 600], load: [1500, 600], resize: [1500, 600], noHint: true }),
+}));
+"""
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"),
+    reason="node is not installed (a CI run fails instead of skipping)",
+)
+def test_the_script_shows_the_scroll_hint_only_while_the_chart_frame_overflows():
+    """NFR-6, AD-11 (Improvement 2, decision 3): the hint is shown and tied to the frame with
+    aria-describedby only while the frame's content is wider than the frame; it goes away
+    again (and back) when the page has loaded or the window changes so that the chart fits or
+    no longer fits, and a page without a chart frame
+    or without the hint is left alone."""
+    result = subprocess.run(
+        ["node", "-e", HINT_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    shown = {"hidden": False, "describedby": "chart-scroll-hint"}
+    gone = {"hidden": True, "describedby": None}
+    # Each case passes through three moments: the start of the script, the load of the page and
+    # a change of the window, and the hint and aria-describedby follow the widths at each.
+    assert seen["overflows"] == {
+        "atStart": shown,
+        "afterLoad": gone,
+        "afterResize": shown,
+    }
+    assert seen["fits"] == {"atStart": gone, "afterLoad": shown, "afterResize": gone}
+    assert seen["noFrame"] == {"atStart": gone, "afterLoad": gone, "afterResize": gone}
+    assert seen["noHint"] == {"atStart": gone, "afterLoad": gone, "afterResize": gone}
+
+
+def test_the_scroll_hint_is_hidden_in_the_markup_and_the_frame_does_not_point_to_it():
+    """NFR-6, AD-11 (Improvement 2, decision 3): without the script no sentence shows. The
+    hint is in the page with the `hidden` attribute and the exact sentence of the Message
+    Catalogue, and the frame has no aria-describedby of its own: the script adds it only
+    while the hint is shown, so a hidden sentence is never read out for a chart that fits."""
+    template = (REPO_ROOT / "src/web/templates/web/_chart.html").read_text(
+        encoding="utf-8"
+    )
+
+    hint = re.search(r"<p [^>]*data-chart-hint[^>]*>([^<]*)</p>", template)
+    assert hint, "the scroll hint of _chart.html was not found"
+    assert " hidden" in hint[0]
+    assert 'id="chart-scroll-hint"' in hint[0]
+    assert hint[1] == "Rull sidelengs for å se eldre uker."
+    frame = re.search(r"<div [^>]*data-chart-frame[^>]*>", template)[0]
+    assert "aria-describedby" not in frame
+    assert template.count("data-chart-hint") == 1
 
 
 # Runs the real app.js against a small fake list: three products in two groups, a search
