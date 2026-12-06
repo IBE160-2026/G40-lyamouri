@@ -177,3 +177,9 @@
 - Tests that resolve every relative link and anchor in `docs/README.md`, `docs/bmad-gjennomforing.md` and `.logs/mounia-03/issues.md` (reuse `anchors_of` and the symlink guard of `tests/test_readme.py:171`), check that each «Linje N» of the manual round is an open line, and check the 215 and 50 counts. The frozen boundaries of the spec exclude changes to tests; next improvement phase. Severity medium.
 - A test that an epic marked `done` in `sprint-status.yaml` has every story `done` (`tests/test_traceability.py` reads only story lines). Data is correct today. Severity low.
 - `sprint-plan.md` says a Windows x64 PC is available on 2026-11-25 and 2026-12-07; README and `issues.md` say the group has none. Pre-existing difference, not caused by this change. Severity low.
+
+## Updates 2026-12-06 (Forbedring 2)
+
+- **Built:** the query that stalls after the connection is made (Story 4.4 point, Edge Case Hunter, NFR-10): `statement_timeout` of 30 000 ms in `DATABASE_STATEMENT_TIMEOUT_MS` and `database_config` in `src/prognose/env.py`, with a `pg_sleep` test in `tests/test_error_pages.py` and a test of the option in `tests/test_settings.py`.
+- **Built:** the tests of the Forbedring 1 section that resolve the relative links and anchors of `docs/README.md`, `docs/bmad-gjennomforing.md` and `.logs/mounia-03/issues.md` (also `docs/statustabell.md`), and that an epic marked `done` has only `done` stories: `tests/test_links_and_status.py`. The checks of the «Linje N» lines of the manual round and of the 215 and 50 counts in that section are not built.
+- **Still open:** `data/measure_nfr8.py` has not run end to end (no database was created or dropped, no new figures); `CompanySettings` has no range constraint at database level (accepted limitation, no migration, a test pins today's behavior); the Windows line of `sprint-plan.md` is only annotated with a dated note, its original dates are unchanged.
