@@ -3,7 +3,7 @@ title: 'Improvement phase 2: forecast verification, stability and final function
 type: 'chore'
 created: '2026-12-06'
 baseline_commit: '01827f628ff8aa481baf5980dc56e37e80051e23'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md', '{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md']
@@ -57,10 +57,10 @@ context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.m
 ## Tasks & Acceptance
 
 **Execution:** each group is dispatched alone, leaves changes uncommitted, runs `uv run pytest`, `uv run ruff check`, `uv run ruff format --check`, never pushes; the main session verifies the diff and commits.
-- [ ] G1 `reference/independent_check.py`, `tests/test_independent_check.py`, `reference/reference-examples.xlsx`, `reference/README.md`, `tests/test_reference_spreadsheet.py` -- stdlib oracle for R-3/R-4/R-6/R-9/R-10/R-11; seeded differential test of at least 2000 series against the core, with alpha 0.1, 0.5, 0.9 and windows 2, 3, 12; every workbook case through the oracle; three or more new hand-derived workbook cases (alpha 0.1, alpha 0.9, window 2) with visible `checks` formulas and a `check_log` row that does not claim an Excel result before the user opens the file; correct the README claim and state the script's independence limit.
-- [ ] G2 `src/prognose/env.py`, `src/web/forms.py`, `tests/test_settings.py`, `tests/test_login.py`, `tests/test_error_pages.py`, `tests/test_company_data.py` -- `statement_timeout` of 30 000 ms in the connection options with a test of the option and a `pg_sleep` test that gives the 503 page and a working next request (existing assertions are extended, not loosened); login `max_length` (number 20, password 1024; one message, number kept); a test that pins today's behavior for an out-of-range settings row (decision 2: no migration).
-- [ ] G3 `src/web/static/web/app.js`, `src/web/templates/web/_chart.html`, `src/web/static/web/app.css`, `tests/test_app_shell.py` (node test), `EXPERIENCE.md` Message Catalogue row -- the sentence «Rull sidelengs for å se eldre uker.» appears only when the frame overflows (shown by the script, hidden otherwise and without a script), is tied to the frame with `aria-describedby`, and the grid stays as it is (decision 4); the Message Catalogue row and the `EXPERIENCE.md` change-log row follow in the final commit with full hashes.
-- [ ] G4 `data/measure_nfr8.py`, `tests/test_links_and_status.py`, `docs/statustabell.md`, `README.md`, `sprint-plan.md` -- script that builds 50 × 104 in a separately named database and reports test-client medians for the overview, the product screen and a settings save plus reload; tests that resolve links and anchors of `docs/README.md`, `docs/bmad-gjennomforing.md`, `.logs/mounia-03/issues.md` and that every `done` epic has only `done` stories; reconcile the NFR-8 row with the 2.8 record; fix the sprint-plan Windows line.
+- [x] G1 `reference/independent_check.py`, `tests/test_independent_check.py`, `reference/reference-examples.xlsx`, `reference/README.md`, `tests/test_reference_spreadsheet.py` -- stdlib oracle for R-3/R-4/R-6/R-9/R-10/R-11; seeded differential test of at least 2000 series against the core, with alpha 0.1, 0.5, 0.9 and windows 2, 3, 12; every workbook case through the oracle; three or more new hand-derived workbook cases (alpha 0.1, alpha 0.9, window 2) with visible `checks` formulas and a `check_log` row that does not claim an Excel result before the user opens the file; correct the README claim and state the script's independence limit.
+- [x] G2 `src/prognose/env.py`, `src/web/forms.py`, `tests/test_settings.py`, `tests/test_login.py`, `tests/test_error_pages.py`, `tests/test_company_data.py` -- `statement_timeout` of 30 000 ms in the connection options with a test of the option and a `pg_sleep` test that gives the 503 page and a working next request (existing assertions are extended, not loosened); login `max_length` (number 20, password 1024; one message, number kept); a test that pins today's behavior for an out-of-range settings row (decision 2: no migration).
+- [x] G3 `src/web/static/web/app.js`, `src/web/templates/web/_chart.html`, `src/web/static/web/app.css`, `tests/test_app_shell.py` (node test), `EXPERIENCE.md` Message Catalogue row -- the sentence «Rull sidelengs for å se eldre uker.» appears only when the frame overflows (shown by the script, hidden otherwise and without a script), is tied to the frame with `aria-describedby`, and the grid stays as it is (decision 4); the Message Catalogue row and the `EXPERIENCE.md` change-log row follow in the final commit with full hashes.
+- [x] G4 `data/measure_nfr8.py`, `tests/test_links_and_status.py`, `docs/statustabell.md`, `README.md`, `sprint-plan.md` -- script that builds 50 × 104 in a separately named database and reports test-client medians for the overview, the product screen and a settings save plus reload; tests that resolve links and anchors of `docs/README.md`, `docs/bmad-gjennomforing.md`, `.logs/mounia-03/issues.md` and that every `done` epic has only `done` stories; reconcile the NFR-8 row with the 2.8 record; fix the sprint-plan Windows line.
 
 **Acceptance Criteria:**
 - Given alpha 0.1, alpha 0.9 and window 2 cases in the workbook, when the core and the oracle run, then both equal the hand-derived value and 2000+ random series show 0 differences.
@@ -74,9 +74,61 @@ context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.m
 
 ## Implementation Notes
 
+Built 2026-12-06 by four fresh build subagents (G1 to G4), each dispatched with the spec and its group name only, each leaving the tree uncommitted; the main session read every diff, ran `uv run pytest`, `uv run ruff check` and `uv run ruff format --check` with the exit status read, scanned the added text for personal data and committed. Spec commit `fd039ed5cf027209f2f895ebd4434a52e955cf00`. Build commits: G1 `0fb0fa95be02fb77feaf48c16f366d07dca0ab7e`, G2 `6d96d1571321294a38a82126d8c2197d99536839`, G3 `6f513f5c7172a66fa89b248d7d65514daec4e5cb`, G4 `42162886087de0ca0f92e40a4672611a3fa06ae9`. BMAD Code Review (skill `bmad-code-review`, step 1 held and confirmed by the user, four read-only Explore layers, tree checksum identical before and after) gave five patch groups, each its own commit by the resumed build subagent that owned the file: RC3 `e60df26e0f79fc49d55fd1a1605174a55c2cc87a`, RC4 `ae8f6d8916f0ef505270d376276628eeb9f1aa95`, RC5 `c78382b1da76372be56146982d7cdbba024ada86`, RC2 `598fdede50e75cd9d5e022e831b4fe32a3af2b70`, RC1 `6f94bf4cfc739379cc0839b0dcf405532a759119`. The practical NFR-8 run is `e36a7f1b28cd5e33fcf21e3d80323625fac5ad70`.
+
+Decisions and deviations: the login limits are literals in `forms.py` (20 and 1024) because `test_isolation.py` bans model imports there, and a test keeps 20 equal to the model field; `aria-describedby` is set by the script only while the hint shows; files outside the group lists were changed where the build needed it (`tests/test_rounding.py`, `tests/test_week_forecasts.py`, `tests/test_week_screen.py`, `docs/qa-logg.md`); the build agent of G4 was denied creating the measurement database, so the main session ran the script after the review fixes, on the user's instruction to complete the necessary practical checks; the Excel summary of the changed workbook has not been read (the `check_log` row says so); the change-log rows (EXPERIENCE.md, the spine, the sprint plan) were added after the build commits with full hashes (`6f513f5c7172a66fa89b248d7d65514daec4e5cb`, `42162886087de0ca0f92e40a4672611a3fa06ae9`).
+
+Not done here, by design: the manual round (Safari on the Mac), CI and merge, the masked session export, the session log and the closing documentation PR. A smoke test against the real server returned 200 with the login message for a 5000-character customer number and a 100 000-character password; it is not a browser test.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review of 2026-12-06 on `forbedring/2-kvalitetssikring-og-stabilitet` (baseline `01827f628ff8aa481baf5980dc56e37e80051e23`, head `42162886087de0ca0f92e40a4672611a3fa06ae9`), skill `bmad-code-review`, step 1 held and confirmed by the user. Four read-only Explore layers (BH blind-hunter, EC edge-case-hunter, VG verification-gap, AA acceptance-auditor); whole-tree checksum before and after identical (`ea8eaf120ccb90eb9441fa4ceca9c8f7e24da878981ea42d552899d82ced421d`). The workbook is binary in the diff and was checked by the main session (H1 to H4 re-derived by hand, also by AA). Findings that several layers raised share one row.
+
+| # | Layers | Finding | Verdict | Route | Evidence or refutation |
+|---|---|---|---|---|---|
+| 1 | AA, VG, BH | Anchor in `docs/statustabell.md` line 35 lacks `-dr-5`; the new link test does not read `statustabell.md` | medium | patch RC2 | grep: the QA-log heading ends `(NFR-8, NFR-10, DR-5, DR-9)`; the README link has `dr-5`, the status-table link does not; `GUIDE_FILES` omits the file |
+| 2 | AA, BH | Live statements stay stale (README timeout and scroll hint, status table rows 23, 25, 26); corrections only as addenda | medium | patch RC1 | README lines 353, 356 and statustabell lines 23, 25, 26 still read as before; AC «status table, QA log and README agree» is met only through side notes |
+| 3 | AA, BH | No `EXPERIENCE.md` change-log row for the scroll hint | false | by design | G3 task text: the row follows in the final commit with full hashes; no `not committed yet` allowed |
+| 4 | AA, VG, BH, EC | No test shows that Django's own connection carries `statement_timeout` 30 000 ms | medium | patch RC3 | `test_settings.py` connects with its own psycopg call; `test_error_pages.py` sets `SET statement_timeout = 200` itself, so a mis-wired `OPTIONS` key would pass every test |
+| 5 | AA | Files outside the group lists (`test_rounding.py`, `test_week_forecasts.py`, `test_week_screen.py`, `qa-logg.md`) | low | rejected | edits are necessary (HAND cases in pinned lists, new hook selector, G4 log); recorded in Implementation Notes; no harm |
+| 6 | AA | `deferred-work.md` not reconciled | low | patch RC1 | line 155 still lists the stalled-query limit as deferred; add a dated update |
+| 7 | AA | Sprint plan «Windows PC available» line kept, note added | low | rejected | the plan is a historical plan; the dated note states the real situation |
+| 8 | AA, BH, EC | `aria-describedby` set on every frame if one overflows; one hint id | low | rejected | one `data-chart-frame` per page (markup test pins one hook); a fix adds branches for a case that cannot occur |
+| 9 | AA, VG, BH, EC | `data/measure_nfr8.py` never ran end to end; no 50-product figure for the final commit | medium | practical check | the user asked for the necessary practical checks before push; creating the measurement database needs permission the build agent did not get; run after the patches, or report as not done |
+| 10 | AA, BH | CI count and spec status not final | false | by design | CI is read after the push; spec status and logs are written by the main session after review |
+| 11 | AA | H4 missing from `LISTED_EXAMPLES` | low | rejected | H4 is compared by the oracle and by the shown-value test; no named harm |
+| 12 | VG, BH, EC | The hint's `load` handler is not exercised by any test | medium | patch RC4 | deleting `window.addEventListener("load", updateChartHint)` keeps `HINT_DRIVER` green |
+| 13 | VG, BH | README «Hastighet (NFR-8)» bullet does not say the script has not run | medium | patch RC1 | QA log and addendum say so; README does not |
+| 14 | VG, EC, BH | Measurement script: `drop_database` in `finally` can hide the first error; no host check before create or drop | medium | patch RC5 | only the name prefix guards `DROP DATABASE ... WITH (FORCE)`; `env.LOCAL_HOSTS` exists |
+| 15 | BH | Spec status, checkboxes and logs not final | false | by design | step 4 writes the logs; Implementation Notes and checkboxes are written after the fixes |
+| 16 | BH, EC | `statement_timeout` is global and fixed, also for `migrate` and `load_seed` | low | rejected | every query of the app took 17 to 63 ms; the comment in `env.py` names the value; the user chose 30 s; no override is needed now |
+| 17 | BH | Scroll-hint sentence hard-coded in `_chart.html`; «Improvement 2» in the catalogue row | low | rejected | the template already holds literal chart text (`Siste 12 uker`), the catalogue row exists and a test pins the sentence; wording of a source column is cosmetic |
+| 18 | BH, EC | Hint not recomputed on zoom or fonts; sub-pixel overflow | low | rejected | desktop zoom fires `resize`; a guard adds branches; the Safari check stays in the manual round |
+| 19 | BH, EC | Oracle tolerance 0.0005 | low | rejected | the PRD examples have three decimals; the exact-fraction test covers the HAND values |
+| 20 | BH, EC | `expect()` skips absent columns, `parse_series` empty token, float percentage, `node.module` None | low | rejected | `test_reference_spreadsheet.py` pins the column set; no caller passes these inputs |
+| 21 | BH | HAND cases cover only the simplest settings; R-5 and R-7 not in range text | low | rejected | the spec asks for alpha 0.1, alpha 0.9 and window 2; the differential test covers the wider space |
+| 22 | BH, EC | Out-of-range settings test loose; other bad rows; no view test | low | rejected | decision 2 pins today's behavior only; adding cases is optional |
+| 23 | BH, EC | Login tests duplicate each other; no `maxlength`; password longer than 1024 stored | low | rejected | seed passwords are short; HTML `maxlength` was not in the spec |
+| 24 | EC | `RESET statement_timeout` in `finally` could mask the 503 | false | rejected | the test uses `transaction=True` and passes; the 503 is asserted |
+| 25 | EC, BH | README wording reads as every alpha with every window | low | patch RC1 | the code runs six configurations twice (moving average windows 2, 3, 12; smoothing alpha 0.1, 0.5, 0.9); alpha and window belong to different methods, so a product would add nothing |
+| 26 | EC | Link-test regex details (titles, scheme case, `unquote` order, KeyError, trailing comment) | low | rejected | no such link or line exists in the three files; the claim «all relative links» holds for the forms in use |
+| 27 | EC | «104 weeks without gaps» not asserted | low | rejected | `iso_weeks` builds consecutive weeks by construction |
+| 28 | EC | `assert` and `__doc__` under `-O` in the script; `build_company` delete paths untested | low | rejected | a developer tool, run as `uv run python`; the name guard is tested; the run itself is item 9 |
+| 29 | EC | Claims «verified by automatic tests» for hint and timeout | medium | patch RC3, RC4 | settled by items 4 and 12 |
+
+**Fix groups (one commit each, by root cause):** RC1 documents out of step with the code (2, 6, 13, 25); RC2 a broken anchor and a link guard that skips the status table (1); RC3 the timeout wiring is not tested through Django's connection (4, 29); RC4 the hint's `load` path is not tested (12, 29); RC5 the measurement script's guards (14).
+
+### Review Findings
+
+- [x] [Review][Patch] RC1 live README and status-table statements, NFR-8 bullet, `deferred-work.md`, differential-test wording [README.md, docs/statustabell.md, reference/README.md, deferred-work.md]
+- [x] [Review][Patch] RC2 anchor `-dr-5` and `docs/statustabell.md` in `GUIDE_FILES` [docs/statustabell.md, tests/test_links_and_status.py]
+- [x] [Review][Patch] RC3 test that `SHOW statement_timeout` on Django's connection gives 30 s [tests/test_settings.py]
+- [x] [Review][Patch] RC4 test the hint after the `load` event [tests/test_app_shell.py]
+- [x] [Review][Patch] RC5 host guard and a drop that cannot hide the first error [data/measure_nfr8.py]
+- [x] [Review][Practical] `data/measure_nfr8.py` run once on a separate database on `c78382b1da76372be56146982d7cdbba024ada86`: overview median 27 ms (max 51 ms), product screen 29 ms (30 ms), settings save and reload 34 ms (39 ms); database dropped, development database untouched (`e36a7f1b28cd5e33fcf21e3d80323625fac5ad70`)
+
 
 ## Design Notes
 
