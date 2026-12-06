@@ -2,8 +2,8 @@
 (Forbedring 2, G4; DR-5, DR-8, NFR-8, NFR-10).
 
 Three things that no other test guards. First, every relative link and anchor of the guide
-for the examiner (`docs/README.md`), of `docs/bmad-gjennomforing.md` and of the open-points
-list (`.logs/mounia-03/issues.md`) goes to a file, a folder or a heading that exists; the
+for the examiner (`docs/README.md`), of `docs/bmad-gjennomforing.md`, of the status table
+(`docs/statustabell.md`) and of the open-points list (`.logs/mounia-03/issues.md`) goes to a file, a folder or a heading that exists; the
 README has its own test in `test_readme.py`. Second, an epic marked `done` in
 `sprint-status.yaml` has only `done` stories. Third, the measurement script of NFR-8 refuses
 the default database and any database that is not named for the measurement, before it
@@ -27,6 +27,7 @@ STATUS_FILE = REPO_ROOT / "_bmad-output/implementation-artifacts/sprint-status.y
 GUIDE_FILES = (
     "docs/README.md",
     "docs/bmad-gjennomforing.md",
+    "docs/statustabell.md",
     ".logs/mounia-03/issues.md",
 )
 
@@ -83,8 +84,8 @@ def broken_links(relative_path):
 
 @pytest.mark.parametrize("relative_path", GUIDE_FILES)
 def test_every_relative_link_and_anchor_in_the_guide_documents_resolves(relative_path):
-    """DR-5: the guide for the examiner, the account of how BMAD was followed and the list
-    of open points link to files, folders and headings that exist."""
+    """DR-5: the guide for the examiner, the account of how BMAD was followed, the status
+    table and the list of open points link to files, folders and headings that exist."""
     links, broken = broken_links(relative_path)
 
     assert links
