@@ -16,6 +16,7 @@ import psycopg
 import pytest
 from django.conf import settings as django_settings
 from django.core.exceptions import ImproperlyConfigured
+from django.db import connection
 
 from prognose import env
 
@@ -328,6 +329,17 @@ def test_database_connection_has_a_statement_timeout_of_30_seconds():
 
     assert env.DATABASE_STATEMENT_TIMEOUT_MS == 30_000
     assert config["OPTIONS"]["options"] == "-c statement_timeout=30000"
+
+
+@pytest.mark.django_db
+def test_djangos_own_connection_carries_the_configured_statement_timeout():
+    """NFR-10, AD-12: ties the settings dict to the real connection. The connection that
+    Django opens for the app, built from `DATABASES` in the settings module, reports the
+    30 seconds of `DATABASE_STATEMENT_TIMEOUT_MS`, so a mis-wired OPTIONS key, which the
+    tests that set the timeout themselves would not notice, fails here."""
+    with connection.cursor() as cursor:
+        cursor.execute("SHOW statement_timeout")
+        assert cursor.fetchone() == ("30s",)
 
 
 def test_a_query_that_runs_past_the_statement_timeout_is_cancelled_by_the_database(
