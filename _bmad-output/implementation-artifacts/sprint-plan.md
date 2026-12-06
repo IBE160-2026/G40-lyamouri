@@ -19,6 +19,7 @@ companions:
 
 - **Deadline:** 8 December 2026 at 23:59 (DR-6).
 - **Deadline note, 2026-12-05:** the official deadline is 15 December 2026 at 23:59 (15. desember 2026 kl. 23.59) and the planned submission is 13 December (13. desember) (stated by the user on 2026-12-05, not checked against Canvas by the AI). 8 December was the working deadline. The dates in this plan stay as they were when it was approved on 2026-11-19; the deadline remains **unverified** against Canvas.
+- **Windows note, 2026-12-06:** the dates for the Windows x64 PC under «Fixed dates» and in the tables below stay as they were when the plan was approved on 2026-11-19, but the group has no Windows x64 PC where uv and Docker Desktop can be installed (the work PC allows no installations, and the group has no other). The Windows check of Story 1.3 (2026-11-25) was therefore not run on such a PC, and the one planned for Story 4.4 (2026-12-07) cannot be (D-3). Only the setup without Docker on GitHub's Windows Server 2025 runner is tested (`.github/workflows/windows-setup.yml`). The README, the status table and the QA log say the same, and Windows with Docker Desktop is listed as not tested.
 - **Capacity:** one person, about 5 to 6 hours a day, weekends included.
 - **Scope:** all 27 Must stories are planned. Should stories start only after M4, and Could stories (Epic 8) are not planned.
 - **Fixed dates:** the Windows x64 PC is available on 2026-11-25 and 2026-12-07, and the two people for SM-10 on 2026-12-03 and 2026-12-04.
