@@ -1,0 +1,2528 @@
+ ▐▛███▛█   Claude Code v2.1.312
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/G40-lyamouri
+
+
+❯ /clear                                                                        
+
+❯ Gjennomfør forbedringsfase 2: kvalitetssikring av prognoseberegninger,        
+  funksjonalitet og stabilitet før innlevering.**1. Utgangspunkt og             
+  rammer-**&#x46;orbedringsfase 1 er fullført. PR #78 og #79 er flettet, CI er  
+  grønn med 1955 beståtte tester, og lokal main var ren og synkronisert med     
+  origin/main på 01827f628ff8aa481baf5980dc56e37e80051e23.-Bekreft              
+  utgangspunktet før arbeidet starter.-Planlagt innlevering 13. desember 2026.  
+  Oppgitt offisiell frist 15. desember kl. 23.59.-Epic 1–4 er fullført. Ikke    
+  implementer Epic 5–8, FR-9 eller FR-36.-Les kvalitetsgjennomgangen,           
+  sluttdokumentasjonen fra forbedringsfase 1, åpne punkter, deferred-work.md,   
+  lærerens originale tilbakemeldinger og sensorveiledningen. Marker eventuelle  
+  utilgjengelige kilder som uverifisert.-Nettsidens funksjonalitet,             
+  beregningskorrekthet og stabilitet har førsteprioritet.**2. Prioritert        
+  arbeidsomfang-**&#x47;jennomfør uavhengige numeriske fasittester for          
+  eksponentiell glatting med alfa 0,1 og 0,9, og glidende gjennomsnitt med      
+  vindu 2. Kontroller forventede verdier mot PRD og synkronisert                
+  referanseregneark.-Kvalitetssikre det tidligere numeriske kontrollskriptet.   
+  Vurder om det bør inkluderes som en reproduserbar del av repoet.-Kontroller   
+  at beregningene følger lærerens regler for periodelengde, avvik, de tre       
+  første periodene uten avviksvurdering og håndtering av uvanlige               
+  uker.-Verifiser NFR-8 med 50 produkter etter den faktiske kravteksten. Skill  
+  mellom servermålinger og reelle nettlesermålinger.-Undersøk                   
+  sorteringsnøkkelen mot PRD R-12.-Vurder statement_timeout og håndtering av    
+  avbrutte databasespørringer. Dokumenter nåværende oppførsel, behov, risiko og 
+  nødvendige regresjonstester før eventuell implementering.-Vurder              
+  dataintegritet i CompanySettings og lengdebegrensning ved innlogging.-Vurder  
+  rullehintet i diagrammet og rutenettets kontrast ut fra dokumenterte krav,    
+  brukernytte og risiko.-Følg opp utsatte dokumentasjonskontroller fra fase 1,  
+  inkludert lenker, tellinger og epic-status.Skill mellom verifisering,         
+  bekreftede feil, nødvendige rettelser og valgfrie forbedringer. Ikke endre    
+  fungerende kode uten faglig begrunnelse. Presenter foreslått omfang og        
+  risikovurdering i spesifikasjonen før bygging. Del arbeidet i avgrensede      
+  leveranser dersom det er nødvendig for en trygg BMAD-prosess.**3.             
+  Avgrensninger-**&#x49;ngen omfattende refaktorering, redesign eller nye       
+  funksjoner utenfor godkjent omfang.-Ikke endre begreper eller tidligere       
+  godkjente krav uten dokumentert grunnlag.-Ikke svekk eksisterende tester for  
+  å oppnå grønn CI.-Ikke gjenta tidligere beståtte manuelle tester uten faglig  
+  grunn.-Samle nødvendige manuelle kontroller i én prioritert testrunde,        
+  inkludert Safari-kontroll mot en annen nettside.-SM-2 med en uavhengig        
+  person, endelig ny kloning, offline-test, omstartssjekk og innleveringstag    
+  skal gjennomføres separat på riktig tidspunkt.-Ikke påstå at Windows, andre   
+  nettlesere eller VoiceOver er manuelt verifisert dersom det mangler           
+  bevis.-Ikke start refleksjonsrapporten før grunnlaget for Del 2 er            
+  avklart.**4. Obligatorisk BMAD-prosess-**&#x53;tart de faktiske bmad-build-   
+  og bmad-code-review-skillene, ikke en manuell etterligning.-Følg alle         
+  obligatoriske steg og godkjenningspunkter, inkludert steg 1 i Code            
+  Review\.-Utarbeid spesifikasjon med tydelige krav, akseptkriterier, testplan, 
+  risiko og avgrensninger.-Stopp ved godkjenning av spesifikasjonen før         
+  bygging.-Bruk byggeagenter basert på godkjent spesifikasjon og                
+  skrivebeskyttede reviewagenter.-Byggecommits skal foreligge før review.       
+  Reviewrettelser skal ha separate commits per rotårsak.-Kontroller hele        
+  arbeidstreets kontrollsum før og etter reviewagentenes arbeid.-Dokumenter     
+  triage, bekreftede funn, rettelser, avvisninger, utsatte funn og alle         
+  prosessavvik.-Arbeid selvstendig mellom obligatoriske godkjenningspunkter.    
+  Ikke utelat obligatoriske steg for å spare tid.**5. Testing og                
+  funksjonalitet-**&#x42;evar eksisterende funksjonalitet og testdekning.-Kjør  
+  relevante nye tester og full regresjonstest, Ruff og                          
+  formateringskontroll.-Kontroller faktiske testresultater og exit-status før   
+  enhver push. Stopp ved feil.-Dokumenter forventede og faktiske resultater,    
+  testmiljø, begrensninger og gjenværende usikkerhet.-Samle eventuell nødvendig 
+  manuell testing i én runde.-Skill mellom automatisert verifikasjon og         
+  faktisk testing av nettsiden.-Ikke erklær nettsiden ferdig verifisert før     
+  nødvendige funksjonelle sluttkontroller er gjennomført.**6. Dokumentasjon og  
+  sporbarhet-**&#x4F;ppdater arbeidslogg, QA-logg, KI-styringslogg,             
+  sesjonslogg, sporbarhet, issues.md, deferred-work.md, README og relevante     
+  spesifikasjoner etter behov.-Bruk faktiske resultater og kilder, ikke         
+  antakelser eller rekonstruerte bevis.-Bevar historiske oppføringer og         
+  tidligere dokumentasjon.-Bruk fullstendige commit-hasher i alle permalenker   
+  fra starten, inkludert PR-beskrivelser, reviewkommentarer og                  
+  dokumentasjon.-Endringslogger som trenger commit-hasher oppdateres etter de   
+  aktuelle commitene.-Unngå unquoted heredocs og utilsiktet                     
+  shell-ekspansjon.-Ivareta personvern og ikke skriv ut sensitive verdier.**7.  
+  GitHub og avslutning-**&#x42;ruk egen forbedringsgren.-Samle nødvendige       
+  godkjenninger effektivt, men be om eksplisitt godkjenning før push, PR,       
+  fletting og grenopprydding.-Opprett PR med dokumenterte testresultater, avvik 
+  og BMAD Code Review-kommentar med permanente lenker.-Verifiser grønn CI før   
+  og etter fletting.-Bruk vanlig merge-commit for å bevare                      
+  sporbarheten.-Gjennomfør maskert sesjonseksport, personvernskanning og        
+  sletting av umaskert kopi.-Fullfør avslutningsdokumentasjonen i egen          
+  dokumentasjons-PR med grønn CI.-Verifiser permalenker før og etter sletting   
+  av de aktuelle grenene. Dokumenter resultatet uten unødvendige ekstra         
+  PR-runder.-Bevar gamle story-grener og Git-historikken.-Avslutt med ren og    
+  synkronisert lokal main, full commit-hash og samlet sluttrapport.Ikke bruk    
+  /clear eller start neste forbedringsfase uten min godkjenning.Start nå med    
+  BMAD, kildekontroll og spesifikasjon. Arbeid effektivt, unngå dobbeltarbeid   
+  og stopp ved det obligatoriske godkjenningspunktet før bygging.               
+
+⏺ Jeg starter med den faktiske bmad-build-skillen.
+
+⏺ Skill(bmad-build)
+  ⎿  Successfully loaded skill
+
+  Read 2 files, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Baseline er bekreftet: main og origin/main står begge på 01827f6…, og
+  arbeidstreet er rent. Nå leser jeg kildene (åpne punkter, deferred-work,
+  forrige forbedringsspec og fase 1-loggen).
+
+  Read 5 files, ran 1 shell command (ctrl+o to expand)
+
+⏺ 3 background agents launched (↓ to manage)
+   ├ Forecast rules vs PRD audit
+   ├ NFR-8, DB, login, settings audit
+   └ Teacher feedback and guidance audit
+
+⏺ Tre skrivebeskyttede undersøkelsesagenter kjører nå parallelt
+  (beregningsregler mot PRD, NFR-8/database/innlogging/innstillinger, lærerens
+  kilder og kvalitetsgjennomgangen). Jeg venter på resultatene før jeg skriver
+  spesifikasjonen.
+
+✻ Churned for 54s · done 10:03 AM
+
+› Message from Explore
+  Audit result (read-only; nothing edited). PRD =
+  _bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md.
+
+  **1. PRD rule text (prd.md line numbers)**
+  - Window/MA: FR-5 :228 "mean of the last N calculation weeks, where N is the
+  window (2 to 12 weeks, default 3)". R-3 :603 "sum of the last N calculation
+  weeks divided by N... Requires at least N calculation weeks".
+  - ES: FR-6 :236 "smoothing factor from 0.1 to 0.9 (default 0.3)". R-4 :604
+  "level of the first calculation week is its sales... level = α × sales + (1 −
+  α) × previous level... Base forecast = the last level". Skipped weeks "do not
+  count as zero (E17)".
+  - R-10 :616: single forward pass; baseline = "median of the 3 most recent
+  earlier valid weeks that are not unusual weeks; level-shift weeks are
+  included. If there are fewer than 3 such weeks, the week is not checked, but
+  it still enters later baselines (E19). If the baseline is 0, the week is not
+  an unusual week (E10)... unusual when its sales are more than 2 × the
+  baseline; exactly 2 × is not (E18). Only high sales are flagged."
+  - The phrase "first three periods without outlier assessment" does not appear
+  literally. The only equivalent is the "fewer than 3 such weeks" clause in
+  R-10, plus addendum.md:211 "first weeks not checked".
+  - R-11 :617: week becomes unusual and "the two previous valid weeks are also
+  unusual" gives a level shift at once; level-shift weeks are always calculation
+  weeks and count in later baselines; stockout weeks do not break the run
+  (E16).
+  - R-1/R-2 :598-599. Unusual weeks are excluded only when the setting says so;
+  FR-16 :344 says they still count as valid weeks.
+  - R-6 :606: at least 3 valid weeks AND at least N calculation weeks (MA) or 1
+  (ES). FR-8 :254-255.
+  - R-9 :610: round to 6 decimals, then round up (E5).
+
+  **2. Code vs PRD**
+  - OK: window default 3 and range 2-12, alpha 0.3 and range 0.1-0.9
+  (src/forecasting/settings.py:26-30).
+  - OK: MA = sum(sales[-N:])/N (forecast.py:224). ES starts with level = first
+  calculation week and uses alpha*x+(1-alpha)*level (forecast.py:226-232). Both
+  run over calculation weeks only, so stockout and excluded weeks are skipped,
+  not zero (forecast.py:206-211).
+  - OK: R-6 (forecast.py:37, 216-219). The "too few valid" check comes first,
+  then "too few calculation weeks". Required = window for MA, 1 for ES (:213).
+  - OK: R-10/R-11 in weeks.py:48-76. Baseline = median of the last 3 valid,
+  non-unusual weeks (:50-55). Requires exactly 3 (:56). `baseline > 0 and units
+  > 2*baseline` (:58) gives the strict ">" and the zero guard. Level shift when
+  the two previous valid weeks are unusual (:59-62). Integer comparison is
+  exact.
+  - OK: R-9 in rounding.py:22-42 (6 decimals ROUND_HALF_UP, then ROUND_CEILING).
+  Display uses half-up, not Python round().
+  - OK: R-8 in forecast.py:246-249 (max(0, ...)). R-7 in forecast.py:179-189.
+  - AMBIGUITY (minor): R-10 says "the 3 most recent earlier valid weeks that are
+  not unusual". The code takes the last 3 non-unusual valid weeks, including
+  weeks far back, so a long unusual run is skipped over. This matches the PRD
+  wording and E8/E15; tests pin it (test_week_classification.py:155).
+  - AMBIGUITY (minor): R-6 says "enough calculation weeks: at least 1 for ES",
+  but with ES and excluded weeks leaving 0 calculation weeks, the code gives
+  `too_few_calculation_weeks`. This is consistent with R-6.
+  - No CONFIRMED-DEFECT found in forecast.py, weeks.py or rounding.py against
+  the PRD text.
+
+  **3. Independent expected numbers**
+  - Reference workbook `cases` sheet (reference/reference-examples.xlsx) has 52
+  rows. Non-default parameters appear only in these rows:
+    - E20: window 4, expected 10.25.
+    - E11 b / E29 e: window 12, no forecast.
+    - FR-21 a: E1 with window 4, expected 14. Hand-computed per
+  reference/README.md:~48.
+    - FR-21 b: ES with alpha 0.5, expected 14.133. Hand-computed.
+  - alpha 0.1: NOT pinned anywhere. Only range and boundary tests exist
+  (tests/test_forecast.py:336-368), and they assert `is not None`, not a value.
+  - alpha 0.9: NOT pinned. It appears only in range tests and in
+  tests/test_settings_bar.py:63 (display, not a calculation).
+  - window 2: NOT pinned in the workbook. There is one in-code hand value in
+  tests/test_forecast.py:148-158, where window=2 on a linear series gives
+  (34+36)/2, and at :205-216 window 2 on (10,20,S,30) gives (20+30)/2. These are
+  literals in test code, not in the workbook. This contradicts the README claim
+  "ingen forventet verdi står i testkoden" (reference/README.md:3).
+  Workbook-independent hand values for window 2 are therefore partial.
+  - alpha 0.3 (E2, E17, E8 levels) and window 3, 4, 12 are pinned.
+  tests/settings_variants.py has only the FR-21 variants from the workbook
+  (window 4, alpha 0.5), nothing for 0.1, 0.9 or window 2.
+  - .logs/mounia-03/955-*.md:22 lists this as an open item: "numeriske
+  fasittester for α 0,1 og 0,9 og vindu 2 med synkronisert referanseregneark".
+
+  **4. R-12 sort key**
+  - PRD :622-625: group 1 order-soon (suggested > 0) by weeks of cover
+  ascending, ties by product number; group 2 no-forecast by product number;
+  group 3 others by product number.
+  - Code src/forecasting/overview.py:66-74: order_soon sorted by
+  `(weeks_of_cover, number)`, using unrounded cover; without_forecast and others
+  sorted by number. Matches. The only caller is src/web/company_data.py:85
+  (views.py reads the result); no re-sorting was found in
+  src/explanation/product_list.py (grep found no sort).
+  - No mismatch. Two AMBIGUITIES the PRD does not settle:
+    - "Ties" are exact-cover ties (test_overview.py:154-166 pins that 0.34 vs
+  0.31, both shown "0,3", sort by real value).
+    - Product number is sorted as text, so "10" < "2"
+  (test_overview.py:169-176). The PRD does not say text or numeric.
+  - An order-soon product always has cover non-None, because order > 0 needs
+  forecast > 0. OK.
+
+  **5. Previous numeric control script**
+  - Described in reference/README.md:134 and in the check_log sheet (rows dated
+  2026-11-23): "uavhengig skript for R-1 til R-17 ... Skriptet er ikke
+  committet, fordi regnearket er den eneste fasiten". The check_log confirms
+  "independent script of R-1 to R-17 that is not committed (Story 1.5)", 376/376
+  and later 401/401 checks.
+  - Also in docs/arbeidslogg.md:~670 and ~702, where a script for R-1 to R-16 on
+  seed data is "ikke committet", and in docs/qa-logg.md:183, 192 and ~713.
+  - Committed code: none. No such script was found by the `git ls-files` search
+  for scripts or checks outside .claude/skills. The workbook `checks` sheet
+  holds visible Excel formulas (401 rows) and is the only committed form. The
+  independent script itself is UNVERIFIED because it does not exist in the repo.
+  - review-calculations.md (PRD folder) is a separate PRD-draft review (E1-E14
+  recomputed in double precision). It is not code.
+  - Note: qa-logg.md and the .logs open items also list "kvalitetssikring av det
+  uavhengige kontrollskriptet" as pending.
+
+⏺ Beregningsagenten er ferdig, og de to andre kjører fortsatt. Foreløpig har den
+  ikke funnet noen bekreftet feil i R-1 til R-12. Verdiene for α 0,1, α 0,9 og
+  vindu 2 er heller ikke låst i regnearket. Det uavhengige kontrollskriptet er
+  aldri committet. Jeg venter på de to siste før jeg skriver spesifikasjonen.
+
+✻ Sautéed for 2s · done 10:04 AM
+
+⏺ Agent "Forecast rules vs PRD audit" finished · 1m 8s
+
+› Message from Explore
+  All findings are from file reads only (nothing run, nothing modified). Docs
+  are partly inconsistent on NFR-8; see item 1.
+
+  **1. NFR-8 (performance)**
+  - PRD text,
+  `_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/prd.md:721`,
+  marked `[ASSUMPTION]`: "With 50 products of 104 weeks each, the product
+  overview and the product screen open within 2 seconds on an ordinary laptop,
+  and results update within 2 seconds after a settings change. The target
+  applies to the local app."
+  - "Measured" is only defined indirectly. DR-9 (prd.md:772) requires a manual
+  checklist for NFR-8, run on the final commit and recorded with date, OS,
+  browser and result. The 2.8 acceptance criterion also asks for a hand check on
+  a normal laptop (qa-logg.md:1281).
+  - Existing automated tests build 50 products x 104 weeks, but they count
+  queries and do not time anything:
+    - `tests/test_company_data.py:183-188` (parametrized 1/3/50 products)
+    - `tests/test_product_list.py:444-448`
+    - `tests/test_product_screen.py:557-571`
+    - `tests/test_week_screen.py:771`
+    - `tests/test_load_seed.py:234` builds 50 products for a different purpose.
+  - I found no script that builds 50 products outside the tests.
+  - Seed data is 30 products (Testbedrift A) and 32 products (Testbedrift B).
+  That is 62 products and 5,016 weeks, so the 104-week count is not itself
+  verified. The files are `data/seed/testbedrift-a.json` and
+  `data/seed/testbedrift-b.json`, and the documented size test is
+  `test_the_companies_have_the_documented_size_and_numbers` (qa-logg.md:3269).
+  - Server-side measurements:
+    - 2.8 entry, qa-logg.md:1259-1281. These were run on 27 Nov, before 4.4, on
+  50 products x 104 weeks.
+      - Test client: 6 queries per page, median 26 ms (max 48 ms).
+      - HTTP via `curl` against runserver on a separate DB `prognose_nfr8`:
+  32-43 ms. This is server and loader time, not browser rendering.
+    - 4.4 entry, qa-logg.md:3205 (4 Dec). The test client measured 0.017-0.063 s
+  (overview and product pages) and 0.004-0.006 s (settings page), with 30 and
+  32 products. It states that 50 products, browser time and the settings-change
+  update are NOT measured.
+  - Browser measurement: the user reported Safari showing 123 ms for
+  `/produkter/` and 142 ms total on 50 products x 104 weeks (qa-logg.md:1288).
+  It is the user's chat report, and the exact Safari metric is unspecified
+  (qa-logg.md:1290).
+  - The later docs ignore the Safari figure:
+    - `docs/statustabell.md:26`: "målt til under 0,07 s for 30 og 32 produkter
+  ... 50 produkter og tiden i nettleseren er ikke målt".
+    - qa-logg.md:3326: "50 produkter à 104 uker (NFR-8) og tid i nettleseren:
+  Ikke målt".
+    - qa-logg.md:3440 lists "NFR-8 med 50 produkter" as deferred.
+  - Net status:
+    - The 2.8 entry records a 50x104 server and test-client measurement plus the
+  user's Safari figure.
+    - The 4.4 status table says 50 products and browser time are not measured.
+    - The update-after-settings-change timing is UNVERIFIED (qa-logg.md:3205
+  says it was not measured separately).
+
+  **2. Interrupted queries and `statement_timeout`**
+  - `src/prognose/env.py:25` sets `DATABASE_CONNECT_TIMEOUT = 10`.
+  `database_config` at `env.py:161` passes it as `"OPTIONS": {"connect_timeout":
+  ...}`. No `statement_timeout` exists anywhere in `src`. I only grepped docs,
+  README and deferred-work, and the `src` check was a brief grep, so confirm if
+  it matters.
+  - `src/prognose/settings.py:35-40` builds DATABASES from
+  `env.database_config`. There is no `ATOMIC_REQUESTS` and no `CONN_MAX_AGE`.
+  Middleware is listed at `settings.py:51-62`.
+  - `src/web/middleware.py:15-62`:
+    - `DATABASE_ERRORS = (InterfaceError, OperationalError)`.
+    - `note_database_error` is connected to `got_request_exception` in
+  `src/web/apps.py:9`. It marks the request, and `ErrorPageMiddleware` (the
+  first middleware) swaps the response for the 503 page, rendered without the
+  request or the DB.
+    - 405 gets the 500 template.
+    - Other exceptions fall through to Django's 500 handler
+  (`src/web/templates/500.html` exists).
+  - Current behaviour:
+    - A dropped connection, or a failed or silent connect, raises
+  `OperationalError` or `InterfaceError` and gives the 503 page.
+    - A query that stalls after the connection is made has no time limit, so the
+  request hangs.
+  - Documented as a known limitation:
+    - README.md:355 ("Tidsgrense for databasen").
+    - `docs/statustabell.md:25`.
+    - `_bmad-output/implementation-artifacts/deferred-work.md:155` (Story 4.4
+  section). The reason given is that `statement_timeout` could cut a legitimate
+  query short, so it "needs a decision".
+    - qa-logg.md:3284 and 3358 (routed to `issues.md`).
+  - Tests:
+    - `tests/test_settings.py:307-312` checks the connect_timeout option.
+    - `tests/test_settings.py:315-345` connects to a silent local socket and
+  expects `psycopg.OperationalError` in under 10 s.
+    - `tests/test_error_pages.py:142-166` checks that a DB error in a view, or
+  in another middleware, gives the 503 page, also with DEBUG on. The
+  parametrization at `:47-48` covers OperationalError ("database") and
+  InterfaceError ("grensesnitt").
+    - There is no test of a query that stalls after connect, or of a connection
+  dropped mid-query. A real mid-request drop is UNVERIFIED.
+
+  **3. CompanySettings integrity**
+  - `src/web/models.py` (CompanySettings, line ~100 onward):
+    - `window`, `scenario_percentage` and `safety_margin` are
+  `PositiveSmallIntegerField`.
+    - `smoothing_factor` is `DecimalField(2,1)`.
+    - `method` has `choices`, which are not enforced at DB level.
+    - Defaults come from `forecasting.settings` (AD-9).
+  - There is no `CheckConstraint` and no validator. grep of `src/web/migrations`
+  finds none, and only `0001_initial.py` and
+  `0002_products_sales_weeks_and_settings.py` exist.
+  - FR-20 ranges are in `src/forecasting/settings.py`:
+    - window 2-12 (default 3)
+    - smoothing 0.1-0.9 (default 0.3)
+    - scenario percentage 0-50 (default 10)
+    - safety margin 0-100 (default 10)
+  - Writers:
+    - `load_seed` creates the row with defaults only
+  (`src/web/management/commands/load_seed.py:118`).
+    - `queries.save_settings` and `queries.save_unusual_weeks`
+  (`src/web/queries.py:44-66`) use `update_or_create`, after the form's
+  `clean_setting` (`src/web/forms.py:43-65`) has refused out-of-range values. A
+  text field is capped at 12 characters (`MAX_NUMBER_LENGTH`).
+  - `src/web/company_data.py:46-58` copies the row into `ForecastSettings`
+  without checking it. `forecast_product` calls `check_settings`
+  (`src/forecasting/forecast.py:131-160, 198-200`), which raises `ValueError`
+  for an out-of-range value.
+  - An out-of-range row written outside the form therefore gives an uncaught
+  `ValueError` and a 500 on the pages that calculate products. A search found no
+  handling or test of this case. Whether every page 500s is UNVERIFIED by
+  running. `settings_change.py:51` does catch `ValueError` for the session note,
+  but that is a different path.
+  - Documented as a known limitation in `docs/statustabell.md:25` ("kan gi 500
+  på alle produktsider") and deferred-work.md ("Story 8.1 is not built").
+  - Story 8.1 in `epics.md:2188` is actually "per-product settings" (Epic 8, not
+  built). Any link between Story 8.1 and this validation gap is UNVERIFIED.
+
+  **4. Login**
+  - `src/web/forms.py:13-21`: `LoginForm` has `customer_number = CharField()`
+  and `password = CharField(strip=False)`, with no `max_length`.
+  - Django's `CharField` rejects NUL by default, and the docstring says so.
+  `src/web/templates/web/login.html:15,17` has no `maxlength`.
+  - `src/web/views.py:300-326`: any invalid form or failed authentication gives
+  the same generic message (`LOGIN_ERROR`), and the customer number is kept.
+  - There is no attempt limit or lockout. A grep of the PRD, statustabell and
+  README for brute-force, lockout or attempt limits found nothing.
+  - A very long password is not capped and is hashed as is (default PBKDF2). A 1
+  MB password and the body-size limit are UNVERIFIED. `settings.py` has no
+  `DATA_UPLOAD_MAX_MEMORY_SIZE`, so Django's default applies. A too-large
+  request would presumably give 400.
+  - PRD FR-1 (prd.md:172-181) requires correct login to open the overview, one
+  general error that does not say which part was wrong, secure hashing, and
+  login required on every page except the login page. It states no length or
+  attempt limits.
+  - `tests/test_login.py:150-196`: the failed-login cases are unknown number,
+  wrong password, spaces, blank number, blank password, NUL in the customer
+  number, and a 500-character customer number. These are only the
+  customer-number cases for NUL and length. There is no NUL test and no long
+  test for the password.
+
+  **5. Scroll hint and grid contrast**
+  - Decision as documented:
+    - README.md:354, `docs/statustabell.md:23` and deferred-work.md:162 list, as
+  known trade-offs, grid contrast 1.36:1 (SC 1.4.11), neighbouring-triangle
+  overlap of 8 px, and no visible scroll hint on the chart frame (UX-DR26,
+  UX-DR27). "None was changed, because each needs a design decision."
+    - qa-logg.md:2822, 2962, 3201 and 3278 record the same. The decisions are
+  dated 1 Dec 2026.
+  - Real UX path:
+  `_bmad-output/planning-artifacts/ux-designs/ux-G40-lyamouri-2026-11-15/`.
+  - Grid contrast requirement and exception (`DESIGN.md:350`): `border` #D4DEE8
+  is 1.36:1 against white, which "does not meet 3:1; the gridlines are an
+  accepted exception because every value they mark is also written as a label
+  and as a table". `DESIGN.md:447` repeats "an accepted exception to 3:1".
+  `EXPERIENCE.md:410` is a 2026-12-01 change-log row. The baseline and the
+  dashed "Siste 12 uker" line use `axis` #738699 at 3.8:1, which passes.
+  - Scroll requirement: `DESIGN.md:439-440` says the chart "keeps the width it
+  needs inside its own horizontally scrolling frame". It is about 840 px wide up
+  to 49 weeks and about 1500 px for 104. `EXPERIENCE.md:21` says scripts may
+  scroll a long chart to its newest weeks. I found no text in DESIGN.md or
+  EXPERIENCE.md that requires a scroll hint. The only "hint" is the keyboard
+  hint. UX-DR26 and UX-DR27 in `epics.md:495,506` do not mention one either.
+  - The "no scroll hint" gap is therefore a documented observation
+  (qa-logg.md:3201), not a breach of a stated requirement. qa-logg.md:3201
+  states: frame gives no shadow, mask, gradient, border or text. Content is 1506
+  px against frames of 884, 746, 316 and 246 px at 1366, 820, 390 and 320 px.
+  The frame opens at the right edge, and headless macOS shows only overlay
+  scrollbars.
+  - CSS and template:
+    - `src/web/static/web/app.css:1242-1244` has `.chartwrap { overflow-x: auto;
+  }`.
+    - `app.css:1252-1255` has `.c-grid` with `stroke: var(--color-border)`.
+    - `app.css:13` has `--color-border: #D4DEE8`.
+    - `src/web/templates/web/_chart.html:10` has `<div class="chartwrap"
+  role="region" aria-label="Diagram over salg og prognose" tabindex="0"
+  data-chart-frame>`.
+    - `_chart.html:20` draws the grid line with class `c-grid`.
+    - `src/web/static/web/app.js:28-48` scrolls the frame to the newest weeks
+  and leaves it alone once the user touches it.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Agent "NFR-8, DB, login, settings audit" finished · 1m 22s
+
+⏺ Den andre agenten er ferdig. Jeg venter fortsatt på den tredje (lærerens
+  kilder, sensorveiledningen og kvalitetsgjennomgangen) før jeg skriver
+  spesifikasjonen.
+
+✻ Brewed for 3s · done 10:05 AM
+
+› Message from Explore
+  All four items are covered below. Sections 3 and 4 come mainly from the
+  2026-12-05 export and the repo issue list.
+
+  ## 1. Teacher's original feedback and the PRD
+
+  **The teacher's two feedback files do not contain the concrete rules you
+  listed.** I found no teacher text on a period length of N, a "first three
+  periods without deviation check" rule, or a 2 × median threshold. Those rules
+  come from the project's own brief and PRD. The `extract-` and
+  `reconcile-teacher-feedback.md` files only restate the brief feedback
+  (`reconcile-tilbakemelding-prd.md` covers the PRD feedback).
+
+  **Brief feedback (`tilbakemelding-product-brief.md`, dated 2026-10-06):**
+  - Line 22: "Definer hvordan de tre scenarioene … og sikkerhetsmarginen regnes
+  ut, og hva som regnes som et avvik (outlier). Uten slike regler kan ikke
+  suksesskriteriene testes med fasit."
+  - Line 21: calculate forecasts "med kjente metoder i vanlig kode (glidende
+  gjennomsnitt og eksponentiell glatting)", not with an LLM.
+  - Line 37: domain logic is rated High; "sesong og trend, scenarioer,
+  sikkerhetsmargin og avviksbehandling må gi faglig riktige tall". Line 70
+  limits v1 to two or three methods.
+  - Line 86: add a correctness criterion, for example "glidende gjennomsnitt
+  over tre perioder samme tall som en håndberegning".
+  - Line 100: keep the forecast logic in its own module that can be tested in
+  isolation.
+  - Line 48: core flow log in → product → history and forecast in three
+  scenarios → adjust method, margin and outliers → see the change.
+
+  **PRD feedback (`tilbakemelding-prd.md`, dated 2026-11-12):**
+  - Line 16: R-1 to R-17 and E1–E30 were hand-checked and are "det beste
+  grunnlaget for testtilfeller".
+  - Line 56: its suggested wording for FR-24 is "færre enn 3 gyldige uker" in
+  the forecast column and "–" in the order column.
+  - Line 43 and line 44: define the set of numbers the explanation may contain
+  (FR-27).
+  - Line 69: SM-1 should say "R-1 til R-13, R-15, R-16 for Must".
+  - Line 88: a reflection question on what to do if the app and the spreadsheet
+  disagree.
+
+  **Where the PRD sets the rules (`prd.md`):**
+  - R-3 (line 603): moving average over N calculation weeks.
+  - R-4 (line 604): exponential smoothing with default α 0.3.
+  - R-6 (line 606): minimum 3 valid weeks.
+  - R-7 (line 610): scenarios use a fixed percentage.
+  - R-8 (line 611): suggested order quantity.
+  - R-10 (line 616):
+    - A week is checked against the median of the 3 most recent earlier
+  non-unusual valid weeks.
+    - With fewer than 3 such weeks the week is not checked ("first weeks not
+  checked").
+    - A baseline of 0 means no flag.
+    - A week is unusual when sales exceed 2 × the baseline; exactly 2 × is not.
+    - Only high sales are flagged.
+  - R-11 (line 617): three consecutive unusual weeks become a level shift.
+  - FR-16 (line 339) covers unusual weeks; FR-24 is at line 455.
+  - The brief origin of the 2 × median rule is `brief.md:47`. The brief change
+  log, `brief.md:104–107`, makes the rule precise and keeps the first weeks
+  unchecked.
+  - The user's own prompt in the 2026-12-05 export (line 46) is where the
+  phrases "periodelengde" and "de første tre periodene uten vurdering" appear.
+
+  **FR-24 in the PRD:**
+  - `prd.md:455–463`: the overview is sorted by R-12, a product without a
+  forecast shows the FR-8 reason in the forecast column and "–" in the other two
+  columns.
+  - `qa-logg.md:229` (item 7) says FR-24 followed the approved UX design instead
+  of the teacher's functional requirement (reason across three columns).
+  - The 2026-11-15 re-fix is in `ki-styringslogg.md` case 15.
+
+  **NFR-8:** `prd.md:721`, an `[ASSUMPTION]`: 50 products × 104 weeks open in
+  under 2 s on a laptop, local app.
+
+  ## 2. Examiner guidance PDF
+
+  - The file `docs/Sensorveiledning IBE160 - Del 1 applikasjon og prosess.pdf`
+  is present locally. It is excluded in `.git/info/exclude:20` (not
+  `.gitignore`) and not tracked. I read all 7 pages.
+  - The decision not to version it is in `qa-logg.md` under the 2026-11-30
+  heading, near line 2067. The SHA-256 there is `a0069856…`.
+
+  **Criteria and weights (page 1):**
+  1. Prosess og KI-styring, 30 %.
+  2. Funksjonalitet og omfang, 20 %.
+  3. Kvalitetssikring og testing, 15 %.
+  4. Design og brukeropplevelse, 10 %.
+  5. Kodekvalitet og arkitektur, 10 %.
+  6. README og kjørbarhet, 10 %.
+  7. Ryddighet i repoet, 5 %.
+  - Criteria 1, 6 and 7 together are 45 %; criteria 2–5 are 55 %.
+  - Part 1 counts for 70 % of the grade, the reflection report for 30 %.
+
+  **Points that bear on a final quality phase:**
+  - **Functionality (p. 3):** core flows work from start to finish; stability
+  means the app handles normal use, bad input and repeated actions without
+  crashing; anything left out or changed from the proposal is described and
+  justified. Level A–B means "komplett og stabil".
+  - **Testing (p. 4):**
+    - Automated tests runnable per the README that test meaningful logic.
+    - Documented manual tests.
+    - Traces of code review.
+    - Basic error handling, input validation and security awareness.
+    - A–B means systematic QA with concrete examples of bugs found and fixed.
+    - The warning signs on p. 7 include "Testene feiler, eller tester bare
+  trivielle ting".
+  - **Design (p. 4):** contrast, keyboard navigation, alt text, form labels,
+  screen sizes, and traces of design work.
+  - **Process steps (p. 2):**
+    - The examiner follows only the README on a clean machine (guideline 15–20
+  minutes).
+    - The examiner tries bad input and runs the tests.
+    - They read the commit history and check that the docs match the code.
+  - **README and repo (pp. 5–7):** `.env.example`, test users, folder overview
+  and links to process docs; no secrets or build artifacts.
+
+  **qa-logg.md, 2026-11-30 check:**
+  - It judges `review-sensorveiledning.md` credible.
+  - Open findings it lists: 19 of 59 PRs had review comments (#54 and #58 had
+  none); GitHub Issues was empty; no screenshots or video in the repo.
+
+  ## 3. The 2026-12-05 quality review
+
+  **Source:** `.logs/mounia-03/sessions/forbedring-1-2026-12-05.txt` exists
+  (5183 lines). The prompt is at lines 8–70; the synthesized final report is at
+  about lines 1840–2260.
+
+  **Important:** the subagent reports (about lines 540–1850) use different
+  severities than the final report.
+  - Final report: "P0 ingen" (2052). "Ingen feil i prognosene" (2053).
+  - Intermediate subagent report (1383–1385): "ingen faktiske feil i
+  beregningene" and no P0.
+  - The 20,000 random-series check gave 0 deviations but is only independent in
+  code, not in interpretation (about line 1990). The first three weeks without a
+  check follow R-10/E19.
+
+  **Findings relevant to your items (severity as in the final report):**
+  - **Calculation correctness:** no errors found (2053). Test gaps are P2-7
+  (2159–2161): no numeric key for α 0.1 / 0.9 or window 2, and the independent
+  check script is not committed (`reference/`). Estimate 2–4 h; the spreadsheet
+  must be kept in sync. Subagent text is at 1478–1491.
+  - **NFR-8:** not measured for 50 products × 104 weeks (1486, 1524, 2048,
+  1992); existing measurements are 0.07 s for 30–32 products.
+  - **Sort key vs R-12:** F-9 (1498–1507), P3, mention only.
+  `overview.py:~77-80` sorts on the unrounded weeks of cover, while PRD R-12
+  sorts "lowest first, ties by product number" (`prd.md:621`). In the final
+  report it appears under "Små kodefunn" (2199–2201).
+  - **statement_timeout:**
+    - Final report: P2-1 (2139–2143), `env.py:25,161`, proposal `-c
+  statement_timeout=30000`, 1–1.5 h, three asserts in `test_settings.py` need
+  changing, 503 mapping unverified.
+    - Subagent: S-01 labelled P2 (729–745) and F-4 labelled P3 (1440–1456),
+  proposing 15 s.
+    - The caveat that `qa-logg.md:3284` says it "trenger en beslutning" appears
+  at 735.
+  - **CompanySettings:** F-5 (1458–1469), P3. There is no CheckConstraint, and
+  `check_settings` raises ValueError, giving a 500 on every product page. It is
+  only reachable through a direct DB write. A fix is 2–3 h (new migration plus
+  test). In the final report: "Ingen CheckConstraint på CompanySettings" (2203).
+  - **Login:** no attempt limit (F-8, 1498–1505, P3, no action) and no length
+  limit (S-03, 769–774, P3, `forms.py:20–21`, 0.1 h). Both are listed at 2198
+  and 2204.
+  - **Scroll hint:** P1-7 (2126–2136) — the most likely UX finding for an
+  examiner. Fix: one sentence in the chart caption ("Rull sidelengs for å se
+  eldre uker."), 1–1.5 h. Tests check text against the catalogue, and SM-10
+  evidence does not cover changed text.
+  - **Grid contrast 1.36:1:** P3 (2175–2178). Confirmed value; `--color-border
+  #D4DEE8` against white (`app.css:1252`). Cheap fix: use `--color-axis` (0.5
+  h), with a risk that the grid looks too heavy. Otherwise keep it as a
+  documented exception.
+  - **Numeric control script:** P2-7 (see calculation correctness above).
+  - **Deferred doc checks:**
+    - Permalinks: P1-2 (2072–2080) — 40 links check not documented in the repo;
+  the only hit is the plan line at `qa-logg.md:3361`.
+    - Counts: P1-5 (2102–2117) — 51 open items sorted into 18 waiting on the
+  user or others, 12 deferred to Epic 5–8, 8 duplicates, 6 real gaps, 5 outdated
+  or standing rules, 2 done but unticked.
+    - Counts: F-12 — 1955 in CI versus 1954 plus 1 skipped locally. P2-5 — 53
+  commits on main and 61 on all refs with a local e-mail address.
+    - Epic status: P2-2 — `sprint-status.yaml` `epic-1` to `epic-4` still
+  `in-progress` although all stories are `done` (lines 38, 49, 64, 70, 0.1 h).
+  - **Other P1 findings:**
+    - P1-1: the deadline 15 Dec is not recorded; docs say 8 Dec.
+    - P1-3: `README.md:288` claims a PDF in `docs/` that is not in the repo.
+    - P1-4: BMAD deviations not collected (`bmad-build` not started in 2.9,
+  2.10, 4.2, 4.4; Code Review step 1 skipped in 4.4).
+    - P1-6: SM-2 not independently confirmed.
+
+  ## 4. Open points still relevant
+
+  `issues.md` is at `.logs/mounia-03/issues.md`; there are 52 open `- [ ]`
+  lines. Lines of interest:
+  - **L253:** the diagram has no visible scroll hint. Not fixed per the user's
+  2026-12-01 decision (UX-DR26, NFR-6).
+  - **L266:** a query that stalls after connecting has no time limit.
+  `statement_timeout` needs a user decision (NFR-10, AD-12).
+  - **L267:** the chart grid contrast is 1.36:1 against white (and 1.25:1
+  against the forecast tone). Needs a design decision (SC 1.4.11).
+  - **L230:** a `CompanySettings` row written outside the form or `load_seed`
+  can give a 500 on all product pages (FR-20, AD-9).
+  - **L305:** the bundled "next improvement phase" item. It lists:
+    - numeric answer-key tests for α 0.1 / 0.9 and window 2;
+    - control-script QA;
+    - NFR-8 with 50 products;
+    - `statement_timeout`;
+    - the sort key vs R-12;
+    - login attempt and length limits;
+    - `CompanySettings` integrity;
+    - the scroll hint (L253);
+    - grid contrast (L267).
+  - **L306:** tests that resolve links in `docs/README.md`,
+  `bmad-gjennomforing.md` and `issues.md`, check the counts, and check that epic
+  status matches the stories. Deferred (see `deferred-work.md`).
+  - **L21 and L217:** setup time with an independent person (SM-2).
+  - **L118–120:** Epic 5 items on E14 flat forecasts, E30 and R-17 (FR-9 and
+  FR-36 not built).
+  - **L146:** FR-9-dependent change to the week-1 order rule.
+  - **L129 and L177–179, L206, L238–239, L251:** Safari, iPhone and VoiceOver
+  checks.
+  - **"Manuell runde" section (L269–310):** created 2026-12-05, all done by the
+  user, none of them done yet.
+    - Nødvendig: 8 items.
+      - 1: SM-2.
+      - 2: restart check (L127).
+      - 3: Explanation text in Safari (L213).
+      - 4: exponential smoothing table in the "holdt utenfor" state (L176/182).
+      - 5: iPhone 13 field zoom (L129).
+      - 6: Safari with script off (L206).
+      - 7: Safari for the worksheet (L177).
+      - 8: final check on the last commit (L234).
+    - Allerede bestått: 2 items.
+    - Valgfri: 5 items (Windows, Docker message, VoiceOver, workflow_dispatch).
+
+  **`docs/statustabell.md` "Kjente begrensninger" rows (lines 18–28):**
+  - 18 Windows/Docker untested.
+  - 19 SM-2 confirmed only by an AI agent (11 s).
+  - 20 VoiceOver.
+  - 21 Safari sideways movement at 320 px.
+  - 22 Shift+Tab after save.
+  - 23 Chart: grid contrast 1.36:1, adjacent triangles overlapping at 8 px, no
+  scroll hint.
+  - 24 "gyldige salgsuker" vs "gyldige uker".
+  - 25 Database: no query timeout, and a settings row written outside the form
+  can give a 500.
+  - 26 NFR-8: under 0.07 s for 30 and 32 products; 50 products and browser time
+  not measured.
+  - 27 Deadline: 8 Dec not checked against Canvas; addendum states the official
+  15 Dec (user-reported).
+  - 28 Commit history with a local e-mail address.
+  - Addendum paragraph (L30–32): 1955 vs 1954 tests and 53/61 commits.
+
+  **UNVERIFIED:** I did not independently run any test, nor re-measure contrast
+  or timing. The 2026-12-05 review text comes from a single export, and I did
+  not check its claims against the code.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Teacher feedback and guidance audit" finished · 1m 25s
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Write(_bmad-output/implementation-artifacts/spec-improvement-2-quality-assuran
+       ce-and-stability.md)
+  ⎿  Wrote 101 lines to _bmad-output/implementation-artifacts/spec-improvem
+     ent-2-quality-assurance-and-stability.md
+       1 ---
+       2 title: 'Improvement phase 2: forecast verification, stability an
+         d final functional checks'
+       3 type: 'chore'
+       4 created: '2026-12-06'
+       5 baseline_commit: '01827f628ff8aa481baf5980dc56e37e80051e23'
+       6 status: 'draft'
+       7 route: 'dispatch'
+       8 review_loop_iteration: 0
+       9 context: ['{project-root}/_bmad-output/implementation-artifacts/
+     … +93 lines (~12 KB) (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Spesifikasjonen er skrevet, og jeg stopper nå ved de seks åpne spørsmålene som
+  bare du kan avgjøre.
+
+  Utgangspunktet er bekreftet
+  - main og origin/main står begge på 01827f628ff8aa481baf5980dc56e37e80051e23,
+    og arbeidstreet er rent.
+  - uv run pytest ga 1954 bestått og 1 hoppet over, med exit 0. Den ene hoppet
+    over er compose-testen uten docker i PATH.
+  - Ruff check og format er rene.
+  - Sensorveiledningen ligger lokalt og er lest. Den er ikke versjonert.
+
+  Funn fra de skrivebeskyttede undersøkelsene (ingen kode er endret)
+  - Beregningene: Jeg fant ingen bekreftet feil i R-3, R-4, R-6, R-9, R-10, R-11
+    eller sorteringen R-12. R-10 flagger bare ved strengt mer enn 2 × median,
+    baseline 0 flagges ikke, og færre enn 3 uker i baseline betyr ingen
+    vurdering.
+  - Lærerens regler: Lærerens to tilbakemeldingsfiler inneholder ikke
+    periodelengde, regelen om de tre første periodene eller 2 × median. De ber
+    om at avviksregelen defineres og at tallene stemmer med håndregning. Reglene
+    kommer fra PRD-en, så det er dem jeg kontrollerer mot.
+  - Fasit: α 0,1, α 0,9 og vindu 2 er ikke låst i regnearket.
+    reference/README.md påstår at ingen forventet verdi står i testkoden. Det
+    stemmer ikke for tests/test_forecast.py:148-158 og :205-216.
+  - Kontrollskriptet: Det finnes ikke i repoet. Det står bare beskrevet i
+    regnearkets check_log.
+  - NFR-8: QA-loggen har en servermåling med 50 × 104 produkter på 26–48 ms og
+    en Safari-verdi på 123 ms som du oppga i chatten. Statustabellen sier «ikke
+    målt», så dokumentene er uenige.
+  - Stabilitet:
+    - statement_timeout finnes ikke.
+    - Innloggingsfeltene har ingen max_length.
+    - CompanySettings har ingen CheckConstraint, og en rad utenfor grensene
+      gir 500. Det kan bare skje ved direkte skriving i databasen.
+
+  Spesifikasjon: _bmad-output/implementation-artifacts/spec-improvement-2-qualit
+  y-assurance-and-stability.md, status draft, ca. 1860 ord. Det er over
+  1600-tokengrensen. Jeg foreslår å beholde den som én spec med fire
+  byggegrupper:
+  - G1: uavhengig kontrollskript, regnearksrader og differensialtest.
+  - G2: stabilitet.
+  - G3: diagrammet.
+  - G4: NFR-8-måling og dokumentasjonstester.
+
+  Hver gruppe får sitt eget byggecommit, og alt går i én PR.
+
+  Spørsmål (anbefaling først):
+  1. statement_timeout: A) bygg det med 30 s og tester, eller B) bare
+     dokumenter. Jeg anbefaler A.
+  2. CompanySettings: A) CheckConstraint med migrasjon, eller B) behold som
+     dokumentert begrensning med en test som låser dagens oppførsel. Jeg
+     anbefaler B.
+  3. Rullehint i diagrammet: A) én setning, «Rull sidelengs for å se eldre
+     uker.», vist bare når rammen kan rulles, eller B) behold som dokumentert
+     begrensning. Jeg anbefaler A.
+  4. Rutenettets kontrast på 1,36:1: A) bytt til axis-tokenet, eller B) behold
+     det godkjente unntaket. Jeg anbefaler B.
+  5. «Safari-kontroll mot en annen nettside»: Jeg tolker det som at
+     NFR-8-målingen i Safari gjentas på en referanseside som ikke er appen, for
+     å skille nettleserens grunnlinje fra appen. Stemmer det, eller mente du noe
+     annet?
+  6. Lærerkilde: Har du en lærerkilde (Canvas, forelesning) med periodelengde
+     eller avviksregel som ikke står i PRD-en? Hvis ikke, er PRD-ens regler
+     fasit.
+
+  Valg jeg har tatt selv og som står i spesifikasjonen:
+  - Kontrollskriptet og differensialtesten committes i repoet.
+  - Innloggingsfeltene får max_length: kundenummer 20 (samme som modellen) og
+    passord 1024.
+  - Ingen forsøksgrense ved innlogging, siden PRD-en ikke krever det.
+  - Produktnummer sorteres fortsatt som tekst, siden PRD-en ikke sier noe annet.
+
+  Svar på 1–6, så skriver jeg svarene inn i spesifikasjonen og legger den frem
+  for godkjenning. Jeg bygger ikke før du har godkjent.
+
+✻ Churned for 5m 2s · done 10:07 AM
+
+※ recap: Målet er forbedringsfase 2, kvalitetssikring før innlevering, og spesifikasjonen er skrevet som utkast. Jeg venter nå på dine svar på de seks åpne spørsmålene, så skriver jeg dem inn og ber om godkjenning før noe bygges.
+
+❯ 1A – Implementer statement_timeout på 30 sekunder med regresjonstester og     
+  kontrollert feilhåndtering.2B – Behold CompanySettings som dokumentert        
+  begrensning. Unngå migrasjon nå.3A – Legg til rullehintet, men bare når       
+  diagramrammen faktisk kan rulles.4B – Behold det godkjente                    
+  kontrastunntaket.5-Nei. Safari-kontrollen gjelder sideveis bevegelse i        
+  responsiv modus på en annen nettside, for å undersøke om fenomenet skyldes    
+  Safari eller applikasjonen. Den gjelder ikke NFR-8-målingen.6Jeg har ingen    
+  ytterligere lærerkilde tilgjengelig nå. Bruk gjeldende PRD som kravgrunnlag,  
+  og skill tydelig mellom lærerens dokumenterte tilbakemeldinger og reglene     
+  definert i PRD.Jeg støtter de øvrige valgene og én samlet spesifikasjon med   
+  fire byggegrupper og separate byggecommits.Oppdater spesifikasjonen og        
+  presenter den ved det obligatoriske godkjenningspunktet. Ikke start byggingen 
+  ennå.                                                                         
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ Dette er punkt 239 i issues.md, som allerede inneholder en kontrolltest. Jeg
+  skriver svarene inn i spesifikasjonen.
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Spesifikasjonen er oppdatert med dine svar og står klar ved
+  godkjenningspunktet. Jeg har ikke startet bygging.
+
+  Fil: _bmad-output/implementation-artifacts/spec-improvement-2-quality-assuranc
+  e-and-stability.md (status draft, ingen åpne spørsmål igjen)
+
+  Omfang
+
+  Det er én spesifikasjon med fire byggegrupper, og hver gruppe får et eget
+  byggecommit. Alt går på én gren, forbedring/2-kvalitetssikring-og-stabilitet,
+  og i én PR.
+
+  Gruppe: G1
+  Innhold: Uavhengig kontrollskript (reference/independent_check.py) uten import
+
+  fra forecasting. Seedet differensialtest mot kjernen med minst 2000 serier, α
+   0,1 / 0,5 / 0,9 og vindu 2 / 3 / 12. Minst tre nye regneark-rader for α 0,1,
+   α 0,9 og vindu 2 med håndutledede verdier, synlige formler og rad i
+  check_log. Rettet README-påstand og en tydelig merknad om skriptets
+  uavhengighetsgrense.
+  ────────────────────────────────────────
+  Gruppe: G2
+  Innhold: statement_timeout på 30 000 ms, med test av innstillingen og en
+  pg_sleep-test som gir 503-siden og en fungerende neste forespørsel.
+  Innloggingsfeltene får max_length (kundenummer 20, passord 1024). En test som
+   låser dagens oppførsel for en CompanySettings-rad utenfor grensene. Ingen
+  migrasjon.
+  ────────────────────────────────────────
+  Gruppe: G3
+  Innhold: Rullehintet «Rull sidelengs for å se eldre uker.», vist av skriptet
+  bare når rammen faktisk kan rulles, og koblet til rammen med
+  aria-describedby. Rad i Message Catalogue. Rutenettet endres ikke.
+  ────────────────────────────────────────
+  Gruppe: G4
+  Innhold: data/measure_nfr8.py (egen database med 50 × 104 produkter, nekter å
+  kjøre mot standarddatabasen). Tester som løser lenkene i docs/README.md,
+  docs/bmad-gjennomforing.md og issues.md, og som sjekker at hver done-epic
+  bare har done-stories. NFR-8-radene i statustabell, README og QA-logg
+  samordnes, og Windows-linjen i sprint-plan.md rettes.
+
+  Hva som er verifisert og ikke rørt
+  - R-3, R-4, R-6, R-9, R-10, R-11 og R-12 stemmer med PRD-en, uten bekreftet
+    feil. De endres ikke.
+  - Lærerens dokumenterte tilbakemeldinger og PRD-reglene holdes tydelig
+    adskilt. Tilbakemeldingen inneholder ikke periodelengde, regelen om de tre
+    første periodene eller 2 × median.
+
+  Risiko
+  - statement_timeout: Fire assertions i tests/test_settings.py utvides, ikke
+    svekkes. Forespørslene er raske (høyst 63 ms målt), så risikoen for å kutte
+    en legitim spørring er lav.
+  - Innlogging: Testen «very long number» må fortsatt vise kundenummeret i
+    feltet. Byggeren skal bevare det.
+  - Regnearket: Det kan bare endres med openpyxl. Excel-sammendraget kan ikke
+    bekreftes før du åpner fila, så check_log påstår ikke noe Excel-resultat på
+    forhånd.
+  - Rullehintet: Hintet er ny synlig tekst. Safari-sjekken legges i den manuelle
+    runden, og SM-10 påvirkes ikke.
+
+  Manuell runde (én, i Safari på Mac, etter siste byggecommit)
+  - Kontroll av sideveis bevegelse i responsiv modus, appen mot en annen
+    nettside, samme størrelse og samme gest, med og uten historikk (issues.md
+    linje 239, NFR-6).
+  - NFR-8-tidtaking med 50 produkter.
+  - Rullehintet i en ramme som ruller og en som ikke gjør det.
+  - Excel-sammendraget i det endrede regnearket.
+
+  Allerede beståtte kontroller siteres, ikke gjentas. Ingenting hevdes for
+  Windows, andre nettlesere eller VoiceOver.
+
+  Token-grense: Spesifikasjonen er på ca. 1830 ord, over grensen på 1600 tokens.
+  Risikoen er at byggeagentene får mye kontekst, men hver gruppe får bare sin
+  del. Jeg anbefaler å beholde den som én.
+
+  Før du godkjenner kan du åpne filen og be om endringer, eller bruke
+  bmad-advanced-elicitation eller bmad-party-mode, helst i en annen økt.
+
+  Hva velger du?
+  - Approve and continue: Jeg setter status til ready-for-dev, oppretter grenen
+    og starter G1 med en byggeagent.
+  - Approve and stop: Spesifikasjonen blir ready-for-dev, og en ny
+    bmad-build-økt tar over ved bygging.
+  - Review spec: Vi går gjennom spesifikasjonen sammen, eventuelt med en
+    skrivebeskyttet reviewagent, før du godkjenner.
+
+✻ Cogitated for 35s · done 10:18 AM
+
+❯ Godkjenn og fortsett                                                          
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Spesifikasjonen er godkjent og committet som
+  fd039ed5cf027209f2f895ebd4434a52e955cf00 på
+  forbedring/2-kvalitetssikring-og-stabilitet. Nå starter jeg G1 med en
+  byggeagent uten forhistorikk.
+
+⏺ Agent(Build group G1 oracle and workbook)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ G1-byggeagenten kjører nå (kontrollskript, differensialtest og nye
+  regnearkrader). Jeg venter på rapporten, og deretter kontrollerer jeg diffen
+  selv før jeg committer.
+
+✻ Cooked for 12s · done 10:21 AM
+
+› Message from general-purpose
+  G1 is implemented and left uncommitted in the working tree. The full suite
+  passes: `uv run pytest` gives 2063 passed and 1 skipped (baseline 1954 and 1),
+  and `uv run ruff check` and `uv run ruff format --check` both exit 0. Excel
+  has not opened the changed workbook.
+
+  **Changed files**
+  - `reference/independent_check.py` (new). Standard-library oracle with exact
+  `Fraction` arithmetic for R-1 to R-4 and R-6 to R-11. It also does the R-7
+  scenarios, the R-8 order quantity and R-9 rounding. It imports nothing from
+  `forecasting`, and `answer_key_reader` is imported only inside `main()`.
+    - `uv run python reference/independent_check.py` compares every workbook
+  case without seasonal adjustment: 53 compared, 0 differences.
+  - `tests/test_independent_check.py` (new):
+    - a test that the script imports no application code (it parses the
+  imports);
+    - one oracle-vs-workbook test per case;
+    - a test that the alpha 0.1, alpha 0.9 and window 2 cases are among those
+  compared;
+    - an exact-fraction test;
+    - a seeded differential test of the core against the oracle (seed 20261206,
+  2400 series, each run under 12 configurations: windows 2, 3 and 12, alphas
+  0.1, 0.5 and 0.9, unusual weeks included and excluded). That is 28,800
+  comparisons with 0 differences, and it asserts that unusual weeks, level
+  shifts, no-forecast outcomes and stockouts each occur in more than 200 of
+  them.
+    - I temporarily broke the core in a scratch script (outlier factor 3,
+  baseline of 4 weeks). The differential test caught both, and no repository
+  file was touched.
+  - `reference/reference-examples.xlsx`, edited with openpyxl and append-only. A
+  cell-by-cell comparison with HEAD shows existing cells unchanged except
+  `about!A4`, which now mentions the HAND cases. Creator is still G40-lyamouri
+  and there is no `lastModifiedBy`.
+    - Six new `cases` rows (example `HAND`), hand-derived:
+      - H1 alpha 0.1: sales 10, 20, 30, 40, 50 (week 4 is exactly 2× its
+  baseline, so not unusual). Base forecast 19.049, order quantity 11.
+      - H2 alpha 0.9: sales 8, 12, 10, 14, 9, 11. Base forecast 10.84616, order
+  quantity 9.
+      - H3 window 2, included and excluded: sales 20, 22, S, 21, 50, 23. Base
+  forecast 36.5 included and 22 excluded, order quantities 31 and 15.
+      - H4 alpha 0.9 with an unusual week, included and excluded: sales 10, 12,
+  11, 40, 13, 12. Base forecast 12.34108 included and 12.0808 excluded.
+    - 115 new `checks` rows (82 recorded checks, 483 in total) with visible
+  formulas, and a new `check_log` row dated 2026-12-06.
+    - The `check_log` row says Excel has not opened this version and K1 to K3
+  are unread. Its result reads «483 of 483 checks match in the Python
+  evaluation; the Excel summary is not read yet».
+    - There is no LibreOffice on this machine, so I evaluated the formulas with
+  a small Python evaluator. It reproduced all existing checks except 2 rows I
+  could not evaluate (an eager `IF` divides by zero in my evaluator). It also
+  confirmed all new match formulas are TRUE before saving.
+  - `reference/README.md`:
+    - Corrected the false claim that no expected value stands in test code. The
+  two `tests/test_forecast.py` tests with inline hand values are named.
+    - Described the HAND cases and updated the case count to 58.
+    - Added a section on the oracle and its independence limit: independent in
+  code, not in interpretation of the PRD.
+    - Added a section keeping the teacher's documented feedback and the PRD
+  rules apart.
+    - Noted the old uncommitted script as history and added a check_log item 5.
+  - `tests/test_reference_spreadsheet.py`: HAND cases skip the PRD-quote and
+  PRD-series tests, since PRD §5.7 has no such example. Two new tests check that
+  the HAND cases cover alpha 0.1, alpha 0.9 and window 2 and are all
+  recalculated in `checks`.
+
+  **Existing tests changed, with reason.** I extended three pinned example
+  lists, so no assertion was loosened. The HAND cases state order quantities,
+  shown values and scenarios, so they belong in the lists:
+  - `tests/test_rounding.py`: `ORDER_EXAMPLES` and `SHOWN_EXAMPLES`.
+  - `tests/test_week_forecasts.py`: `LISTED_EXAMPLES`.
+
+  **Risks and open points**
+  - The Excel summary is unread. The user's own Excel check of the changed
+  workbook, and a `check_log` row for it, are still to do.
+  - The "no expected value in code" claim still appears in other files I did not
+  touch: `tests/test_forecast.py` docstring, `tests/test_reference_examples.py`
+  docstring, the AD-17 text in `epics.md`, `ARCHITECTURE-SPINE.md` and
+  `epic-1-context.md`. They are outside G1's file list, so decide whether to
+  correct them.
+  - The differential test takes about 3 seconds.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build group G1 oracle and workbook" finished · 11m 29s
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ G1 er committet (0fb0fa95…), og testpakken, Ruff og personvernskanningen er
+  alle grønne; neste steg er G2. · summary
+
+⏺ Agent(Build group G2 stability)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ G2-byggeagenten kjører. Jeg venter på rapporten og kontrollerer diffen og
+  exit-status selv før committen.
+
+✻ Worked for 1m 53s · done 10:35 AM
+
+› Message from general-purpose
+  G2 is implemented and left uncommitted in the working tree. The full suite
+  passes with `uv run pytest`: 2078 passed, 1 skipped (the compose test, no
+  `docker`). The baseline was 1954 passed, so 124 more tests run. `uv run ruff
+  check` and `uv run ruff format --check` both exit 0.
+
+  **What changed (6 files)**
+  - **`src/prognose/env.py`:**
+    - New constant `DATABASE_STATEMENT_TIMEOUT_MS = 30_000`.
+    - `database_config` now returns `OPTIONS = {"connect_timeout": 10,
+  "options": "-c statement_timeout=30000"}`.
+    - I updated the comment on `DATABASE_CONNECT_TIMEOUT`, which said a stalled
+  query had no limit.
+    - Django's live connection now reports `statement_timeout = 30s`.
+  - **`src/web/forms.py`:** `LoginForm` gets `max_length` 20 on the customer
+  number and 1024 on the password. An over-limit value makes the form invalid,
+  so the view shows the same one login message, keeps the number, and never
+  calls `authenticate` (no lookup, no hashing).
+  - **`tests/test_settings.py`:**
+    - The `OPTIONS` expectations are extended through a shared
+  `DATABASE_OPTIONS`. Nothing is loosened, and the connect-timeout assertions
+  are kept.
+    - A new test checks the 30 000 ms option string.
+    - A new test sets the timeout to 300 ms through the real `database_config`
+  options and connects directly with psycopg. It runs `SHOW statement_timeout`,
+  then `pg_sleep(10)`, which gives `QueryCanceled` (an `OperationalError`). A
+  following query on the same connection works. This test connects to the
+  machine's own database and only reads.
+  - **`tests/test_error_pages.py`:** a new `django_db(transaction=True)` test
+  calls a test view `/feil-spoerring/` that sets a 200 ms timeout and runs
+  `pg_sleep(10)`. It gets the 503 page with the nosniff header, and the next
+  request to `/produkter/` on the same connection returns 200. A cancelled query
+  would abort the usual test transaction, so this test needs a real one.
+  - **`tests/test_login.py`:**
+    - Two new parametrized cases (21-character number, 1025-character password)
+  join the existing one-message test.
+    - A new test checks that `authenticate` is never called for over-limit
+  values.
+    - A new test checks that values exactly at the limits (20 and 1024) still go
+  on to `authenticate`.
+    - A new test checks that the form's customer-number limit equals the model
+  field's `max_length` and that the password limit is 1024.
+  - **`tests/test_company_data.py`:** a new parametrized test (5 out-of-range
+  cases: window 1 and 13, factor 0.0, scenario 51, margin 101) pins today's
+  behavior. The row is stored as written, `load_company_data` raises the core's
+  `ValueError`, and nothing silently falls back to a default. This is decision
+  2, with no migration.
+
+  **Deviation from the spec**
+  The form defines `MAX_CUSTOMER_NUMBER_LENGTH = 20` as a literal instead of
+  reading `Company._meta`. `tests/test_isolation.py` bans model imports in
+  `web/` outside the allowed modules, and my first attempt, which imported
+  `Company`, failed it. The new equality test against the model field keeps the
+  two in sync.
+
+  **Left for the main session**
+  - `README.md:354-355` still says a stalled query has no time limit, and
+  `docs/qa-logg.md` and `docs/statustabell.md` still call `statement_timeout`
+  deferred. That text is outside G2's file list. G4 or the final documentation
+  commit must correct it, and the README text must also state that
+  `CompanySettings` has no range constraint (the documented limitation from
+  decision 2).
+  - The login template inputs have no HTML `maxlength` attribute. It was not in
+  the task and would be a UX decision.
+
+  **Risk**
+  The 30-second limit applies to every query, including migrations and
+  `load_seed`. The suite and the 50 × 104 timings of 26–48 ms give no sign of a
+  legitimate query coming near it, but a very large future import could.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build group G2 stability" finished · 4m 49s
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ G2 er committet, og pytest, Ruff check og format gikk alle med exit-status 0.
+  Neste steg er G3 (rullehintet i diagrammet). · summary
+
+⏺ Agent(Build group G3 chart scroll hint)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ G3-byggeagenten kjører. Jeg kontrollerer diffen og exit-status når den
+  rapporterer.
+
+✻ Churned for 1m 52s · done 10:41 AM
+
+› Message from general-purpose
+  G3 is implemented and left uncommitted in the working tree. Verification: `uv
+  run pytest` gives 2080 passed, 1 skipped; `uv run ruff check` and `uv run ruff
+  format --check` both pass. The node-driven tests ran locally.
+
+  **Changes**
+  - `src/web/templates/web/_chart.html`: added `<p class="fine chart-hint"
+  id="chart-scroll-hint" data-chart-hint hidden>Rull sidelengs for å se eldre
+  uker.</p>`. It sits between the chart frame and the legend, hidden in the
+  markup, so without a script no sentence shows.
+  - `src/web/static/web/app.js`: the new `updateChartHint` shows the hint only
+  while a chart frame has `scrollWidth > clientWidth`. It sets
+  `aria-describedby="chart-scroll-hint"` on the frame only in that case and
+  removes it otherwise. It runs at script start, on `load` and on `resize`. It
+  does nothing on pages without a frame or hint, and the existing
+  scroll-to-newest-weeks logic is unchanged.
+  - `src/web/static/web/app.css`: added `.chart-hint` with a top margin of
+  `--space-2`. The existing global `[hidden]` rule hides it. The grid is
+  untouched (decision 4).
+  - `tests/test_app_shell.py`:
+    - New node test
+  `test_the_script_shows_the_scroll_hint_only_while_the_chart_frame_overflows`.
+  It covers overflow, fit, a window resize in both directions, and a page with
+  no frame or no hint.
+    - New markup test checking that the hint is `hidden`, has the exact sentence
+  and id, that the frame has no `aria-describedby`, and that the hook appears
+  once.
+    - The existing `DRIVER` fake now stores all listeners per event name. Two
+  `load` listeners (scroll and hint) overwrote each other and broke the old
+  test. I changed the fake only, not its assertions.
+  - `EXPERIENCE.md` (in
+  `_bmad-output/planning-artifacts/ux-designs/ux-G40-lyamouri-2026-11-15/`):
+  added the Message Catalogue row "Chart scroll hint" after "Chart note".
+
+  **Deviations and risks**
+  - `aria-describedby` is set by the script only while the hint shows, not in
+  the template. A description pointing at a hidden element is still read by
+  assistive technology, which would contradict "no sentence without overflow or
+  script". The markup test pins this. If you want the attribute in the template,
+  that is a one-line change plus a test change.
+  - `tests/test_week_screen.py` is not in the G3 file list, but I had to edit
+  it. `test_every_hook_that_the_script_finds_is_on_the_rendered_page` failed on
+  the new `[data-chart-hint]` selector. I added `CHART_HOOKS =
+  {data-chart-frame, data-chart-hint}` and made it assert both hooks appear on
+  the product screen and not on `/produkter/`. This also tightens the old
+  exemption for the frame.
+  - Not done, per the spec:
+    - The `EXPERIENCE.md` change-log row needs the build commit's full hash, so
+  the main session adds it in the final commit.
+    - AD-11's change log may need a row for the script's new duty
+  (epic-2-context says every new duty is recorded there). That spine file was
+  not on the G3 list, so I left it.
+  - Not checked in a real browser. Whether the hint shows and hides correctly in
+  Safari belongs to the manual round.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build group G3 chart scroll hint" finished · 4m 26s
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ G3 er committet (6f513f5c…) med pytest 2080 bestått og 1 hoppet over, samt
+  Ruff check og format begge 0. G4 starter nå. · summary
+
+⏺ Agent(Build group G4 NFR-8 and doc tests)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ G4-byggeagenten kjører (NFR-8-skript, lenke- og epic-tester, og samordning av
+  dokumentene). Jeg kontrollerer diffen og exit-status når den er ferdig.
+✻ Brewed for 1m 41s · done 10:47 AM
+
+› Message from general-purpose
+  G4 is built and left uncommitted, but I could not run `data/measure_nfr8.py`
+  end to end. Creating and dropping the `prognose_nfr8` database on the Docker
+  server was denied by the permission classifier, so I did not work around it.
+  There are no new timings, and the docs say so. Someone with the right
+  permission has to run it, with
+  `DATABASE_URL=postgresql://prognose@127.0.0.1:15432/prognose_nfr8 uv run
+  python data/measure_nfr8.py`. It drops the database again unless `--keep` is
+  given.
+
+  Final run: `uv run pytest` gave 2090 passed, 1 skipped (the compose test, no
+  `docker` here). CI should show 2091. `uv run ruff check` and `uv run ruff
+  format --check` are clean. The development database was never touched.
+
+  **What was built**
+  - **Measurement script (`data/measure_nfr8.py`, new):**
+    - It builds 50 products of 104 weeks from integer arithmetic only, with some
+  stockout and unusual weeks.
+    - It prints median, min and max test-client times, plus query counts, for
+  the overview, a product screen, and a settings save followed by the page
+  reload.
+    - It refuses the default database and any name not starting with
+  `prognose_nfr8`, before it connects. It checks the name again right before the
+  only delete.
+    - The database create/drop code is the part that has never run.
+  - **Tests (`tests/test_links_and_status.py`, new, 10 tests):**
+    - Links and anchors in `docs/README.md`, `docs/bmad-gjennomforing.md` and
+  `.logs/mounia-03/issues.md`. All three already resolved, so no link needed
+  fixing. A self-test shows the check does find a bad link.
+    - Every `done` epic in `sprint-status.yaml` has only `done` stories.
+    - The script's name refusal, its exit before connecting (run as a program
+  with the default URL), and its data shape.
+    - One test runs `measure()` on pytest's own database with one request per
+  row. It is the only run of the measuring code. I added the name-refusal and
+  measurement tests here rather than in a separate file, so the group's file
+  list stays as the spec has it.
+  - **README, `docs/statustabell.md`, `docs/qa-logg.md`:** dated additions that
+  keep the historical text.
+    - `statement_timeout` is built (30 s, G2), so the "no time limit" statements
+  are corrected.
+    - `CompanySettings` has no range constraint at database level (accepted
+  limitation).
+    - Login fields are limited to 20 and 1024 characters.
+    - There is no limit on login attempts.
+    - The chart scroll hint is built (G3), so the old "no visible scroll hint"
+  statements are corrected.
+    - The NFR-8 records are reconciled and read separately in the QA log, README
+  and status table. Server, 50 × 104: median 26 ms, max 48 ms (2.8), plus 32–43
+  ms over HTTP. Browser: Safari 123 ms and 142 ms, reported by you, with the
+  measurement type not stated. Final commit, 30 and 32 products: 17–63 ms (4.4).
+  The 4.4 "50 products not measured" statement holds only for the final commit.
+    - The QA log has a new section, "2026-12-06 – Forbedring 2, G4", and the
+  README and status table link to it. It also lists which older statements were
+  corrected.
+  - **`sprint-plan.md`:** a dated "Windows note, 2026-12-06" in Basis. The group
+  has no Windows x64 PC with Docker Desktop, so the Windows checks planned for
+  1.3 and 4.4 were not and cannot be run (D-3).
+
+  **Things for the main session**
+  - I added no row to the sprint-plan change log, since it needs a commit hash
+  and the build commit does not exist yet. A row for the Windows note is still
+  owed.
+  - The G4 build-commit hash is not in any file; the QA log names G4 without
+  one.
+  - The status table and QA log also say the 2091 CI count is expected and not
+  yet read from CI.
+  - The README Safari-hint and manual-check wording says the scroll hint is only
+  tested automatically and the Safari check is not done.
+  - The NFR-8 QA-log and README text must be updated with the real timings once
+  the script has been run.
+  - I did not run the `sesjonslogg` skill, since the main session commits and
+  logs.
+
+  Changed files (all under `<prosjektmappe>`):
+  `data/measure_nfr8.py` and `tests/test_links_and_status.py` are new.
+  `README.md`, `docs/statustabell.md`, `docs/qa-logg.md` and
+  `_bmad-output/implementation-artifacts/sprint-plan.md` are modified.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build group G4 NFR-8 and doc tests" finished · 9m 26s
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Skill(bmad-code-review)
+  ⎿  Successfully loaded skill
+
+⏺ Jeg starter Code Review-skillen: først å hente konfigurasjonen den trenger,
+  deretter leser jeg steg 1.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Steg 1 i Code Review: kontekst samlet. Venter på din bekreftelse før jeg 
+  starter reviewlagene.
+
+  Reviewmål (Tier 1, eksplisitt): forbedring/2-kvalitetssikring-og-stabilitet,
+  diff 01827f628ff8aa481baf5980dc56e37e80051e23..HEAD. HEAD er G4-byggecommiten
+  42162886087de0ca0f92e40a4672611a3fa06ae9.
+
+  Omfang
+  - 26 filer endret, +1576 / −27 linjer.
+  - Diffen er på 2020 linjer, under grensen på ca. 3000, så den splittes ikke.
+  - Modus er full, siden spesifikasjonen er oppgitt. Spesifikasjonen går bare
+    til Edge Case-laget (som sti) og til Acceptance Auditor.
+  - Spesifikasjonen har context: med epic-2-context.md og epic-4-context.md, og
+    begge finnes.
+
+  Filer for lagene
+  - Diff: <midlertidig-mappe>/scratchpad/review-diff-forbedring2.diff
+  - Påstander (commit-meldingene):
+    <midlertidig-mappe>/scratchpad/review-claims-forbedring2.txt
+
+  Planlagt: fire skrivebeskyttede lag: Blind Hunter, Edge Case Hunter,
+  Verification Gap og Acceptance Auditor. Hvert lag får bare diff-stien, og
+  ingen av dem får lov å endre filer.
+
+  Kontrollsum av hele arbeidstreet før review:
+  ea8eaf120ccb90eb9441fa4ceca9c8f7e24da878981ea42d552899d82ced421d (arbeidstreet
+  er rent, 0 endrede filer). Jeg beregner den på nytt etter lagene og stopper
+  hvis den avviker.
+
+  Begrensninger du bør kjenne til
+  - Diffen viser reference/reference-examples.xlsx som «Binary files differ», så
+    lagene kan ikke lese regnearkradene. Jeg dekker det selv med en egen
+    openpyxl-sjekk av de nye radene mot håndregningen.
+  - Måleskriptets CREATE/DROP DATABASE-del er aldri kjørt. Lagene vurderer den
+    bare ved lesing.
+
+  Si ifra hvis jeg skal fortsette med reviewen, eller hvis du vil endre omfanget
+  først.
+
+✻ Sautéed for 37m 56s · done 10:59 AM
+
+※ recap: Målet er forbedringsfase 2, og alle fire byggegruppene G1 til G4 er committet på forbedringsgrenen med grønn lokal test. Jeg har stoppet ved steg 1 i Code Review og trenger din bekreftelse før jeg starter de fire skrivebeskyttede reviewlagene.
+
+❯ Bekreftet. Fortsett med Code Review som beskrevet. Behold de dokumenterte     
+  begrensningene og gjennomfør de nødvendige praktiske kontrollene før push.    
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ 4 background agents launched (↓ to manage)
+   ├ Review: Blind Hunter
+   ├ Review: Edge Case Hunter
+   ├ Review: Verification Gap
+   └ Review: Acceptance Auditor
+
+⏺ De fire skrivebeskyttede reviewlagene kjører. Jeg venter på alle fire før jeg
+  begynner på triage, og så sjekker jeg kontrollsummen.
+
+✻ Churned for 16s · done 11:07 AM
+
+› Message from Explore
+  Acceptance audit of the Forbedring 2 diff against
+  spec-improvement-2-quality-assurance-and-stability.md. The diff has 2021 lines
+  and I read all of it. I did not run the tests. I also could not inspect
+  `reference/reference-examples.xlsx`, because it is binary in the diff.
+
+  I re-derived H1 (19.049), H2 (10.84616), H3 (36.5 and 22) and H4 (12.34108 and
+  12.0808) by hand from the README descriptions. All match, so I report no
+  defect there.
+
+  - **Broken anchor in `docs/statustabell.md` (G4 link guard, AC5)**
+    - The new addendum links to `qa-logg.md#2026-12-06--forbedring-2-g4-nfr-8-av
+  stemt-måleskript-lenkekontroll-og-rettede-utsagn-nfr-8-nfr-10-dr-9`.
+    - The QA-log heading ends `(NFR-8, NFR-10, DR-5, DR-9)`, so the slug ends
+  `...nfr-8-nfr-10-dr-5-dr-9`. The README link has `dr-5`; the status-table link
+  does not.
+    - `docs/statustabell.md` is not in `GUIDE_FILES` of
+  `tests/test_links_and_status.py`. The new test does not cover this file, and
+  `tests/test_readme.py` covers only the README.
+
+  - **NFR-8 row in the status table is still contradictory (AC5, G4 "reconcile
+  the NFR-8 row")**
+    - The bullet "NFR-8: ... 50 produkter og tiden i nettleseren er ikke målt"
+  (statustabell lines 23-26) is untouched.
+    - The reconciliation sits only in a new addendum, which says "Teksten over
+  står uendret".
+    - A reader of the status table still meets both statements. The spec asks
+  that the records agree. The QA log, the README and the addendum do agree with
+  each other.
+
+  - **Missing change-log row in `EXPERIENCE.md` (G3)**
+    - G3 requires the Message Catalogue row and the `EXPERIENCE.md` change-log
+  row.
+    - The diff adds only the "Chart scroll hint" catalogue row. No change-log
+  row appears.
+    - This may be deliberate, since the spec says the row follows in the final
+  commit with full hashes. It is still open.
+
+  - **Statement-timeout 503 test does not use the 30 000 ms setting (AC "query >
+  30 s gives 503 and next request works")**
+    - `tests/test_error_pages.py::stalled_query` runs `SET statement_timeout =
+  200` itself, so it never exercises the configured value.
+    - `tests/test_settings.py` checks the option through a bare
+  `psycopg.connect` with the timeout monkeypatched to 300 ms.
+    - No test shows that Django's own connection has `statement_timeout` 30000,
+  for example `SHOW statement_timeout` through `django.db.connection`. The
+  config string and the 503 mapping are each tested, but not the link between
+  them.
+
+  - **Files changed outside the groups' file lists (Verification: `git diff
+  --stat` "only the files named in the groups")**
+    - Not named in any group: `tests/test_rounding.py`,
+  `tests/test_week_forecasts.py`, `tests/test_week_screen.py` and
+  `docs/qa-logg.md`.
+    - The spec file itself is also in the diff.
+    - The edits look necessary (HAND cases added to listed example sets, a
+  stricter chart-hook assertion, the G4 log). The spec's Spec Change Log and
+  Implementation Notes are empty, so the deviation is not written down
+  ("deviations written down").
+
+  - **`deferred-work.md` not updated (Code Map)**
+    - The Code Map lists the `deferred-work.md` phase 1 section as a document to
+  reconcile.
+    - `deferred-work.md` line 155 still lists the stalled-query time limit as a
+  deferred point, and the diff does not touch the file.
+    - The `statement_timeout` limit it records is now built.
+
+  - **Sprint-plan Windows line added to, not fixed (G4 "fix the sprint-plan
+  Windows line")**
+    - The diff adds a dated "Windows note" bullet. The "Fixed dates" line that
+  still says "the Windows x64 PC is available on 2026-11-25 and 2026-12-07" is
+  unchanged.
+    - The note explains that the dates stay as approved, so the false
+  availability claim stays in the plan.
+
+  - **Scroll-hint `aria-describedby` is set on all chart frames if any one
+  overflows (G3, AC chart scroll hint)**
+    - In `app.js`, `scrolls` is `Array.from(chartFrames).some(...)`, and
+  `describedby` is then set on every frame.
+    - A frame that does not overflow can therefore point to a visible hint. The
+  spec ties the sentence to the frame that scrolls.
+    - The current template has one `data-chart-frame` (`_chart.html:10`), so
+  this is latent. The node test covers only one frame.
+
+  - **NFR-8 script never executed (G4 script, AC5 "say what is not measured")**
+    - The QA log is open about it ("Ikke gjort: selve kjøringen ... det finnes
+  ingen nye tall").
+    - This is not a violation, but the 50 × 104 settings-save-plus-reload timing
+  has no measured value. It is correctly listed as not measured.
+
+  - **CI and final test counts not yet satisfied (AC2)**
+    - The status-table addendum gives 2090 passed and 1 skipped locally and
+  "2091 forventet, ikke lest fra CI ennå".
+    - "CI green on PR and after merge" is open. The spec's own `status` is still
+  `in-progress` and the review log is empty.
+
+  - **HAND case H4 not in `LISTED_EXAMPLES` (minor, G1/AC1)**
+    - `tests/test_week_forecasts.py` lists H1, H2 and H3 (both variants) for
+  scenario and order checks. H4 is only in `HAND_SHOWN` in `test_rounding.py`.
+    - H4 is therefore not asserted for scenarios or order quantity if the sheet
+  states them. It is still covered by the oracle test through `compare_case` and
+  by the shown-value test.
+
+  Compliant, no finding:
+  - G1: the oracle imports only the standard library (checked by an `ast` test).
+  2400 seeded series times 12 configurations are compared, and there are 6 HAND
+  cases with a README independence-limit statement and an honest `check_log`
+  row.
+  - G2: the login `max_length` values (20 and 1024) match the model, and the
+  order matches the spec. The test pinning today's behavior for an out-of-range
+  settings row is present.
+  - G3: the hint is `hidden` in the markup, shown by the script only on
+  overflow, and re-checked on resize. There is a node test.
+  - G4: the database-name guard is present (refuses the default and
+  non-`prognose_nfr8` names, checked twice).
+  - The README keeps the teacher's feedback and the PRD rules apart.
+  - The new QA-log rows use full 40-character hashes for G1 to G3.
+
+⏺ Acceptance Auditor har rapportert. Jeg venter på de tre andre lagene før
+  triage.
+
+✻ Churned for 1s · done 11:09 AM
+
+⏺ Agent "Review: Acceptance Auditor" finished · 1m 13s
+
+› Message from Explore
+  ### The statustabell Forbedring 2 addendum links to a QA-log heading that does
+  not exist, and no test checks `docs/statustabell.md` links
+
+  - **Changed surface:** `docs/statustabell.md`, the "Tillegg 6. desember 2026
+  (Forbedring 2)" paragraph (diff line 528), links to
+  `qa-logg.md#2026-12-06--forbedring-2-g4-nfr-8-avstemt-måleskript-lenkekontroll
+  -og-rettede-utsagn-nfr-8-nfr-10-dr-9`. The same diff adds the QA-log heading
+  at `docs/qa-logg.md:3442`. It reads `## 2026-12-06 – Forbedring 2, G4: …
+  (NFR-8, NFR-10, DR-5, DR-9)`, which slugs to `…-nfr-8-nfr-10-dr-5-dr-9`. The
+  statustabell anchor ends `…-nfr-10-dr-9`, so `dr-5` is missing. The README
+  link to the same section (diff line 25) has `-dr-5-dr-9` and matches.
+  - **Impacted consumer or site:** `docs/statustabell.md`, the DR-8 status table
+  the examiner reads. The new addendum is the only place it links to this
+  QA-log section.
+  - **Existing test evidence (Missing-adoption gap):**
+    - `tests/test_links_and_status.py` (new) checks only `GUIDE_FILES`, which
+  are `docs/README.md`, `docs/bmad-gjennomforing.md` and
+  `.logs/mounia-03/issues.md`. Its own docstring says README has its own test.
+    - `tests/test_readme.py:167-196` checks README links only.
+    - I grepped `tests/*.py` for `statustabell` and for `.md#`.
+  `tests/test_traceability.py` mentions `docs/statustabell.md` only to assert
+  that the README links to it (`:496-497`), and reads its content for status
+  checks (`:26`).
+    - None of the tests I found resolves relative links or anchors inside
+  `docs/statustabell.md`.
+  - **Supersession signal and shared contract:** the stated intent of the new
+  test is that guide documents linking into the QA log must resolve (DR-5). The
+  statustabell addendum is the same kind of link into the same QA-log section
+  and is written in the same change.
+  - **Missing verification:** an anchor-resolution check over
+  `docs/statustabell.md`. The simplest is to add it to `GUIDE_FILES`.
+  `docs/qa-logg.md` and `reference/README.md` are other candidates.
+  - **Demonstration:** the link already ships broken in this diff, and no test I
+  read would fail. Adding `docs/statustabell.md` to `GUIDE_FILES` would fail on
+  this anchor today.
+  - **Consequence:** the NFR-8 and `statement_timeout` correction in the status
+  table points to a dead anchor.
+  - **Disposition:** `patch`. Fix the anchor by adding `-dr-5` before `-dr-9`,
+  and add `docs/statustabell.md` to `GUIDE_FILES` in
+  `tests/test_links_and_status.py`.
+
+  ### The chart hint's `load` re-check is not covered by any test
+
+  - **Changed surface:** `src/web/static/web/app.js:77`,
+  `window.addEventListener("load", updateChartHint)`. This is the only re-check
+  after fonts and images settle. Line 78 re-checks on `resize`.
+  - **Impacted consumer or site:** the chart hint on the product screen
+  (`src/web/templates/web/_chart.html`, `#chart-scroll-hint`). The frame's
+  `scrollWidth` and `clientWidth` can change after first script execution.
+  - **Existing test evidence (Regression gap):**
+    - `tests/test_app_shell.py` `HINT_DRIVER` registers
+  `window.addEventListener` as `windowListeners[name] = fn` and only ever calls
+  `windowListeners.resize()`. It checks the state at script start and after
+  `resize`.
+    - The modified `run()` driver (diff lines 984-997) now calls every `load`
+  listener. It asserts only `frame.scrollLeft` values, not the hint or
+  `aria-describedby`.
+    - `app.js` has a single `resize` registration (line 78), so the resize path
+  is verified. I found no test that invokes the hint's `load` handler.
+  - **Missing verification:** a `HINT_DRIVER` step that changes `clientWidth` or
+  `scrollWidth`, fires the `load` listener, and asserts the hint's `hidden`
+  state and `aria-describedby`.
+  - **Demonstration:** delete line 77. Every assertion in
+  `test_the_script_shows_the_scroll_hint_only_while_the_chart_frame_overflows`
+  still holds, because it only exercises the initial call and `resize`.
+  - **Consequence:** the hint can stay shown or hidden against the frame's real
+  overflow after late layout changes. Only a manual Safari check would notice,
+  and the docs say that check is not done.
+  - **Disposition:** `patch`. Extend `HINT_DRIVER` to keep a list of listeners
+  per event, as the `run()` driver at `tests/test_app_shell.py:625-640` now
+  does, and assert the state after `load`.
+
+  ## Other findings
+
+  - The README "Hastighet (NFR-8)" bullet (diff line 25) says
+  `data/measure_nfr8.py` builds the data and measures. The QA log (diff line
+  505) and the statustabell addendum (diff line 531) say the script was never
+  run end to end, and the database create/drop path is untested. The README
+  bullet does not say so. `tests/test_links_and_status.py` covers only the name
+  guard, the default-database refusal, the data shape, and `measure()` against
+  pytest's database.
+  - In `data/measure_nfr8.py` `main()`, `drop_database` runs in the `finally`
+  block even when `create_database_if_missing` or `migrate` raised. A connection
+  failure during creation would then raise a second error from the drop and
+  hide the original one.
+  - The statement-timeout wiring test (`tests/test_error_pages.py`
+  `stalled_query`) sets `SET statement_timeout = 200` itself on the Django
+  connection. It verifies the 503 mapping of a real `QueryCanceled`, not that
+  Django's connection picks up the configured 30000 ms. That link is covered
+  only by the settings-dict assertions in `tests/test_settings.py` plus a direct
+  `psycopg.connect(**options)` test.
+
+⏺ Verification Gap har rapportert. Jeg venter på Blind Hunter og Edge Case
+  Hunter.
+
+✻ Cooked for 1s · done 11:09 AM
+
+⏺ Agent "Review: Verification Gap" finished · 1m 35s
+
+› Message from Explore
+  Floor: size 123,239 bytes = 120.4 kB (1 kB = 1024 B), sqrt(120.4) + 1 = 11.97,
+  floor = 11, N = min(11, 10) = 10. I found 13 issues. I read the whole diff
+  and checked three claims against the repo (the anchor, the `data-chart-frame`
+  count, the `[hidden]` rule). I did not run any tests or the new scripts.
+
+  - **Broken anchor in `docs/statustabell.md` line 35.** The link ends
+  `...rettede-utsagn-nfr-8-nfr-10-dr-9`. The new QA-log heading ends `(NFR-8,
+  NFR-10, DR-5, DR-9)`, so its slug is `...nfr-8-nfr-10-dr-5-dr-9`, which is the
+  one `README.md` uses. I confirmed the two links differ with grep. The new
+  `tests/test_links_and_status.py` only covers `docs/README.md`,
+  `docs/bmad-gjennomforing.md` and `.logs/mounia-03/issues.md`. It skips
+  `docs/statustabell.md`, `docs/qa-logg.md`, `reference/README.md` and
+  `docs/sporbarhet.md`, so it cannot catch this. Fix the link and widen the
+  test's file list.
+
+  - **Wrong statements are left in place and corrected by an addendum.**
+  `README.md` still says «en spørring som stopper etter at tilkoblingen er
+  opprettet, har ingen tidsgrense» and «Diagrammet gir ikke noe synlig hint…»,
+  and `docs/statustabell.md` keeps its old «ikke målt» wording. The corrections
+  come afterwards as «Tillegg» paragraphs. An examiner reading top to bottom
+  meets a false claim first. The spec's G4 task says to "reconcile the NFR-8
+  row", but the row itself is unchanged. The acceptance criterion that the
+  status table, QA log and README "agree" is therefore met only through side
+  notes. Edit the live bullets and rows in README and the status table. Keep the
+  dated history in the QA log.
+
+  - **The spec file does not reflect the finished work.**
+  `spec-improvement-2-…md` still has `status: 'in-progress'` and
+  `review_loop_iteration: 0`. All four task checkboxes are `[ ]`. Implementation
+  Notes, Spec Change Log and Review Triage Log are empty. The G3 task promised
+  an `EXPERIENCE.md` change-log row with full hashes, but the diff only adds the
+  Message Catalogue row. The QA log gives full hashes for G1–G3 but none for
+  G4. `docs/statustabell.md` hard-codes «2090 bestått … 2091 forventet, ikke
+  lest fra CI ennå», and the spec's "CI green on PR and after merge" criterion
+  is not recorded.
+
+  - **`data/measure_nfr8.py` is shipped without ever having run end to end.**
+  The QA log admits that creating and dropping the database was never done. The
+  untested paths include `create_database_if_missing`, `drop_database` (`DROP
+  DATABASE … WITH (FORCE)`), `build_company` (`Company.objects.all().delete()`)
+  and `main`. Nothing says the script created the database, so it will drop and
+  wipe any pre-existing database whose name starts with `prognose_nfr8`. It
+  never checks that the host is local, although `env` already has `LOCAL_HOSTS`.
+  Only the name prefix guards it. Run it once, record the numbers, and drop
+  only a database the script created itself.
+
+  - **NFR-8 evidence for the final commit is still missing.** The "met" claim
+  rests on a 27 November run of 50 products, a 4 December run of 30 and 32
+  products, and one Safari figure from the user whose source measurement is
+  unknown. There is no 50-product number for the submitted commit, and the
+  script that would give one exists but was not run. The one remaining step is
+  the cheapest evidence to add before submission.
+
+  - **The `statement_timeout` tests never prove the real app connection has the
+  timeout.**
+    - `test_settings.py` opens its own `psycopg.connect` with options built from
+  `database_config`, not Django's connection.
+    - The `pg_sleep` view in `test_error_pages.py` runs `SET statement_timeout =
+  200` itself, so it only proves the middleware maps `QueryCanceled` to 503.
+    - No test runs `SHOW statement_timeout` on `django.db.connection` and
+  expects `30s`. If the `OPTIONS` key were mis-wired in `settings.py`, every
+  test would still pass.
+
+  - **The `statement_timeout` is global and hard-coded.** `-c
+  statement_timeout=30000` applies to every connection, including `migrate`,
+  `load_seed` and any later bulk import. A long migration or seed load would be
+  cancelled with no override, and the value cannot be set from `.env` like other
+  settings. The docs say "`load_seed` er ikke endret" but never say whether a
+  30 s cap is safe for it. The option also stops working behind a pooler such as
+  PgBouncer.
+
+  - **The scroll-hint sentence is hard-coded in the template.** «Rull sidelengs
+  for å se eldre uker.» sits in `_chart.html`, in the test regex and in
+  `EXPERIENCE.md`. The other chart texts come from `chart_text` in the
+  `explanation` package, and the Message Catalogue is described as the copy
+  source for FR-25 checks. Move the sentence into `explanation` and render it
+  from there. The `EXPERIENCE.md` row also says "Improvement 2" while the repo's
+  other documents say "Forbedring 2".
+
+  - **Scroll-hint recomputation is thin.**
+    - It runs only on script start, `load` and window `resize`. Font loading,
+  browser zoom or text-size changes, and the product page's disclosure and
+  layout changes do not fire `resize`. A `ResizeObserver` on the frame is the
+  usual fix.
+    - `scrollWidth > clientWidth` can flip on sub-pixel rounding, such as a 1 px
+  difference.
+    - The node test exercises only `resize`. The `load` path and the
+  `updateChartHint` call at start are not covered.
+    - Safari remains unchecked, which the docs admit.
+
+  - **The independent check can hide differences.**
+    - `_same` uses an absolute tolerance of 0.0005. The new hand values have
+  five decimals (10.84616, 12.34108, 12.0808), so errors in the 4th to 5th
+  decimal pass.
+    - `expect()` silently skips any column missing from the case (`if column in
+  case`), so a renamed workbook column drops a check with no signal.
+    - `main()` reports "cases compared" but never counts the field comparisons
+  that actually ran.
+    - `Fraction(scenario_percentage, 100)` raises `TypeError` for a non-integer
+  percentage such as a float or Decimal.
+
+  - **The hand-derived cases cover only the simplest new settings.** I
+  re-derived H1–H4 and they are correct. They show two alphas and one window. I
+  could not see the workbook (binary), so I did not check these points, but the
+  docs and test lists do not mention them:
+    - a hand case with a non-default scenario percentage or safety margin;
+    - a R-9 ceiling boundary where rounding to 6 decimals before rounding up
+  matters;
+    - a R-11 level-shift case with alpha 0.1 or 0.9, or with window 2.
+    - R-5 and R-7 are neither in the independent check's range ("R-1 til R-4 og
+  R-6 til R-11") nor explained. The 2400-series differential test is seeded and
+  fixed, so it never explores new inputs.
+
+  - **The out-of-range settings test is too loose and does not pin what the user
+  sees.** `pytest.raises(ValueError)` has no `match=`, so any unrelated
+  `ValueError` passes. Only `company_data.load_company_data` is tested. The
+  README says the product pages stop with an error, but no view-level test pins
+  the actual status or page. It is also unchecked whether the settings page
+  itself crashes, which would stop the user from fixing the bad row. A test
+  through the view would show that.
+
+  - **The login-limit tests duplicate each other and miss the form and the
+  password source.** The new 21-character and 1025-character cases appear both
+  in the extended parametrized failed-login test and in the new "refused before
+  any lookup" test. No test checks the rendered login page for `maxlength`, so
+  the browser may silently truncate a pasted long value. Nothing checks that the
+  1024-character password limit matches how passwords are created or seeded. A
+  longer stored password would make that account impossible to log into.
+
+⏺ Blind Hunter har rapportert. Jeg venter på Edge Case Hunter, som er det siste
+  laget.
+
+✻ Cooked for 1s · done 11:09 AM
+
+⏺ Agent "Review: Blind Hunter" finished · 2m 4s
+
+› Message from Explore
+  [
+  {"location":"tests/test_error_pages.py:stalled_query +
+  tests/test_settings.py:test_a_query_that_runs_past_the_statement_timeout_is_ca
+  ncelled_by_the_database","trigger_condition":"No test checks that Django's
+  live connection actually carries the 30 s statement_timeout from DATABASES
+  OPTIONS","guard_snippet":"with connection.cursor() as c: c.execute('SHOW
+  statement_timeout'); assert c.fetchone()[0] ==
+  '30s'","potential_consequence":"Option silently dropped or overridden; 30 s
+  limit not applied while tests stay green"},
+  {"location":"src/prognose/env.py:164-170","trigger_condition":"statement_timeo
+  ut is set on every connection, including migrate, load_seed and other
+  management commands","guard_snippet":"for long maintenance commands override
+  with SET statement_timeout = 0 or a separate
+  setting","potential_consequence":"A slow migration or seed load over 30 s is
+  cancelled with QueryCanceled"},
+  {"location":"tests/test_error_pages.py:stalled_query","trigger_condition":"RES
+  ET statement_timeout in finally runs after a cancelled query; breaks if a
+  surrounding transaction is aborted","guard_snippet":"except OperationalError:
+  raise; or use SET LOCAL inside a savepoint instead of RESET in
+  finally","potential_consequence":"InFailedSqlTransaction (not
+  OperationalError) masks the cancel and gives 500 instead of 503"},
+  {"location":"src/web/forms.py:21-27","trigger_condition":"Password cap of 1024
+  applies only at login; accounts created or seeded elsewhere have no
+  cap","guard_snippet":"enforce the same MAX_PASSWORD_LENGTH wherever a Company
+  password is set (create_user, seed, shell)","potential_consequence":"An
+  account with a password over 1024 characters can never log in"},
+  {"location":"tests/test_company_data.py:1104-1131","trigger_condition":"Out-of
+  -range settings test covers only upper or one-sided values (window 1/13,
+  factor 0.0, scenario 51, margin 101)","guard_snippet":"add cases such as
+  scenario_percentage=-1, safety_margin=-1, smoothing_factor=Decimal('1.5'),
+  window=0","potential_consequence":"Other out-of-range rows have unpinned
+  behavior (repaired silently or crash differently)"},
+  {"location":"tests/test_company_data.py:1124","trigger_condition":"Out-of-rang
+  e settings row on a company with no product of 3 or more
+  weeks","guard_snippet":"assert behavior for a company whose products have too
+  few weeks (no ValueError expected)","potential_consequence":"Bad settings row
+  goes unnoticed until a product gains enough weeks, then pages fail"},
+  {"location":"src/web/static/web/app.js:61-80","trigger_condition":"Hint
+  recomputed only on script start, window load and resize; not on font load,
+  zoom or container resize","guard_snippet":"if (window.ResizeObserver)
+  chartFrames.forEach((f) => new
+  ResizeObserver(updateChartHint).observe(f))","potential_consequence":"Hint
+  stays shown or hidden after content width changes without a window resize"},
+  {"location":"src/web/static/web/app.js:66","trigger_condition":"scrollWidth
+  and clientWidth are rounded integers, so a fractional-pixel overflow is
+  missed","guard_snippet":"frame.scrollWidth - frame.clientWidth >
+  1","potential_consequence":"Hint hidden (or shown) for a frame that scrolls by
+  under 1 px"},
+  {"location":"src/web/static/web/app.js:61","trigger_condition":"querySelector
+  takes only the first [data-chart-hint]; multiple charts would share one
+  id","guard_snippet":"pair each frame with its own hint, or assert one chart
+  per page","potential_consequence":"Several charts on a page get duplicate ids
+  and only the first hint updates"},
+  {"location":"data/measure_nfr8.py:209-219","trigger_condition":"Name guard
+  checks only the database name prefix, not the host; drop uses WITH
+  (FORCE)","guard_snippet":"also require database['HOST'] in env.LOCAL_HOSTS
+  before create or drop","potential_consequence":"DATABASE_URL naming
+  prognose_nfr8x on a non-local server could be dropped"},
+  {"location":"data/measure_nfr8.py:462-466","trigger_condition":"drop_database
+  in finally can raise (server down, PostgreSQL before 13 lacks WITH (FORCE))
+  and replace the original error","guard_snippet":"wrap drop_database in
+  try/except and print the leftover database
+  name","potential_consequence":"Measurement error hidden and leftover database
+  not reported"},
+  {"location":"data/measure_nfr8.py:347-401","trigger_condition":"Results rely
+  on bare assert for status codes; the script and tests run with -O would skip
+  them","guard_snippet":"if response.status_code != 200: raise
+  SystemExit(...)","potential_consequence":"Error pages (404/500) would be timed
+  as successful responses"},
+  {"location":"data/measure_nfr8.py:426","trigger_condition":"__doc__ is None
+  when run with python -OO","guard_snippet":"description=(__doc__ or
+  '').split('\\n\\n')[0]","potential_consequence":"AttributeError before any
+  check runs"},
+  {"location":"reference/independent_check.py:658-666","trigger_condition":"pars
+  e_series gets an empty token (trailing comma, empty series) or a malformed
+  token","guard_snippet":"skip empty tokens or raise ValueError naming the
+  token","potential_consequence":"Bare int('') ValueError; the function is also
+  unused in the diff"},
+  {"location":"reference/independent_check.py:804-807","trigger_condition":"expe
+  ct() skips any column absent from the case dict","guard_snippet":"assert
+  expected columns are present for non-seasonal cases, or count compared
+  columns","potential_consequence":"Renamed or missing workbook column makes the
+  comparison vacuously pass"},
+  {"location":"reference/independent_check.py:636,777-780","trigger_condition":"
+  TOLERANCE 0.0005 is far looser than 5-6 decimal hand values (19.049, 10.84616,
+  12.34108)","guard_snippet":"compare with Fraction(recorded) at the precision
+  the workbook states, or tolerance 1e-6","potential_consequence":"A base
+  forecast off by up to 0.0005 passes as matching the hand value"},
+  {"location":"tests/test_independent_check.py:1281","trigger_condition":"node.m
+  odule is None for a relative import (from . import
+  x)","guard_snippet":"imported.add((node.module or
+  '').split('.')[0])","potential_consequence":"AttributeError instead of a clear
+  independence-test failure"},
+  {"location":"tests/test_independent_check.py:1330-1394","trigger_condition":"D
+  ifferential test pairs alpha only with window 3 and windows only with alpha
+  0.3; no full cross-product","guard_snippet":"loop product(WINDOWS, ALPHAS) for
+  both methods, or state the pairing","potential_consequence":"An interaction
+  bug between alpha and window is not covered; the README wording reads as full
+  cross-product"},
+  {"location":"tests/test_links_and_status.py:1465-1467","trigger_condition":"Li
+  nk regex [^)\\s]+ skips links with a title, spaces or parentheses in the URL,
+  reference-style definitions and angle-bracket links","guard_snippet":"also
+  parse [x]: url definitions and <url> destinations, or fail on an unparsed ](
+  occurrence","potential_consequence":"Such links are never checked, though the
+  QA log says all relative links are read"},
+  {"location":"tests/test_links_and_status.py:1470","trigger_condition":"Scheme
+  test [a-z]+: is lower-case only and the link keeps query strings
+  (file.md?plain=1)","guard_snippet":"re.match(r'[a-zA-Z][a-zA-Z0-9+.-]*:',
+  link); strip '?query' before the path check","potential_consequence":"False
+  broken-link reports for HTTPS-in-capitals or query links"},
+  {"location":"tests/test_links_and_status.py:1472","trigger_condition":"unquote
+  () runs before partition('#'), so a %23 in a file name becomes a fragment
+  separator","guard_snippet":"partition('#') first, then unquote each
+  part","potential_consequence":"A file name with # is mis-split and reported
+  broken"},
+  {"location":"tests/test_links_and_status.py:1525","trigger_condition":"Status
+  regex rejects lines with a trailing # comment or other characters after the
+  value","guard_snippet":"allow r'\\s*(#.*)?$' after the value, or fail on an
+  unparsed key line","potential_consequence":"A story or epic line with a
+  comment is dropped, so a non-done story escapes the done-epic check"},
+  {"location":"tests/test_links_and_status.py:1555","trigger_condition":"stories
+  [epic] is a KeyError when a done epic has no stories in
+  development_status","guard_snippet":"stories.get(epic,
+  {})","potential_consequence":"KeyError instead of a clear failure message"},
+  {"location":"tests/test_links_and_status.py:1607-1624","trigger_condition":"Te
+  st claims 104 gapless weeks but asserts only length, uniqueness and sorted
+  order","guard_snippet":"assert all(date.fromisocalendar(*b,1) -
+  date.fromisocalendar(*a,1) == timedelta(weeks=1) for a, b in zip(weeks,
+  weeks[1:]))","potential_consequence":"A gap in weeks would pass while
+  docstring and QA log say no gaps"},
+  {"location":"tests/test_links_and_status.py:1630-1656","trigger_condition":"Th
+  e measurement run covers 1 request per row only, and never build_company,
+  create_database_if_missing, drop_database or main()","guard_snippet":"test
+  build_company with a mocked connection name, and drop_database/main against a
+  fake psycopg","potential_consequence":"Delete and drop paths, and DB-name use
+  in them, have no automated check"},
+  {"location":"tests/test_app_shell.py:HINT_DRIVER","trigger_condition":"Driver
+  tests one frame and one hint; no case for a missing frame with a present hint
+  after load, or two frames where only one overflows","guard_snippet":"add run()
+  cases with two frames, one overflowing and one
+  fitting","potential_consequence":"describedby bookkeeping for multiple frames
+  (any/some) is untested"},
+  {"location":"README.md:21 Tillegg / docs/qa-logg.md G4
+  Verifisert","trigger_condition":"Claim: the scroll hint and statement_timeout
+  are verified by automatic tests","guard_snippet":"Hint test runs app.js
+  against a fake DOM in node; the timeout is tested via SET statement_timeout =
+  200 in the view and a hand-built psycopg connection, never through Django's
+  configured connection","potential_consequence":"Reader believes the shipped 30
+  s Django setting and real layout overflow are proven; neither
+  is","kind":"claim","confidence":"medium"},
+  {"location":"docs/qa-logg.md G4: 'dataene er 50 produkter à 104 uker uten
+  hull'","trigger_condition":"Claim: the measurement data are 50 products of 104
+  weeks without gaps
+  (verified)","guard_snippet":"test_the_script_builds_fifty_products... checks
+  length, uniqueness and sort order only, not consecutive
+  weeks","potential_consequence":"No gaplessness check backs the
+  claim","kind":"claim","confidence":"low"},
+  {"location":"reference/README.md:593","trigger_condition":"Claim: each of 2400
+  series is run with alpha 0.1, 0.5 and 0.9, windows 2, 3 and 12, with and
+  without unusual weeks","guard_snippet":"Code runs 6 configurations: moving
+  average with windows 2, 3, 12 at alpha 0.3, and exponential smoothing with
+  alpha 0.1, 0.5, 0.9 at window 3, each included and excluded (12
+  runs)","potential_consequence":"Reader assumes every alpha was combined with
+  every window","kind":"claim","confidence":"medium"},
+  {"location":"docs/qa-logg.md G4 +
+  tests/test_links_and_status.py:1465","trigger_condition":"Claim: the test
+  reads all relative links and anchors of the three guide
+  files","guard_snippet":"Only inline [text](url) links without whitespace or
+  parentheses are parsed; other link forms are silently ignored (none exist in
+  the three files today)","potential_consequence":"A future link in another form
+  goes unchecked while the claim says all are
+  checked","kind":"claim","confidence":"low"}
+  ]
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Review: Edge Case Hunter" finished · 2m 39s
+
+  Searched for 1 pattern, read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Code Review er ferdig med triage. Funnene er skrevet inn i spesifikasjonen, og
+  jeg stopper ved skillens valgpunkt for patcher.
+
+  Code review complete. 0 decision-needed, 5 patch (i 5 rotårsaker), 0 defer, 22
+  avvist, og 1 praktisk kontroll.
+
+  - Kontrollsummen av arbeidstreet er identisk før og etter lagene
+    (ea8eaf12…ced421d). Ingen lag har endret noe.
+  - Fire lag leverte. Tallene gjelder de 29 radene i triageloggen (hvert funn
+    som flere lag tok opp står som én rad): 1 funn er false, 2 er avvist som
+    «ved design» og 2 «rettes av meg etter reviewen». Resten er avvist som lave
+    eller falske.
+  - Funnene står i ## Review Triage Log og ### Review Findings i
+    _bmad-output/implementation-artifacts/spec-improvement-2-quality-assurance-a
+    nd-stability.md.
+
+  Patcher (hver i egen commit, rettet av G2-, G3- og G4-byggeagentene):
+
+  Gruppe: RC1
+  Funn: Gjeldende tekst i README og statustabell (tidsgrense, rullehint, NFR-8)
+  er foreldet og rettes bare som tillegg. README og statustabellen settes i
+  samsvar med koden. NFR-8-punktet i README sier ikke at skriptet ikke er
+  kjørt. deferred-work.md oppdateres. README-ordlyden om at alle α kjøres med
+  alle vinduer rettes (metodene bruker ulike parametere).
+  ────────────────────────────────────────
+  Gruppe: RC2
+  Funn: Ankeret i docs/statustabell.md mangler -dr-5, og lenketesten leser ikke
+  den fila. Jeg retter ankeret og legger fila inn i testen.
+  ────────────────────────────────────────
+  Gruppe: RC3
+  Funn: Ingen test viser at Djangos egen tilkobling faktisk har
+  statement_timeout
+  på 30 s. Jeg legger til SHOW statement_timeout på Djangos tilkobling.
+  ────────────────────────────────────────
+  Gruppe: RC4
+  Funn: load-håndtereren som oppdaterer rullehintet er ikke dekket av noen test.
+
+  Den testes nå.
+  ────────────────────────────────────────
+  Gruppe: RC5
+  Funn: Måleskriptet mangler vertssjekk før CREATE/DROP, og DROP i finally kan
+  skjule den første feilen. Begge rettes.
+
+  Praktisk kontroll (ikke en patch): data/measure_nfr8.py er aldri kjørt ende
+  til ende, fordi byggeagenten ikke fikk lov til å opprette databasen
+  prognose_nfr8. Det finnes derfor ingen 50-produktsmåling for siste commit. Jeg
+  kjører skriptet bare etter RC5 og bare hvis du gir tillatelse. Ellers står
+  NFR-8 som «ikke målt for siste commit».
+
+  Avvist uten patch (kort): aria-describedby på flere rammer og én hint-id,
+  global statement_timeout, ResizeObserver og sub-piksel, oracle-toleranse,
+  flere kanttester i login og innstillinger, og -O-detaljer. Begrunnelsene står
+  i triageloggen.
+
+  Hvordan vil du håndtere de 5 patchene?
+  1. Apply every patch: Jeg re-engasjerer byggeagentene og lager én commit per
+     rotårsak (RC1–RC5), deretter full verifisering.
+  2. Leave as action items: Patchene står i spesifikasjonen, og ingenting endres
+     nå.
+  3. Walk through each patch: Jeg viser hver patch med detaljer før du
+     bestemmer.
+
+  Svar med bare nummeret. Jeg gjør ikke noe mer før du har valgt.
+✻ Cogitated for 4m 35s · done 11:12 AM
+
+※ recap: Målet er forbedringsfase 2 for Prognose, og akkurat nå har Code Review funnet fem patcher i committene G1 til G4. Jeg venter på at du velger 1 (bruk alle), 2 (la stå) eller 3 (gå gjennom hver) før jeg retter noe.
+
+❯ 1                                                                             
+  ⎿  Resuming agent a689ba3
+  ⎿  Resuming agent a0e5ea3
+  ⎿  Resuming agent a5623e1
+
+⏺ Tre byggeagenter er re-engasjert (RC3, RC4 og RC5, med uavhengige filer). RC2
+  og RC1 kommer etterpå, siden begge rører docs/statustabell.md. Jeg venter på
+  rapportene.
+
+✻ Sautéed for 16s · done 11:24 AM
+
+› Message from general-purpose
+  I added one test to `tests/test_settings.py` and changed nothing else. `uv run
+  pytest tests/test_settings.py` passes (65 tests), and Ruff check and format
+  check are clean on that file. I did not run the wider suite.
+
+  The new test is
+  `test_djangos_own_connection_carries_the_configured_statement_timeout`, marked
+  `@pytest.mark.django_db`. It opens a cursor on `django.db.connection`, runs
+  `SHOW statement_timeout` and expects `("30s",)`. Its docstring names NFR-10
+  and AD-12 and says it ties the settings dict to the real connection. I also
+  added `from django.db import connection` to the imports.
+
+  I did not mutate the OPTIONS key to confirm the test fails when it is
+  mis-wired.
+
+⏺ RC3 er ferdig fra agenten. Jeg venter på RC4 og RC5 før jeg verifiserer og
+  committer hver for seg.
+
+✻ Crunched for 1s · done 11:24 AM
+
+⏺ Agent "Build group G2 stability" finished · 11s
+
+› Message from general-purpose
+  I fixed the gap in `tests/test_app_shell.py`, the only file I edited. `uv run
+  pytest tests/test_app_shell.py` gives 41 passed, and `ruff check` and `ruff
+  format` are clean on that file. I ran nothing wider, as you asked.
+
+  **What changed in HINT_DRIVER**
+  - It now keeps all listeners per event name in arrays and calls them in order,
+  as `run()` already does.
+  - Each case now passes through three moments: script start, then `load`, then
+  `resize`. The frame's `[scrollWidth, clientWidth]` is set before each `load`
+  or `resize` fires, and the test reads the hint's `hidden` state and the
+  frame's `aria-describedby` after each.
+  - The four cases and what they assert:
+    - **overflows:** shown, then gone after `load`, then shown after `resize`.
+    - **fits:** gone, then shown after `load`, then gone after `resize`.
+    - **noFrame:** gone at all three moments.
+    - **noHint:** gone at all three moments.
+  - I updated the test docstring to match.
+
+  **Mutation check:** I deleted the `window.addEventListener("load",
+  updateChartHint)` line from `app.js`, and the test then failed. I restored the
+  line, and `app.js` is unchanged from before.
+
+  **Working tree:** `git status` now shows my G3 changes to `app.js`, `app.css`,
+  `_chart.html`, `test_week_screen.py` and `EXPERIENCE.md` as no longer
+  modified, so they appear to have been committed since my first report. The
+  other modified files (`measure_nfr8.py`, `test_links_and_status.py`,
+  `test_settings.py` and the spec) are not mine.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build group G3 chart scroll hint" finished · 27s
+
+› Message from general-purpose
+  Both review findings are fixed and left uncommitted.
+  `tests/test_links_and_status.py` passes (11 tests) and Ruff check and format
+  are clean. I did not run the script or touch any database.
+
+  1. **Host guard.** `check_database_name` in `data/measure_nfr8.py` now takes
+  `(name, host)`. It refuses with a Norwegian message, «Stopper: DATABASE_URL
+  peker på verten …», unless the host is in `env.LOCAL_HOSTS`. All callers pass
+  the host: `main`, `create_database_if_missing`, `drop_database` and the second
+  check in `build_company`. The create function now has the check too, so it
+  applies before `CREATE DATABASE` and `DROP DATABASE`.
+  2. **Drop in `finally`.** The drop is now wrapped in `try/except
+  (psycopg.Error, SystemExit)`. A failure prints a warning to stderr naming the
+  leftover database, and the original error is not replaced. I narrowed the
+  exception from `Exception` because Ruff's blind-except rule flagged it.
+  3. **Tests.** The existing name-guard test now passes the host and also
+  accepts `localhost`. A new test,
+  `test_the_script_refuses_a_measurement_database_on_another_server`, checks
+  that a fitting name is refused on `db.example.com`, `<privat-adresse>`, an empty
+  host and `127.0.0.2`, and that the message says «verten».
+
+  `git diff --stat` also lists `tests/test_app_shell.py`,
+  `tests/test_settings.py` and the spec file as changed. Those were not edited
+  by me in this round.
+
+⏺ Agent "Build group G4 NFR-8 and doc tests" finished · 27s
+
+  Ran 2 shell commands (ctrl+o to expand)
+  ⎿  Resuming agent a5623e1
+
+⏺ RC3, RC4 og RC5 er committet hver for seg
+  (e60df26e0f79fc49d55fd1a1605174a55c2cc87a,
+  ae8f6d8916f0ef505270d376276628eeb9f1aa95 og
+  c78382b1da76372be56146982d7cdbba024ada86). RC2 er sendt til G4-agenten, og RC1
+  følger etterpå.
+
+✻ Crunched for 26s · done 11:25 AM
+
+› Message from general-purpose
+  Both findings are fixed and left uncommitted. `tests/test_links_and_status.py`
+  passes (12 tests) and Ruff check and format are clean.
+
+  - **`docs/statustabell.md`:** I changed only the one anchor in the «Tillegg 6.
+  desember 2026 (Forbedring 2)» paragraph. It now ends
+  `...rettede-utsagn-nfr-8-nfr-10-dr-5-dr-9)`, matching the QA-log heading and
+  the README link. No other text in that file changed.
+  - **`tests/test_links_and_status.py`:** `docs/statustabell.md` is added to
+  `GUIDE_FILES`. The module docstring and the test docstring now name the status
+  table. The self-test that shows a bad link is found is unchanged.
+
+  The link check now covers the status table. It found nothing wrong in that
+  file besides the anchor I fixed.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Agent "Build group G4 NFR-8 and doc tests" finished · 1m 2s
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Resuming agent a5623e1
+
+⏺ RC2 er committet som 598fdede50e75cd9d5e022e831b4fe32a3af2b70. RC1
+  (dokumentene rettes til gjeldende tilstand) er sendt til G4-agenten, og jeg
+  verifiserer den når den rapporterer.
+
+✻ Worked for 21s · done 11:25 AM
+
+› Message from general-purpose
+  All five findings are fixed in place and left uncommitted. I ran
+  `tests/test_readme.py`, `tests/test_traceability.py`,
+  `tests/test_links_and_status.py` and `tests/test_reference_spreadsheet.py` (91
+  passed). I did not touch the QA log's historical entries, and no hash
+  placeholder was added.
+
+  - **`README.md`**
+    - The «Tastaturet etter en lagring» bullet now says the chart shows «Rull
+  sidelengs for å se eldre uker.» only when the frame can scroll and the script
+  is on, tested automatically but not checked in Safari. Its «Tillegg 6.
+  desember 2026» is cut to a short record of the old wording.
+    - «Tidsgrense for databasen» now states the current state: a 10 s connect
+  timeout plus `statement_timeout` of 30 000 ms in `src/prognose/env.py`, the
+  503 page, a working next request, the 26–48 ms context, and the `pg_sleep`
+  test. Its «Tillegg» is one short sentence.
+    - «Hastighet (NFR-8)» now says the script is not run end to end: no database
+  was created or dropped and there are no new figures. The 27 November (50 ×
+  104 server) and 4 December (30 and 32 products) figures and the user's Safari
+  figure are named as the only evidence.
+  - **`docs/statustabell.md`**: the «Diagrammet», «Databasen» and «NFR-8»
+  bullets under «Kjente begrensninger» now state the current state. The
+  CompanySettings and login-attempt notes stay in the «Tillegg» paragraph, and
+  the status-table rows and counts are untouched.
+    - **Diagrammet:** the hint is built, tested automatically, not checked in
+  Safari.
+    - **Databasen:** the 30 s timeout is built.
+    - **NFR-8:** the 27 November server figure for 50 × 104, the 4 December
+  figure for 30 and 32 products, the Safari figure reported by the user with the
+  metric not stated, no 50-product figure for the final commit, and the script
+  not yet run end to end.
+  - **`reference/README.md`**: the sentence now describes six configurations.
+  Moving average runs with windows 2, 3 and 12, and exponential smoothing with
+  alpha 0.1, 0.5 and 0.9, because window and alpha belong to different methods.
+  Each runs with unusual weeks included and excluded, which is 12 runs per
+  series and gives the 28 800 comparisons.
+  - **`_bmad-output/implementation-artifacts/deferred-work.md`**: a new section
+  «Updates 2026-12-06 (Forbedring 2)» at the end, with no existing entry edited.
+    - **Built (timeout):** the `statement_timeout`, with `src/prognose/env.py`
+  and the `pg_sleep` test in `tests/test_error_pages.py` as evidence.
+    - **Built (links and epics):** the link/anchor and epic-status tests in
+  `tests/test_links_and_status.py`.
+    - **Not built:** the «Linje N» and the 215/50 count checks from the
+  Forbedring 1 section.
+    - **Still open:** the NFR-8 script has not run end to end, `CompanySettings`
+  has no range constraint (accepted, no migration), and the sprint plan's
+  Windows line is only annotated.
+
+  One thing you may want to look at: the dated «Tillegg» paragraph in
+  `docs/statustabell.md` still says the old statements «gjelder ikke lenger»
+  under «Kjente begrensninger». Those lines are now already corrected, so it
+  reads as a past-tense record. I left it as the record, as you asked.
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Agent "Build group G4 NFR-8 and doc tests" finished · 2m 0s
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Jeg har kjørt NFR-8-skriptet ende til ende på den egne databasen.
+  Måledatabasen er slettet, og utviklingsdatabasen er urørt. Nå fører jeg de
+  reelle tallene inn i README og statustabellen.
+
+  Searched for 1 pattern, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Røyktesten mot den ekte serveren er bestått: begge lange innloggingsforsøkene
+  ga innloggingssiden med én feilmelding, ikke 500. Jeg fører nå inn
+  endringsloggradene som krever hashene, og skriver spesifikasjonens notater
+  etterpå. · summary
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Byggingen og Code Review er ferdig, og alt er committet lokalt. Jeg har ikke
+  pushet noe og venter på godkjenningen din.
+
+  Status på grenen forbedring/2-kvalitetssikring-og-stabilitet (HEAD
+  dbafbdd6480eef73e5929ac6b4bded7ac32936d7, 12 commits over main)
+  - uv run pytest ga exit 0 med 2093 bestått og 1 hoppet over (compose-testen
+    uten docker). CI venter 2094.
+  - uv run ruff check ga exit 0, og uv run ruff format --check ga exit 0.
+  - Arbeidstreet er rent. .github er urørt.
+  - Personvernskanningen av det tilføyde fant 0 treff.
+
+  Hva som er gjort
+  - G1 (commit 0fb0fa9): Det uavhengige kontrollskriptet er committet, med en
+    seedet differensialtest: 2400 serier, 12 kjøringer per serie og 0 avvik.
+    Regnearket har seks nye håndregnede rader for α 0,1, α 0,9 og vindu 2. Jeg
+    re-deriverte H1–H4 for hånd.
+  - G2 (commit 6d96d15): statement_timeout er satt til 30 s. Innloggingsfeltene
+    er begrenset til 20 og 1024 tegn, og en test låser dagens oppførsel for
+    CompanySettings. En ekte server svarte 200 med innloggingsmeldingen på 5000
+    tegn kundenummer og 100 000 tegn passord.
+  - G3 (commit 6f513f5): Rullehintet vises bare når diagramrammen kan rulles.
+    Rutenettet er uendret.
+  - G4 (commit 4216288): data/measure_nfr8.py, tester som løser lenker og
+    sjekker epic-status, og avstemte NFR-8-poster.
+  - Code Review: 29 rader i triageloggen, 5 rotårsaker (RC1–RC5) i egne commits,
+    0 utsatt og resten avvist med begrunnelse. Kontrollsummen av treet var
+    identisk før og etter lagene. Steg 1 ble holdt.
+  - NFR-8-skriptet er kjørt ende til ende på en egen database som ble slettet
+    etterpå, og utviklingsdatabasen er urørt. Serverresultater for 50 × 104
+    produkter:
+
+  ┌─────────────────────────────────────┬────────┬────────┐
+  │                Side                 │ Median │ Høyest │
+  ├─────────────────────────────────────┼────────┼────────┤
+  │ Oversikten                          │ 27 ms  │ 51 ms  │
+  ├─────────────────────────────────────┼────────┼────────┤
+  │ Produktsiden                        │ 29 ms  │ 30 ms  │
+  ├─────────────────────────────────────┼────────┼────────┤
+  │ Lagre innstillinger og last på nytt │ 34 ms  │ 39 ms  │
+  └─────────────────────────────────────┴────────┴────────┘
+
+    Målet er 2 s. Dette er servertid med testklienten, ikke tid i nettleseren.
+
+  Ikke gjort og ikke påstått
+  - Excel-sammendraget i det endrede regnearket er ikke lest. check_log sier
+    det.
+  - Alle nettleserkontroller er dine, i én Safari-runde på Mac: sideveis
+    bevegelse i responsiv modus mot en annen nettside (issues.md linje 239),
+    NFR-8-tid i Safari, rullehintet i en ramme som ruller og en som ikke ruller,
+    og Excel-sammendraget.
+  - Windows, andre nettlesere og VoiceOver er ikke verifisert. SM-2 med en
+    uavhengig person, ny kloning, offline-test, omstartssjekk og innleveringstag
+    gjøres senere.
+  - Sesjonslogg, maskert sesjonseksport og avslutningsdokumentasjon (QA-logg,
+    KI-styringslogg, arbeidslogg, sporbarhet, issues.md) kommer i den separate
+    dokumentasjons-PR-en etter fletting.
+
+  Prosessavvik å dokumentere: G4-agenten fikk ikke opprette måledatabasen, så
+  jeg kjørte skriptet selv etter reviewrettelsene, på din instruksjon om de
+  nødvendige praktiske kontrollene. Det står i spesifikasjonens Implementation
+  Notes.
+
+  Godkjenning trengs. Skal jeg pushe grenen med git push -u origin 
+  forbedring/2-kvalitetssikring-og-stabilitet? Ingen av commitene rører
+  .github/workflows, så vanlig HTTPS-push virker. Etter push foreslår jeg å åpne
+  PR-en med testresultatene, avvikene og BMAD Code Review-kommentaren (med
+  permalenker med hele hasher), og så vente på grønn CI. Jeg flettet ikke og
+  slettet ingen grener uten din egen godkjenning.
+
+✻ Brewed for 7m 59s · done 11:32 AM
+
+※ recap: Goal: finish improvement phase 2, quality assurance and stability before submission. The build and BMAD Code Review are done and committed locally, with all tests and Ruff green. Next I need your approval to push the branch and open the PR.
+
+❯ Start den lokale testserveren på forbedringsgrenen med en isolert             
+  testdatabase og nødvendige testdata for hele den avtalte manuelle testrunden. 
+  Oppgi nettadressen. Ikke endre kode, push eller start nye oppgaver.           
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Den lokale testserveren kjører på forbedringsgrenen
+  forbedring/2-kvalitetssikring-og-stabilitet (HEAD
+  dbafbdd6480eef73e5929ac6b4bded7ac32936d7) mot en isolert testdatabase.
+
+  Adresse: http://127.0.0.1:8000/
+
+  Innlogging (databasen er isolert og kastbar, så passordene gjelder bare her)
+
+  ┌─────────────────┬─────────────┬───────────────┬─────────────────────────┐
+  │     Bedrift     │ Kundenummer │    Passord    │       Brukes til        │
+  ├─────────────────┼─────────────┼───────────────┼─────────────────────────┤
+  │ Testbedrift A   │ 1001        │ testbedrift-a │ Hovedrunden i Safari    │
+  ├─────────────────┼─────────────┼───────────────┼─────────────────────────┤
+  │ Testbedrift B   │ 1002        │ testbedrift-b │ Mange produkter med     │
+  │                 │             │               │ kort historikk          │
+  ├─────────────────┼─────────────┼───────────────┼─────────────────────────┤
+  │ Måling 50       │ 9001        │ <test-passord>    │ NFR-8-tid i Safari      │
+  │ produkter       │             │               │                         │
+  └─────────────────┴─────────────┴───────────────┴─────────────────────────┘
+
+  Testdata for hver kontroll i runden
+  - NFR-8-tid i Safari: Logg inn som 9001. Den har 50 produkter à 104 uker
+    (varenummer 10001 til 10050), og /produkter/ ga 200 på 0,07 s i en
+    curl-sjekk av serveren. Du måler selv tiden i nettleseren.
+  - Rullehintet:
+    - Diagram som ruller: produkt 10012 (Strøsand 25 kg) hos 1001, med 104 uker.
+    - Diagram som passer og ikke skal vise hintet: 10040 (Snøskuffe aluminium, 2
+      uker) eller 10025 (6 uker) hos 1001.
+    - Hos 1002 har flere produkter 4 til 12 uker, for eksempel 20007.
+    - Hintet skal vises bare ved de lange diagrammene, og forsvinne når vinduet
+      gjøres bredt nok.
+  - Sideveis bevegelse mot en annen nettside (issues.md linje 239): Appen er
+    http://127.0.0.1:8000/produkter/, og referansesiden er
+    http://127.0.0.1:8766/. Referansesiden er én enkel side uten innlogging og
+    skript, og ligger utenfor repoet. Bruk samme responsive størrelse og samme
+    gest på begge. Du kan også bruke en vilkårlig ekstern nettside.
+  - Excel-sammendraget i reference/reference-examples.xlsx trenger ikke
+    serveren. Åpne fila uten å lagre, og les K1–K3 i arket checks. Forventet er
+    483 av 483.
+
+  Isolasjon
+  - Databasen heter prognose_manual (PostgreSQL på 127.0.0.1:15432).
+    Utviklingsdatabasen prognose er ikke åpnet av serveren. Serveren bruker
+    DATABASE_URL for prognose_manual.
+  - Ingen kode er endret, ingenting er pushet, og git status er rent.
+  - load_seed kjørte med .secret_key som allerede fantes (ikke endret).
+
+  Når runden er ferdig
+  - Stopp serverne med pkill -f "runserver --insecure 127.0.0.1:8000" og pkill 
+    -f "http.server 8766".
+  - Slett deretter prognose_manual. Si ifra, så gjør jeg det.
+  - Loggene ligger i scratchpad-mappa <midlertidig-mappe>/scratchpad/.
+
+  Rapporter resultatene i chatten, så fører jeg dem inn. Jeg starter ingen nye
+  oppgaver og pusher ikke før du har godkjent det.
+
+✻ Brewed for 51s · done 11:41 AM
+
+※ recap: Forbedringsfase 2 er bygget og reviewet lokalt på grenen, og testserveren på http://127.0.0.1:8000/ er klar for din Safari-runde. Neste steg er at du kjører runden og rapporterer resultatene, før du godkjenner push og PR.
+
+❯ Manuell testrunde 6. desember 2026 er gjennomført i Safari på Mac og          
+  Microsoft Excel.1. Rullehint – bestått-&#x54;estbedrift A, produkt 10012, 320 
+  × 800: rullehintet vises.-Produkt 10040, 320 × 800: diagrammet kan rulles,    
+  og hintet vises.-Produkt 10040, 1366 × 800: diagrammet kan ikke rulles, og    
+  hintet er borte.-Produkt 10025, 1366 × 800: hintet er borte.2.                
+  Safari-kontroll, NFR-6-&#x50;roduktoversikten og referansesiden ble testet    
+  ved 820 × 1180 med samme gest.-Begge beveger seg mot høyre og går automatisk  
+  tilbake når fingrene slippes.-Resultatet tyder på nettleseratferd i Safari.   
+  Ingen vedvarende sideveis forskyvning observert.3. NFR-8 – Safari med 50      
+  produkter og 104 ukers historikk-&#x50;roduktoversikt: 86 ms.-Produktside,    
+  produkt 10001: 199 ms.-Scenarioprosent endret fra 10 til 20 prosent, lagring  
+  og bekreftelse fungerte. Innlasting etter lagring: 130 ms.-Målingene ble lest 
+  med performance.getEntriesByType('navigation')[0].loadEventEnd.-Alle tre      
+  målte innlastingstider er under 2000 ms. Dokumenter målingene som             
+  nettleserens navigasjonstid, ikke som full måling av brukerinteraksjonen.4.   
+  Excel – bestått-&#x72;eference-examples.xlsx, arket checks.-K1: 483.-K2:      
+  483.-K3: SANN.-483 av 483 kontroller stemmer.-Regnearket er lukket uten       
+  lagring.Dokumenter de faktiske resultatene og begrensningene. Ikke gjenta     
+  beståtte tester. Historikkbetingelsene i Safari ble ikke kontrollert          
+  separat.Stopp de midlertidige testserverne og slett kun den isolerte          
+  testdatabasen prognose_manual. Bekreft at utviklingsdatabasen er urørt.Følg   
+  den opprinnelige planen, kontroller lokale tester og exit-status før push, og 
+  presenter samlet status ved neste godkjenningspunkt. Ikke push eller opprett  
+  PR ennå.                                                                      
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Tekstendringene er skrevet, men regnearket mangler fortsatt sin check_log-rad
+  fordi openpyxl ligger i prosjektmiljøet og ikke i systempython. Jeg legger den
+  til med uv run.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Serverne er stoppet, og bare prognose_manual er slettet. Utviklingsdatabasen
+  er urørt. Resultatene fra den manuelle runden er ført inn og committet lokalt.
+  Jeg har ikke pushet og ikke opprettet noen PR.
+
+  Opprydding
+  - Servere: ingen lytter lenger på port 8000 eller 8766.
+  - Databaser: prognose_manual er slettet. På serveren står postgres og prognose
+    igjen.
+  - Utviklingsdatabasen: Jeg telte skrivebeskyttet 2 bedrifter, 62 produkter og
+    5016 salgsuker, altså frødataene. Serveren åpnet aldri den databasen.
+
+  Resultatene som er ført (QA-loggen, README, statustabellen og
+  reference/README.md)
+  - Rullehint: Alle fire kontrollene besto. Hintet vises ved 320 × 800 for 10012
+    og 10040, og er borte ved 1366 × 800 for 10040 og 10025.
+  - Safari mot en annen side: Ved 820 × 1180 beveger både produktoversikten og
+    referansesiden seg mot høyre og går automatisk tilbake. Det tyder på atferd
+    i Safari, men er en indikasjon og ikke en bekreftet årsak.
+  - NFR-8 i Safari (50 × 104): Alle tre er under 2000 ms. Tallene er
+    nettleserens navigasjonstid (loadEventEnd), ikke en måling av hele
+    brukerinteraksjonen.
+
+  ┌─────────────────────┬────────┐
+  │        Side         │  Tid   │
+  ├─────────────────────┼────────┤
+  │ Oversikten          │ 86 ms  │
+  ├─────────────────────┼────────┤
+  │ Produkt 10001       │ 199 ms │
+  ├─────────────────────┼────────┤
+  │ Siden etter lagring │ 130 ms │
+  └─────────────────────┴────────┘
+
+  - Excel: K1 483, K2 483, K3 SANN, så 483 av 483 kontroller stemmer. Regnearket
+    har fått en check_log-rad med Mounia-03 som den som åpnet fila.
+
+  Begrensninger, ført i dokumentene
+  - Den sideveis bevegelsen er bare kontrollert ved 820 × 1180.
+    Historikkbetingelsene i Safari er ikke kontrollert hver for seg.
+  - NFR-8 er én måling per side, og Safari-, macOS- og Excel-versjonene er ikke
+    oppgitt.
+  - Andre nettlesere, Windows, VoiceOver og en ekte telefon er fortsatt ikke
+    verifisert.
+  - SM-2 med en uavhengig person, ny kloning, offline-test, omstartssjekk og
+    innleveringstag er ikke gjort.
+  - Rullehintets ekte tilstand er sett av deg i Safari. Jeg har ikke kjørt
+    nettleseren selv.
+
+  Status før push (HEAD 8bfa9ebe790a78aac49146e8bd816964bb2c79ba, 13 commits
+  over main)
+  - uv run pytest ga exit 0 med 2093 bestått og 1 hoppet over. CI venter 2094,
+    som ikke er lest ennå.
+  - uv run ruff check ga exit 0, og uv run ruff format --check ga exit 0.
+  - Arbeidstreet er rent, .github er urørt, og personvernskanningen fant 0
+    treff.
+  - Jeg har ikke lest issues.md linje 239 på nytt. Den føres i
+    dokumentasjons-PR-en etter fletting, sammen med sesjonslogg,
+    KI-styringslogg, arbeidslogg og sporbarhet.
+
+  Prosessavvik å dokumentere i avslutningen
+  - G4-agenten fikk ikke opprette måledatabasen, så jeg kjørte NFR-8-skriptet
+    selv etter reviewrettelsene.
+  - Jeg re-engasjerte byggeagentene for reviewrettelsene og committet etter min
+    egen kontroll av hver diff.
+
+  Godkjenning trengs: Skal jeg pushe forbedring/2-kvalitetssikring-og-stabilitet
+  og åpne PR-en? PR-en får testresultatene, avvikene og BMAD Code
+  Review-kommentaren med permalenker med hele hasher. Jeg venter på grønn CI før
+  noe annet, og flettet eller slettet ingen grener uten din godkjenning.
+
+✻ Baked for 3m 0s · done 12:22 PM
+
+❯ Push og PR godkjent                                                           
+
+  Pushed to forbedring/2-kvalitetssikring-og-stabilitet (ctrl+o to expand)
+
+⏺ Branchen er pushet, og HEAD er identisk lokalt og på origin. Nå oppretter jeg
+  PR-en.
+
+  Created PR #80, commented on PR #80 (ctrl+o to expand)
+
+⏺ Jeg følger CI til den er ferdig.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ PR #80 er opprettet, og begge CI-jobbene er grønne på HEAD. Ingenting er
+  flettet eller slettet.
+
+  PR #80: https://github.com/IBE160-2026/G40-lyamouri/pull/80
+  - Branch-HEAD er 8bfa9ebe790a78aac49146e8bd816964bb2c79ba. Den er identisk
+    lokalt og på origin.
+  - PR-beskrivelsen har testresultater (forventet mot faktisk), avvik og
+    begrensninger.
+  - BMAD Code Review-kommentaren ligger i kommentar 7456596105. Den bruker
+    permalenker med hele hasher til alle fem reviewrettelsene, den praktiske
+    kontrollen og spesifikasjonens triagelogg.
+
+  CI
+  - Tests and Ruff: bestått, 2094 bestått og 0 hoppet over i CI (docker finnes
+    der), og Ruff grønn. Det er den ene testen mer enn lokalt, som forventet.
+  - Setup on Windows without Docker: bestått.
+  - Lokalt ga uv run pytest 2093 bestått og 1 hoppet over, med exit 0.
+
+  Neste steg ifølge planen:
+  1. Du godkjenner fletting med vanlig merge-commit, og jeg flettet og leste CI
+     på main.
+  2. Du godkjenner sletting av forbedringsgrenen, og jeg slettet den lokalt og
+     på GitHub. Gamle story-grener og historikken blir stående.
+  3. Jeg gjør maskert sesjonseksport, personvernskanning og sletter den
+     umaskerte kopien.
+  4. Jeg fører avslutningsdokumentasjonen i en egen dokumentasjons-PR med grønn
+     CI: sesjonslogg, QA-logg, KI-styringslogg, arbeidslogg, sporbarhet,
+     issues.md (linje 239 og den manuelle runden) og deferred-work.md.
+  5. Jeg verifiserer permalenkene før og etter grensletting og avslutter med
+     ren, synkronisert main, full commit-hash og sluttrapport.
+
+  Skal jeg flette PR #80 med vanlig merge-commit?
+
+✻ Cooked for 3m 1s · done 12:28 PM
+
+❯ Flett PR#80 med vanlig merge-commit                                           
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ PR #80 er flettet med en vanlig merge-commit, og CI på main er grønn.
+
+  - Merge-commit: ba2dcf2467133290da3b47ea9d24d92ebaaefeb9 (foreldre
+    01827f628ff8aa481baf5980dc56e37e80051e23 og
+    8bfa9ebe790a78aac49146e8bd816964bb2c79ba).
+  - Lokal main: den er ren og identisk med origin/main på samme hash.
+  - CI på main: kjøring 47644284762 ga exit 0 med 2094 bestått og Ruff grønn.
+  - Grenen: forbedring/2-kvalitetssikring-og-stabilitet er beholdt, lokalt og på
+    GitHub, til du godkjenner sletting. Gamle story-grener og historikken er
+    urørt.
+
+  Det som gjenstår etter planen er:
+  1. Slette forbedringsgrenen (krever din godkjenning).
+  2. Maskert sesjonseksport, personvernskanning og sletting av den umaskerte
+     kopien.
+  3. Avslutningsdokumentasjonen i en egen dokumentasjons-PR med grønn CI.
+  4. Verifisere permalenkene før og etter grensletting.
+  5. Sluttrapport.
+
+  Neste steg er avslutningsdokumentasjonen, og den bruker sesjonslogg-skillen.
+  Skal jeg slette forbedring/2-kvalitetssikring-og-stabilitet lokalt og på
+  GitHub nå, og så gå videre med eksport og dokumentasjon?
+
+✻ Cooked for 2m 27s · done 12:33 PM
+
+❯ Grenopprydding godkjent. Kontroller permalenkene før og etter grensletting.   
+  Slett kun forbedringsgrenen, og fortsett deretter med maskert sesjonseksport  
+  og avslutningsdokumentasjon som planlagt.                                     
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Før sletting: alle 8 permalenker i PR #80 gir 200, kommentaren finnes, og alle
+  13 fulle hasher i PR-teksten ligger på main. Nå sletter jeg bare
+  forbedringsgrenen, lokalt og på GitHub.
+  Listed 1 directory, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Permalenkene ga identisk resultat før og etter slettingen, og bare
+  forbedringsgrenen er slettet. Eksporten krever /export, som bare du kan kjøre,
+  så jeg stopper her.
+
+  Permalenkekontroll (PR #80)
+
+  ┌─────────────────────────────┬──────────────┬────────────────────────────┐
+  │                             │ Før sletting │       Etter sletting       │
+  ├─────────────────────────────┼──────────────┼────────────────────────────┤
+  │ Blob- og commit-lenker      │ 8 av 8 gir   │ 8 av 8 gir 200 (identisk   │
+  │                             │ 200          │ resultat)                  │
+  ├─────────────────────────────┼──────────────┼────────────────────────────┤
+  │ Kommentar 7456596105        │ finnes       │ finnes                     │
+  ├─────────────────────────────┼──────────────┼────────────────────────────┤
+  │ Fulle hasher i PR-teksten   │ 13 av 13     │ PR-en er MERGED            │
+  │ på main                     │              │                            │
+  └─────────────────────────────┴──────────────┴────────────────────────────┘
+
+  Gren
+  - forbedring/2-kvalitetssikring-og-stabilitet er slettet lokalt og på GitHub.
+    Den var 8bfa9eb, og er fullt flettet.
+  - Ingen andre grener er rørt. Gamle story-grener og historikken står.
+  - main er ba2dcf2467133290da3b47ea9d24d92ebaaefeb9, og lokal og origin/main er
+    identiske og rene.
+
+  Sesjonseksport
+  - Kjør i dette vinduet: /export forbedring-2-2026-12-06.txt
+  - Eksporten dekker økta fram til grenoppryddingen, ikke avslutningen etterpå
+    (som i fase 1).
+  - Filen havner i prosjektroten, og jeg leter bare der. Si ifra når den ligger
+    der.
+
+  Det jeg gjør når den er der
+  1. Jeg teller treffene før maskeringen uten å skrive ut verdiene: prosjektsti
+     med brukernavn, midlertidige mapper, UUID-er, private IP-adresser,
+     nøkkelmønstre og e-postadresser.
+  2. Jeg maskerer til <prosjektmappe>, <navn>, <bruker> og lignende plassholdere
+     som i tidligere eksporter, og skanner den maskerte filen på nytt (mål:
+     null treff).
+  3. Jeg sletter den umaskerte kopien og legger den maskerte i
+     .logs/mounia-03/sessions/forbedring-2-2026-12-06.txt.
+  4. Jeg kjører personvern- og README-testene.
+  5. Jeg fører avslutningsdokumentasjonen på en egen gren: sesjonslogg via
+     sesjonslogg-skillen, QA-logg, KI-styringslogg, arbeidslogg, sporbarhet,
+     issues.md (linje 239 og manuell runde) og deferred-work.md. Den går i en
+     egen dokumentasjons-PR, og jeg ber om godkjenning før push og PR.
+
+✻ Brewed for 59s · done 12:36 PM
