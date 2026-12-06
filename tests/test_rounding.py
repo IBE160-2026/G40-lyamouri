@@ -17,8 +17,29 @@ from forecasting.settings import ForecastSettings
 from forecasting.weeks import Week
 
 # The examples whose rounding the spreadsheet states, as it names them (PRD §5.7).
-ORDER_EXAMPLES = {"E4", "E5", "E6", "E21", "E23", "E24 (A)", "E24 (B)", "FR-21 d"}
-SHOWN_EXAMPLES = {"E1", "E2", "E13 (E4)", "E13 (E6)", "E20", "E21", "E27"}
+# The HAND cases of Improvement 2 are derived by hand, and they state an order quantity and a
+# shown base forecast for the factors 0.1 and 0.9 and the window 2, so they are listed too.
+HAND_ORDER = {
+    "H1 alpha 0.1",
+    "H2 alpha 0.9",
+    "H3 window 2 (included)",
+    "H3 window 2 (excluded)",
+}
+HAND_SHOWN = HAND_ORDER | {
+    "H4 alpha 0.9 unusual week (included)",
+    "H4 alpha 0.9 unusual week (excluded)",
+}
+ORDER_EXAMPLES = {
+    "E4",
+    "E5",
+    "E6",
+    "E21",
+    "E23",
+    "E24 (A)",
+    "E24 (B)",
+    "FR-21 d",
+} | HAND_ORDER
+SHOWN_EXAMPLES = {"E1", "E2", "E13 (E4)", "E13 (E6)", "E20", "E21", "E27"} | HAND_SHOWN
 # The columns that state a value as it is shown, and the number that each one shows.
 SHOWN_COLUMNS = {
     "base_forecast_shown": ("base_forecast", display.one_decimal),

@@ -38,6 +38,8 @@ SETTING_VARIANTS = {
     "off": ("seasonal_adjustment", "on"),
     "on": ("seasonal_adjustment", "off"),
 }
+# The example of the cases that the group derived by hand: PRD §5.7 has no such example.
+HAND_DERIVED = "HAND"
 # The demo product that acts as a rule test product (UX-DR46).
 DEMO_PRODUCT = "Strøsand 25 kg"
 # R-9 display text: a decimal comma, with two decimals on the order line.
@@ -118,7 +120,7 @@ def test_cases_quote_their_reference_example_from_the_prd():
     the PRD fails here until the workbook follows it."""
     prd = answer_key.prd_reference_examples()
     for case in reader.cases():
-        if case["example"] == "FR-21":
+        if case["example"] in ("FR-21", HAND_DERIVED):
             continue
         quoted = {column: case.get(column) for column in prd[case["example"]]}
         assert quoted == prd[case["example"]], case["case"]
@@ -132,7 +134,7 @@ def test_case_series_and_settings_follow_the_prd():
     lists."""
     examples = answer_key.prd_reference_examples()
     for case in reader.cases():
-        if case["example"] == "FR-21":
+        if case["example"] in ("FR-21", HAND_DERIVED):
             continue
         label = variant(case)
         source = label if label in examples else case["example"]
@@ -166,6 +168,36 @@ def test_every_fr21_variant_changes_the_setting_the_prd_names():
         assert {s: changed[s] for s in others} == {s: base[s] for s in others}, example
         assert changed["sales"] == base["sales"], example
         assert all(column in changed for column in FR21_COLUMNS[value]), example
+
+
+def test_the_hand_derived_cases_pin_the_settings_that_the_prd_examples_leave_out():
+    """DR-3, AD-17, Improvement 2: PRD §5.7 pins a smoothing factor of 0.3 and the windows 3, 4
+    and 12 only. The workbook therefore has cases, derived by hand and not taken from PRD §5.7,
+    for the factors 0.1 and 0.9 and the window 2. Each states how it was derived, and the
+    settings variants have their counterpart."""
+    prd = answer_key.prd_reference_examples()
+    hand = [c for c in reader.cases() if c["example"] == HAND_DERIVED]
+    assert HAND_DERIVED not in prd
+    assert len(hand) >= 3
+    assert {
+        c["smoothing_factor"] for c in hand if c["method"] == "exponential_smoothing"
+    } >= {0.1, 0.9}
+    assert any(c["method"] == "moving_average" and c["window"] == 2 for c in hand)
+    assert all(c["prd_input"] and c["prd_result"] for c in hand)
+    names = {c["case"] for c in hand}
+    for name in names:
+        label = variant({"case": name})
+        if label in SETTING_VARIANTS:
+            other = SETTING_VARIANTS[label][1]
+            assert name.replace(f"({label})", f"({other})") in names, name
+
+
+def test_the_hand_derived_cases_are_checked_with_visible_formulas():
+    """DR-3, AD-17: every hand-derived case has its values recalculated in the sheet
+    checks, with a visible formula for each."""
+    keys = {c["case"] for c in reader.cases() if c["example"] == HAND_DERIVED}
+    checked = {c["key"] for c in reader.read_rows("checks") if "recorded" in c}
+    assert keys <= checked
 
 
 def test_every_rule_test_product_has_its_series_stock_and_expected_results():
