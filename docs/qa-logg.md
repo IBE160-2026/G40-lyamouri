@@ -3544,3 +3544,40 @@ Ruff check og format var grønne etter hver gruppe. **Funn i kjernen:** ingen. R
 4. Det første forsøket på å kontrollere permalenkene ga en feil rapport (se over) til skriptet var rettet.
 
 **Verifisert, delvis oppfylt, uverifisert, utsatt.** Verifisert: tallene og lenkene over, testene og CI, kjernen mot PRD-en og det uavhengige skriptet, serverens tid for 50 produkter, og de manuelle resultatene slik brukeren meldte dem. Delvis oppfylt: sidelengs bevegelse i Safari (bare ved 820 × 1180, uten historikkbetingelsene hver for seg, årsaken ikke bekreftet); NFR-8 i Safari (én måling per side, navigasjonstid, versjoner ikke oppgitt). Uverifisert: SM-2 med en uavhengig person, Windows, andre nettlesere, VoiceOver, en ekte telefon, sluttkontrollen på siste commit, fristen 15. desember (brukerens opplysning, ikke kontrollert mot Canvas av KI). Utsatt: grensekontroll av innloggingsforsøk (ingen krav i PRD-en), områdekontroll av `CompanySettings` i databasen (godtatt begrensning, ingen migrasjon), rutenettets kontrast (godkjent unntak), og testene for «Linje N» og tellingene i `issues.md`.
+
+## 2026-12-06 – Leveransekontroll før innlevering og dokumentasjons-PR (DR-5, DR-9, NFR-4)
+
+**Oppdrag og kilder.** Brukerens skrivebeskyttede leveransekontroll før planlagt innlevering 13. desember 2026, og deretter en dokumentasjons-PR. Utgangspunktet var `main` `ca3b4f21d0ea64a81cfb09044357df2fabf35c2c`. Fristen 15. desember og planlagt innlevering 13. desember er brukerens opplysning og er ikke kontrollert mot Canvas av KI. Selve gjennomgangen (vurdering av de sju kriteriene som bevis og ikke karakter, risikovurdering, SM-2-testplan, spørsmål til forelesningen 7. desember og prioritert innleveringsplan) står i [sesjonsloggen](../.logs/mounia-03/953-2026-12-06-17-32-52-leveransekontroll-og-sluttkontrollforberedelse.md) med merkelappene verifisert, gjenbrukt, uverifisert og anbefaling. Ingen programkode, README, tester eller statusrader er endret.
+
+**Verifisert i økten (skrivebeskyttet).** `main` er identisk lokalt og på GitHub, arbeidstreet var rent, ingen åpne PR-er, repoet er offentlig, og det finnes ingen innleveringstag. CI-kjøring 47646677032 på `ca3b4f21d0ea64a81cfb09044357df2fabf35c2c` ga 2094 bestått, Ruff grønn og 109 filer formatert (lest i kjøringens logg). Telt: 51 åpne og 218 lukkede punkter i `issues.md`; 487 commits på `main`, 450 av dem fra og med 15. november (92 %). README nevner ikke Node.js eller Linux, og seks `skipif`-dekoratorer hopper over node-tester uten `node` utenfor CI.
+
+**Gjenbrukt testbevis, ikke kjørt på nytt.** 2094 bestått i CI, 28 800 numeriske sammenligninger uten avvik, 483 av 483 Excel-kontroller og den manuelle runden i Safari 6. desember (se oppføringene over). Ingen server er startet, ingen database er opprettet og ingen installasjon er gjort.
+
+**Feil i KI-generert tekst funnet av Claude selv (DR-9).**
+
+| Funn | Hvordan funnet | Retting |
+|---|---|---|
+| Rapporten i chatten brukte «88 % av commitene etter 15. november» fra kontrollen 30. november uten dato, og «2095 hvis nye tester kommer til» uten grunnlag | Gjennomlesing av rapporten før dokumentasjonen ble skrevet | Tallet er målt på nytt (450 av 487, 92 %, 6. desember); 2095-utsagnet er ikke tatt med |
+| Midlertidige filer ble skrevet utenfor prosjektmappa uten å spørre (tre filer, hvorav en med hele veiledningsteksten) | Gjennomlesing av den lagrede regelen om mappeomfang | Ført som prosessavvik; filene slettes etter brukerens godkjenning av de nøyaktige stiene |
+| Claude antok at eksporten ville inneholde sensorveiledningens tekst og ba om ekstra maskering | Telling og søk i den rå eksporten | Antakelsen var feil: `/export` tar bare med den synlige samtalen; ingen veiledningstekst fantes, og ingenting ble fjernet |
+
+**Sesjonseksport og personvernkontroll (DR-5, NFR-4).** Brukeren kjørte `/export leveransekontroll-2026-12-06.txt`, og filen havnet i prosjektroten (1206 linjer). Claude telte treffene før maskeringen uten å skrive ut verdiene, også med tekst brutt over linjer: én sti med brukernavnet (i Claudes egen rapporttekst, maskert som `/Users/<bruker>`), og ingen e-postadresser, økt-ID-er (UUID), private IPv4-adresser, nøkkelblokker, tokens, Windows- eller `/home`-stier eller stier til den midlertidige mappa. Skanningen av den maskerte filen ga null treff, bare én linje skiller seg fra originalen (1206 linjer i begge), og den rå filen er slettet. Den maskerte filen ligger i `.logs/mounia-03/sessions/leveransekontroll-2026-12-06.txt`. Eksporten dekker økta fram til dette punktet, ikke commit, push, PR og fletting etterpå, og promptene er originale.
+
+**Kontroller av dokumentasjons-PR-en (lokalt, 6. desember 2026, før commit).** Ingen Python-fil er endret, så hele testpakken er ikke kjørt på nytt lokalt; CI kjører den på PR-en. De testene som leser dokumentasjon er kjørt:
+
+| Kontroll | Forventet | Faktisk |
+|---|---|---|
+| `uv run pytest tests/test_links_and_status.py tests/test_readme.py tests/test_traceability.py tests/test_gitignore.py` | exit 0 | exit 0, 72 bestått, ingen hoppet over |
+| `uv run ruff check` og `uv run ruff format --check` | exit 0 | exit 0 begge, «All checks passed!» og «109 files already formatted» |
+| Relative lenker og anker i de tilføyde linjene | ingen mangler | 17 lenker sjekket, 0 feil |
+| Personvernskanning av alle tilføyde linjer (brukernavn, stier med navn, e-post, UUID, private adresser, nøkler, midlertidige stier) | 0 treff | 0 treff |
+
+**Prosessavvik.**
+1. Midlertidige filer utenfor prosjektet ble skrevet uten å spørre (se tabellen). Navn, størrelse og stier ble vist til brukeren før sletting.
+2. Ingen BMAD-spesifikasjon og ingen Code Review for en ren dokumentasjons-PR, som for PR #81. Innholdet er faktakontrollert av hovedøkta mot kildene.
+3. Sesjonsloggen etter første oppgave ble ikke skrevet før brukeren ba om dokumentasjons-PR-en, fordi første oppgave forbød filendringer og commit. Den er skrevet sammen med del 2.
+4. En `grep` med uciterte tegn og et `cd` til loggmappa ga to kommandoer som lette på feil sted; begge ble kjørt på nytt uten at noen fil ble endret.
+5. Sporbarhetsindeksen og BMAD-oversikten er ikke oppdatert, fordi oppdraget bare nevnte sesjonsloggen, arbeidsloggen og KI-styringsloggen, og fordi denne PR-en ikke er en story.
+6. Under personvernskanningen skrev Claude de tilføyde linjene til en fil i systemets midlertidige mappe (`/tmp`) og slettet den i samme kommando, selv om brukeren ikke har godkjent bruk av midlertidige mapper og skanningen ikke trengte filen. Filen fantes i under ett sekund og er slettet; Claude telte treffene uten å skrive ut verdiene. Dette er samme type avvik som punkt 1.
+
+**Verifisert, uverifisert, anbefaling.** Verifisert: tallene og Git-tilstanden over, CI-lesingen, eksporten og skanningen. Gjenbrukt: testbevisene over. Uverifisert: fristen mot Canvas, veiledningen for del 2, innleveringsmåten, SM-2 med en uavhengig person, Windows, total oppsettstid. Anbefaling (ikke godkjent og ikke gjort): å rette README-hullene (Node.js, Linux, terminalen) etter full BMAD-prosess og brukerens godkjenning. SM-2 er ikke gjennomført og ikke erklært bestått.
