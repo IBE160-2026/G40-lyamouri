@@ -3479,3 +3479,30 @@ Postene sa ulikt fordi de målte ulikt. Hver måling står her med det den fakti
 ### Lenkekontroll og status
 
 `tests/test_links_and_status.py` leser alle relative lenker og lenker med ankere i `docs/README.md`, `docs/bmad-gjennomforing.md` og `.logs/mounia-03/issues.md` og kontrollerer at filen, mappa og overskriften finnes (README har sin egen test). Alle tre filer bestod uten at noen lenke måtte rettes. Testen sjekker også at hver epic som står som `done` i `sprint-status.yaml`, bare har stories som er `done`, og at kontrollen selv finner en lenke til en manglende fil og et manglende anker.
+
+## 2026-12-06 – Forbedring 2: manuell runde i Safari og Excel (NFR-6, NFR-8, DR-5, DR-9)
+
+**Hva dette er.** Den ene manuelle runden for Forbedring 2, gjort av brukeren 6. desember 2026 i Safari på Mac og i Microsoft Excel mot en isolert testdatabase på grenen `forbedring/2-kvalitetssikring-og-stabilitet` (HEAD `dbafbdd6480eef73e5929ac6b4bded7ac32936d7`). Resultatene er meldt i chatten av brukeren; ingen skjermbilder eller loggfiler følger med. Safari-, macOS- og Excel-versjonene ble ikke oppgitt og står ikke som oppgitt. Kontroller som allerede var bestått tidligere er ikke gjentatt.
+
+**Oppsett (av Claude Code).** En egen database `prognose_manual` på samme PostgreSQL-server som utviklingsdatabasen, med frølastet data (Testbedrift A og B, 62 produkter, 5016 salgsuker) og en tredje bedrift med 50 produkter à 104 uker (varenummer 10001 til 10050). En enkel referanseside utenfor repoet ble servert på en annen port. Etterpå ble begge serverne stoppet og bare `prognose_manual` slettet. Utviklingsdatabasen ble ikke åpnet av serveren; en skrivebeskyttet telling etterpå ga 2 bedrifter, 62 produkter og 5016 salgsuker, som frødataene.
+
+| Kontroll | Resultat (meldt av brukeren) |
+|---|---|
+| Rullehint, Testbedrift A, produkt 10012 ved 320 × 800 | Hintet vises. **Bestått.** |
+| Rullehint, produkt 10040 ved 320 × 800 | Diagrammet kan rulles og hintet vises. **Bestått.** |
+| Rullehint, produkt 10040 ved 1366 × 800 | Diagrammet kan ikke rulles og hintet er borte. **Bestått.** |
+| Rullehint, produkt 10025 ved 1366 × 800 | Hintet er borte. **Bestått.** |
+| Sidelengs bevegelse i Safari (`issues.md` linje 239, NFR-6): produktoversikten og referanseside ved 820 × 1180 med samme gest | Begge beveger seg mot høyre og går automatisk tilbake når fingrene slippes. Ingen vedvarende forskyvning. **Tyder på atferd i Safari, ikke i appen.** |
+| NFR-8 i Safari, 50 produkter à 104 uker: produktoversikt | 86 ms |
+| NFR-8, produktside for produkt 10001 | 199 ms |
+| NFR-8, scenarioprosent endret fra 10 til 20 prosent: lagring, bekreftelse og innlasting etterpå | Lagring og bekreftelse virket; innlasting etter lagring 130 ms |
+| Excel, `reference/reference-examples.xlsx`, arket `checks`, lukket uten lagring | K1 483, K2 483, K3 SANN: 483 av 483 kontroller stemmer. **Bestått.** |
+
+**Hvordan NFR-8 ble lest.** Tallene er lest med `performance.getEntriesByType('navigation')[0].loadEventEnd`, altså nettleserens navigasjonstid for innlastingen. De er ikke en måling av hele brukerinteraksjonen. Hver måling ble gjort én gang. Alle tre er under 2000 ms (kravet i NFR-8 er 2 s). Serverens tid for samme data er ført i oppføringen for G4 over (median 27, 29 og 34 ms).
+
+**Begrensninger og det som ikke er kontrollert.**
+- Sidelengs bevegelse er bare kontrollert ved 820 × 1180, og bare for produktoversikten og referansesiden. Ved 320 px og de andre størrelsene fra tidligere kontroller er den ikke gjentatt. Betingelsene med og uten historikk i Safari (punkt 239) er ikke kontrollert hver for seg. Årsaken er derfor ikke bekreftet; resultatet er en indikasjon.
+- Rullehintet er ikke kontrollert med VoiceOver, i andre nettlesere eller på en ekte telefon.
+- NFR-8 er målt i Safari på Mac, i én kjøring per side, uten kald oppstart og uten flere samtidige brukere. Andre nettlesere, Windows og en ekte telefon er ikke målt.
+- Excel-sammendraget gjelder regnearket etter G1; `check_log` har fått en rad om det (brukeren, ikke Claude Code, åpnet fila). Versjonen av Excel ble ikke oppgitt.
+- SM-2 med en uavhengig person, ny kloning, oppstart uten nett, omstartskontroll og innleveringstag er ikke gjort i denne runden.

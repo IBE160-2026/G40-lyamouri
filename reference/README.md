@@ -141,6 +141,7 @@ Hvert produkt bruker standardinnstillingene i FR-20, slik de er etter `load_seed
   3. Etter BMAD Code Review ble `checks` utvidet med radene «other» og formlene for R-11. Claude Code regnet ut alle 401 kontrollene på nytt på samme måte, og ingen verdi avvek fra PRD §5.7.
   4. Mounia-03 åpnet den nye versjonen i Excel for Mac 16.78 samme dag og lukket den uten å lagre. Sammendraget viste at alle 401 kontrollene stemmer.
   5. Claude Code la til de seks håndregnede tilfellene (HAND) og kontrollene deres 6. desember 2026. Formlene i de nye radene i `checks` ble regnet ut i Python med avrundingen i Excel, og alle stemte. Excel har ikke åpnet denne versjonen, så sammendraget (K1 til K3) er ikke lest. Raden i `check_log` sier det, og brukerens kontroll i Excel kommer som en egen rad etterpå.
+  6. Mounia-03 åpnet den endrede versjonen i Microsoft Excel 6. desember 2026 (versjonen ble ikke oppgitt) og lukket den uten å lagre. Sammendraget i `checks` viste K1 483, K2 483 og K3 SANN: 483 av 483 kontroller stemmer.
 
 ## Den uavhengige kontrollen
 
