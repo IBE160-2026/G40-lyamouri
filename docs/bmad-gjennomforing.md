@@ -95,3 +95,19 @@ De lagrede øktene i `sessions/` dekker bare story 1.1 til 4.4. Planleggingsfase
 - 11 `.memlog.md`-filer under [`_bmad-output/`](../_bmad-output/) (talt med `git ls-files` 5. desember 2026): brainstorming 1, brief 1, PRD 1, research 4, UX 2 (én i arkivet) og arkitektur 2 (én i arkivet).
 - Arkivet [`_bmad-output/planning-artifacts/archive/`](../_bmad-output/planning-artifacts/archive/) med de forrige versjonene av arkitekturen, epics, PRD-utkastene, story 1.1 og UX-designet.
 - [Arbeidsloggen](arbeidslogg.md) og [KI-styringsloggen](ki-styringslogg.md) for beslutningene underveis.
+
+## Forbedring 2: BMAD-gjennomføringen
+
+Forbedring 2 er ikke en story og har ingen rad i tabellen over. Kildene er eksporten [`forbedring-2-2026-12-06.txt`](../.logs/mounia-03/sessions/forbedring-2-2026-12-06.txt) (linjenumrene er fra den maskerte filen) og [spesifikasjonen](../_bmad-output/implementation-artifacts/spec-improvement-2-quality-assurance-and-stability.md).
+
+| Steg | Hva som ble gjort | Kilde |
+|---|---|---|
+| `bmad-build` som skill | Ja | forbedring-2:96 |
+| Bygging | Fire `general-purpose` byggeagenter uten forhåndskontekst (G1 til G4), hver med spesifikasjonen og én gruppe; byggecommitene kom før reviewen | forbedring-2:912 (godkjenning), spesifikasjonens Implementation Notes |
+| `bmad-code-review` som skill | Ja | forbedring-2:1270 |
+| Steg 1 i Code Review | Holdt: omfanget og kontrollsummen ble lagt frem, og brukeren bekreftet før lagene startet | forbedring-2:1303 og 1321 |
+| Reviewlag | Fire skrivebeskyttede Explore-lag uten skrive- og redigeringsverktøy | triageloggen i spesifikasjonen |
+| Skrivebeskyttet | Kontrollsum av alle filer i arbeidstreet identisk før og etter (`ea8eaf120ccb90eb9441fa4ceca9c8f7e24da878981ea42d552899d82ced421d`) | forbedring-2:1303 |
+| Rettinger | Fem commits, én per rotårsak, av de gjenopptatte byggeagentene | KI-styringsloggen, tilfelle 67 |
+
+**Avvik fra den obligatoriske prosessen, ført rett ut.** (1) G4-byggeagenten fikk ikke opprette måledatabasen, og hovedøkta kjørte skriptet etter reviewrettelsene, så skriptets database-kode var ikke kjørt da reviewlagene leste det. (2) Byggets eget steg 4 og 5 ble ikke kjørt; reviewen ble gjort med `bmad-code-review`-skillen på brukerens oppdrag, slik som i Forbedring 1. (3) Diffen mot grunnlinjen ble ikke skrevet til en egen fil i steg 3; hver gruppes diff ble lest før commit. (4) Reviewrettelsene ble gjort av byggeagentene og ikke av en ny agent per rettelse. Det er ikke funnet andre avvik. Eksporten viser terminalen og skjuler verktøykall, så det er ikke utelukket at den utelater detaljer.

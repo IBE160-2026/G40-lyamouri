@@ -92,3 +92,16 @@ Dette er ikke en story i epics, så den har ingen rad i tabellen over. Sporet fr
 - Den overordnede sensorveiledningen og veiledningen for del 2, refleksjonsrapporten (30 % av karakteren), finnes ikke i repoet og er ikke lest. Ingenting er sagt om rapporten.
 - Den offisielle fristen på Canvas er ikke kontrollert. 8. desember 2026 kl. 23.59 kommer fra brukerens melding i sprintplanleggingen, og lærerens tilbakemelding på PRD-en sier 1. desember. **Tillegg 5. desember 2026:** Den offisielle fristen er 15. desember 2026 kl. 23.59 og planlagt innlevering er 13. desember (oppgitt av brukeren 2026-12-05, ikke kontrollert mot Canvas av KI). 8. desember var arbeidsfristen. Fristen er fortsatt uverifisert mot Canvas.
 - Lærerens tilbakemeldinger finnes bare som filene i repoet.
+
+## Forbedring 2: forbedringsfasen for beregninger, stabilitet og siste funksjonelle kontroller 6. desember 2026
+
+Dette er ikke en story i epics, så den har ingen rad i tabellen over. Sporet fra spesifikasjon til flettet kode:
+
+- Spesifikasjon med triageloggen: [`spec-improvement-2-quality-assurance-and-stability.md`](../_bmad-output/implementation-artifacts/spec-improvement-2-quality-assurance-and-stability.md).
+- Pull request: [PR #80](https://github.com/IBE160-2026/G40-lyamouri/pull/80), flettet som [`ba2dcf2467133290da3b47ea9d24d92ebaaefeb9`](https://github.com/IBE160-2026/G40-lyamouri/commit/ba2dcf2467133290da3b47ea9d24d92ebaaefeb9). De 13 commitene (spesifikasjon, G1 til G4, fem reviewrettinger, den praktiske kontrollen, endringsloggene og den manuelle runden) står med hele hasher i PR-beskrivelsen og i reviewkommentaren.
+- BMAD Code Review: [kommentaren på PR #80](https://github.com/IBE160-2026/G40-lyamouri/pull/80#issuecomment-7456596105).
+- CI: [kjøringen på PR-en](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47643774905) (2094 bestått) og [kjøringen på `main`](https://github.com/IBE160-2026/G40-lyamouri/actions/runs/47644284762) (2094 bestått).
+- Lagret økt: [`forbedring-2-2026-12-06.txt`](../.logs/mounia-03/sessions/forbedring-2-2026-12-06.txt) (maskert).
+- Sesjonslogg: [`954-2026-12-06-12-41-09-forbedring-2-kvalitetssikring-og-stabilitet.md`](../.logs/mounia-03/954-2026-12-06-12-41-09-forbedring-2-kvalitetssikring-og-stabilitet.md).
+- Kontroller og avvik: [QA-loggen](qa-logg.md#2026-12-06--forbedring-2-bygging-review-pr-80-fletting-lenkekontroll-og-eksport-dr-5-dr-7-dr-9-nfr-4) og [tilfelle 67 i KI-styringsloggen](ki-styringslogg.md#67-dokumentasjon-som-sa-det-motsatte-av-koden-og-tester-som-ikke-viste-koblingen-funnet-av-reviewlagene-i-forbedring-2-6-desember-2026).
+- BMAD-gjennomføringen: [`bmad-gjennomforing.md`](bmad-gjennomforing.md#forbedring-2-bmad-gjennomføringen).
