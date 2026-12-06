@@ -217,3 +217,33 @@ def test_a_result_can_be_calculated_again_with_other_settings_from_the_weeks_tha
     assert empty == core.forecast_product([], 3, other)
     assert data.weeks["10001"] == tuple(weeks_of((12, 15, 11, 14, 13, 16, 12, 15)))
     assert data.weeks["10002"] == ()
+
+
+@pytest.mark.parametrize(
+    "bad_values",
+    [
+        {"window": 1},
+        {"window": 13},
+        {"smoothing_factor": Decimal("0.0")},
+        {"scenario_percentage": 51},
+        {"safety_margin": 101},
+    ],
+    ids=["window 1", "window 13", "factor 0.0", "scenario 51", "margin 101"],
+)
+def test_a_settings_row_outside_the_fr_20_ranges_is_refused_by_the_core_not_repaired(
+    company, bad_values
+):
+    """FR-20, AD-9, decision 2026-12-06: the model has no database constraint on the ranges
+    (a documented limitation, no migration), so a row written outside them is stored as it is.
+    Pins today's behavior: loading the company's data then stops with the core's ValueError
+    for a product with enough weeks, and nothing silently replaces the value with a default.
+    The settings form refuses such values first (Story 3.1), so only a row written around the
+    form, such as in the admin or the shell, can be out of range."""
+    add_product(company, "10001", (5, 6, 7, 8, 9, 10))
+    row = CompanySettings.objects.create(company=company, **bad_values)
+
+    with pytest.raises(ValueError):
+        company_data.load_company_data(company)
+
+    row.refresh_from_db()
+    assert {name: getattr(row, name) for name in bad_values} == bad_values

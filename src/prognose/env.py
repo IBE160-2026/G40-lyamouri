@@ -20,9 +20,15 @@ DEFAULT_POSTGRESQL_PORT = 5432
 # NFR-10, AD-12: seconds that one connection attempt may take, so a database that
 # accepts the connection and never answers ends in the error page. Story 4.4 measured
 # that a socket that accepts and stays silent raised OperationalError after 10.0
-# seconds with this value. It limits the attempt to connect only, not a query that
-# stalls after the connection is made.
+# seconds with this value. It limits the attempt to connect only; a query that stalls
+# after the connection is made is limited by DATABASE_STATEMENT_TIMEOUT_MS below.
 DATABASE_CONNECT_TIMEOUT = 10
+# NFR-10, AD-12: milliseconds that one query may take (PostgreSQL's statement_timeout), so a
+# query that stalls after the connection is made is cancelled by the database. The database
+# raises QueryCanceled, an OperationalError, and the error middleware gives the 503 page.
+# The product screen with 50 products and 104 weeks took 26-48 ms on the server (QA log),
+# so 30 seconds only ever cancels a query that has stalled.
+DATABASE_STATEMENT_TIMEOUT_MS = 30_000
 POSTGRESQL_SCHEMES = frozenset({"postgres", "postgresql"})
 
 LOCAL_HOSTS = ("127.0.0.1", "localhost")
@@ -158,7 +164,10 @@ def database_config(url: str) -> dict:
         "PASSWORD": unquote(parts.password or ""),
         "HOST": parts.hostname,
         "PORT": port or DEFAULT_POSTGRESQL_PORT,
-        "OPTIONS": {"connect_timeout": DATABASE_CONNECT_TIMEOUT},
+        "OPTIONS": {
+            "connect_timeout": DATABASE_CONNECT_TIMEOUT,
+            "options": f"-c statement_timeout={DATABASE_STATEMENT_TIMEOUT_MS}",
+        },
     }
 
 

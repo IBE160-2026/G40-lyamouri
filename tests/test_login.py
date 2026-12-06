@@ -11,6 +11,7 @@ import re
 
 import pytest
 from django.conf import settings
+from django.contrib import auth
 from django.contrib.sessions.backends.db import SessionStore
 from django.contrib.sessions.models import Session
 from django.db import connection
@@ -25,6 +26,7 @@ from pytest_django.asserts import (
 from test_error_pages import assert_error_page, catalogue_text
 
 from prognose import urls
+from web import forms
 from web.models import Company
 
 LOGIN_ERROR = catalogue_text("Login error")[0]
@@ -160,6 +162,8 @@ def test_login_keeps_the_hash_and_stores_no_plain_password(client, two_companies
         {"password": ""},
         {"customer_number": "10\x0001"},
         {"customer_number": "1" * 500},
+        {"customer_number": "1" * 21},
+        {"password": "x" * 1025},
     ],
     ids=[
         "unknown number",
@@ -169,6 +173,8 @@ def test_login_keeps_the_hash_and_stores_no_plain_password(client, two_companies
         "blank password",
         "NUL character",
         "very long number",
+        "number of 21 characters",
+        "password of 1025 characters",
     ],
 )
 def test_failed_login_shows_one_message_and_keeps_the_number(
@@ -193,6 +199,69 @@ def test_failed_login_shows_one_message_and_keeps_the_number(
     assert 'name="password" value' not in content
     assert f'value="{data["customer_number"]}"' in content
     assert session_ids(client) is None
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"customer_number": "1" * 21}, {"password": "x" * 1025}],
+    ids=["number over 20", "password over 1024"],
+)
+def test_a_login_field_over_its_limit_is_refused_before_any_lookup_or_hashing(
+    client, two_companies, monkeypatch, change
+):
+    """FR-1, NFR-10: a customer number over 20 characters (the model's length) or a password
+    over 1024 characters gives the one login message without the database looked up or
+    the password hashed, so a huge value costs nothing and nobody is logged in."""
+    a, _ = two_companies
+
+    def fail(*args, **kwargs):
+        raise AssertionError(
+            "authenticate must not be called for a value over the limit"
+        )
+
+    monkeypatch.setattr("web.views.auth.authenticate", fail)
+
+    response = client.post("/", {**credentials(a), **change})
+
+    assert response.status_code == 200
+    assert response.content.decode().count('role="alert"') == 1
+    assert session_ids(client) is None
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"customer_number": "1" * 20}, {"password": "x" * 1024}],
+    ids=["number of 20", "password of 1024"],
+)
+def test_a_login_field_at_its_limit_is_still_checked_against_the_database(
+    client, two_companies, monkeypatch, change
+):
+    """FR-1: the limits are inclusive. A value exactly at the limit goes on to the
+    login check, which refuses it as it does any wrong value."""
+    a, _ = two_companies
+    calls = []
+    real = auth.authenticate
+
+    def spy(*args, **kwargs):
+        calls.append(kwargs)
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr("web.views.auth.authenticate", spy)
+
+    response = client.post("/", {**credentials(a), **change})
+
+    assert len(calls) == 1
+    assert response.content.decode().count('role="alert"') == 1
+    assert session_ids(client) is None
+
+
+def test_the_customer_number_limit_of_the_form_is_the_length_of_the_model_field():
+    """FR-1: the form never refuses a number that the model can hold, and never lets
+    through one that it cannot."""
+    field = Company._meta.get_field("customer_number")
+
+    assert forms.MAX_CUSTOMER_NUMBER_LENGTH == field.max_length == 20
+    assert forms.MAX_PASSWORD_LENGTH == 1024
 
 
 def test_wrong_number_and_wrong_password_give_the_same_page(client, two_companies):

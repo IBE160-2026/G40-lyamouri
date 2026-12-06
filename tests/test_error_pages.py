@@ -16,7 +16,8 @@ from pathlib import Path
 import pytest
 from django.contrib.auth.decorators import login_not_required
 from django.core.exceptions import PermissionDenied
-from django.db import InterfaceError, OperationalError
+from django.db import InterfaceError, OperationalError, connection
+from django.http import HttpResponse
 from django.test import Client
 from django.urls import path
 from pytest_django.asserts import assertContains, assertNotContains, assertTemplateUsed
@@ -76,7 +77,24 @@ class DatabaseErrorAfterView(DatabaseErrorBeforeView):
         raise OperationalError("Testfeil")
 
 
-urlpatterns = [*app_urlpatterns, path("feil/<str:name>/", raise_error)]
+@login_not_required
+def stalled_query(request):
+    """A test view whose query runs past the statement timeout: the timeout is set to
+    0.2 seconds for the session and the query sleeps for ten, so the database cancels it."""
+    with connection.cursor() as cursor:
+        cursor.execute("SET statement_timeout = 200")
+        try:
+            cursor.execute("SELECT pg_sleep(10)")
+        finally:
+            cursor.execute("RESET statement_timeout")
+    return HttpResponse("not reached")
+
+
+urlpatterns = [
+    *app_urlpatterns,
+    path("feil/<str:name>/", raise_error),
+    path("feil-spoerring/", stalled_query),
+]
 pytestmark = pytest.mark.urls(__name__)
 
 
@@ -147,6 +165,26 @@ def test_database_error_in_a_view_shows_the_503_page(name):
 
     assert_error_page(response, 503, "Database unavailable")
     assert response["X-Content-Type-Options"] == "nosniff"
+
+
+@pytest.mark.django_db(transaction=True)
+def test_a_query_cancelled_by_the_statement_timeout_shows_the_503_page_and_the_next_request_works():
+    """AD-12, NFR-10, NFR-5, UX-DR13, UX-DR41: a query that runs past the statement timeout
+    is cancelled by the database (QueryCanceled is an OperationalError), the request gives
+    the 503 page, and the next request on the same connection gives its normal page. The
+    test needs a real transaction, because a cancelled query inside the usual test
+    transaction would leave it aborted. The page tests above use no database; this one does.
+    """
+    client = error_client()
+    client.force_login(Company.objects.create_user("1", "x", name="Bedrift"))
+
+    stalled = client.get("/feil-spoerring/")
+
+    assert_error_page(stalled, 503, "Database unavailable")
+    assert stalled["X-Content-Type-Options"] == "nosniff"
+    after = client.get("/produkter/")
+    assert after.status_code == 200
+    assertNotContains(after, "Database unavailable")
 
 
 @pytest.mark.parametrize(

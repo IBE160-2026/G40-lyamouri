@@ -9,16 +9,23 @@ from django.core.exceptions import ValidationError
 from explanation import settings_form as texts
 from forecasting import settings as defaults
 
+# The length of Company.customer_number (a test keeps the two equal); forms.py reads no model
+# (AD-7).
+MAX_CUSTOMER_NUMBER_LENGTH = 20
+MAX_PASSWORD_LENGTH = 1024
+
 
 class LoginForm(forms.Form):
     """The customer number and password of Innlogging (FR-1).
 
-    A blank field, or a NUL character that the database cannot store, is as wrong
-    as a wrong password: the view shows one message for all of them.
+    A blank field, a NUL character that the database cannot store, or a value longer
+    than the limit is as wrong as a wrong password: the view shows one message for all
+    of them. The limits keep a huge value from being looked up or hashed: 20 is the
+    length of a customer number in the model, and 1024 is far above any real password.
     """
 
-    customer_number = forms.CharField()
-    password = forms.CharField(strip=False)
+    customer_number = forms.CharField(max_length=MAX_CUSTOMER_NUMBER_LENGTH)
+    password = forms.CharField(strip=False, max_length=MAX_PASSWORD_LENGTH)
 
 
 # One sign, ASCII digits and one decimal comma or point. Everything else is not a number.

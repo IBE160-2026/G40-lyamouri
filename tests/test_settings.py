@@ -14,6 +14,7 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from django.conf import settings as django_settings
 from django.core.exceptions import ImproperlyConfigured
 
 from prognose import env
@@ -24,6 +25,11 @@ STUB_SECRET_KEY = "stub-secret-key"
 LOCAL_HOSTS = ["127.0.0.1", "localhost"]
 FILE_URL = "postgresql://fil@h:5433/fra_fil"
 CUSTOM_URL = "postgres://u:p%40ss@h:5433/x"
+# NFR-10, AD-12: the connection options of every database that `database_config` makes.
+DATABASE_OPTIONS = {
+    "connect_timeout": env.DATABASE_CONNECT_TIMEOUT,
+    "options": f"-c statement_timeout={env.DATABASE_STATEMENT_TIMEOUT_MS}",
+}
 CUSTOM_DATABASE = {
     "ENGINE": "django.db.backends.postgresql",
     "NAME": "x",
@@ -31,7 +37,7 @@ CUSTOM_DATABASE = {
     "PASSWORD": "p@ss",
     "HOST": "h",
     "PORT": 5433,
-    "OPTIONS": {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT},
+    "OPTIONS": DATABASE_OPTIONS,
 }
 
 
@@ -90,7 +96,7 @@ def test_defaults_need_no_variables_and_no_env_file(load_settings):
             "PASSWORD": "",
             "HOST": "127.0.0.1",
             "PORT": 15432,
-            "OPTIONS": {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT},
+            "OPTIONS": DATABASE_OPTIONS,
         }
     }
     assert settings.LANGUAGE_CODE == "nb"
@@ -309,8 +315,54 @@ def test_database_connection_has_a_connect_timeout():
     seconds (the next test shows that the driver keeps it)."""
     config = env.database_config("postgresql://prognose@127.0.0.1/prognose")
 
-    assert config["OPTIONS"] == {"connect_timeout": env.DATABASE_CONNECT_TIMEOUT}
+    assert config["OPTIONS"] == DATABASE_OPTIONS
+    assert config["OPTIONS"]["connect_timeout"] == env.DATABASE_CONNECT_TIMEOUT
     assert 1 <= env.DATABASE_CONNECT_TIMEOUT <= 30
+
+
+def test_database_connection_has_a_statement_timeout_of_30_seconds():
+    """NFR-10, AD-12: the options carry a statement_timeout of 30 000 ms, in the form
+    that libpq passes on to the server when the connection opens, so a query that stalls
+    after the connection is made is cancelled by the database."""
+    config = env.database_config("postgresql://prognose@127.0.0.1/prognose")
+
+    assert env.DATABASE_STATEMENT_TIMEOUT_MS == 30_000
+    assert config["OPTIONS"]["options"] == "-c statement_timeout=30000"
+
+
+def test_a_query_that_runs_past_the_statement_timeout_is_cancelled_by_the_database(
+    monkeypatch,
+):
+    """NFR-10, AD-12: with the options from `database_config` (the timeout set to 0.3 seconds
+    here so that the test is fast), the database cancels a query that runs longer, and the
+    driver raises QueryCanceled, an OperationalError, which the error page handles. A fast
+    query on the same connection is unaffected, and the server reports the limit that was
+    asked for."""
+    monkeypatch.setattr(env, "DATABASE_STATEMENT_TIMEOUT_MS", 300)
+    # Only the address of the machine's own database is used, and the test only reads.
+    machine = django_settings.DATABASES["default"]
+    options = env.database_config("postgresql://prognose@127.0.0.1/prognose")["OPTIONS"]
+    assert options["options"] == "-c statement_timeout=300"
+
+    with psycopg.connect(
+        host=machine["HOST"],
+        port=machine["PORT"],
+        user=machine["USER"],
+        password=machine["PASSWORD"],
+        dbname=machine["NAME"],
+        autocommit=True,
+        **options,
+    ) as connection:
+        assert connection.execute("SHOW statement_timeout").fetchone() == ("300ms",)
+        assert connection.execute("SELECT 1").fetchone() == (1,)
+        started = time.monotonic()
+        with pytest.raises(psycopg.errors.QueryCanceled) as raised:
+            connection.execute("SELECT pg_sleep(10)")
+        waited = time.monotonic() - started
+        assert connection.execute("SELECT 2").fetchone() == (2,)
+
+    assert isinstance(raised.value, psycopg.OperationalError)
+    assert waited < 5
 
 
 def test_a_database_that_accepts_the_connection_and_stays_silent_is_given_up_on(
