@@ -52,6 +52,31 @@ const showNewestWeeks = () => {
 showNewestWeeks();
 window.addEventListener("load", showNewestWeeks);
 
+// The hint «Rull sidelengs for å se eldre uker.» (NFR-6, UX): the sentence is in the page
+// hidden, so a browser without the script never shows it. The script shows it only while the
+// frame can really scroll (its content is wider than the frame) and ties it to the frame with
+// aria-describedby only then, because a hidden sentence that a reader's software still
+// read out would say something untrue about a chart that fits. The check is made again when
+// the page has loaded and when the window changes size, since the frame's width changes with it.
+const chartHint = chartFrames.length > 0 ? document.querySelector("[data-chart-hint]") : null;
+const updateChartHint = () => {
+  if (chartHint === null) {
+    return;
+  }
+  const scrolls = Array.from(chartFrames).some((frame) => frame.scrollWidth > frame.clientWidth);
+  chartHint.hidden = !scrolls;
+  chartFrames.forEach((frame) => {
+    if (scrolls) {
+      frame.setAttribute("aria-describedby", chartHint.id);
+    } else {
+      frame.removeAttribute("aria-describedby");
+    }
+  });
+};
+updateChartHint();
+window.addEventListener("load", updateChartHint);
+window.addEventListener("resize", updateChartHint);
+
 // The product list (UX-DR19, UX-DR36). Everything here is an enhancement: without the
 // script the search form, Tab and Enter do all of it.
 const productList = document.querySelector("[data-product-list]");
