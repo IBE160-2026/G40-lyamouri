@@ -684,13 +684,15 @@ HINT_DRIVER = """
 const vm = require("vm");
 const fs = require("fs");
 const source = fs.readFileSync(process.argv[1], "utf8");
+// widths are [scrollWidth, clientWidth] of the frame at the start, after the page has loaded
+// and after the window has changed size.
 function run(options) {
   const windowListeners = {};
   const attributes = {};
   const frame = {
     scrollLeft: 0,
-    scrollWidth: options.scrollWidth,
-    clientWidth: options.clientWidth,
+    scrollWidth: options.start[0],
+    clientWidth: options.start[1],
     addEventListener() {},
     setAttribute: (name, value) => { attributes[name] = value; },
     removeAttribute: (name) => { delete attributes[name]; },
@@ -700,23 +702,30 @@ function run(options) {
     querySelectorAll: (selector) => (selector === "[data-chart-frame]" && !options.noFrame ? [frame] : []),
     querySelector: (selector) => (selector === "[data-chart-hint]" && !options.noHint ? hint : null),
   };
+  // The script has several listeners for «load», so the fake keeps them all, in order.
   const window = {
-    addEventListener: (name, fn) => { windowListeners[name] = fn; },
+    addEventListener: (name, fn) => { (windowListeners[name] = windowListeners[name] || []).push(fn); },
     location: { reload() {} },
   };
   vm.runInNewContext(source, { window, document });
-  const atStart = { hidden: hint.hidden, describedby: attributes["aria-describedby"] || null };
+  const state = () => ({ hidden: hint.hidden, describedby: attributes["aria-describedby"] || null });
+  const fire = (name, widths) => {
+    [frame.scrollWidth, frame.clientWidth] = widths;
+    (windowListeners[name] || []).forEach((fn) => fn());
+    return state();
+  };
+  const atStart = state();
+  // A browser may lay the frame out later: the page has loaded and the widths are not the first ones.
+  const afterLoad = fire("load", options.load);
   // The window changes size: the frame now fits (or no longer fits) its content.
-  frame.clientWidth = options.laterClientWidth;
-  windowListeners.resize();
-  const afterResize = { hidden: hint.hidden, describedby: attributes["aria-describedby"] || null };
-  return { atStart, afterResize };
+  const afterResize = fire("resize", options.resize);
+  return { atStart, afterLoad, afterResize };
 }
 console.log(JSON.stringify({
-  overflows: run({ scrollWidth: 1500, clientWidth: 600, laterClientWidth: 1500 }),
-  fits: run({ scrollWidth: 600, clientWidth: 600, laterClientWidth: 400 }),
-  noFrame: run({ scrollWidth: 1500, clientWidth: 600, laterClientWidth: 600, noFrame: true }),
-  noHint: run({ scrollWidth: 1500, clientWidth: 600, laterClientWidth: 600, noHint: true }),
+  overflows: run({ start: [1500, 600], load: [600, 600], resize: [1500, 600] }),
+  fits: run({ start: [600, 600], load: [1500, 600], resize: [600, 900] }),
+  noFrame: run({ start: [1500, 600], load: [1500, 600], resize: [1500, 600], noFrame: true }),
+  noHint: run({ start: [1500, 600], load: [1500, 600], resize: [1500, 600], noHint: true }),
 }));
 """
 
@@ -728,7 +737,8 @@ console.log(JSON.stringify({
 def test_the_script_shows_the_scroll_hint_only_while_the_chart_frame_overflows():
     """NFR-6, AD-11 (Improvement 2, decision 3): the hint is shown and tied to the frame with
     aria-describedby only while the frame's content is wider than the frame; it goes away
-    again when the window changes so that the chart fits, and a page without a chart frame
+    again (and back) when the page has loaded or the window changes so that the chart fits or
+    no longer fits, and a page without a chart frame
     or without the hint is left alone."""
     result = subprocess.run(
         ["node", "-e", HINT_DRIVER, finders.find("web/app.js")],
@@ -740,10 +750,16 @@ def test_the_script_shows_the_scroll_hint_only_while_the_chart_frame_overflows()
 
     shown = {"hidden": False, "describedby": "chart-scroll-hint"}
     gone = {"hidden": True, "describedby": None}
-    assert seen["overflows"] == {"atStart": shown, "afterResize": gone}
-    assert seen["fits"] == {"atStart": gone, "afterResize": shown}
-    assert seen["noFrame"] == {"atStart": gone, "afterResize": gone}
-    assert seen["noHint"] == {"atStart": gone, "afterResize": gone}
+    # Each case passes through three moments: the start of the script, the load of the page and
+    # a change of the window, and the hint and aria-describedby follow the widths at each.
+    assert seen["overflows"] == {
+        "atStart": shown,
+        "afterLoad": gone,
+        "afterResize": shown,
+    }
+    assert seen["fits"] == {"atStart": gone, "afterLoad": shown, "afterResize": gone}
+    assert seen["noFrame"] == {"atStart": gone, "afterLoad": gone, "afterResize": gone}
+    assert seen["noHint"] == {"atStart": gone, "afterLoad": gone, "afterResize": gone}
 
 
 def test_the_scroll_hint_is_hidden_in_the_markup_and_the_frame_does_not_point_to_it():
