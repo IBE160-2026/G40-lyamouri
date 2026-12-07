@@ -108,3 +108,30 @@ Dette er en vurdering av bevis, ikke en karakter. Veiledningens vekter står i p
 - Innleveringstag er ikke laget og navnet er ikke bestemt (brukerens handling etter sluttkontrollen).
 - SM-2-testplanen er skrevet og ikke gjennomført (nytt notat på punktet om SM-2). Sluttkontrollen på siste commit er ikke gjort (nytt notat på punktet om sluttkontrollen).
 - De midlertidige filene fra del 1 er ikke slettet (venter på godkjenning).
+
+## 2026-12-07 kl. 20:19 — Mounia-03
+
+### Oppgave
+SM-2-testplanen fra 6. desember ble faktisk gjennomført 7. desember: en uavhengig, ikke-teknisk testperson klonet repoet uten feil, men hoppet over alle de fem oppstartskommandoene i README (forsto ikke at kodeblokken skulle kjøres i et terminalvindu) og åpnet nettadressen direkte i Safari i stedet. Testen ble avsluttet uten hjelp på under ett minutt. **SM-2 er ikke bestått.** Brukeren ba om at det faktiske resultatet dokumenteres, at README gjøres tydeligere for lesere uten teknisk erfaring etter full BMAD-prosess, og at SM-2 ikke erklæres bestått av denne rettingen. Resultatet fra test 1 beholdes uendret; en ny, uavhengig oppfølgingstest med en fersk klone er det som eventuelt kan erklære SM-2 bestått senere.
+
+### Plan
+- Spesifikasjon ([spec-improvement-3-readme-for-ikke-tekniske-lesere.md](../../_bmad-output/implementation-artifacts/spec-improvement-3-readme-for-ikke-tekniske-lesere.md)) skrevet med `bmad-build` som skill, lagt frem og godkjent av brukeren med seks bindende presiseringer, deretter godkjent uendret i sin helhet («Alternativ 1»).
+- Bygging og review i samme økt: tre runder, hver med tre skrivebeskyttede, kontekstfrie reviewlag (Blind Hunter, Edge Case Hunter, Verification Gap). To `bad_spec`-tilbakeløp (runde 0: Linux-selvmotsigelse, selvmotsigende nummereringskrav, udefinert jargong, en ikke-etterprøvbar påstand; runde 1: en Markdown-listestruktur som ville brutt i stykker på GitHub, verifisert direkte mot GitHubs eget Markdown-API) og en rettepatch i runde 2 (tapte «hvor finner jeg appen»-detaljer og en svak testkontroll, delvis funnet via et sent ankommet reviewresultat fra forrige runde). Full detalj i spesifikasjonens Review Triage Log og Spec Change Log.
+- Ingen applikasjonskode endret — bare `README.md` og `tests/test_readme.py`.
+
+### Resultat
+Lokal build-commit, ikke pushet: `ab194c38de755c5518f18ee019ee89baf2c9d6cf` («docs: gjør README-toppen tydelig for lesere uten teknisk erfaring»), 4 filer (`README.md`, `tests/test_readme.py`, ett nytt utsatt funn i `deferred-work.md`, den nye spesifikasjonsfilen). Uavhengig verifisert av hovedøkta etter hver runde og etter patchen, ikke bare agentrapportene: full `uv run pytest` (2096 bestått, 0 hoppet over), `uv run ruff check` og `format --check` (grønne), personvern- og hemmelighetssøk i hver diff (ingen treff), og README-toppens struktur gjenrendret mot GitHubs Markdown-API (ingen brutte lister, bekreftet både etter runde 2 og etter patchen).
+
+På brukerens forespørsel ble det også kontrollert, skrivebeskyttet, hvorfor Docker Desktop kjørte og hvilken container som var aktiv: databasecontaineren `g40-lyamouri-db-1` var allerede oppe og «healthy» før denne økta rørte den (ingen `docker compose up` ble kjørt av Claude i denne økta); prosessvisningen viste Docker Desktops egen, generelle VirtioFS-fildeling til `/Users`, `/Volumes`, `/private`, `/tmp` og `/var/folders` — appens standard macOS-oppsett, ikke noe prosjektspesifikt. Ingenting ble endret eller slettet.
+
+Dokumentasjon ført i samme byggesyklus, med den faktiske commit-hashen: [QA-loggen](../../docs/qa-logg.md#2026-12-07--forbedring-3-sm-2-test-1-ikke-bestått-og-rettingen-av-readme-toppen-sm-2-dr-1-dr-9), [statustabellen](../../docs/statustabell.md) (tillegg 7. desember, SM-2-punktet skjerpet, ikke lettet), `issues.md` (SM-2-linjen fikk en datert merknad, ikke lukket), [KI-styringsloggen](../../docs/ki-styringslogg.md) (tilfelle 69) og [arbeidsloggen](../../docs/arbeidslogg.md) (ny seksjon 7. desember).
+
+**Prosessavvik, dokumentert uten å rekonstruere historikken:**
+1. Spesifikasjonens egen plan forutsatte samme mønster som Forbedring 1/2: en egen build-commit, etterfulgt av BMAD Code Review og eventuelle separate review-commits. I praksis skjedde hele byggingen, begge tilbakeløpene og rettepatchen i samme uncommitted arbeidstre; først da hele reviewsyklusen var ren, ble én samlet lokal build-commit opprettet. Det finnes derfor ingen separate commits for de tre rundene i git-historikken.
+2. Edge Case Hunter sitt resultat for reviewrunde 1 kom tilbake fra bakgrunnskøen etter at runde 2 allerede var startet, basert på bare to av tre reviewlag. Funnene ble kontrollert mot runde 2s faktiske tekst i en etterfølgende, fullstendig reviewrunde i stedet for å settes inn i den allerede avsluttede runde-1-loggen.
+
+### Åpne punkter
+- SM-2 er fortsatt ikke bestått og ikke erklært bestått. Venter på en ny, uavhengig oppfølgingstest med en fersk, egen klone (se `issues.md`, linje 21).
+- Testmappa fra 7. desember (`~/Desktop/sm2-test-2026-12-07/`) er bevisst urørt og beholdes til oppfølgingstesten.
+- Maskert sesjonseksport, push og pull request er ikke gjort; venter på brukerens godkjenning.
+- Ett utsatt funn fra reviewrunde 0 er ført i `deferred-work.md`: ingen instruks noe sted om hvordan en fullstendig nybegynner fysisk åpner et terminalvindu i utgangspunktet.

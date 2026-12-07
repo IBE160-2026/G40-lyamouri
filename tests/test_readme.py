@@ -255,6 +255,32 @@ def test_the_top_has_the_commands_the_login_link_and_the_publishing_note():
     assert "avklaring-publisering-2026-11-19.md" in top
 
 
+def test_the_top_tells_the_reader_to_open_docker_desktop_and_wait_for_it_to_run():
+    """DR-1: before the commands, the top's Steg 1 tells the reader to open Docker Desktop
+    and to wait until it shows it is running."""
+    top = top_of_readme()
+    step_1 = "**Steg 1.** Åpne programmet Docker Desktop"
+    running = "Vent til det viser et grønt ikon og ordet «Running»"
+    commands = "docker compose up -d --wait"
+
+    assert step_1 in top
+    assert running in top
+    assert commands in top
+    assert top.index(step_1) < top.index(running) < top.index(commands)
+
+
+def test_the_top_says_not_to_open_the_browser_before_the_server_prints_its_starting_line():
+    """SM-2: the top ties not opening the browser to the literal server startup line, so a
+    reader does not open the page before `runserver` is ready."""
+    top = top_of_readme()
+
+    assert "Starting development server at" in top
+    assert "Åpne ikke nettadressen i nettleseren før den linjen har kommet." in top
+    assert top.index("Starting development server at") < top.index(
+        "Åpne ikke nettadressen"
+    )
+
+
 def test_the_sections_follow_the_order_of_dr_1():
     """DR-1: purpose, scope, keys, prerequisites, setup, logins, «Prøv selv», the product
     table, tests, tested screens, folders, the issue list and the limitations, in that order."""

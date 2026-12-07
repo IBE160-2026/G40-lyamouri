@@ -2,14 +2,18 @@
 
 Prognose er en lokal nettapplikasjon som foreslår hvor mye en liten bedrift bør bestille av hvert produkt neste uke, ut fra bedriftens egen salgshistorikk. Dette er gruppeprosjektet til G40 i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
-**Start Prognose lokalt.** Du trenger Git, uv og Docker Desktop (se [Dette trenger du](#dette-trenger-du)). Klon repoet og gå inn i mappa:
+**Start Prognose lokalt.** Du trenger Git, uv og Docker Desktop (se [Dette trenger du](#dette-trenger-du)). Stegene under viser nøyaktig hva du skal gjøre, også om du ikke har brukt et terminalvindu før.
+
+**Steg 1.** Åpne programmet Docker Desktop: på macOS fra Launchpad eller mappa Programmer, på Windows fra Start-menyen. Vent til det viser et grønt ikon og ordet «Running» i vinduet, før du går videre til neste steg.
+
+**Steg 2.** Åpne et terminalvindu: på macOS appen Terminal, som du finner med Spotlight (forstørrelsesglasset øverst til høyre, eller Cmd+Mellomrom) eller i Launchpad; på Windows appen PowerShell, som du finner ved å søke etter den i Start-menyen. Et terminalvindu er et eget vindu der du skriver eller limer inn tekstkommandoer og trykker Enter, i stedet for å klikke på knapper. Lim inn linjene under i vinduet, én linje om gangen, og trykk Enter etter hver av dem. Vent til vinduet viser en ny, tom linje igjen før du limer inn den neste:
 
 ```
 git clone https://github.com/IBE160-2026/G40-lyamouri.git
 cd G40-lyamouri
 ```
 
-Kjør så disse fem kommandoene, én om gangen, i Terminal på macOS eller PowerShell på Windows:
+**Steg 3.** Lim inn disse fem kommandoene i samme vindu, på samme måte: én linje om gangen, Enter etter hver, og vent til vinduet viser en ny, tom linje igjen før du limer inn den neste. Hva hver av dem gjør, og hva du gjør om noe går galt, står i [Oppsett](#oppsett):
 
 ```
 docker compose up -d --wait
@@ -19,7 +23,9 @@ uv run python src/manage.py load_seed
 uv run python src/manage.py runserver --insecure
 ```
 
-Åpne http://127.0.0.1:8000/ og logg inn som en testbedrift. Kundenummer og passord står i [Testbedrifter](#testbedrifter): `1001` og `testbedrift-a` for Testbedrift A. Hva hver kommando gjør, og hva du gjør når noe går galt, står i [Oppsett](#oppsett).
+**Steg 4.** Vent til terminalvinduet viser linjen «Starting development server at». Åpne ikke nettadressen i nettleseren før den linjen har kommet. Vinduet er opptatt av denne kommandoen til du stopper den (se [Stopp og start igjen](#stopp-og-start-igjen)).
+
+**Steg 5.** Åpne http://127.0.0.1:8000/ og logg inn som en testbedrift. Kundenummer og passord står i [Testbedrifter](#testbedrifter): `1001` og `testbedrift-a` for Testbedrift A.
 
 **Versjon 1 er ikke publisert på nett.** Læreren avklarte 19. november 2026 på Canvas at publisering ikke er obligatorisk og at applikasjonen kan kjøres lokalt, så lenge README forklarer hvordan den startes og hvilke API-nøkler som trengs ([avklaringen](_bmad-output/planning-artifacts/prds/prd-G40-lyamouri-2026-11-02/avklaring-publisering-2026-11-19.md) er et sammendrag av beskjeden, ikke et sitat). Publiseringen på Vercel ble derfor tatt ut av versjon 1 (DR-10). Appen trenger ingen API-nøkkel (se [Nøkler og hemmeligheter](#nøkler-og-hemmeligheter)).
 
@@ -82,7 +88,7 @@ Gruppens eget forslag til oppgaven ligger ikke i repoet. Product Brief er derfor
 
 De «minste» versjonene er de testede: uv og Docker Desktop er ikke testet med eldre versjoner enn 0.12.13 og 4.99.0. Git har ikke noe oppgitt minstekrav og er bare testet med 2.39.5.
 
-**Plattformer.** Prognose støtter macOS på Apple silicon eller Intel, og Windows 10 22H2 eller Windows 11 23H2 på x64. Windows på ARM støttes ikke i versjon 1, fordi databasedriveren psycopg ikke har en ferdig pakke for det.
+**Plattformer.** Prognose støtter macOS på Apple silicon eller Intel, og Windows 10 22H2 eller Windows 11 23H2 på x64. Windows på ARM støttes ikke i versjon 1, fordi databasedriveren psycopg ikke har en ferdig pakke for det. Linux støttes ikke for lokal bruk i versjon 1: det kjører bare i CI (se [Tester](#tester)), og gruppen har aldri startet Prognose manuelt på Linux eller prøvd oppsettet over der.
 
 Hele oppsettet er testet på macOS med Apple M1, også oppstart uten nett med Docker Desktop helt avsluttet (se [QA-loggen](docs/qa-logg.md)). På macOS trenger Prognose derfor ikke nett etter første oppsett, fordi Docker-imaget, Python og pakkene da ligger på maskinen. På Windows er oppsettet med Docker Desktop og oppstart uten nett ikke testet, fordi gruppen ikke har en Windows x64-PC der uv og Docker Desktop kan installeres.
 
@@ -122,7 +128,7 @@ De fem kommandoene står øverst i README. Kommandoene er de samme i Terminal p�
 2. `uv sync --locked` installerer Python 3.13 hvis det mangler, og de nøyaktige pakkeversjonene i `uv.lock`.
 3. `migrate` lager tabellene i databasen.
 4. `load_seed` lager nøkkelen som signerer øktene (se [Nøkler og hemmeligheter](#nøkler-og-hemmeligheter)) og laster de to testbedriftene inn i den tomme databasen (se [Testbedrifter](#testbedrifter)).
-5. `runserver --insecure` starter Prognose. `--insecure` lar utviklingsserveren levere appens statiske filer, som stilark, selv om feilsøkingsmodus er av. Det åpner ikke appen for andre maskiner.
+5. `runserver --insecure` starter Prognose. `--insecure` lar utviklingsserveren levere appens statiske filer, som stilark, selv om feilsøkingsmodus er av. Det åpner ikke appen for andre maskiner. Vinduet der kommandoen kjører, er opptatt av den til du trykker Ctrl+C (se [Stopp og start igjen](#stopp-og-start-igjen)); skal du gjøre noe annet i terminalen i mellomtiden, for eksempel kjøre en kommando til, åpner du et nytt terminalvindu.
 
 ### Stopp og start igjen
 
@@ -251,7 +257,7 @@ uv run ruff check
 uv run ruff format --check
 ```
 
-- `uv run pytest` kjører alle testene. Forventet resultat er at siste linje bare melder `passed`, uten `failed`, `error` eller `skipped`. En test hoppes bare over når den mangler et verktøy: testen av `compose.yaml` hvis `docker` ikke finnes i PATH, og testene av `.gitignore` og av mappene i denne README utenfor en git-klone. Da melder siste linje også `skipped`, og den sjekken er ikke gjort på den maskinen. Uten `docker` i PATH hoppes altså testen av `compose.yaml` over: ved story 4.4 ga en lokal kjøring uten `docker` i PATH 1954 `passed` og 1 `skipped`, mens GitHub Actions ga 1955 `passed` og ingen `skipped` (se [Testresultater](docs/qa-logg.md#testresultater-dr-2-dr-7) i QA-loggen).
+- `uv run pytest` kjører alle testene. Forventet resultat er at siste linje bare melder `passed`, uten `failed`, `error` eller `skipped`. En test hoppes bare over når den mangler et verktøy: testen av `compose.yaml` hvis `docker` ikke finnes i PATH, testene av `.gitignore` og av mappene i denne README utenfor en git-klone, og seks tester (fem i `test_app_shell.py`, én i `test_settings_page.py`) hvis `node` (Node.js) ikke finnes i PATH. Node.js trengs ikke for å starte eller bruke selve appen, bare for disse seks testene, som kjører appens script (`app.js`) med Node for å sjekke det uten en nettleser. Mangler `node` lokalt, hopper disse seks testene over i stedet for å feile; mangler `node` derimot i GitHub Actions' kjøring, feiler de i stedet for å hoppe over. Da melder siste linje også `skipped`, og den sjekken er ikke gjort på den maskinen. Uten `docker` i PATH hoppes altså testen av `compose.yaml` over: ved story 4.4 ga en lokal kjøring uten `docker` i PATH 1954 `passed` og 1 `skipped`, mens GitHub Actions ga 1955 `passed` og ingen `skipped` (se [Testresultater](docs/qa-logg.md#testresultater-dr-2-dr-7) i QA-loggen).
 - `uv run ruff check` sjekker kodestilen i alle Python-filene i repoet, unntatt de genererte migreringene og skriptene som BMAD (`_bmad/`) og Claude Code (`.claude/`) har med seg, og skal svare `All checks passed!`.
 - `uv run ruff format --check` sjekker formateringen av de samme filene og skal svare at alle er formatert (`files already formatted`).
 
