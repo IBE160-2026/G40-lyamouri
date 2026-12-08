@@ -134,4 +134,62 @@ Dokumentasjon ført i samme byggesyklus, med den faktiske commit-hashen: [QA-log
 - SM-2 er fortsatt ikke bestått og ikke erklært bestått. Venter på en ny, uavhengig oppfølgingstest med en fersk, egen klone (se `issues.md`, linje 21).
 - Testmappa fra 7. desember (`~/Desktop/sm2-test-2026-12-07/`) er bevisst urørt og beholdes til oppfølgingstesten.
 - Maskert sesjonseksport, push og pull request er ikke gjort; venter på brukerens godkjenning.
+
+## 2026-12-08 kl. 12:58 — Mounia-03
+
+### Oppgave
+Brukeren ba om en ny, isolert testmappe for en fersk klone av `main` etter PR #83, med Docker/database/porter kontrollert uten å påvirke hovedprosjektet, slik at en ny, uavhengig testperson selv kunne følge den rettede README-en uten hjelp fra brukeren eller KI (gjenbruk av testplanen fra 7. desember). Etter at testen var gjennomført og meldt bestått, ba brukeren om å dokumentere begge testrundene og forbedringen mellom dem, presisere at testen gjaldt macOS med forhåndsinstallerte verktøy og Docker allerede startet (ikke Windows, ikke en helt ren maskin), oppdatere SM-2-status og loggene, og legge fram et samlet oppryddingsforslag — uten å slette, committe, pushe eller opprette PR før godkjenning.
+
+### Plan
+- Opprettet `~/Desktop/sm2-test-2026-12-08/` (tom; klonen gjorde testpersonen selv, siden selve klone- og oppstartstrinnet er det README-en testes på).
+- Kontrollerte Docker/porter: hovedprosjektets egen databasecontainer holdt host-port 15432 (`compose.yaml`, AD-14), som ville kollidert med testklonens `docker compose up`. Brukeren godkjente et midlertidig `docker compose stop` av hovedprosjektets container (container og volum beholdt, ingen fjerning); portene 15432 og 8000 ble kontrollert fri etterpå.
+- Etter testens positive resultat: skrivebeskyttet kontroll av Docker-tilstanden (`docker ps`, `docker compose ls`, containerens etiketter, `docker volume inspect`) og en skrivebeskyttet `psql`-telling i databasen for å bekrefte at ingen data var tapt eller duplisert.
+- Dokumentasjon etter etablert rutine: QA-loggen, statustabellen, `issues.md`, arbeidsloggen og denne sesjonsloggen. Ingen commit ennå (brukerens uttrykkelige instruks denne runden).
+
+### Resultat
+**SM-2 test 2, 8. desember 2026.** Ny, uavhengig testperson, fersk klone, ingen hjelp. **Selvstendig kloning, oppstart, innlogging innen cirka 6 minutter (mål: høyst 15 minutter) og funksjonskontrollene er bestått på macOS.** «Prøv selv»-steg 3–7 ga riktige resultater (Strøsand 25 kg-utregningen, bryteren for uvanlige uker, sikkerhetsmarginen, bedriftsskillet med produkt 20001). Omstart med bevaring av innstillinger fungerte (FR-4, SM-5). Feil innlogging ga en forståelig feilmelding. Gjelder macOS, med `uv`, Docker Desktop og `git` forhåndsinstallert — ikke Windows, og ikke installasjon på en helt ren maskin (begge fortsatt uverifisert, D-3 uendret), slik brukeren presiserte. **Installasjon med en ny, tom database er ikke verifisert**, av grunnen under.
+
+**Prosessavvik, ikke skjult:** fordi alle tre mappene heter likt («G40-lyamouri»), beregner Docker Compose samme standard prosjektnavn («g40-lyamouri») uansett full sti. Testklonens `docker compose up` overtok derfor stilltiende hovedprosjektets eksisterende, navngitte volum (`g40-lyamouri_pgdata`, opprettet 2026-11-20) og erstattet hovedprosjektets opprinnelige container (bekreftet med `docker compose ls` og containerens `com.docker.compose.replace: db-1`-etikett). Dette ble ikke forutsett i planleggingen av testmappa; det er en konsekvens av at Compose sitt prosjektnavn bare avledes av mappenavnet.
+
+**Opprydding utført (brukerens godkjenning, punkt 1–3, med sikkerhetskrav).**
+1. Volumet identifisert og bekreftet før noe ble gjort: `g40-lyamouri_pgdata`, opprettet 2026-11-20.
+2. `docker compose down` (uten `-v`) kjørt fra testklonen (`~/Desktop/sm2-test-2026-12-08/G40-lyamouri/`) — fjernet bare testens container og nettverk, rørte ikke volumet.
+3. `docker compose up -d --wait` kjørt fra hovedprosjektmappa — gjenopprettet hovedprosjektets container på samme volum, nå korrekt merket med hovedprosjektets `working_dir`.
+
+**Kontroll av data og innstillinger, ikke bare antall — gjort både rett etter testen og igjen etter opprydding, med identisk resultat begge ganger:** 2 bedrifter (`1001` Testbedrift A, `1002` Testbedrift B), 62 produkter (30 + 32), **5016 salgsuker totalt**, innstillingene for begge bedrifter (glidende gjennomsnitt, vindu 3, scenario 10 %, sikkerhetsmargin 10 %, uvanlige uker tatt med, sesongjustering av), og de navngitte referanseproduktene (`10012` Strøsand 25 kg, `10025` Impregnert planke, `20001` Plantejord 20 l). **Ingen data gikk tapt, ble endret eller duplisert.** Full `uv run pytest` grønn (2096 bestått, exit 0) både før og etter oppryddingen.
+
+**Avgrenset, teknisk oppfølgingskontroll, godkjent og utført (av KI, ikke av en uavhengig person).** Tredje, engangsklone i scratchpad-mappa (`main` på samme `4420105`), med et unikt `COMPOSE_PROJECT_NAME=prognose-sm2-followup` og en lokal `compose.override.yaml` (ikke committet) for en egen host-port (15433). Første forsøk uten `!override`-nøkkelen på `ports` fikk Compose til å slå sammen portlistene fra begge filene og forsøke å binde hovedprosjektets port 15432 på nytt — feilet som forventet, ingen skade, ryddet opp og rettet. Med `!override` ga kontrollen et helt eget volum, bekreftet tomt (`\dt` → ingen tabeller) før `uv run python src/manage.py migrate` (17 migreringer) og `load_seed` (kommandoens egen utskrift: «Lastet 2 bedrifter med 62 produkter og 5016 salgsuker.», identisk med den kjente grunnlinjen, nå bevist produsert av seedingen selv). Et ekte HTTP-innloggingsforsøk (`curl`, CSRF-token og cookie hentet fra GET, så POST med `customer_number=1001`/`password=testbedrift-a` på en egen port 8010) ga `302` til `/produkter/` med ny sesjonskapsel, og den innloggede siden viste «Testbedrift A», «Denne uken» og «Strøsand». Ryddet opp fullt etterpå: serveren stoppet, `docker compose down -v` i engangsmappa (trygt, eget engangsvolum), hovedprosjektets container og volum bekreftet uberørt gjennom hele kontrollen, portene 15433 og 8010 fri igjen, full `uv run pytest` grønn (2096 bestått).
+
+**Skillet mellom testrundene, slik brukeren ba om:** den **uavhengige brukertesten** (8. desember, over) dekker SM-2 sitt krav om en person utenfor gruppen — hun klonet, startet og logget inn selv, uten hjelp — men kjørte mot hovedprosjektets eksisterende database på grunn av navnekollisjonen. Den **tekniske oppfølgingskontrollen** (dette avsnittet) er utført av KI, dekker bare migrering, seeding og innlogging mot en fersk database, og erstatter ikke kravet om en uavhengig person.
+
+Dokumentasjon ført med disse funnene og den presise ordlyden: [QA-loggen](../../docs/qa-logg.md#2026-12-08--sm-2-test-2-bestått-med-en-uavhengig-testperson-etter-readme-rettingen-i-forbedring-3-sm-2-fr-4-sm-5-dr-1), [statustabellen](../../docs/statustabell.md) (tillegg 8. desember), `issues.md` (linje 21 fikk en datert merknad; bare Windows-delen står fortsatt åpen) og [arbeidsloggen](../../docs/arbeidslogg.md) (ny seksjon 8. desember). Ingen av disse endringene er committet.
+
+Engangsklonen i scratchpad-mappa for den tekniske kontrollen er ryddet for sitt Docker-volum og -container, men selve klone-mappa (en vanlig klone av `main`, ingen unike data) ligger fortsatt i scratchpad-mappa, som tømmes av systemet uavhengig av denne økta.
+
+## 2026-12-08 kl. 13:40 — Mounia-03
+
+### Oppgave
+Brukeren godkjente testresultatet og dokumentasjonen, godkjente sletting av bare de to avtalte testmappene på Desktop (etter kontroll av de nøyaktige stiene, uten å røre hovedprosjektets databasevolum), ba om kontroll av at dokumentasjonen tydelig skiller den uavhengige brukertesten fra den KI-utførte databasekontrollen (inkludert Compose-overstyringen, forhåndsinstallerte verktøy og alle prosessavvik), ba om at alle relevante logger ferdigstilles (inkludert KI-styringsloggen), om forberedelse av en maskert sesjonseksport, og om at dokumentasjonen føres på en egen gren — ikke direkte på `main` — med en samlet statusrapport lagt fram før godkjenning til commit. Ingen push, PR eller `/clear`.
+
+### Plan
+- Kontrollere de nøyaktige Desktop-stiene (ingen symlenker, bare en klone i hver) før sletting, og bekrefte hovedprosjektets volum uberørt etterpå.
+- Lese gjennom qa-logg.md, statustabell.md, issues.md og arbeidsloggen for å bekrefte at skillet mellom brukertest og KI-kontroll, Compose-overstyringen og alle prosessavvik faktisk står der — og legge til en samlet, nummerert prosessavvik-liste og en opprydningsnotis der det manglet.
+- Legge til et nytt tilfelle i KI-styringsloggen for compose-overstyringsfeilen (tilfelle 70).
+- Opprette en dokumentasjonsgren (`docs/avslutning-forbedring-3`) i stedet for å committe på `main`.
+- Legge fram samlet status i chatten før commit.
+
+### Resultat
+Testmappene `~/Desktop/sm2-test-2026-12-07/` og `~/Desktop/sm2-test-2026-12-08/` er slettet, etter at de nøyaktige stiene ble kontrollert (`ls -la` på hver, ingen symlenker, bare én `G40-lyamouri`-klone i hver). Hovedprosjektets databasevolum (`g40-lyamouri_pgdata`) og container (`g40-lyamouri-db-1`) bekreftet uberørt umiddelbart etter slettingen.
+
+Dokumentasjonen er kontrollert og utvidet: qa-logg.md fikk en samlet, nummerert «Prosessavvik»-liste (navnekollisjonen og compose-overstyringsfeilen) og en opprydningsnotis med de nøyaktige stiene; issues.md og arbeidsloggen er rettet fra «venter på godkjenning» til at slettingen faktisk er utført; KI-styringsloggen fikk tilfelle 70 (den feilaktige antakelsen om at `compose.override.yaml` erstatter i stedet for å slå sammen `ports`-lister, funnet av Claude selv ved at kommandoen faktisk ble kjørt og feilmeldingen lest, ingen skade på hovedprosjektet); `docs/sporbarhet.md` fikk en ny seksjon «Forbedring 3» (spesifikasjon, PR #83, CI, begge lagrede øktene, sesjonsloggen, KI-styringstilfellene 69 og 70, og SM-2-statusen), etter samme mal som Forbedring 1 og 2.
+
+Brukeren kjørte `/export sm2-2026-12-08.txt`; filen havnet i prosjektroten (8619 linjer). Claude telte treffene før maskeringen uten å skrive ut verdiene: 10 forekomster av full prosjektmappe-sti, 17 av bart brukernavn, 14 av den midlertidige scratchpad-stien (tre av dem brutt over linjeskift, to ulike UUID-er — én fra en tidligere `compact`, én fra bakgrunnsoppgaver denne økta), og ingen UUID-er på egen linje, e-postadresser, private IPv4-adresser eller nøkkelblokker. Kontrollert spesifikt at sensorveiledningens fulltekst ikke følger med: 0 treff på mønstre som ville indikert et kopiert utdrag (f.eks. «Kriterium N»); ett avsnitt nevner at en tidligere, nå slettet temp-fil («sensor.txt») en gang inneholdt hele veiledningsteksten (kjent fra KI-styringstilfelle 68), men selve teksten står ikke i eksporten. Stiene ble maskert til `<prosjektmappe>`, `<midlertidig-mappe>` og `<bruker>`; de brutte stiene ble satt sammen før maskering, så filen har 5 færre linjer (8614). `/home/`- og `C:\Users\`-forekomster i filen er bare Claudes egen beskrivelse av søkemønsteret, som i tidligere eksporter, og er ikke maskert.
+
+**Samme kjente feil som i forbedring-3-2026-12-07.txt, gjenfunnet fordi denne eksporten siterer den tidligere samtalen om feilen:** den automatiserte personvernstesten feilet først med 4 treff på den samme Windows-stiforklaringen med tre løse punktum der et personnavn ville stått (se qa-loggens forklaring for 2026-12-07), som selv matcher regelen for et personnavn. Rettet til samme `<navn>`-plassholderord som før, på alle fire stedene. `uv run pytest tests/test_traceability.py` ga deretter 32 bestått, exit 0. Den maskerte filen ligger i [`.logs/mounia-03/sessions/sm2-2026-12-08.txt`](../.logs/mounia-03/sessions/sm2-2026-12-08.txt); den rå filen er slettet og bekreftet borte. Gjenbrukte allerede beståtte resultater (full `uv run pytest`, Ruff) fra tidligere i denne seksjonen i stedet for å kjøre dem på nytt, slik brukeren ba om.
+
+### Åpne punkter
+- Dokumentasjonsgrenen (`docs/avslutning-forbedring-3`) er opprettet; commit gjenstår og venter på brukerens godkjenning (se den samlede statusrapporten i chatten).
+- Push og pull request for Forbedring 3-oppfølgingen er fortsatt ikke gjort; venter på egen godkjenning.
+- Windows-delen av SM-2 (D-3) er fortsatt ikke testet.
+- Windows-delen av SM-2 (D-3) er fortsatt ikke testet.
 - Ett utsatt funn fra reviewrunde 0 er ført i `deferred-work.md`: ingen instruks noe sted om hvordan en fullstendig nybegynner fysisk åpner et terminalvindu i utgangspunktet.
