@@ -252,3 +252,64 @@ En uavhengig kildekontroll (sensorveiledningen, begge lærertilbakemeldingene, P
 
 ### Åpne punkter
 - Chrome, Firefox, Edge og alle skjermbredder utenom 1366 × 768 er ikke verifisert for denne rettingen (ført i `issues.md`).
+
+## 2026-12-09 kl. 18:44 — Mounia-03
+
+### Oppgave
+Brukeren godkjente fletting av dokumentasjons-PR #86 etter den etablerte avslutningsrutinen, og ba deretter om en endelig leveransekontroll av hele Del 1 — alle sju sensorkriteriene, systematisk, med dokumentert evidens og ærlig markering av det som ikke er verifisert — før brukeren selv tar stilling til innlevering. Ingen funksjonsendringer, ingen nye prosjektfiler utover de to konkrete rettelsene brukeren godkjente, ingen `/clear`, og Del 2 skal ikke startes.
+
+### Plan
+- Bekrefte grønn CI på `main` og verifisere permalenkene for PR #86s fletting, før og etter sletting av arbeidsgrenen `docs/avslutning-forbedring-4`.
+- Starte tre uavhengige, skrivebeskyttede underagenter: (A) teknisk leveransekontroll i en fersk, isolert klone; (B) kryssbekreftelse av det samme pluss dokumentasjon/prosess/personvern; (C) kravmatching mot sensorveiledning og lærertilbakemeldinger.
+- Samle og syntetisere alle tre rapportene til én samlet status per kriterium.
+- Med brukerens godkjenning: korrigere de tre historiske qa-logg-oppføringene om `tilbakemelding-product-brief.md`, og slette de tre allerede flettede grenene (behold den uflettede).
+- Oppdatere QA-logg, sporbarhet, statustabell, `issues.md` og denne loggen.
+
+### Resultat
+- **PR #86 flettet og bekreftet (Forbedring 4 avsluttet).** Flettecommit `0816357264f6ddc5d75ace6a497d9aee2ef29e7d`. CI grønn på PR-en (kjøring 48319911828) og på `main` (kjøring 48321138785). Lokal `main` fast-forwardet rent, `d7112cf` → `0816357`.
+- **Tre uavhengige undersøkelser gjennomført** (to i isolerte kloner — `prognose-leveransekontroll-del1` på port 15436 og `sensorsjekk-g40-lyamouri` på port 15999, begge revet ned etterpå; én kravmatching mot kildene). Fulgte README ordrett fra bunnen i begge klonene: oppsett, innlogging, kjerneflyten, omstart med bevart innstilling, bekreftelse på at ingen Claude-tilgang eller API-nøkkel trengs — alt bestått. 2103 tester gjenbrukt og uavhengig reverifisert i begge miljøene (2103 bestått, Ruff grønn).
+- **Full rapport per kriterium** (prosess og KI-styring 30 %, funksjonalitet og omfang 20 %, kvalitetssikring 15 %, design og brukeropplevelse 10 %, kodekvalitet og arkitektur 10 %, README og kjørbarhet 10 %, ryddighet 5 %) står i [QA-loggens oppføring 9. desember](../../docs/qa-logg.md#2026-12-09--endelig-leveransekontroll-av-del-1-alle-sju-vurderingskriterier-tre-uavhengige-undersøkelser-ingen-reelle-leveransehindringer-funnet). **Konklusjon: ingen reelle leveransehindringer funnet.**
+- **Lærerens tilbakemeldinger kontrollert på nytt:** ingen uadresserte punkter funnet i PRD- eller brief-tilbakemeldingen.
+- **To mindre funn rettet, godkjent av brukeren:**
+  1. Alle ti qa-logg-oppføringene for **story 3.1** (30. november) er kontrollert på nytt, ord for ord, for samme type kildepåstand om briefen: **ingen feil funnet der** — story 3.1s egne setninger om briefen gjelder innholdsdekning, ikke filens eksistens. Feilen fantes bare i oppføringene for **story 3.2** (nær linje 2315) og **story 3.3** (nær linje 2394 og 2448), som påsto feilaktig at `tilbakemelding-product-brief.md` «ikke finnes som fil i repoet». Filen har ligget i repoet siden commit `f93187b783c39ef5c9bbb4b6d4f97a20397d094d` (6. oktober 2026). Alle tre fikk et datert korrigeringsnotat; den opprinnelige teksten er bevart uendret. Ført som [tilfelle 75](../../docs/ki-styringslogg.md#75-en-kildepåstand-om-at-en-lærertilbakemelding-ikke-finnes-som-fil-i-repoet-gjentatt-tre-ganger-og-aldri-sann-funnet-av-en-uavhengig-undersøkelse-i-den-endelige-leveransekontrollen-9-desember-2026) i KI-styringsloggen.
+  2. Tre allerede flettede grener slettet på `origin` (`fix/story-2-11-opprydding` `3f64bbdcb7bbb1eb9a76576d6c6f216567521e4e`, `story/1-6-generate-the-synthetic-seed-data` `7550f26ee12d324e6abe6f59843bcd356f775e24`, `story/2-11-go-through-the-weeks-products-and-find-a-product-quickly` `8a6de9ea746101348ace2664da17b141630580cf`): alle tre commit-permalenkene ga HTTP 200 før og etter sletting. Den uflettede grenen `story/1-1-project-skeleton` (`ffc934c849d188591b92c18ee092b83b1115cc27`) er beholdt uendret.
+- KI-styringsloggen: nytt, datert tilfelle 75 (kildepåstanden om briefen, se over). Sesjonsloggen: denne seksjonen.
+- `uv run pytest tests/test_traceability.py tests/test_links_and_status.py -q` ga 44 bestått etter alle dokumentasjonsendringene.
+- Dokumentasjon oppdatert: ny QA-logg-oppføring (9. desember, «Endelig leveransekontroll»), nytt avsnitt i `docs/sporbarhet.md`, nytt tillegg i `docs/statustabell.md`, ny seksjon i `.logs/mounia-03/issues.md`, ny datert seksjon i `docs/arbeidslogg.md`, og denne loggseksjonen.
+- **Prosessavvik dokumentert ærlig:** to av de tre undersøkelsene kjørte hver sin fulle test- og Ruff-pakke uavhengig av hverandre — ikke strengt nødvendig siden resultatet allerede var kjent fra CI, men ikke skjult.
+- Ingen funksjonsendring, ingen commit, push eller PR er gjort for selve leveransekontrollens funn i denne delen av økten — brukeren ba om samlet status før det.
+
+### Åpne punkter
+- Innleveringstaggen er ikke laget, og navnet er ikke bestemt (`issues.md`, uendret).
+- Den offisielle fristen på Canvas er ikke bekreftet av Claude (`issues.md`, `docs/sporbarhet.md`, uendret).
+- README-hullene fra tidligere leveransekontroll (Node.js, Linux, at `runserver` holder terminalen opptatt) er fortsatt bare en anbefaling, ikke godkjent og ikke gjort.
+- Refleksjonsrapporten (Del 2, 30 % av karakteren) er ikke startet og skal ikke startes uten en egen, separat instruks.
+- Chrome, Firefox, Edge og alle skjermbredder utenom 1366 × 768 er fortsatt ikke verifisert for Forbedring 4s retting (uendret fra forrige seksjon).
+
+## 2026-12-09 kl. 19:18 — Mounia-03
+
+### Oppgave
+Fortsettelse av forrige seksjon. Brukeren ba om å gjennomføre den avtalte maskerte sesjonseksporten (etter at `/export endelig-leveransekontroll-2026-12-09.txt` var kjørt), med maskering, personvernkontroll, testing, flytting og sletting av råfilen, og rapport av resultatet og gjenstående punkter — med godkjenning til commit, push og PR fortsatt avventet. Deretter meldte brukeren en offisiell avklaring fra læreren (frist, innleveringstag, WISEflow, 70/30-fordeling, publisering, API-nøkler, PRD-vurdering) og ba om at dokumentasjon og åpne punkter oppdateres, at de tidligere anbefalte README-rettingene (Node.js, Linux, `runserver`) godkjennes og gjennomføres etter etablert BMAD-rutine, og at ingen påstand om manuell verifisering av Windows eller andre nettlesere/skjermbredder gjøres. Ingen `/clear`, ingen start av Del 2, fortsatt venting på godkjenning før commit, push og PR.
+
+### Plan
+- Maskere den rå eksporten i prosjektroten direkte, telle personvernstreff før maskering uten å skrive ut verdiene, ta en sikkerhetskopi av den allerede maskerte filen, kopiere til `.logs/mounia-03/sessions/`, kjøre `tests/test_traceability.py` på den maskerte filen før noe ble skrevet om funnet (tilfelle 74s rutine), rette eventuelle treff, slette råfilen og sikkerhetskopien etter verifisering.
+- Dokumentere eksportrunden i QA-loggen; rette en ny, selvoppfyllende forekomst av samme Windows-sti-mønster som oppsto i selve dokumentasjonsteksten om funnet.
+- Oppdatere `docs/statustabell.md`, `docs/sporbarhet.md` og `.logs/mounia-03/issues.md` med lærerens avklaring; lukke de åpne punktene den faktisk løser (innleveringstaggen, README-gapet) og dele opp det som bare er delvis besvart (forelesningsspørsmålene).
+- Kontrollere README-gapet mot kildekoden før bygging; bygge bare det som faktisk mangler.
+
+### Resultat
+- **Sesjonseksport ferdigstilt.** Råeksporten (21 390 linjer) maskert direkte i prosjektroten til `<prosjektmappe>`, `<bruker>` og `<midlertidig-mappe>` (inkludert to brutte UUID-mønstre over linjeskift, og seks spredte fragmenter av samme sesjons-ID som den første literal-streng-maskeringen ikke fanget — løst med et globalt søk på selve 12-tegns sesjons-ID-en). `tests/test_traceability.py` på den maskerte filen fanget en fjerde forekomst av det kjente, selvoppfyllende `C:\Users\`-mønsteret (tilfelle 74), denne gangen før commit og før noe ble skrevet om funnet — rettet med navn-plassholderen, 32 bestått. Filen ligger som [`.logs/mounia-03/sessions/endelig-leveransekontroll-2026-12-09.txt`](sessions/endelig-leveransekontroll-2026-12-09.txt) (21 379 linjer); råfilen og den midlertidige sikkerhetskopien i scratchpad-mappen er slettet, bekreftet med `ls`. Dokumentert i QA-loggens «Sesjonseksport og personvernkontroll»-avsnitt (9. desember).
+- **Samme mønster gjenoppstod en femte gang, i selve dokumentasjonsteksten om funnet** (qa-logg.md beskrev det kjente Windows-stimønsteret — `Users\` fulgt direkte av tre løse punktumtegn i stedet for et navn — ved å skrive det ut i sin egen triggende form) — fanget av `tests/test_traceability.py` på selve qa-logg.md etter skriving, rettet ved å beskrive mønsteret i ord i stedet for å skrive det ut. `uv run pytest tests/test_traceability.py tests/test_links_and_status.py -q` ga 44 bestått etterpå.
+- **Lærerens offisielle avklaring dokumentert** (oppgitt av brukeren, ikke selv kontrollert av Claude mot Canvas eller WISEflow): frist 15. desember 2026; kodebasen kun på GitHub; **læreren oppretter innleveringstaggen selv**; refleksjonsrapporten leveres som Markdown i WISEflow, personlig, egne ord; 70/30-fordelingen er brukerens egen tolkning; publisering bekreftet unødvendig (DR-10); API-nøkler skal ikke lastes opp, bare dokumenteres; appen vurderes særlig mot PRD-kravene. Ført i `docs/statustabell.md`, `docs/sporbarhet.md` og `docs/qa-logg.md` (ny oppføring, 9. desember).
+- **Tre punkter i `issues.md` oppdatert:** README-gapet og innleveringstaggen lukket med `[x]`; forelesningsspørsmålene delvis besvart (sensors operativsystem/Docker og «proposal» fortsatt ubesvart).
+- **README-funnet (tilfelle 76):** en kildekontroll (`git log -S` mot README.md) viste at alle tre anbefalte faktaene (Node.js, Linux, `runserver` holder terminalen opptatt) allerede var skrevet inn 7. desember 2026 i commit `ab194c3`, som et sideeffekt av Forbedring 3s README-omskriving — ett døgn etter at gapet ble funnet 6. desember. Ingen ny README-tekst var nødvendig. Lagt til én regresjonstest, `tests/test_readme.py::test_the_readme_names_node_linux_and_that_runserver_keeps_the_terminal_busy`, bygget direkte av hovedøkta — et begrunnet avvik fra bygging-via-underagent, siden ingen designbeslutning var nødvendig, bare en test som låser allerede godkjent, allerede committet innhold. `uv run pytest tests/test_readme.py` ga 28 bestått (opp fra 27). Ført som [tilfelle 76](../../docs/ki-styringslogg.md#76-et-åpent-punkt-som-ba-om-en-retting-som-allerede-var-gjort-tre-dager-tidligere-funnet-ved-en-kildekontroll-9-desember-2026) i KI-styringsloggen.
+- Ingen påstand om manuell verifisering av Windows eller andre nettlesere/skjermbredder er gjort, som instruert.
+- `git status --short` viser nøyaktig de forventede endrede filene (sju dokumentasjons-/loggfiler og en testfil), pluss den nye, maskerte eksportfilen; ingen uventede endringer.
+- Ingen commit, push eller PR er gjort i denne delen av økten — venter fortsatt på brukerens godkjenning.
+
+### Åpne punkter
+- Forelesningsspørsmålene om sensors operativsystem/Docker og «proposal» er fortsatt ubesvart (`issues.md`, uendret).
+- Refleksjonsrapporten (Del 2, 30 % av karakteren) er ikke startet og skal ikke startes uten en egen, separat instruks.
+- Chrome, Firefox, Edge og alle skjermbredder utenom 1366 × 768 er fortsatt ikke verifisert for Forbedring 4s retting (uendret).
+- Windows er fortsatt ikke testet (uendret).
+- Innleveringstaggen opprettes av læreren, ikke av gruppen — ingen handling for gruppen på dette punktet.
