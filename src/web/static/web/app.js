@@ -3,9 +3,13 @@
 // Safari restores a page from its back/forward cache even when the server said
 // no-store, so Back after «Logg ut» would show the company's page again. A
 // restored page asks the server instead, which sends a visitor without a login
-// to the login page (AD-6, NFR-10).
+// to the login page (AD-6, NFR-10). The flag below tells the list's own scroll-save
+// (further down) that a reload is already in flight, so it does not save a scroll
+// position the browser itself may have already reset.
+let suppressScrollSaveForReload = false;
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) {
+    suppressScrollSaveForReload = true;
     window.location.reload();
   }
 });
@@ -217,7 +221,11 @@ if (productList && searchField && searchStatus && noMatchTemplate && matchTempla
     }
   });
   if (!document.querySelector("#valgt-produkt")) {
-    window.addEventListener("pagehide", rememberScroll);
+    window.addEventListener("pagehide", () => {
+      if (!suppressScrollSaveForReload) {
+        rememberScroll();
+      }
+    });
   }
   filterProducts();
   restoreScroll();

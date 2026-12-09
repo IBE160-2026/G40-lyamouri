@@ -909,7 +909,28 @@ function build(options) {
       windowListeners.pagehide();
     }
   };
-  return { links, groups, status, field, list, stored, type, press, focused, click, leave, document };
+  // Dispatches the real `pageshow` listener (app.js:10-15) with `persisted: true`, the same
+  // event Safari fires when it restores a page from its back/forward cache (AD-6, NFR-10) --
+  // standing in for that restore, including the `suppressScrollSaveForReload` flag it now sets
+  // and the `window.location.reload()` call it makes (a no-op in this fake window).
+  const restoreFromCache = () => {
+    windowListeners.pageshow({ persisted: true });
+  };
+  return {
+    links,
+    groups,
+    status,
+    field,
+    list,
+    stored,
+    type,
+    press,
+    focused,
+    click,
+    leave,
+    restoreFromCache,
+    document,
+  };
 }
 
 const state = (page) => ({
@@ -1274,6 +1295,152 @@ def test_the_scroll_position_survives_a_chain_of_previous_and_next_product_scree
     assert seen["bScrollTopAfterRestore"] == 120
     assert seen["cScrollTopAfterRestore"] == 120
     assert seen["backScrollTop"] == 120
+
+
+# Reproduces the 2026-12-09 Safari diagnostic logs (review loop iteration 3): the overview
+# itself is restored from the back/forward cache with its list's scrollTop already reset to 0
+# by the browser, before any script runs; the forced-reload cycle this triggers (app.js:10-15,
+# AD-6/NFR-10) then fires the overview's own `pagehide` listener too, on the same cycle.
+BFCACHE_RESET_DOES_NOT_SAVE_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+// The browser itself resets the restored page's nested list to 0 before any script runs.
+overview.list.scrollTop = 0;
+overview.restoreFromCache();
+overview.leave();
+out.afterForcedReloadCycle = overview.stored["prognose.list-scroll"];
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_script_never_saves_a_bfcache_reset_scroll_position_while_a_forced_reload_is_in_flight():
+    """Story 2.11, UX-DR36, AD-6, NFR-10 (review loop iteration 3): Safari can restore the
+    overview itself from its back/forward cache with the list's scrollTop already reset to 0
+    by the browser, before any script runs. The existing forced-reload block (app.js:10-15)
+    then fires, and the overview's own `pagehide` registration (the write this spec's own fix
+    relies on) runs as part of that same cycle, on a scrollTop the browser itself just zeroed.
+    Without `suppressScrollSaveForReload`, the `pagehide` listener would still call
+    `rememberScroll()` and overwrite the correct, already-saved 120 with "0" before the
+    triggered reload has even completed; with the flag checked at that one call site (not
+    inside `rememberScroll()` itself, so the explicit click-to-select save stays unaffected --
+    see the test below), the listener skips the call, and 120 survives."""
+    result = subprocess.run(
+        ["node", "-e", BFCACHE_RESET_DOES_NOT_SAVE_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterForcedReloadCycle"] == "120"
+
+
+# Proves the gap two reviewers found in review loop iteration 3's first patch: the guard must
+# not live inside the shared `rememberScroll()` itself, or it would also suppress the explicit
+# click-to-select save (the overview's own click listener) for however long a real bfcache
+# reload is pending between `pageshow(persisted: true)` setting the flag and the triggered
+# `window.location.reload()` actually unloading the page. The guard now lives only at the
+# `pagehide` registration call site (app.js:223-228), so the click handler's own call to
+# `rememberScroll()` is unaffected by the flag.
+CLICK_DURING_PENDING_RELOAD_SAVES_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+// A bfcache restore sets the flag and queues a reload that has not unloaded the page yet --
+// the real-world window the two reviewers found. A product is then clicked in that window.
+overview.restoreFromCache();
+overview.list.scrollTop = 200;
+overview.click();
+out.afterClickDuringPendingReload = overview.stored["prognose.list-scroll"];
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_script_still_saves_an_explicit_click_while_a_bfcache_reload_is_pending():
+    """Story 2.11, UX-DR36 (review loop iteration 3, patch after Code Review): the frozen
+    Intent says the explicit click-to-select save is untouched by this fix. `pageshow` with
+    `persisted: true` sets `suppressScrollSaveForReload` and queues a reload, but the page is
+    not unloaded synchronously -- a product click in that window must still save its scroll
+    position. With the flag checked only at the `pagehide` registration (not inside
+    `rememberScroll()` itself), the click handler's own save at 200 goes through unaffected."""
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            CLICK_DURING_PENDING_RELOAD_SAVES_DRIVER,
+            finders.find("web/app.js"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterClickDuringPendingReload"] == "200"
+
+
+# Directly proves what was previously only reasoned about: the flag has no observable effect
+# on the product screen's own leave path, because `#valgt-produkt` already keeps that screen
+# from ever registering the `pagehide` listener the flag guards (app.js:223-228), regardless
+# of whether a bfcache restore has set the flag there too.
+PRODUCT_SCREEN_BFCACHE_RESTORE_HAS_NO_EFFECT_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+let detail = build({ store: overview.stored, onProductScreen: true });
+detail.restoreFromCache();
+detail.list.scrollTop = 0;
+detail.leave();
+out.afterProductScreenBfcacheCycle = detail.stored["prognose.list-scroll"];
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_a_bfcache_restore_on_the_product_screen_has_no_effect_either_way():
+    """Story 2.11, UX-DR36 (review loop iteration 3): a product screen (`#valgt-produkt`
+    present) never registers the `pagehide` listener the flag guards, with or without a
+    bfcache restore setting `suppressScrollSaveForReload` there too -- so the shared store is
+    unaffected either way, proving directly (not just by reasoning) that the new flag changes
+    nothing about the product-screen path."""
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            PRODUCT_SCREEN_BFCACHE_RESTORE_HAS_NO_EFFECT_DRIVER,
+            finders.find("web/app.js"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterProductScreenBfcacheCycle"] == "120"
 
 
 # Runs the real app.js against a small fake switch: a form, its box and its button, in a page
