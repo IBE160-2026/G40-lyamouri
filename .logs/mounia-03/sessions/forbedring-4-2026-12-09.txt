@@ -3312,7 +3312,7 @@
   committed (tree intentionally left uncommitted, matching the spec's stated
   build pattern).
   - Scanned the diff for emails, local paths (`/Users/`, `/home/`, Windows
-  `C:\Users\...`), API-token patterns, and password-bearing `postgres://` URLs:
+  `C:\Users\<navn>`), API-token patterns, and password-bearing `postgres://` URLs:
   no matches.
   - Manually re-read the new top as a first-time, non-technical reader: the
   Docker Desktop gate, the Terminal/PowerShell paste-one-at-a-time instruction,
@@ -5691,7 +5691,7 @@
       3313    build pattern).
       3314    - Scanned the diff for emails, local paths (`/Users/`, `/ho
             me/`, Windows
-      3315 -  `C:\Users\...`), API-token patterns, and password-bearing `
+      3315 -  `C:\Users\<navn>`), API-token patterns, and password-bearing `
            -postgres://` URLs:                                           
       3315 +  `C:\Users\<navn>`), API-token patterns, and password-bearin
            +g `postgres://` URLs:                                        
@@ -5748,7 +5748,7 @@
       3605 +                                                             
       3606 +**Feil i Claudes egen maskering, funnet av prosjektets automa
            +tiserte test (DR-9).** Claude skrev først pattern-beskrivelse
-           +n som `` `C:\Users\...` `` i den maskerte filen. `uv run pyte
+           +n som `` `C:\Users\<navn>` `` i den maskerte filen. `uv run pyte
            +st` (kjørt for å dokumentere exit-status før push) feilet med
            + 1 av 2096: `test_no_document_holds_personal_data_a_local_pat
            +h_or_a_secret` i `tests/test_traceability.py` fanget opp at d
@@ -5886,7 +5886,7 @@
       3605 
       3606 -**Feil i Claudes egen maskering, funnet av prosjektets automa
            -tiserte test (DR-9).** Claude skrev først pattern-beskrivelse
-           -n som `` `C:\Users\...` `` i den maskerte filen. `uv run pyte
+           -n som `` `C:\Users\<navn>` `` i den maskerte filen. `uv run pyte
            -st` (kjørt for å dokumentere exit-status før push) feilet med
            - 1 av 2096: `test_no_document_holds_personal_data_a_local_pat
            -h_or_a_secret` i `tests/test_traceability.py` fanget opp at d
@@ -8758,7 +8758,7 @@
       188 +**Samme kjente feil som i forbedring-3-2026-12-07.txt, gjenfun
           +net fordi denne eksporten siterer den tidligere samtalen om fe
           +ilen:** den automatiserte personvernstesten feilet først med 4
-          + treff på `` `C:\Users\...` `` (tre punktum, som selv matcher 
+          + treff på `` `C:\Users\<navn>` `` (tre punktum, som selv matcher 
           +regelen for et personnavn). Rettet til `` `C:\Users\<navn>` ``
           + på alle fire stedene. `uv run pytest tests/test_traceability.
           +py` ga deretter 32 bestått, exit 0. Den maskerte filen ligger 
@@ -8932,7 +8932,7 @@
       188 -**Samme kjente feil som i forbedring-3-2026-12-07.txt, gjenfun
           -net fordi denne eksporten siterer den tidligere samtalen om fe
           -ilen:** den automatiserte personvernstesten feilet først med 4
-          - treff på `` `C:\Users\...` `` (tre punktum, som selv matcher 
+          - treff på `` `C:\Users\<navn>` `` (tre punktum, som selv matcher 
           -regelen for et personnavn). Rettet til `` `C:\Users\<navn>` ``
           - på alle fire stedene. `uv run pytest tests/test_traceability.
           -py` ga deretter 32 bestått, exit 0. Den maskerte filen ligger 
