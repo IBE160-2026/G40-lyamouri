@@ -193,3 +193,60 @@ Brukeren kjørte `/export sm2-2026-12-08.txt`; filen havnet i prosjektroten (861
 - Windows-delen av SM-2 (D-3) er fortsatt ikke testet.
 - Windows-delen av SM-2 (D-3) er fortsatt ikke testet.
 - Ett utsatt funn fra reviewrunde 0 er ført i `deferred-work.md`: ingen instruks noe sted om hvordan en fullstendig nybegynner fysisk åpner et terminalvindu i utgangspunktet.
+
+## 2026-12-08 kl. 19:30 — Mounia-03
+
+### Oppgave
+Etter at dokumentasjons-PR #84 var flettet, ba brukeren om å gjennomføre de seks resterende nødvendige manuelle testene fra «Manuell runde» i `issues.md`, i et nytt isolert testmiljø uten å påvirke hovedprosjektet.
+
+### Plan
+- Klonet `main` fra `ddca850` inn i en scratchpad-mappe (`prognose-manual-test`), med unikt `COMPOSE_PROJECT_NAME`, eget volum og port 15434; bekreftet med `git diff --stat` at `src/`, `tests/`, `README.md`, `reference/`, `data/`, `compose.yaml`, `pyproject.toml` og `uv.lock` er uendret siden `4420105` (SM-2 test 2s commit).
+- Migrert (17 migreringer) og seedet («2 bedrifter med 62 produkter og 5016 salgsuker»), startet `runserver` på `127.0.0.1:8010`, senere midlertidig bundet til Mac-ens lokalnettsadresse (`PROGNOSE_LAN_HOST=192.168.10.137`, den dokumenterte AD-13-mekanismen, ingen fil endret) for iPhone-testen.
+- Brukeren utførte selv testene 1–6 i nettleseren (test 1 krevde en omstart av testmiljøets database og server mellom to steg, utført av Claude på brukerens signal) og rapporterte resultatene.
+- Da test 5 viste et avvik, undersøkte Claude rotårsaken ved kodelesing (ingen kodeendring) og la fram en vurdering, en minimal rettingsplan og et spesifikasjonsutkast for godkjenning.
+- Etter brukerens avgjørelse: dokumenterte alle seks testpunktene, testdekningen, avviket, rotårsaken, den foreslåtte rettingen og brukerens begrunnelse for å utsette den, i QA-loggen, statustabellen, sporbarheten og `issues.md`, og avsluttet testmiljøet trygt.
+
+### Resultat
+- Fem av seks tester bestått: omstart med en innstilling endret i skjemaet (FR-4, FR-22, SM-5 — Sikkerhetsmargin 10 → 50 %, «11 → 17» bevart etter omstart, tilbakestilt); «Forklaring»-teksten i Safari på Mac (FR-26, SM-6); eksponentiell glatting og «holdt utenfor»-tilstanden på 10025 (FR-6, FR-16, FR-35, med forbehold om at tallet 21,0 for denne ad hoc-kombinasjonen ikke er uavhengig kontrollert mot regnearket); ingen automatisk zoom på ekte iPhone 13 (NFR-6); søk med tastatur og uten script (NFR-6, NFR-11); arbeidsark og diagram for fire produkter — 10012, 10025, 10004, 10040 — ved flere bredder og på ekte iPhone 13 (NFR-6, NFR-11).
+- Test 5b (rulleposisjon i produktlisten etter Safaris tilbakeknapp ved 1366 × 768) ble reprodusert som et ekte avvik. En første hypotese (et gjenværende søkeord fra en tidligere deltest) ble forkastet ved en kontrollert gjentakelse i en ny Safari-fane med helt tomt søkefelt, som reproduserte avviket likt.
+- Rotårsak identifisert av Claude ved kodelesing: `src/web/static/web/app.js` bruker én delt `sessionStorage`-nøkkel (`SCROLL_KEY`) for produktlisten, som finnes på to sider (`products.html` og `product.html`, samme delvisning `_product_list.html`). Når produktsiden forlates, kaller dens egen `pagehide`-lytter `rememberScroll()` på nytt og overskriver oversiktens korrekt lagrede posisjon med produktsidens egen, urelaterte sidelinje-verdi (som regel 0); oversikten finner deretter ingenting å gjenopprette.
+- En minimal retting (bare `app.js` og dens testfil — erstatt den generelle `pagehide`-lagringen med målrettede klikk-lyttere på «forrige/neste produkt»- og «Start med …»-lenkene; ingen konsekvens for NFR-10, isolasjon eller annen funksjonalitet) ble spesifisert som et forslag til «Forbedring 4» og lagt fram for godkjenning.
+- **Brukeren godkjente ikke Forbedring 4.** Avviket beholdes som en kjent, akseptert UX-begrensning under UX-DR36, fordi det ikke er et må-ha-krav i PRD-en. Rettingen er ført som et åpent, fremtidig forbedringspunkt i `issues.md` — ikke lukket, ikke forkastet.
+  **Korrigering (2026-12-09):** denne klassifiseringen var upresis — se seksjonen for 9. desember under.
+- Dokumentert i [`docs/qa-logg.md`](../../docs/qa-logg.md#2026-12-08--manuell-sluttkontroll-etter-pr-84-seks-nødvendige-tester-avviket-i-rulleposisjonen-rotårsak-og-utsatt-retting-nfr-6-nfr-11-ux-dr36-fr-4-fr-22-fr-6-fr-16-fr-26-fr-35-sm-5-sm-6-dr-9) (full testtabell og rotårsaksanalyse), [`docs/statustabell.md`](../../docs/statustabell.md) (nytt tillegg 8. desember, ingen status i tabellen endret), [`docs/sporbarhet.md`](../../docs/sporbarhet.md) (ny linje under Forbedring 3) og [`docs/arbeidslogg.md`](../../docs/arbeidslogg.md) (ny datert seksjon). I `issues.md` er seks testpunkter lukket med resultat (linjene 127, 129, 176, 177, 182, 206 og 213) og ett nytt, åpent forbedringspunkt lagt til for den utsatte rettingen.
+- Testmiljøet avsluttet trygt: `docker compose -p prognose-manual-test stop` (container og volum bevart, ikke slettet) og `runserver`-prosessene avsluttet. Hovedprosjektets database (`g40-lyamouri-db-1`, port 15432) og Git-status (`main`, `ddca850`) kontrollert uendret under og etter hele runden.
+- Ingen kodeendringer, commit, push, PR eller `/clear` er gjort i denne delen; venter på brukerens godkjenning, inkludert for commit av denne sesjonsloggen selv (gruppens egen regel om godkjenning per steg går foran skillens vanlige automatiske commit, se `CLAUDE.md`).
+
+### Åpne punkter
+- Det nye forbedringspunktet (rulleposisjonsrettingen i `app.js`, UX-DR36) venter på eventuell fremtidig godkjenning; ingen dato er lovet.
+- Windows-delen av SM-2 (D-3) er fortsatt ikke testet.
+- Dokumentasjonen fra denne runden (QA-logg, statustabell, sporbarhet, arbeidslogg, `issues.md` og denne sesjonsloggen) er ikke committet ennå og venter på brukerens godkjenning.
+
+## 2026-12-09 kl. 16:45 — Mounia-03
+
+### Oppgave
+En uavhengig kildekontroll (sensorveiledningen, begge lærertilbakemeldingene, PRD, `epics.md`) viste at 8. desember-beslutningen om å utsette rulleposisjonsrettingen var basert på en upresis kravklassifisering (UX-DR36 er en delklausul i et Must-prioritert akseptansekriterium, Story 2.11 — ikke en fri bør-ha-detalj). Brukeren omgjorde utsettelsen og ba om å bygge, reviewe og verifisere rettingen («Forbedring 4») etter full BMAD-prosess, og deretter avslutte med dokumentasjon, separate commits, maskert sesjonseksport, personvernkontroll og forberedelse til push/PR.
+
+### Plan
+- `bmad-build`: spesifikasjon (`spec-improvement-4-rulleposisjon-i-produktlisten.md`) lagt fram og godkjent, deretter bygget i tre iterasjoner med tre reviewrunder (blind-hunter, edge-case-hunter, verification-gap) mellom hver, alle skrivebeskyttet, tregrunnlag-kontrollsum før/etter.
+- Da brukerens eget manuelle regresjonstest av den ferdige iterasjon 2-koden avdekket et nytt, reelt avvik (listen hoppet likevel til toppen på 10025), ble det undersøkt med brukerens godkjenning av midlertidig, test-klone-bare diagnostikklogging (aldri i hovedprosjektet, aldri committet): to mekanismer ble funnet, én forkastet (en forurenset test — en gjenværende `?sok=`-adresse i nettleserhistorikken), én bekreftet og rettet (et samspill mellom den eksisterende bfcache-sikkerhetsmekanismen, AD-6/NFR-10, og listens egen lagring).
+- Iterasjon 3 bygget, reviewet igjen (reviewerne instruert til å lese hele den berørte logikken i `app.js`, ikke bare diffen) og patchet etter et reviewfunn om at vakten også kunne undertrykke et eksplisitt klikk-til-valg.
+- Et isolert testmiljø med den endelige, rene koden ble klargjort for brukerens manuelle sluttkontroll; CSS/JS-levering bekreftet med `curl`.
+- Brukerens første manuelle sluttkontroll feilet på to produkter til tross for bekreftet korrekt serverlevering; undersøkt og forklart (sannsynligvis en gammel, hurtigbufret skriptfil i samme nettleserfane fra tidligere diagnostikkrunder — ikke endelig bevist).
+- Brukeren ba Claude selv gjennomføre automatiserte nettlesertester med en ekte motor (WebKit via Playwright), uten å bruke eller lese brukerens private Safari-faner. Playwright ble installert isolert i en scratchpad-mappe (godkjent), og alle fire regresjonsscenarioene ble reprodusert — inkludert en direkte utsendt ekte `pageshow`-hendelse med `persisted: true`, siden Playwrights `goBack()` ikke utløser dette i dette miljøet.
+- Brukerens andre manuelle sluttkontroll, etter å ha tømt Safaris buffer, besto. Spesifikasjonen ble lukket (`status: 'done'`).
+- Dokumentasjonen (QA-logg, statustabell, sporbarhet, `issues.md`, arbeidslogg og denne sesjonsloggen) oppdatert for iterasjon 3, inkludert daterte korrigeringer (ikke omskriving) av de seks stedene som tidligere sa «ikke et må-ha-krav».
+
+### Resultat
+- Spesifikasjon: `_bmad-output/implementation-artifacts/spec-improvement-4-rulleposisjon-i-produktlisten.md`, `status: 'done'`, tre iterasjoner, fullt Review Triage Log og Spec Change Log.
+- Kode: `src/web/static/web/app.js` (et deteksjonssignal for produktsiden, `#valgt-produkt`, og et undertrykkingsflagg for bfcache-samspillet, plassert kun ved `pagehide`-registreringen etter reviewpatchen) og `tests/test_app_shell.py` (48 tester, opp fra 45). 2103 i full pakke bestått, Ruff grønn — kjørt uavhengig av byggesubagenten flere ganger.
+- Manuell verifisering: Safari, 1366 × 768, ekte, bestått (produkt 10025, ny fane, tomt søkefelt, bekreftet adresse uten `?sok=`, bekreftet visuelt med skjermbilder). Ingen andre nettlesere eller skjermbredder er verifisert for denne rettingen.
+- Automatisert verifisering: fire scenarioer bestått i en ekte WebKit-motor (Playwright, installert i `/private/tmp/claude-501/s/747035291973/scratchpad/playwright-forbedring4/`, ikke en del av prosjektets avhengigheter), inkludert en faktisk utløst bfcache-hendelse mot `app.js`s egen, urørte kode. Denne evidensen er ikke identisk med ekte Safari, men gjenbrukt for scenario 2–4 i stedet for å gjenta alt manuelt.
+- Dokumentasjon: ny, datert QA-logg-oppføring 9. desember (full hendelseskjede, forkastede hypoteser, reviewfunn, prosessavvik, begrensninger), tillegg i statustabellen, ny «Forbedring 4»-seksjon i `docs/sporbarhet.md`, ny datert seksjon i arbeidsloggen, `issues.md`-forbedringspunktet lukket med `[x]`, og daterte korrigeringer (ikke sletting) av de seks tidligere «ikke et må-ha-krav»-setningene.
+- **Prosessavvik, dokumentert ærlig:** byggingen (commits `62f892a` og `bea6eb5`) skjedde direkte på lokal `main`, ikke på en dedikert forbedringsgren som i Forbedring 1–3. Rettet opp før push ved å opprette grenen `forbedring/4-rulleposisjon-i-produktlisten` fra nåværende `main`-posisjon (`bea6eb5`), uten å miste noen lokale commits.
+- Iterasjon 3 committet separat på den nye grenen: kode `cff0b4785532227a301791353781b112fcebfc72`, spesifikasjon med reviewfunn `7c0c53f99057cbf6b7d5a1bcda4d8c23785ffe6b`. Dokumentasjonscommiten følger i samme økt.
+- Ingen push, PR eller `/clear` utover det brukeren uttrykkelig har godkjent for hvert steg.
+
+### Åpne punkter
+- Chrome, Firefox, Edge og alle skjermbredder utenom 1366 × 768 er ikke verifisert for denne rettingen (ført i `issues.md`).
+- Dokumentasjonscommit, kodecommit, push, PR, personvernkontroll, CI-kontroll og maskert sesjonseksport for denne runden gjenstår og venter på brukerens godkjenning per steg.
