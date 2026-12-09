@@ -1328,6 +1328,28 @@ Neste steg er arkitekturen (`bmad-architecture`), som ikke er startet.
 * **Oppdatering (2026-12-09):** pushet, flettet via [PR #85](https://github.com/IBE160-2026/G40-lyamouri/pull/85) som `d7112cfeb551bd5672ab571a95c3500a3f215a99`; se avslutningsseksjonen under for full detalj.
 * Dokumentasjon: QA-loggen (ny oppføring 9. desember, med dateret korrigering av 8. desember-oppføringens «ikke et må-ha-krav»-vurdering), statustabellen, `docs/sporbarhet.md` (ny «Forbedring 4»-seksjon), `issues.md`, denne loggen og en ny sesjonsloggseksjon.
 * Verifisert: Safari ved 1366 × 768 (ekte, manuell). Uverifisert: Chrome, Firefox, Edge, andre skjermbredder.
+* Dokumentasjons-PR #86 flettet som `0816357264f6ddc5d75ace6a497d9aee2ef29e7d`, CI grønn på `main` (kjøring 48321138785). Lokal `main` fast-forwardet `d7112cf` → `0816357`. Forbedring 4 er avsluttet.
+
+### 9. desember 2026 – Endelig leveransekontroll av Del 1 (alle sju vurderingskriterier)
+
+* Oppdrag: etter at Forbedring 1–4 var avsluttet, en endelig leveransekontroll av hele Del 1 mot gjeldende krav, sensorveiledningen og begge lærertilbakemeldingene — systematisk per vurderingskriterium, med dokumentert evidens og ærlig markering av det som ikke er verifisert.
+* Metode: tre uavhengige, skrivebeskyttede undersøkelser (teknisk i to ferske, isolerte kloner med eget Compose-prosjektnavn og egen database hver, aldri i hovedprosjektets database; kravmatching mot sensorveiledning og lærertilbakemeldinger).
+* Resultat per kriterium, med evidens og gjenstående punkter, står i [QA-loggens oppføring 9. desember](qa-logg.md#2026-12-09--endelig-leveransekontroll-av-del-1-alle-sju-vurderingskriterier-tre-uavhengige-undersøkelser-ingen-reelle-leveransehindringer-funnet). **Konklusjon: ingen reelle leveransehindringer funnet.**
+* README fulgt ordrett fra en fersk klone i begge isolerte miljøene: oppsett, testinnlogging, kjerneflyten, omstart med bevart innstilling, og bekreftelse på at ingen Claude-tilgang eller API-nøkkel trengs — alt bestått. De 2103 testene fra Forbedring 4 gjenbrukt og uavhengig reverifisert i begge miljøene (2103 bestått, Ruff grønn).
+* Lærerens tilbakemeldinger kontrollert på nytt: ingen uadresserte punkter funnet i PRD- eller brief-tilbakemeldingen.
+* To mindre funn rettet, godkjent av brukeren: (1) tre historiske qa-logg-oppføringer (story 3.2 og 3.3) som feilaktig påsto at `tilbakemelding-product-brief.md` ikke lå i repoet, har fått daterte korrigeringsnotater — historikken er bevart uendret, ikke omskrevet; (2) tre allerede flettede grener (`fix/story-2-11-opprydding`, `story/1-6-generate-the-synthetic-seed-data`, `story/2-11-go-through-the-weeks-products-and-find-a-product-quickly`) slettet etter lenkekontroll før og etter; den uflettede grenen `story/1-1-project-skeleton` beholdt.
+* Prosessavvik dokumentert ærlig: to av de tre undersøkelsene kjørte hver sin fulle test- og Ruff-pakke uavhengig av hverandre, noe som ikke var strengt nødvendig siden resultatet allerede var kjent fra CI.
+* Fortsatt uavklart, ikke antatt løst: innleveringstaggen er ikke laget, Canvas-fristen er ikke bekreftet av Claude, og Del 2 (refleksjonsrapporten) er ikke startet.
+* Testmiljøene revet ned (`docker compose down -v`); hovedprosjektets database og Git-status kontrollert uendret under og etter.
+
+### 9. desember 2026 – Lærerens offisielle avklaring, dokumentasjonsoppdatering og README-regresjonstest
+
+* Oppdrag: brukeren meldte en offisiell avklaring fra læreren (frist, tag, WISEflow, 70/30-fordeling, publisering, API-nøkler, PRD-vurdering) og ba om at dokumentasjon og åpne punkter oppdateres tilsvarende, og at de tidligere anbefalte README-rettingene (Node.js, Linux, `runserver`) godkjennes og gjennomføres.
+* Avklaringens innhold (oppgitt av brukeren, ikke selv kontrollert av Claude mot Canvas eller WISEflow): frist 15. desember 2026; kodebasen kun på GitHub; **læreren oppretter innleveringstaggen selv**; refleksjonsrapporten leveres som Markdown i WISEflow, personlig, egne ord; 70/30-fordelingen er brukerens egen tolkning av meldingen; publisering bekreftet unødvendig (DR-10); API-nøkler skal ikke lastes opp, bare dokumenteres; appen vurderes særlig mot PRD-kravene.
+* Dokumentasjon oppdatert: `docs/statustabell.md`, `docs/sporbarhet.md`, `.logs/mounia-03/issues.md` (README-gapet og innleveringstaggen lukket med `[x]`; forelesningsspørsmålene delvis besvart — sensors operativsystem/Docker og «proposal» fortsatt ubesvart).
+* README-funnet: en kildekontroll (`git log -S` mot README.md) viste at alle tre anbefalte faktaene allerede var skrevet inn 7. desember 2026 i commit `ab194c3`, som et sideeffekt av Forbedring 3s README-omskriving — ett døgn etter at gapet ble funnet 6. desember. Ingen ny README-tekst var nødvendig. Lagt til én regresjonstest, `tests/test_readme.py::test_the_readme_names_node_linux_and_that_runserver_keeps_the_terminal_busy`, bygget direkte (ikke via underagent eller full `bmad-build`-spesifikasjon — begrunnet avvik, siden ingen designbeslutning var nødvendig). `uv run pytest tests/test_readme.py` ga 28 bestått; `tests/test_traceability.py` og `tests/test_links_and_status.py` kjørt på nytt etter dokumentasjonsendringene (72 bestått samlet). Ingen påstand om manuell verifisering av Windows eller andre nettlesere/skjermbredder er gjort.
+* Ført som [tilfelle 76 i KI-styringsloggen](ki-styringslogg.md#76-et-åpent-punkt-som-ba-om-en-retting-som-allerede-var-gjort-tre-dager-tidligere-funnet-ved-en-kildekontroll-9-desember-2026).
+* Gjenstående, uendret: forelesningsspørsmålene (sensors OS/Docker, «proposal») fortsatt ubesvart; refleksjonsrapporten (del 2) ikke startet; ingenting committet, pushet eller åpnet som PR ennå — venter på brukerens godkjenning.
 
 ## 4. Videre dokumentasjon
 

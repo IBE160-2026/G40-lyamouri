@@ -281,6 +281,16 @@ def test_the_top_says_not_to_open_the_browser_before_the_server_prints_its_start
     )
 
 
+def test_the_readme_names_node_linux_and_that_runserver_keeps_the_terminal_busy():
+    """D-3, SM-2: a sensor following the README alone should not be surprised that Node.js
+    is only needed for six tests, that Linux is not a supported local platform, or that the
+    `runserver` window stays busy until Ctrl+C."""
+    assert "Node.js" in TEXT
+    assert "Node.js trengs ikke for å starte eller bruke selve appen" in TEXT
+    assert "Linux støttes ikke for lokal bruk i versjon 1" in TEXT
+    assert "er opptatt av den til du trykker Ctrl+C" in TEXT
+
+
 def test_the_sections_follow_the_order_of_dr_1():
     """DR-1: purpose, scope, keys, prerequisites, setup, logins, «Prøv selv», the product
     table, tests, tested screens, folders, the issue list and the limitations, in that order."""
