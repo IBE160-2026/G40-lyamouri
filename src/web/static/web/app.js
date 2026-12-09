@@ -180,8 +180,14 @@ const moveBetweenProducts = (event) => {
 };
 
 // The list keeps its scroll position when a product is selected, so the next product is
-// found where the last one was. The position is saved when a product is clicked and when the
-// page is left by any other way (the previous and next links, «Start med …», a middle click).
+// found where the last one was. The position is saved on the overview itself, both when a
+// product is clicked there and when the page is left by any other way («Start med …», a
+// middle click, a typed address). The product screen must never save it — not by clicking a
+// product link in its own sidebar, and not on leaving (Back, its own previous and next links,
+// closing the tab) — because its own sidebar is a separate copy of the list, and saving from
+// it would overwrite the overview's value with whatever that copy's scroll happens to be at
+// that moment. `#valgt-produkt` (the product screen's own `<main>`, rendered unconditionally by
+// product.html, regardless of sales history) tells the two pages apart.
 // Storage can be missing or refuse, and then nothing is kept.
 const SCROLL_KEY = "prognose.list-scroll";
 const rememberScroll = () => {
@@ -206,11 +212,13 @@ if (productList && searchField && searchStatus && noMatchTemplate && matchTempla
   searchField.addEventListener("input", filterProducts);
   productList.addEventListener("keydown", moveBetweenProducts);
   productList.addEventListener("click", (event) => {
-    if (event.target.closest("a.pcard, a.prow")) {
+    if (event.target.closest("a.pcard, a.prow") && !document.querySelector("#valgt-produkt")) {
       rememberScroll();
     }
   });
-  window.addEventListener("pagehide", rememberScroll);
+  if (!document.querySelector("#valgt-produkt")) {
+    window.addEventListener("pagehide", rememberScroll);
+  }
   filterProducts();
   restoreScroll();
 }
