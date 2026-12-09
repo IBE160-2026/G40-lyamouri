@@ -50,6 +50,12 @@ COLOR_VALUE = re.compile(
 FONT_PROPERTIES = {"font", "font-family", "font-size", "font-weight", "line-height"}
 # An outline value that removes the focus ring, such as none, 0 or 0px.
 OUTLINE_REMOVED = re.compile(r"(?:^|\s)(?:none|0(?:px)?)(?=\s|$|!)")
+# Where the CI runner has no node, the test must fail and not be skipped: the runner image
+# of ubuntu-24.04 documents Node.js, so a missing node there is a fault in the run.
+NEEDS_NODE = pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"),
+    reason="node is not installed (a CI run fails instead of skipping)",
+)
 
 
 def design_tokens():
@@ -653,10 +659,7 @@ console.log(JSON.stringify({
 
 # Where the CI runner has no node, the test must fail and not be skipped: the runner image
 # of ubuntu-24.04 documents Node.js, so a missing node there is a fault in the run.
-@pytest.mark.skipif(
-    shutil.which("node") is None and not os.environ.get("CI"),
-    reason="node is not installed (a CI run fails instead of skipping)",
-)
+@NEEDS_NODE
 def test_the_script_scrolls_a_chart_frame_to_its_right_edge_unless_the_reader_has_touched_it():
     """AD-11, NFR-6 (the Safari test of Story 2.10): the frame is scrolled to its right edge
     when the script runs and again when the page has loaded, so a frame laid out later is
@@ -730,10 +733,7 @@ console.log(JSON.stringify({
 """
 
 
-@pytest.mark.skipif(
-    shutil.which("node") is None and not os.environ.get("CI"),
-    reason="node is not installed (a CI run fails instead of skipping)",
-)
+@NEEDS_NODE
 def test_the_script_shows_the_scroll_hint_only_while_the_chart_frame_overflows():
     """NFR-6, AD-11 (Improvement 2, decision 3): the hint is shown and tied to the frame with
     aria-describedby only while the frame's content is wider than the frame; it goes away
@@ -782,15 +782,25 @@ def test_the_scroll_hint_is_hidden_in_the_markup_and_the_frame_does_not_point_to
 
 
 # Runs the real app.js against a small fake list: three products in two groups, a search
-# field, the message for no match and a storage that can refuse.
-LIST_DRIVER = """
+# field, the message for no match and a storage that can refuse. Shared by every test below:
+# the sequence-specific part (what `build()` is called with, and what is asserted) is each
+# test's own suffix, appended to this common `build()`/`state()` setup.
+LIST_DRIVER_SETUP = """
 const vm = require("vm");
 const fs = require("fs");
 const source = fs.readFileSync(process.argv[1], "utf8");
 
 function build(options) {
   const document = { activeElement: null };
-  const stored = options.stored === undefined ? {} : { "prognose.list-scroll": options.stored };
+  // `options.store` is a pre-existing shared stored-object reference (so two `build()` calls
+  // can simulate two successive page loads sharing one `sessionStorage`, as Back does);
+  // `options.stored` keeps its old meaning, a single starting value for a fresh store.
+  const stored =
+    options.store !== undefined
+      ? options.store
+      : options.stored === undefined
+        ? {}
+        : { "prognose.list-scroll": options.stored };
   const link = (href, name) => {
     const element = {
       hidden: false,
@@ -858,8 +868,16 @@ function build(options) {
       })[selector] || null,
     addEventListener: (name, fn) => { listeners["list:" + name] = fn; },
   };
+  // `options.onProductScreen` stands for the product screen's own `#valgt-produkt` `<main>`
+  // (product.html:13, rendered unconditionally, regardless of sales history) -- independent
+  // of `[data-chart-frame]`/`chartFrames`, which stays empty here exactly as it always has.
+  const valgtProdukt = options.onProductScreen ? { id: "valgt-produkt" } : null;
   document.querySelector = (selector) =>
-    ({ "[data-product-list]": list, "[data-product-search]": field })[selector] || null;
+    ({
+      "[data-product-list]": list,
+      "[data-product-search]": field,
+      "#valgt-produkt": valgtProdukt,
+    })[selector] || null;
   document.querySelectorAll = () => [];
   const storage = {
     getItem: (key) => { if (options.refuse) throw new Error("no"); return key in stored ? stored[key] : null; },
@@ -883,8 +901,36 @@ function build(options) {
     document.activeElement === field ? "field" : document.activeElement ? document.activeElement.getAttribute("href") : null;
   const click = () =>
     listeners["list:click"]({ target: { closest: () => links[0] } });
-  const leave = () => windowListeners.pagehide();
-  return { links, groups, status, field, list, stored, type, press, focused, click, leave, document };
+  // The product screen never registers a `pagehide` listener (that is the fix): calling it
+  // unconditionally would throw there, so `leave()` is a no-op when there is none to call --
+  // itself part of what the new tests below prove.
+  const leave = () => {
+    if (windowListeners.pagehide) {
+      windowListeners.pagehide();
+    }
+  };
+  // Dispatches the real `pageshow` listener (app.js:10-15) with `persisted: true`, the same
+  // event Safari fires when it restores a page from its back/forward cache (AD-6, NFR-10) --
+  // standing in for that restore, including the `suppressScrollSaveForReload` flag it now sets
+  // and the `window.location.reload()` call it makes (a no-op in this fake window).
+  const restoreFromCache = () => {
+    windowListeners.pageshow({ persisted: true });
+  };
+  return {
+    links,
+    groups,
+    status,
+    field,
+    list,
+    stored,
+    type,
+    press,
+    focused,
+    click,
+    leave,
+    restoreFromCache,
+    document,
+  };
 }
 
 const state = (page) => ({
@@ -894,7 +940,11 @@ const state = (page) => ({
   said: page.status.firstElementChild === null ? "" : page.status.firstElementChild.textContent,
   statusNeverHidden: page.status.hidden === undefined,
 });
+"""
 
+LIST_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
 const out = {};
 let page = build({});
 out.start = state(page);
@@ -964,12 +1014,10 @@ page = build({ refuse: true });
 try { page.leave(); out.leftRefused = true; } catch { out.leftRefused = false; }
 console.log(JSON.stringify(out));
 """
-
-
-@pytest.mark.skipif(
-    shutil.which("node") is None and not os.environ.get("CI"),
-    reason="node is not installed (a CI run fails instead of skipping)",
 )
+
+
+@NEEDS_NODE
 def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll_position():
     """AD-11, UX-DR19, UX-DR36: while typing, the list keeps the products whose number or
     name contains the text without regard to case (as the server does), hides a group with
@@ -1060,6 +1108,341 @@ def test_the_script_filters_the_list_moves_between_products_and_keeps_the_scroll
     assert seen["refusedClick"] == 5
 
 
+# Runs the real app.js against the overview, then a simulated product screen built from the
+# same shared store (standing in for the page that the Back button returns to and the page
+# it came from): the Safari defect's own repro, driven through LIST_DRIVER_SETUP's build().
+PRODUCT_SCREEN_DOES_NOT_SAVE_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+let detail = build({ store: overview.stored, onProductScreen: true });
+detail.list.scrollTop = 0;
+detail.leave();
+out.afterProductLeaves = detail.stored["prognose.list-scroll"];
+
+let back = build({ store: detail.stored });
+out.backScrollTop = back.list.scrollTop;
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_script_never_saves_the_scroll_position_from_the_product_screen_so_the_overview_keeps_it_after_back():
+    """Story 2.11, UX-DR36: the overview's list is scrolled to 120 and a product is opened
+    by click, saving 120. The product screen's own sidebar copy is then at a different
+    scrollTop (0) when it is left (a simulated `pagehide`); because the product screen never
+    registers that listener (`#valgt-produkt` is present), the shared store still holds the
+    overview's own value, and a rebuilt overview is restored to it. This is the exact 2026-12-08
+    Safari defect: before the fix, leaving the product screen overwrote the store with "0"."""
+    result = subprocess.run(
+        ["node", "-e", PRODUCT_SCREEN_DOES_NOT_SAVE_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterProductLeaves"] == "120"
+    assert seen["backScrollTop"] == 120
+
+
+# Same shared-store sequence, but the product screen's own sidebar is left by clicking one of
+# its own product links (`a.pcard, a.prow`) rather than by `pagehide` -- the click listener is
+# the same `rememberScroll()` trigger the overview's own list uses, so it needs the same guard.
+PRODUCT_SCREEN_CLICK_DOES_NOT_SAVE_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+let detail = build({ store: overview.stored, onProductScreen: true });
+detail.list.scrollTop = 300;
+detail.click();
+out.afterProductClicksItsOwnLink = detail.stored["prognose.list-scroll"];
+
+let back = build({ store: detail.stored });
+out.backScrollTop = back.list.scrollTop;
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_script_never_saves_the_scroll_position_when_a_product_link_is_clicked_in_the_product_screens_own_sidebar():
+    """Story 2.11, UX-DR36: the product screen's own sidebar list also matches
+    `[data-product-list]`, so clicking one of its own product links (`a.pcard`/`a.prow`) fires
+    the same click listener the overview's list uses to save the scroll position. Without the
+    `#valgt-produkt` guard on that listener too, this would overwrite the overview's saved 120
+    with the product screen's own 300 -- the same bug class as the `pagehide` case, via a
+    different trigger. With the guard, the shared store and the rebuilt overview keep 120."""
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            PRODUCT_SCREEN_CLICK_DOES_NOT_SAVE_DRIVER,
+            finders.find("web/app.js"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterProductClicksItsOwnLink"] == "120"
+    assert seen["backScrollTop"] == 120
+
+
+# Same sequence, but explicitly proving the signal does not depend on `[data-chart-frame]`:
+# this driver never adds one (document.querySelectorAll always answers `[]`, as it already did
+# for every test above), standing in for a product with no sales history
+# (`chart_text.no_sales`, so `_chart.html` renders no `data-chart-frame` at all).
+NO_SALES_PRODUCT_SCREEN_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+
+let detail = build({ store: overview.stored, onProductScreen: true });
+out.chartFrameCount = detail.document.querySelectorAll("[data-chart-frame]").length;
+detail.list.scrollTop = 0;
+detail.leave();
+out.afterProductLeaves = detail.stored["prognose.list-scroll"];
+
+let back = build({ store: detail.stored });
+out.backScrollTop = back.list.scrollTop;
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_script_never_saves_the_scroll_position_from_a_no_sales_product_screen():
+    """Story 2.11, UX-DR36: a product with no sales history renders no `[data-chart-frame]`
+    at all (`_chart.html`'s `{% if chart_text.no_sales %}` branch), so a signal based on
+    `chartFrames` could not tell that screen apart from the overview (review loop iteration 1
+    found exactly this gap). `#valgt-produkt` does not depend on chart frames, so the overview's
+    saved position still survives leaving this screen, proven here with `chartFrameCount == 0`."""
+    result = subprocess.run(
+        ["node", "-e", NO_SALES_PRODUCT_SCREEN_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["chartFrameCount"] == 0
+    assert seen["afterProductLeaves"] == "120"
+    assert seen["backScrollTop"] == 120
+
+
+# Reproduces the 2026-11-29 Chrome-passed chain (.logs/mounia-03/issues.md:196): three
+# simulated product screens, each built from the previous one's shared store (standing in for
+# "forrige/neste"), each leaving by a simulated `pagehide`, before the overview is rebuilt.
+SCROLL_SURVIVES_A_CHAIN_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+
+let a = build({ store: overview.stored, onProductScreen: true });
+out.aScrollTopAfterRestore = a.list.scrollTop;
+a.leave();
+let b = build({ store: a.stored, onProductScreen: true });
+out.bScrollTopAfterRestore = b.list.scrollTop;
+b.leave();
+let c = build({ store: b.stored, onProductScreen: true });
+out.cScrollTopAfterRestore = c.list.scrollTop;
+c.leave();
+
+let back = build({ store: c.stored });
+out.backScrollTop = back.list.scrollTop;
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_scroll_position_survives_a_chain_of_previous_and_next_product_screens():
+    """Story 2.11, UX-DR36: the 2026-11-29 Chrome-passed scenario
+    (.logs/mounia-03/issues.md:196), "posisjonen holdes etter klikk i listen og etter
+    forrige/neste", is not regressed by this fix. Each of the three chained product screens'
+    own `restoreScroll()` re-applies the saved 120 to its sidebar before it is left, so removing
+    the product screen's write changes nothing the overview reads back at the end."""
+    result = subprocess.run(
+        ["node", "-e", SCROLL_SURVIVES_A_CHAIN_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["aScrollTopAfterRestore"] == 120
+    assert seen["bScrollTopAfterRestore"] == 120
+    assert seen["cScrollTopAfterRestore"] == 120
+    assert seen["backScrollTop"] == 120
+
+
+# Reproduces the 2026-12-09 Safari diagnostic logs (review loop iteration 3): the overview
+# itself is restored from the back/forward cache with its list's scrollTop already reset to 0
+# by the browser, before any script runs; the forced-reload cycle this triggers (app.js:10-15,
+# AD-6/NFR-10) then fires the overview's own `pagehide` listener too, on the same cycle.
+BFCACHE_RESET_DOES_NOT_SAVE_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+// The browser itself resets the restored page's nested list to 0 before any script runs.
+overview.list.scrollTop = 0;
+overview.restoreFromCache();
+overview.leave();
+out.afterForcedReloadCycle = overview.stored["prognose.list-scroll"];
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_script_never_saves_a_bfcache_reset_scroll_position_while_a_forced_reload_is_in_flight():
+    """Story 2.11, UX-DR36, AD-6, NFR-10 (review loop iteration 3): Safari can restore the
+    overview itself from its back/forward cache with the list's scrollTop already reset to 0
+    by the browser, before any script runs. The existing forced-reload block (app.js:10-15)
+    then fires, and the overview's own `pagehide` registration (the write this spec's own fix
+    relies on) runs as part of that same cycle, on a scrollTop the browser itself just zeroed.
+    Without `suppressScrollSaveForReload`, the `pagehide` listener would still call
+    `rememberScroll()` and overwrite the correct, already-saved 120 with "0" before the
+    triggered reload has even completed; with the flag checked at that one call site (not
+    inside `rememberScroll()` itself, so the explicit click-to-select save stays unaffected --
+    see the test below), the listener skips the call, and 120 survives."""
+    result = subprocess.run(
+        ["node", "-e", BFCACHE_RESET_DOES_NOT_SAVE_DRIVER, finders.find("web/app.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterForcedReloadCycle"] == "120"
+
+
+# Proves the gap two reviewers found in review loop iteration 3's first patch: the guard must
+# not live inside the shared `rememberScroll()` itself, or it would also suppress the explicit
+# click-to-select save (the overview's own click listener) for however long a real bfcache
+# reload is pending between `pageshow(persisted: true)` setting the flag and the triggered
+# `window.location.reload()` actually unloading the page. The guard now lives only at the
+# `pagehide` registration call site (app.js:223-228), so the click handler's own call to
+# `rememberScroll()` is unaffected by the flag.
+CLICK_DURING_PENDING_RELOAD_SAVES_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+// A bfcache restore sets the flag and queues a reload that has not unloaded the page yet --
+// the real-world window the two reviewers found. A product is then clicked in that window.
+overview.restoreFromCache();
+overview.list.scrollTop = 200;
+overview.click();
+out.afterClickDuringPendingReload = overview.stored["prognose.list-scroll"];
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_the_script_still_saves_an_explicit_click_while_a_bfcache_reload_is_pending():
+    """Story 2.11, UX-DR36 (review loop iteration 3, patch after Code Review): the frozen
+    Intent says the explicit click-to-select save is untouched by this fix. `pageshow` with
+    `persisted: true` sets `suppressScrollSaveForReload` and queues a reload, but the page is
+    not unloaded synchronously -- a product click in that window must still save its scroll
+    position. With the flag checked only at the `pagehide` registration (not inside
+    `rememberScroll()` itself), the click handler's own save at 200 goes through unaffected."""
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            CLICK_DURING_PENDING_RELOAD_SAVES_DRIVER,
+            finders.find("web/app.js"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterClickDuringPendingReload"] == "200"
+
+
+# Directly proves what was previously only reasoned about: the flag has no observable effect
+# on the product screen's own leave path, because `#valgt-produkt` already keeps that screen
+# from ever registering the `pagehide` listener the flag guards (app.js:223-228), regardless
+# of whether a bfcache restore has set the flag there too.
+PRODUCT_SCREEN_BFCACHE_RESTORE_HAS_NO_EFFECT_DRIVER = (
+    LIST_DRIVER_SETUP
+    + """
+const out = {};
+let overview = build({});
+overview.list.scrollTop = 120;
+overview.click();
+out.savedByOverview = overview.stored["prognose.list-scroll"];
+
+let detail = build({ store: overview.stored, onProductScreen: true });
+detail.restoreFromCache();
+detail.list.scrollTop = 0;
+detail.leave();
+out.afterProductScreenBfcacheCycle = detail.stored["prognose.list-scroll"];
+console.log(JSON.stringify(out));
+"""
+)
+
+
+@NEEDS_NODE
+def test_a_bfcache_restore_on_the_product_screen_has_no_effect_either_way():
+    """Story 2.11, UX-DR36 (review loop iteration 3): a product screen (`#valgt-produkt`
+    present) never registers the `pagehide` listener the flag guards, with or without a
+    bfcache restore setting `suppressScrollSaveForReload` there too -- so the shared store is
+    unaffected either way, proving directly (not just by reasoning) that the new flag changes
+    nothing about the product-screen path."""
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            PRODUCT_SCREEN_BFCACHE_RESTORE_HAS_NO_EFFECT_DRIVER,
+            finders.find("web/app.js"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    seen = json.loads(result.stdout)
+
+    assert seen["savedByOverview"] == "120"
+    assert seen["afterProductScreenBfcacheCycle"] == "120"
+
+
 # Runs the real app.js against a small fake switch: a form, its box and its button, in a page
 # that has them, one whose browser has no requestSubmit, and pages that lack a part of it.
 SWITCH_DRIVER = """
@@ -1108,10 +1491,7 @@ console.log(JSON.stringify(result));
 """
 
 
-@pytest.mark.skipif(
-    shutil.which("node") is None and not os.environ.get("CI"),
-    reason="node is not installed (a CI run fails instead of skipping)",
-)
+@NEEDS_NODE
 def test_the_script_hides_the_button_and_sends_the_switch_when_it_is_toggled():
     """AD-11, D-5, UX-DR25 (Story 3.3): with the script the button «Lagre» is hidden and the
     form is sent on every toggle, by requestSubmit where the browser has it and by submit
@@ -1156,10 +1536,7 @@ console.log(JSON.stringify({ shown: run(true), none: run(false) }));
 """
 
 
-@pytest.mark.skipif(
-    shutil.which("node") is None and not os.environ.get("CI"),
-    reason="node is not installed (a CI run fails instead of skipping)",
-)
+@NEEDS_NODE
 def test_the_script_moves_focus_to_the_confirmation_and_only_then():
     """NFR-11, FR-21, UX-DR37, WCAG 2.2 SC 2.4.3 and 4.1.3 (Story 4.2): a page with the
     confirmation gets it focusable by script (tabindex -1, never a tab stop) and focused,
